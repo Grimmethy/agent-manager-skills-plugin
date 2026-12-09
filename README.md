@@ -15,3 +15,7 @@ Skills name no machine, path, host or business (principle P-22). A step that nee
 ## Moving skills in
 
 `python3 scripts/move_skills.py copy [NAME...]` copies skill folders from `~/.claude/skills` into `skills/`, but only skills whose every file passes the privacy rules (a skill with hits is skipped and its hits listed); `.trash`, `synced`, `*.bak*` and `__pycache__` are never taken. After the copy is reviewed and merged, `python3 scripts/move_skills.py link [NAME...]` on each machine replaces `~/.claude/skills/<NAME>` with a link to the repo copy (only when the two are identical; the old folder is kept under `~/.claude/skills-backup/<date>/`). `--dry-run` changes nothing.
+
+## Saving a skill edit (every machine)
+
+A session that changes a skill (a Learned line, a step pointer, wording) saves it for every machine with `python3 scripts/skill_commit.py <NAME> -m "<what changed>"`: it commits only `skills/<NAME>/`, refuses on a privacy hit (nothing is committed), rebases onto the remote and pushes. A conflict pushes nothing and leaves the commit local. New skills and reshaping a skill stay pipeline tasks.
