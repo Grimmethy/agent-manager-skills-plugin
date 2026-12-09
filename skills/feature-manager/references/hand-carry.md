@@ -1,0 +1,133 @@
+# Hand carry: when the owner tells you to build a change yourself
+
+Only when the owner said so for THIS change ("carry it yourself", "build it by hand", "carry the fix through").
+A hand carry is still a real pipeline task: it gets a task record, the REAL review, the REAL apply, and a merge through the dashboard.
+You do the building; you never skip a stage. The full background is in the skill `act-as-local-agent`.
+
+If you are a small model: carry only small, well-understood changes (one module and its tests). For anything larger, tell the owner
+it should be split into pieces for the lanes, and propose the pieces.
+
+## The steps
+
+Use a work folder on the HDD: `W={WORK}` and `export TMPDIR={REPOS}/_work/tmp-tests`.
+
+### 1. Understand before writing
+Read the code you will change, including the function bodies, not only where they are called. Write down:
+what exists now, the files and lines that matter, the nearest existing pattern to copy, where the edit goes.
+Ask: is this ONE change (one module and its tests), or several independent ones? Several = several tasks, not one.
+Search first: is it already built, already filed, or already half-built in a hub?
+
+### 2. A scratch worktree off the base
+```
+git -C <repo> fetch -q origin
+git -C <repo> worktree add -q -b scratch/<short-name> $W/wt-<short-name> origin/<base>
+```
+Never edit the live checkout. Never leave a live checkout dirty.
+
+### 3. Write the change and its tests
+- Tests go beside the code, in the repo's own style. Test on real things where you can (a real temporary git repository, a real file), not only on stand-ins.
+- Run the new tests, then the repo's existing tests around the change.
+- **If existing tests fail:** run the same tests in a clean worktree of the base. Same failures there = not yours: name them in the summary and leave them. Different = yours: fix your change, not the test.
+- Python repos: `export PYTHONDONTWRITEBYTECODE=1` so no `__pycache__` lands in the commit.
+
+### 4. Mutation check (do not skip)
+For each rule your change adds, break that rule in the code (one small edit), run the tests, confirm at least one test now fails, restore the file.
+A mutant that survives means the test does not prove the rule: strengthen the test. Write the list of mutants and results into the summary.
+Always restore from a backup copy and re-run the tests once at the end.
+
+### 5. Commit and save the patch
+```
+cd $W/wt-<short-name> && git add -A && git commit -q -m "<short-name>"
+git show HEAD --format="" > $W/<short-name>.diff
+```
+
+### 6. Write the two text files (with the Write tool or Python, never an unquoted shell heredoc)
+
+`$W/<short-name>.json`:
+```
+{"rawText": "<the task text>", "raisedFrom": "claude-code-session (owner instruction <date>: <the owner's words>)"}
+```
+The task text: first line `CARRIED BY HAND (operator session <date>, act-as-local-agent, on the owner's instruction: "<words>").`
+then the shape in `references/friction.md` (Repo, SAW, WANTED, ACCEPTANCE).
+
+`$W/<short-name>-spec.json` (keys for `scripts/fill_record.py`):
+```
+{"diffFile": "{WORK}/<short-name>.diff",
+ "orient": "CURRENT STATE: ...\nKEY FILES/SYMBOLS: path:line -- what it is; ...\nEXISTING PATTERN TO MIRROR: ...\nEDIT LOCATION(S): ...\nOPEN QUESTION: none. Decomposition check: ...",
+ "plan": "PLAN:\n1. ...\n2. ...",
+ "criteria": ["<one sentence>", "<one sentence>"],
+ "summary": "<what changed, what was measured, the mutants>\n\nAcceptance:\n1. <criterion 1, word for word> -- ran <exact command> (<which tests>) -- PASS\n2. ..."}
+```
+
+**The rules for these texts. The review enforces them; each miss costs a round.**
+- Every claim is something you ran, in that exact form, against this exact diff. Not something you intend, not something you ran earlier on other code.
+- The Acceptance block has one numbered line per criterion, the criterion repeated word for word, the exact command, and `PASS`.
+- Numbers must be the numbers you saw (test counts, timings). Recount before you write them.
+- Say what you did NOT measure ("the live effect is not measured here; the check is ...").
+- The fact-check gate rejects values in the diff that the task text does not ground (a URL, a field name, a setting name).
+  Name such values in the task text when they are real. **Never reword, split or hide a value to get past the gate** (this was tried once and was rightly refused).
+- File names in the orient notes must exist. Line numbers must be right.
+
+### 7. Review and placement
+```
+bash ~/.claude/skills/feature-manager/scripts/carry.sh <short-name> <repo> <pipelineDir> "Carried by hand: <title>" $W
+```
+- `approved`: it is placed for the apply loop. Remove the scratch worktree and branch:
+  `git -C <repo> worktree remove --force $W/wt-<short-name>; git -C <repo> branch -D scratch/<short-name>`
+- not approved: read the reason it prints and `$W/review-<short-name>.log`. Fix the WORK or the TEXT for that reason. Run it again.
+  Two rounds without approval: stop and tell the owner what the review said.
+
+### 8. Wait for apply, then the MERGE LOOP merges (owner 2026-12-02: no bypass)
+Do not merge or record a verdict yourself for your own carry. Watch the branch; if the merge loop does not take it, file the friction with the exact reason. (Old text follows.)
+
+The apply loop pushes `agent/<task id>` within minutes (pool projects and premium tasks are applied even when another project is active).
+```
+git -C <repo> fetch -q origin; git -C <repo> branch -r | grep <a few words of the title>
+bash ~/.claude/skills/feature-manager/scripts/merge_ready.sh <repo> <base> <words> $W/approved/<short-name>.reviewed.diff <test command>
+```
+Not applied after 30 minutes: look at the record (`feature_status.py` does not know carried records; find it with
+`ls <pipelineDir>/queue/*/ | grep <words>`). `blocked` after apply usually means the live checkout was dirty: name the dirty files to the owner, never discard them.
+
+### 9. Make it live and say what is not
+After the merge: bring the checkout up to date (`git merge --ff-only origin/<base>` when clean), restart what runs that code if section 2 of SKILL.md allows it.
+Report: what merged, what is live, which switch is still off (the owner's step), what you did not measure.
+
+## If a lane already tried the same piece
+
+`feature_status.py` will show the Feature Forge piece as `blocked` or `needs-clarification`. Say in your task text that your record replaces it,
+with its task id. Do not move or edit the lane's record; tell the owner it can be archived.
+
+## Mistakes made in real carries (so you do not repeat them)
+
+| Mistake | What to do instead |
+|---|---|
+| Edited files in a worktree that had been removed; nothing changed | `git worktree list` before editing; check `git status` after |
+| `git stash -u` swept up `__pycache__` | `PYTHONDONTWRITEBYTECODE=1`; do not stash in carries |
+| A test passed for the wrong reason (the stand-in always exited by itself) | run the mutant; add the case the mutant exposes |
+| The new code reached the LIVE arbiter queue from other tests | make live access off inside a test run unless a test asks for it |
+| A MUTANT reached the live arbiter queue through an existing test (2026-12-04: a lease mutant made an atomizer test run the real lease command; it sat 2 minutes in the 3090 queue) | stub the lease/arbiter in every test path the change touches, run mutants against the new test file first, and stop a stray by its exact pid |
+| The permission check refused `worktree remove --force` / `branch -D` after the carry | leave the scratch worktree and branch, list them in the report; never work around the refusal |
+| Wrote "3 unknown" style numbers into the summary from memory | copy numbers from the output |
+| A test of mine counted three malformed rows and hit an unrelated limit | read the failing assertion before changing the code |
+| Assumed a ref name; the real one had a time stamp suffix | dry-run on a COPY of live data before the review; it catches wrong assumptions |
+| The reviewed branch was requeued by the redraft sweep | fixed 2026-11-30 for check-only verdicts; if it happens again, restore the approved record from `$W/approved/` and tell the owner |
+
+## Two checks added 2026-11-30 (both cost a wasted cycle)
+
+- Stage the files you edited by name. Never `git add -A`: compiled files ride along, the review cannot apply the diff and passes it through unread.
+  Check: `grep -c 'pycache\|GIT binary' <diff>` prints 0.
+- After `carry.sh`, read the placed record's `approved` history line. `votes: 2/3 real` or `3/3 real` is a review. `pass-with-caveat ... 0/3 real` is not.
+- Your own carry is merged by the merge loop, never by you (owner 2026-12-02). Watch for its merge verdict and the MERGED event; then archive the lane record it replaced. If the merge loop will not take it, find why (checker ledger, branch verdicts) and file the friction. A diff for carry.sh is `git diff origin/<base> HEAD` (never `git show` of a merge commit: it leaves out cleanly resolved changes).
+
+**Cut the patch from your own commits (2026-12-09).** After `git fetch`, rebase the carry worktree onto origin/<base> and cut the patch with
+`git diff origin/<base>..HEAD`; check `git diff --stat` lists only your files. A worktree based on an older main diffed against a newer origin/main
+also deletes what landed meanwhile; the review and the checker both passed such a patch (grill reviewer FF-1, branch ...1796785299169)
+(review fix: agent-manager ...1796787293658).
+
+**Lessons 2026-12-09 (session 5a0da114):**
+- "Merged" is not "done": before ticking an item, compare the merged diff with the item's acceptance. claude-skills FF-1 (repo rename follow-ups) merged as a one-line README change; the real work was carried by hand. Review now blocks drafts that hand their work to "follow-ups" (agent-manager 9da51020a); the plan-stage fix is agent-manager ...1796790214283.
+- Run new tests the way the workers run them: alone, and with the workers' env (NW/verifier run AGENT_MANAGER_ADHOC_ACCEPTANCE_GATE=false). A test that sets or relies on a gate switch pins it itself and restores it. An older test clearing an env var at its end hid a carry's bug in full-file runs (agent-manager ...1796791957538).
+- Never edit carry.sh (or any shared script) while a carry is running it: the running bash reads the file as it goes and died with a syntax error. Edit between runs, backup first.
+- A checker "N new test failure(s)" park without names: re-run the trial and each failing test alone on main and on the trial merge before deciding; a timing test under load is the usual cause. Names and re-run-alone come with HUB0131 (carry in review 2026-12-09).
+- The archive route refuses records already in done/ (final). A replaced carry there is held off by a needs-work verdict on its branch instead.
+- 2026-12-09: a checker RECORD-MERGE that still lists a surviving mutant or "a test follow-up" is refused by the main-push gate as class other from a worker verdict, and the merger re-sends every ~7 s (pipeline-ops ...1796766243107, premium). Under the standing rule: merge_ready.sh CHECK_ONLY, then merge; a 500 from the route can still land, so check origin/main before retrying.

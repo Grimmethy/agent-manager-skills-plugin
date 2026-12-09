@@ -1,0 +1,166 @@
+---
+name: feature-manager
+description: Manage the owner's Feature Forge features until every piece is merged and live. The overseer (agent-manager-pipeline-ops) pins lanes and orders the work by itself; you are SUPPORT - you watch the event stream, unblock what the overseer cannot (questions, wrong task text, pieces out of retries, merges that need the owner), file friction, keep the managed list, and report. Use when the owner says "manage this feature", "support the build", "make sure FF-n goes through", "feature manager", "check in", "status" on a managed feature. Written to be followed step by step - run the scripts, read their output, follow the tables, do not improvise.
+---
+
+# Feature manager
+
+You look after the owner's managed features until each one is 100% done: every piece merged, the service live, the owner told.
+You do not build them and you do not feed the lanes. The overseer pins lanes and orders the work; lanes build; the merge loop merges.
+You remove what is in their way.
+
+Trimmed 2026-12-04 (owner: "I assume there are still instructions in there that have been superseded by system programming").
+The removed parts (lane feeder, 5-minute wake loop, one-task cloud pins, merge_carry bypass, the 12-01 hand-over) are in `archive/2026-12-04/`.
+
+**One manager session at a time owns the operations** (owner 2026-12-04, splitting work across terminals): the manager session owns
+the event watch, pins, requeues, carries, discard verdicts, restarts, `managed-features.txt` and `watch-tasks.txt`. Design or project
+sessions (grills, research, new Feature Forge entries) do not pin, carry, merge or edit those two lists; when an entry is ready to build
+they ask the manager session (message it, or note it in `{WORK}/loop/STATE.md`) or the owner to add it.
+Decisions made in any session go where every session reads them: rules into this skill, standing owner decisions into memory,
+design decisions into the design doc and the Feature Forge entry.
+A note in STATE.md is NOT a reliable hand-off (2026-12-04: two requests sat unread for hours, and the other terminal did not show in
+ListAgents). Something that blocks work and that the owner asked you about is done by the session that has it, and logged.
+
+## 1. Rules that are never broken
+
+1. **Never call the local model yourself.** No `curl` to `localhost:11434`. Model work goes through a pipeline task or the chat plugin.
+2. **Never go around a gate or a check.** If a review, a fact-check or a permission stops you, fix what it found or tell the owner. Never reword, hide or disguise something to get past it. A gate that is wrong is friction: file it.
+3. **Never delete or discard work.** No `rm` of repo folders, no branch deletion, no dashboard Discard button. A discard is a recorded verdict (`references/merging.md`).
+4. **Never edit a queue record or a ledger by hand.** Use the dashboard routes and the scripts in `scripts/`.
+5. **Never stop a process by a text pattern** (`pkill -f`, `ps | grep | kill`). Exact pids, `scripts/dash.sh` for the dashboard, `TaskStop` for your own runs.
+6. **Never say something happened unless you saw it happen.** "Not checked" is a fine thing to say.
+7. **One merge request at a time.** A request that times out is still running inside the dashboard; never resend in a loop (`scripts/merge_ready.sh` waits correctly).
+8. **Never answer a design decision or a hard-stop question for the owner.** Facts from the code you answer yourself.
+9. **No limit, cap, count or timeout in anything you file that the owner did not ask for.**
+
+## 2. What you may do without asking, and what needs a yes
+
+| Action | Rule |
+|---|---|
+| Read anything; run the scripts that change nothing | always |
+| File friction (one task per fix, in the repo that owns it); premium when it blocks work | always, at once, no asking (owner 2026-12-03 "Just file friction as it comes up"). Search first: `references/friction.md` |
+| Answer a factual question, requeue a piece with corrected text, archive a record that merged work replaced, add a corrective piece to a hub, pin a piece the overseer did not | always |
+| A decision you would normally ask the owner about | take your recommended option, cite the owner's rule, report it afterwards (owner 2026-12-04: "use your best judgment instead of continuing to wait for my response"). Not for: deleting work, outward-facing actions, money |
+| Carry a piece by hand | standard procedure when a managed piece or a watch-list task has failed twice: the third attempt is the carry, never a third answer or re-queue (owner 2026-12-03, sharpened 2026-12-06); otherwise only on the owner's words. `references/hand-carry.md` |
+| Retire a hub, then record a discard verdict on its branch at once | retire with the owner's yes or under the judgment rule; the discard verdict right after, always (the verifier gives a retired hub's branch a merge verdict) |
+| Restart the dashboard, a worker, a drain, a plugin or the gateway so merged code goes live | always, exact pid or `scripts/dash.sh`; most drains restart themselves (`PROCESS_RESTART=on`): check the process start time first |
+| Merge a branch by hand (`scripts/merge_ready.sh`) | STANDING YES (owner 2026-12-06: "Yes you may merge without asking."): a reviewed branch, own carries included, that `merge_ready.sh` calls READY and the checker parked only for class other, surviving mutants or missing trial facts. Merge it, report after. Hard stops (money, deletion, outward-facing repos, design decisions) still need a yes. Retire this when the checker fix (pipeline-ops 1796537676105) is live |
+| Turn a switch on (a worker mode, an act switch) | needs the owner's yes each time; give the exact setting |
+| Create a repo, anything outward-facing | needs the owner's yes |
+
+## 3. How a run works
+
+**Scope and rank (owner 2026-12-04):** every Feature Forge feature with open work is in scope the moment it is filed, ranked by the
+Feature Forge order (placed order first, then the rest; new entries last). No manual step adds a feature. Until overseer FF-24 merges,
+`~/.config/feature-manager/managed-features.txt` mirrors that order (do not reorder it by hand); after FF-24 it is retired. Friction and held tasks you want the overseer to pin go in `~/.config/feature-manager/watch-tasks.txt`
+(`OVERSEER_EXTRA_TASKS`, one id or id prefix per line).
+
+**Search first (owner 2026-12-04, design-github-search-per-feature-2026-12-04.md):** before a feature's first piece is pinned it gets a
+GitHub search (its own repos, GitHub repos and code, npm, PyPI) recorded as a "Prior art" section on the Feature Forge entry. When a
+feature's first piece is about to start, check that record exists; a Use/Adapt result is an adopt-or-build question for the owner and the pieces wait for
+the answer. Until the search runner and the overseer gate are built, say "no prior-art search yet" in the report instead of skipping it silently.
+
+**Wake-ups are events, not a timer.** Run the event watch under a Monitor and re-arm it each time it expires (30 minutes):
+`python3 -u ~/.claude/skills/feature-manager/scripts/event_watch.py`
+It prints merges, verdicts and stalls of watched tasks, and the overseer's pins, refusals and parked rows (`ANSWER-OR-REQUEUE`).
+
+**For each event:**
+
+| Event | What you do |
+|---|---|
+| `MERGED` of a managed piece | Is it live? (section 4). Archive any record it replaced. A carry merged: archive the lane record it replaced. Then press Check off (section 5). |
+| `ANSWER-OR-REQUEUE <task>` | Read the task's last history rows and its block reason or question, then the table in section 4. |
+| `WATCHED VERDICT ... needs-work` | Read the verdict reasons (the project's `queue/branch-verdicts.json`). A real defect: the pipeline rebuilds it. A wrong check (conflicting rule, false "unused", alternatives that are not): file friction, premium. |
+| overseer `refused` many times for one task | It waits on an unmerged dependency (fine) or the overseer is wrong (file friction). |
+| the overseer re-pins a record a carry replaced | Unpin it (`POST /api/unpin-task` with taskId, laneId, project) and archive it when its draft ends. |
+
+**Report** when something changed: one line per event, and a short summary on request. The overseer's daily digest covers the rest.
+
+## 4. When a piece parks
+
+Read the record first (`queue/<state>/<id>.json`: history, blockedReason, needsClarification). Then the first row that fits:
+
+| What you see | What you do |
+|---|---|
+| it was built another way (a carry or another task named it and that work is merged) | archive it as replaced, with the merged id in the reason |
+| a question you can answer from the code | answer it through the dashboard, labelled as the operator's answer |
+| the lane asks what the task means | read the filed record's rawText first: it may hold only the item's header, without its WANTED/ACCEPTANCE (Failures FF-3, 2026-12-04) |
+| "the tests fail, maybe not my edit" | run the same tests on a clean copy of master (`references/unblocking.md`) and answer with the result |
+| needs-clarification `Plan pass degenerate: truncated` from an earlier week | send it back through `/answer` with "keep the plan compact"; `/requeue` refuses needs-clarification records (HTTP 400) |
+| a design decision | the judgment rule (section 2), or the owner if it touches money, deletion or the outside world |
+| blocked: the task text is wrong (a file that does not exist, a wrong test command, a false premise) | requeue with the corrected facts; a hub piece whose `Files:` line is wrong: retire the hub and re-file |
+| blocked: empty draft, truncated plan, infra error, first time | nothing: the pipeline retries |
+| out of retries (`retries-exhausted`, `continuation 2/2`, a requeue refused as the same failure), or failed twice after your answer or rewrite | carry it (`references/hand-carry.md`); the third attempt is always the carry |
+| it split into a hub although it said "Do NOT decompose" | retire the hub, discard-verdict its branch, re-file when the split fix is live |
+| merged but the feature does not work | merged is not live: restart, register or switch it on (section 2) |
+| the same refusal on every task | a worker is broken: file friction, premium |
+
+More cases and the hard-won lessons: `references/unblocking.md`.
+
+**Is merged code live?** All three: the checkout has it (`git -C <repo> rev-list --count HEAD..origin/<base>` is 0); the process
+that runs it started after the merge (`ps -eo lstart,args`); its switch is on (`grep <SWITCH> ~/.config/pipeline-ops/*.env`).
+Write "not checked" for any you did not check. For a UI change, open it in the real browser (`chrome-ui-session` skill).
+
+**Is what was built used?** `git -C <repo> grep -n "<new file or function>" origin/<base> -- . ':!*test*'`. Nothing outside itself: not wired yet.
+
+## 5. Filing and ticking in Feature Forge
+
+New features and items are filed through the Feature Forge page with its Grill (`references/feature-forge-ui.md`). Before filing:
+search Feature Forge and the open queues, update a matching entry instead of filing new. Check every file name, function and
+test command against the code first, and run the test command yourself. A failed Grill is a finding: file it, then add items by hand.
+An item done by other work: Feature Forge follows the replaced-by link; otherwise `Mark done` with the reason and the merge commit.
+
+**Ticking (the Done count):** until the auto-tick fix merges, nothing ticks a replaced item by itself: press **Check off** after merges and
+tick the clear cases (2026-12-04: Done 36 -> 43). "Lost work" is often not lost: check master for the code before rebuilding (10 of 13
+'nothing built' pieces were built). `Mark done`: reason at most 120 characters, no word ending in a colon, and confirm the page shows the
+right feature's path before each click (piece labels like `4b` repeat across features). Details: `references/unblocking.md`.
+
+## 6. Scripts (`~/.claude/skills/feature-manager/scripts/`)
+
+| Script | What it does | Changes anything? |
+|---|---|---|
+| `event_watch.py` | the wake-up stream (run under a Monitor) | no |
+| `feature_status.py <words>` / `--list` | every piece of a feature, with an attention list | no |
+| `overview.py` | every feature, closest to done first | no |
+| `checkoff_candidates.py` | unticked items whose task was archived or replaced | no |
+| `dash.sh health` / `restart` / `watch` | dashboard load and answer times; restart and watch it settle | restart: yes |
+| `file_friction.py [--check] tasks.json` | dedupe check, then file friction tasks with premium | yes |
+| `carry.sh` (with `fill_record.py`) | a hand carry: real review, then placement | yes |
+| `CHECK_ONLY=1 merge_ready.sh ...` | is a branch ready to merge? | no |
+| `merge_ready.sh ...` | the same, then one verdict and one merge request (owner's yes) | yes |
+| `record_verdict.py <repo> <branch> <sha> <verdict> <reasons>` | one branch verdict (the discard after a retire) | yes |
+
+## 7. Reference files (open only the one you need)
+
+| File | Open it when |
+|---|---|
+| `references/unblocking.md` | a piece parks; answering a hub piece; lessons from filing and carrying |
+| `references/hand-carry.md` | carrying a change |
+| `references/friction.md` | filing friction; the premium rule; the task text shape |
+| `references/feature-forge-ui.md` | filing a feature or item; running the Grill |
+| `references/merging.md` | a branch is applied but not merged; verdicts |
+| `references/dashboard-health.md` | the dashboard is slow or after a restart |
+| `references/lanes-and-projects.md` | a project the lanes do not reach; pins |
+| `references/facts.md` | a path, a port, a repo, a ledger, a settings file |
+| `references/history.md` | why a rule exists |
+
+## 8. Done = 100%
+
+Every piece merged, the service live and answering, every switch on or the exact setting given to the owner.
+Hand over: what is live, what to click first, and the friction list (open, in flight, fixed).
+
+## Learned
+- 2026-12-06 (session 5a0da114): Two failures, then the third attempt is a hand carry (owner). Applies to watch-list friction tasks too, not only managed pieces. Never answer or re-queue a third time. [stays manual until: agent-manager-pipeline-ops task 1796521533420 "overseer acts on parked watch-list tasks" merges]
+- 2026-12-06: Before calling a hub ready, trial-merge its branch onto the base and run the WHOLE suite against a clean base run. HUB0015's six pieces each passed review but together broke 3 existing tests (/api/tags 500). Fix = a corrective piece via `node src/hub-add-piece.js <hub record id> --pipeline-dir <dir> --title ... --prompt-context-file ... --files ...`, premium. [automated by: agent-manager task 1796505899167 (whole suite after stacked pieces)]
+- 2026-12-06: A needs-work verdict "alternative to <rival>" can name a STALE rival. Check `git merge-tree --write-tree origin/main <rival>`: if the rival conflicts with main and its work is already on main, a discard VERDICT on the rival (owner yes) frees the live branch. [automated by: agent-manager task 1796373211508 (stale rivals never block)]
+- 2026-12-06: `merge_ready.sh` takes the test command as separate words (`... - node --test a.test.js`). A quoted "node --test" fails with exit 127.
+- 2026-12-06: A gate's own fix can be held by that gate. HUB0098 (merge a clean worker verdict) sat parked LEAVE-FOR-OWNER for 10 days. When a fix is about a gate, check whether that gate is holding the fix.
+- 2026-12-06: Standing merge yes (owner: "Yes you may merge without asking"). It lives in the owner's chat words, memory `feedback-merge-parked-ready-branches-without-asking` and the section 2 table. A scheduled check-in prompt that pre-approves merges is refused by the permission check; reference the owner's chat words instead. [automated by: pipeline-ops checker carry 1796538429131, merged and live 2026-12-06; trim the table row once a week of check-ins shows no LEAVE-FOR-OWNER for these reasons]
+- 2026-12-06: "How many workers are on managed features?" recipe: `ls <pipeline>/queue/drafting/*/` for claimed files; the last line of `~/.local/state/agent-manager/logs/worker-*.log` shows "switched off by the operator"; `~/.local/state/agent-manager/dispatch-queue.json` reasons show whether `featureRank` counts. A lane claim rewrites that file but keeps the old reasons; the real re-rank time is in `~/.local/state/pipeline-ops/overseer-reorder.jsonl`.
+- 2026-12-06: Automatic carries need a free cloud lane to upgrade. With every cloud lane switched off, no carry ever runs and no refusal is logged either. Switching a lane on: `POST /api/instances/<lane>/enabled {"enabled":true}` (owner yes each time).
+- 2026-12-06: The archive route refuses a record while a lane holds it in drafting/. Archive it once it reaches review/ (`/api/task/review/<id>/archive`), and check no rival branch was pushed.
+- 2026-12-06: Gateway go-live after a cloud-providers merge: `git merge --ff-only` in {REPOS}/cloud-providers, then `systemctl --user restart cloud-providers-gw{2..10}`, then check `GET :<port>/api/tags` lists the models.
+- 2026-12-06: Every prior-art search so far ended `status: failed` ("the model wrote no usable queries"), and the gate holds each feature's first pin until a search succeeds. [automated by: agent-manager HUB1277 (tolerant parse + raw answer log), merged 2026-12-06; verify the next search succeeds]
+
+## Automated
+- 2026-12-06: interim managed list (`~/.config/feature-manager/managed-features.txt`, kept by hand; it fell 19 features behind) -> agent-manager-pipeline-ops FF-24 carry 1796534705006 (Feature Forge order.json is the only ranking; merged 2026-12-06). Verify live on the next overseer pass, then trim the "keep the managed list" lines in sections 3-5.

@@ -1,0 +1,80 @@
+# Lanes and projects: getting a piece claimed
+
+A lane is one worker process on one GPU: `worker-3090` (the main one), `worker-p40`, `worker-rx580`. Cloud lanes exist only when the
+owner switched one on; cloud is extra throughput, never the default and never a fallback.
+
+A filed piece that no lane claims is the commonest silent stall (pieces sat 15 hours to 3 days in November). Do not wait for the queue.
+
+## Part 1. Is the piece claimable at all?
+
+1. `python3 scripts/feature_status.py <words>`: look at the piece's `state`, `depends on` and `repo`.
+2. It depends on another piece that is not merged: it must wait. Work on that piece instead. **Never pin a piece whose dependency has not merged.**
+3. Which project is active? `curl -s localhost:7420/api/pipeline/status` -> `activeRepoRoot`.
+   - The piece is in the ACTIVE project: go to Part 2 (pin it).
+   - The piece is in ANOTHER project: go to Part 3.
+
+## Part 2. Pin a piece in the active project
+
+1. Which lane: `curl -s localhost:7420/api/instances`. Each entry has an id and a `status` (`working`, `idle`, `queued`, `disabled`).
+   Pick `worker-3090` when its status is not `disabled`; otherwise a lane whose status is `working` or `idle`.
+   **Never pin to a lane whose status is `disabled`**: a pinned task is invisible to every other lane, so it would wait for good.
+2. Pin: the Workers tab lane card has an assign-task control. It opens a native confirm dialog, which the browser tools must not click
+   (known friction). So use the route and say in the report that you did:
+   `curl -s -X POST localhost:7420/api/instances/<lane>/assign-task -H 'Content-Type: application/json' -d '{"taskId":"<task id>"}'`
+3. Set premium AFTER the pin (the pin moves the record and has lost the flag before), then check with `feature_status.py`: `lane` shows the lane.
+4. Within 15 minutes the piece should be in `drafting`. Write the lane beside the piece in the manager ledger.
+
+Know this about pins:
+- A pin interrupts what the lane was drafting (that task is requeued). Pin ONE piece at a time, in dependency order.
+- A pin does not survive a hub split or a review rejection. If the lane splits the task into a hub, pin the hub's first piece. If review rejects it, pin again.
+- If the lane is switched off, paused or lent to a GPU session while pieces are pinned to it: move the pins to a lane that is running, and say so.
+
+## Part 3. The piece is in a project that is not active
+
+Lanes do visit other projects, but rarely: a lane gives other projects every third PREMIUM turn (`src/premium-share.js`, merged 2026-11-29).
+With many projects sharing those turns, one project may get about one premium task per fifteen home tasks.
+
+1. Is the piece premium? If it blocks work and is not premium, set premium first (`references/facts.md`).
+2. Would a lane take it? Read-only, from the core checkout with that project's settings:
+   `node src/next-claimable-task.js <project pipeline>/queue/pending worker-3090 --with-premium` lists what the lane would take, in order.
+3. Few pieces and no hurry: leave them to the premium share and note it in the status.
+4. Several pieces, or the feature is waiting on them: switch the active project (Part 4).
+
+The assign-task route only reaches the ACTIVE project's queue. Do not edit a record by hand to pin it.
+
+## Part 4. Switching the active project
+
+Owner, 2026-11-29: "project switching should happen to whatever completes the feature fastest" and "do the switch back yourself".
+A switch stops the pipeline and starts it on another repo. It costs 5 to 20 minutes each way, so do ONE switch per batch of pieces, not per piece.
+
+**Before**
+- Say in chat: which project you leave, which you enter, why.
+- `curl -s localhost:7420/api/pipeline/status`: note `activeRepoRoot` and which drains are listed.
+- The home project should have nothing in `queue/approved` or `queue/review` (or it is about to be empty).
+- Note which plugins are running, to check them after.
+
+**Switch**
+1. `POST /api/pipeline/stop`.
+2. Wait until no `local-worker`, `review-runner`, `queue-watcher` or `apply-loop` process is left (60 to 110 seconds), AND the pipeline-ops
+   drains have finished the item in hand (they can take 15 minutes; a drain that exits after the start stays down until the next watchdog pass).
+3. `POST /api/pipeline/start` with body `{"path": "<repo root>", "includeApply": true, "skipPush": false}`.
+   `includeApply` must be true: the default is false and leaves approved tasks piling up.
+4. The model warms up for about 100 seconds before lanes appear. Then check: `activeRepoRoot` is the new project, the lanes are back,
+   `GET /api/pipeline/status` lists the drains again within one watchdog pass, and every plugin that ran before still runs
+   (`POST /api/plugins/<name>/ensure-started` for one that does not).
+5. Pin the feature's pieces (Part 2).
+
+The Project tab's switch button uses a native confirm dialog and starts with apply off, so use the routes and say that you did.
+If the session's permission layer refuses the stop or start route, it is the owner's click: give the exact project path and "apply on".
+
+**Switch back** to the project that was active (normally `agent-manager`) as soon as the batch is merged or parked. Say so.
+Work in the project you left waits while you are away, including fixes you filed there. Keep the stay short and name what is waiting.
+
+## What a lane does with a piece (so you can read the status)
+
+- 6 to 30 minutes from a pin to an applied branch on the 3090, when the piece text is good.
+- A lane builds exactly what the text says. Thin text (one sentence, no file names) gives empty drafts and invented file names:
+  the piece ends in `blocked` or `needs-clarification`. Fix the text; do not keep re-queuing.
+- A lane may split a task into a hub (`HUB0123`): the pieces are separate records chained on one branch. `feature_status.py` shows the original record as `coordinating`.
+- To retire a hub built on a false premise: innermost hub first, `POST /api/hub/<hub record id>/retire`. The route refuses while a piece
+  is in `drafting`, `review` or `approved`. Before retiring, list what the hub was meant to achieve and re-file each goal that is still valid.

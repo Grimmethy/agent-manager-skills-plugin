@@ -1,0 +1,80 @@
+# Merging: how a branch gets into the base branch
+
+## The normal path (you do nothing)
+
+1. A task is applied: its record is in `queue/done`, its branch `agent/<task id>` is on origin.
+2. The **verifier** re-checks the branch and records a verdict: `merge`, `needs-work`, `hold` or `discard`.
+3. The **checker** and then the **merger** (pipeline-ops workers) merge branches that carry a merge verdict, through the dashboard's merge route.
+4. The dashboard updates the project's checkout and stamps the task record.
+
+Give this 30 minutes after "applied" before you look closer. Successful steps need no action from you.
+
+## A branch is applied but not merged after 30 minutes
+
+Work down this list and stop at the first line that is true.
+
+| Check | How | If true |
+|---|---|---|
+| The dashboard is not healthy | `scripts/dash.sh health` | `references/dashboard-health.md` first. Nothing merges through a sick dashboard. |
+| The branch has no verdict yet | Unmerged Branches tab, or `<pipeline>/queue/branch-verdicts.json` | The verifier has not reached it. Read the last rows of `verifier-ledger.jsonl`. Wait if it is working through others. |
+| The verdict is `needs-work` | same | The redraft sweep will requeue the task and delete the branch. Nothing to merge. Read the reason: if it is wrong, tell the owner. |
+| The verdict is `hold` | same | A person decides. It is in the hold pool (skill `review-holds`). Not yours to merge. |
+| The verdict is `merge` and the merger has no row for it | last rows of `merger-ledger.jsonl` | The merge loop is slow or stuck. Use `scripts/merge_ready.sh` (below). |
+| The SAME refusal text is on every branch | `grep -c "<text>" merger-ledger.jsonl`; find the last `"outcome":"MERGE"` row | The merger is broken, not the branches (it was blind for 3 days in November). File friction, premium; tell the owner. |
+
+## Merging a ready branch yourself (allowed since 2026-11-30)
+
+The owner said: "Anything that is ready to merge now and is simply just waiting on a slow loop. Go ahead and merge it."
+Ready means: it has a merge verdict from the verifier, the Needs-Work worker or a person, AND it passes the check below.
+For a branch you carried by hand, the verdict is the one `merge_ready.sh` records after its own check; give the reviewed diff so it can prove the branch was not changed after review.
+
+```
+cd ~/.claude/skills/feature-manager/scripts
+CHECK_ONLY=1 ./merge_ready.sh <repoRoot> <base> <words in the branch name> <reviewed diff or -> <test command>
+./merge_ready.sh <repoRoot> <base> <words in the branch name> <reviewed diff or -> <test command>
+```
+- `<words>` must match exactly ONE remote `agent/` branch. The script lists them when it does not.
+- `<test command>` runs in a scratch checkout of the trial merge. Use the tests that cover the change:
+  `python3 -m unittest discover -s tests` (grillbot), `node --test src/<name>.test.js` (node repos),
+  `{AM_REPO}/.venv/bin/python -m unittest discover -s python/dashboard -p "test_<name>*.py"` (dashboard).
+- If tests fail that ALSO fail on a clean checkout of the base, they are not caused by this branch. Say so, name them, and use a test command that leaves them out. Never call a branch ready with a failure you have not compared to the base.
+
+What its answers mean:
+
+| It prints | Meaning | Do |
+|---|---|---|
+| `ALREADY MERGED` | the commit is in the base | nothing |
+| `NOT READY: ... differs from the reviewed patch` | someone changed the branch after review | read the branch again; do not merge |
+| `NOT READY: the trial merge ... conflicts` | the base moved | the task needs a redraft on the new base; record `needs-work` with the conflicting files |
+| `NOT READY: the tests do not pass` | see the log path it prints | fix or compare with the base, as above |
+| `REFUSED` | the dashboard does not list the branch as a current, conflict-free merge | wait 2 minutes, run it once more (it asks for a fresh scan each time). Twice refused: `dash.sh health`, then tell the owner. Never force. |
+| `409 ... mid-apply` | the apply loop held the lock | it retries by itself after 30 s |
+| `no clear answer ... waiting` | the request timed out on your side | it waits up to 25 minutes for the merge to land. Do NOT run a second copy. |
+| `MERGED` | done | bring the project's checkout up to date if the report needs it: `git -C <repo> merge --ff-only origin/<base>` (only when `git status --short --untracked-files=no` is empty) |
+
+After a merge into a repo whose code runs as a service (dashboard, a worker, a plugin): the checkout must be current AND the service restarted
+before the change is live. The dashboard reloads by itself when its checkout changes. Workers and plugins: see the owner's notes
+(restart plugins and workers without asking after merging their code; the pipeline itself needs a yes).
+
+## Verdicts
+
+- A verdict labels a branch. It merges and deletes nothing.
+- Record one only for a branch you read: `scripts/record_verdict.py <repo> <branch> <full sha> <merge|discard|needs-work|hold> "<reason>" ...`
+- Reasons must say what you read, what you ran and what you did NOT run.
+- **Discard = a verdict. Never the dashboard's Discard button, never `git branch -D`, never `git push --delete`.** Discarded branches are kept
+  under `refs/discarded/<branch>/<time>` in the project's checkout on purpose.
+- Do not record `merge` on work you cannot judge. Leave it on hold and tell the owner why. Examples from 2026-11-30:
+  a new module nothing uses (piece 1 of an unfinished hub) is NOT a merge; a change to when a real email address gets suppressed, with no test, is the owner's call.
+
+## Merging with plain git, outside the dashboard route
+
+**Only with the owner's yes for that one merge.** It was needed twice on 2026-11-30, both times for the fix that the merge route itself needed.
+If the owner says yes, do exactly this and nothing more:
+1. `CHECK_ONLY=1 merge_ready.sh ...` must print READY.
+2. Take the apply lock: `flock -w 300 ~/.local/state/agent-manager/locks/apply-task.lock` around steps 3 to 5.
+3. In a scratch worktree at `origin/<base>`: `git merge --no-ff origin/<branch>` with a message that says it was merged by hand, outside the route, on the owner's approval, and names the task id.
+4. Check the merge commit's parents are exactly the base and the branch. Run the change's tests on the merge commit.
+5. `git push origin HEAD:<base>`, fetch, confirm the branch commit is in `origin/<base>`.
+6. Fast-forward the live checkout (`git merge --ff-only`) only when it is clean and on the base branch.
+7. Tell the owner what the route would have done that you did not: the task record has no merge date, the branch is still on origin.
+Then `scripts/dash.sh watch` if the repo was agent-manager.
