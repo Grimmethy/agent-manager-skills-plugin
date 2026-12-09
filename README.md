@@ -11,3 +11,7 @@ Status: being set up. Skills move in here after the privacy pass (placeholders f
 ## Machine values (placeholders)
 
 Skills name no machine, path, host or business (principle P-22). A step that needs one writes a placeholder such as `{REPOS}`; each machine fills it from `~/.config/agent-manager-skills/config.toml` (or `$SKILLS_CONFIG`), outside the repo. `python3 scripts/skill_config.py install` links `~/.local/bin/skill-config` and creates that file from `config.example.toml`. Then `skill-config get REPOS`, `skill-config render <SKILL.md>`, `eval "$(skill-config env)"`, and `skill-config check <files>` (placeholders this machine lacks).
+
+## Moving skills in
+
+`python3 scripts/move_skills.py copy [NAME...]` copies skill folders from `~/.claude/skills` into `skills/`, but only skills whose every file passes the privacy rules (a skill with hits is skipped and its hits listed); `.trash`, `synced`, `*.bak*` and `__pycache__` are never taken. After the copy is reviewed and merged, `python3 scripts/move_skills.py link [NAME...]` on each machine replaces `~/.claude/skills/<NAME>` with a link to the repo copy (only when the two are identical; the old folder is kept under `~/.claude/skills-backup/<date>/`). `--dry-run` changes nothing.
