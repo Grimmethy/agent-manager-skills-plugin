@@ -28,3 +28,18 @@ PRIMARY_NODE = "primary"
 # Tailnet addresses: the primary node and the second node.
 PRIMARY_HOST = "primary.example"
 NODE2_HOST = "node2.example"
+
+# The owner's business and its community (a shop skill, the daily community post). Generic examples here; the real names
+# stay in the machine config (principle P-22).
+BUSINESS_NAME = "Example Collectibles"
+BUSINESS_SHORT = "EXC"
+CLIENT_SHORT = "CLT"
+BUSINESS_SITE = "example-collectibles.example"
+BUSINESS_REPO = "example-collectibles"
+BUSINESS_KEYWORD = "example collectibles"
+BUSINESS_CREST = "/srv/repos/branding/crest.jpg"
+SIGNER = "example-signer"
+COMMUNITY_SERVER = "Example Community"
+COMMUNITY_FEATURE = "example-community-bot-feature"
+COMMUNITY_CHANNEL_URL = "https://discord.com/channels/<server id>/<channel id>"
+BUILD_ROOM_URL = "https://discord.com/channels/<server id>/<channel id>"
