@@ -1,4 +1,4 @@
-# claude-skills
+# agent-manager-skills-plugin
 
 Managed Claude Code skills: each one is the hand-run version of a process the system will own. Steps name the feature that will automate them and are trimmed once it is merged and live (see `skill-builder/SKILL.md`).
 
