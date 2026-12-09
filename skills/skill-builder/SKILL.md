@@ -27,6 +27,7 @@ Every managed skill's SKILL.md has, in this order:
 
 ## 2. Adding as we learn (K3)
 When a session learns something a future run needs (a trap, a better order, a command that works), it adds it at once to **Learned**, dated, with its session id. No asking. If the lesson changes a step, edit the step too. A lesson that is really a missing feature gets filed as an item and becomes a step pointer, not prose.
+Then save it for every machine (owner 2026-12-09: "if something is learned it should be pushed there instead"): `python3 {REPOS}/agent-manager-skills-plugin/scripts/skill_commit.py <skill> -m "<what changed>"` commits only that skill, refuses on a privacy hit, rebases and pushes. Write machine values as placeholders (`{REPOS}`, `{WORK}`, see `skill-config show`; principle P-22), never as literal paths, hosts or names. A skill not yet in the repo (a plain folder, not a link) is saved by the move batches instead.
 
 ## 3. Trimming as we automate (K5, K7, K10)
 - A step is trimmed only when its pointed item is **merged and verified live** (not on filing, not on draft).
