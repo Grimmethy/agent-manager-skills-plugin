@@ -10,6 +10,8 @@ REPOS = "/srv/repos"
 AM_REPO = "/srv/repos/agent-manager"
 # Scratch folder for hand carries, designs and loop notes (on a big disk).
 WORK = "/srv/work"
+# The big shared folder outside the repos (model cache, batch outputs, cloud-run notes).
+MODEL_CACHE = "/srv/cache"
 # Folder for temporary test files.
 TEST_TMP = "/srv/repos/_work/tmp-tests"
 # The agent-manager state folder.
@@ -19,6 +21,8 @@ DASHBOARD = "http://localhost:7420"
 DASHBOARD_REMOTE = "http://primary.example:7420"
 # Feature Forge's own server (reach it through the dashboard tab in a browser).
 FEATURE_FORGE = "http://localhost:7466"
+# The GitHub account or organisation that holds our repos and forks.
+GITHUB_OWNER = "example-org"
 # The primary control node, as an ssh name.
 PRIMARY_NODE = "primary"
 # Tailnet addresses: the primary node and the second node.
