@@ -21,3 +21,6 @@ DASHBOARD_REMOTE = "http://primary.example:7420"
 FEATURE_FORGE = "http://localhost:7466"
 # The primary control node, as an ssh name.
 PRIMARY_NODE = "primary"
+# Tailnet addresses: the primary node and the second node.
+PRIMARY_HOST = "primary.example"
+NODE2_HOST = "node2.example"

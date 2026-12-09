@@ -25,6 +25,8 @@ local_path = [
   '/media/[A-Za-z0-9._-]+',
   '/Users/[A-Za-z0-9._-]+',
 ]
+# Private network addresses: tailnet (100.64/10), 10/8, 192.168/16, 172.16/12. Public addresses and version numbers do not match.
+private_ip = ['(?<![\d.])(?:100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])|10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}(?!\d)']
 
 [names]
 people = []
