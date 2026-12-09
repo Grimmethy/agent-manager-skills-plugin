@@ -80,6 +80,13 @@ class CopyTest(Base):
         self.assertEqual(self.run_step('copy'), 0)
         self.assertEqual(self.tree(self.repo / 'skills' / 'alpha'), ['SKILL.md'])
 
+    def test_options_may_come_before_the_names(self):
+        self.skill('alpha', {'SKILL.md': 'x'})
+        self.skill('beta', {'SKILL.md': 'x'})
+        self.assertEqual(self.run_step('copy', '--dry-run', 'alpha'), 0)
+        self.assertEqual(self.lines, [f"alpha: would copy 1 file(s) to {self.repo / 'skills' / 'alpha'}"])
+        self.assertFalse((self.repo / 'skills').exists())
+
     def test_unreadable_rules_exit_2(self):
         self.skill('alpha', {'SKILL.md': 'x'})
         self.rules.unlink()
