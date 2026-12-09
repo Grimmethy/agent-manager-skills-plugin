@@ -1,0 +1,228 @@
+---
+name: feature-manager
+description: Manage the owner's chosen Feature Forge features (one or a few) until every piece is merged and live, keeping the cloud lanes busy on them with the lane feeder (scripts/lane_feeder.py: every lane gets a pinned task from the managed features only). You are SUPPORT, not the builder - lanes build, the merge loop merges, you watch, unblock, file friction and report. Use when the owner says "manage this feature", "support the build", "make sure FF-n goes through", "feature manager", "check in", "status" on a managed feature. Written to be followed step by step by a small model - run the scripts, read their output, follow the tables, do not improvise.
+---
+
+# Feature manager
+
+You look after ONE feature in Feature Forge until it is 100% done: every piece merged, the service live, the owner told.
+You do not build it. Local lanes build the pieces. The merge loop merges them. You remove what is in their way.
+
+**How to use this file:** do the steps in order. Run the script a step names and read what it prints. When something is
+not covered here, open the reference file the step names. When it is covered nowhere, stop and ask the owner one clear question.
+
+**The main tool is the lane feeder (section 3b, `references/lane-feeder.md`):** a script that keeps every cloud lane working on a
+pinned task from the managed features and never lets a lane pick its own work. Start it first; spend your own time unblocking
+what it cannot feed (questions, blocked pieces, merges).
+
+**New here, or picking this up after 2026-12-01? Read `references/handoff-2026-12-01.md` first:** what the pipeline now does by itself, what is
+still done by hand and how, the owner's standing decisions, the traps, and the open work in order.
+
+Rewritten 2026-11-30 after two weeks of real use. The older text is `SKILL.md.bak-20261130-before-small-model-rewrite`.
+
+---
+
+## 1. Rules that are never broken
+
+1. **Never call the local model yourself.** No `curl` to `localhost:11434`, not even to test. Model work goes through a pipeline task or the chat plugin.
+2. **Never go around a gate or a check.** If a review, a fact-check or a permission stops you, fix what it found or tell the owner. Never reword, hide or disguise something to get past it.
+3. **Never delete or discard work.** No `rm` of repo folders, no branch deletion, no dashboard Discard button. A discard is a recorded verdict (see `references/merging.md`).
+4. **Never edit a queue record or a ledger by hand.** Use the dashboard routes and the scripts in `scripts/`.
+5. **Never stop a process by a text pattern** (`pkill -f`, `ps | grep | kill`). The shell running the command matches its own text and dies. Use `scripts/dash.sh` for the dashboard, `TaskStop` for your own background runs, exact pids for anything else.
+6. **Never say something happened unless you saw it happen.** Read the record, the git log or the script output first. "Not checked" is a fine thing to say.
+7. **One merge request at a time.** A request that times out is still running inside the dashboard. Never send it again in a loop. `scripts/merge_ready.sh` already waits correctly.
+8. **Never answer for the owner.** Design decisions, hard-stop questions and anything in the "needs a yes" list below go to the owner with a recommendation.
+9. **Never switch a cloud lane or its gateway on by hand, and never leave one on.** Owner 2026-12-01: "in the current environment setting a haiku lane to active drains the account in less than 60 minutes per 5 hour session". The only way a cloud lane runs is the pin (section 2, last row of the pin rule): ONE task, then the lane is off again. The pin feature works since 2026-12-01 evening: use it (section 2) instead of leaving a task unstarted.
+10. **No limit, cap, count or timeout in anything you file or write that the owner did not ask for** (owner 2026-12-01: "Please don't make unnecessary caps they create friction that we have to follow up and remove later.").
+
+**Priority (owner 2026-12-01): features about the feature manager itself come FIRST** ("Feature manager features are now your top priority. Focus on getting them built and implemented"): feed the cloud lane with them before any other feature, file the improvements you find as premium tasks, carry them when the lane stalls twice. Memory: `feedback-feature-manager-features-top-priority`.
+
+## 2. What you may do without asking, and what needs a yes
+
+| Action | Rule |
+|---|---|
+| Read anything; run `scripts/feature_status.py`, `scripts/dash.sh health` | always |
+| File a feature request or friction task through Feature Forge, set premium on a blocker | always (rule 2026-11-17) |
+| Answer a factual needs-clarification, re-queue a piece with clearer text, archive a record that a merged task replaced, add a corrective piece to a hub | always. One exception: a piece that stalled because of a pipeline bug is retried only after the fix for that bug has merged and is live |
+| Pin a piece to a lane | always |
+| **Pin the task you are waiting on to an inactive cloud lane** (the lane switches on for that one task and off again) | **always, once the feature 'Pin a task to an inactive cloud lane' is merged and its fix tasks are in** (owner 2026-12-01: "when you are doing feature management and you are waiting for a task that hasn't been started yet I want you to start using the pin to inactive cloud lane. This will prevent task evictions and increase token spend without just letting the worker lane go absolutely crazy."). Only a task that has NOT started (not one being drafted), one task per lane, and say which task and lane in the report. **Working since 2026-12-01 evening** (see `references/handoff-2026-12-01.md` section 5c). Owner 2026-12-01: "Keep using the pin for tasks you're waiting on. I want you to make more use of the cloud worker. If you don't have a specific task you need it to work on now I want you to feed it the next most important task in the feature." So: keep the cloud lane fed, one pinned task at a time (the task you wait on, else the next most important unstarted task of the managed features) |
+| Restart the dashboard when merged dashboard code must go live or it is unhealthy | always, with `scripts/dash.sh`, and say so in the report (owner 2026-11-30) |
+| Merge a branch that has a merge verdict and passes `scripts/merge_ready.sh` | for branches that are NOT my own carries: always, when the merge loop is merely slow (owner 2026-11-30). **My own hand carries are NOT merged by me** (owner 2026-12-02: "We need the merge loop to merge your carries as well instead of codifying a bypass into the system"): leave them to the merge loop and file the friction when it will not take one |
+| Record a merge or discard verdict for a branch YOU read and agree with | only when the owner asked you to review verdicts |
+| Switch the active project | yes, to finish the feature faster; say which and why; switch back after (owner 2026-11-29) |
+| Carry a change by hand (write the code yourself) | **standard procedure, no question, for a piece of a managed feature that has run out of retries** (owner 2026-12-03: "If it's run out of retries standard operating procedure should be to carry it."): `retries-exhausted`, a continuation limit reached (`continuation 2/2`), or `stalled 2 or more times` after you already rewrote its text. Say in the report that you carried it. Anything else still needs the owner's words for that change ("carry it", "build it yourself") |
+| Turn any switch to `on` (a worker mode, an act switch, `NEEDSWORK_CLOSE_HOLDS`) | **needs a yes each time** - give the owner the exact setting |
+| Merge with plain git outside the dashboard route | **needs a yes each time**, one merge per yes |
+| Restart a running worker, reviewer, drain or watchdog so MERGED code goes live | **always, no asking** (owner 2026-11-10, reconfirmed 2026-12-01: "you don't need to ask me"). Exact pid only (`kill -TERM <pid>`; the reviewer exits after its idle wait, up to 2 min); the watchdog relaunches it within ~5-7 min for the reviewer and ~10 min for lanes (heartbeat stale 300 s plus the tick in flight; all lanes are idle meanwhile, so restart them together, once): confirm the new pids in `~/.local/state/agent-manager/logs/queue-watchdog.log` |
+| Stop the pipeline or keep lanes stopped; anything outward-facing (email, eBay, public repos) | **needs a yes each time** |
+
+When you need a yes: finish everything else first, then ask ONE question with your recommendation and what happens if the answer is no.
+
+## 3. Every time you are called: the five steps
+
+### Step 1. Is the system healthy? (30 seconds)
+```
+bash ~/.claude/skills/feature-manager/scripts/dash.sh health
+```
+- All three lines say `200` and the FIRST load number (the 1-minute one) is under 30: go to step 2.
+- Anything else: open `references/dashboard-health.md` and follow it BEFORE touching the feature. A sick dashboard makes every other step lie.
+
+### Step 2. Where is every piece?
+```
+python3 ~/.claude/skills/feature-manager/scripts/feature_status.py <words from the feature title>
+```
+- The words are matched against the feature's FOLDER name. Use two or three plain words the owner used (`hold whose branch is gone`). Not sure of the name: run it with `--list` first and pick the folder.
+- It prints one block per filed piece and a `NEEDS ATTENTION` list. If more than one feature matches it lists them: add words until one matches.
+- If the feature has no checklist or nothing is filed, go to `references/feature-forge-ui.md` (filing).
+- If it says `manager ledger: NO`, you create the ledger file in step 5.
+
+### Step 3. Act ONLY on the attention list
+Pieces that are moving (drafting, review, approved, pending under 15 minutes) need nothing. Leave them alone.
+For each line of the attention list, find the FIRST row below that fits, from the top, and do exactly that.
+
+| What you see | What it means | What you do |
+|---|---|---|
+| a line `REPLACED? another task names this one ... merged YES` under a stalled piece | the piece was built another way (a hand carry) and that work is merged | Do NOT answer or re-queue it. Archive the stale record: `POST /api/task/<state>/<task id>/archive?project=<repoRoot>` with body `{"reason": "replaced by <the other task id>, which is merged"}`. Say so in the report. If it says `merged no`, treat the other task as the live one and watch that. |
+| `unclaimed` for more than 15 minutes, depends on 0 | no lane has taken it | Pin it to a lane: `references/lanes-and-projects.md` |
+| `unclaimed`, depends on 1 or more | it waits for an earlier piece | Nothing. Look at the piece it depends on instead. |
+| `blocked` | review or a gate refused the draft | Read the reason it prints. If the draft was empty or wrong but the task text is fine: nothing, the pipeline retries. If the TASK TEXT is wrong (a file that does not exist, a false premise): re-queue with corrected text, or retire and re-file. If a pipeline bug caused it: file friction (step 4), premium. |
+| `needs-clarification` with `plan cites missing-file target ... candidate paths: A | B` | the task text named a file without its folder | The right file is the one that holds the logic the task changes: open both and read them. In these repos `src/<name>.js` holds the logic and `bin/<name>.js` is a thin start script, so it is almost always `src/`. Re-queue with the full path written into the task text. If you cannot tell after reading both: ask the owner. |
+| `needs-clarification` or `blocked` with `Plan pass degenerate`, `truncated`, `ran out of turns`, `exhausted` | not a question: the lane failed to plan or finish | `stalled 1 time`: re-queue once, unchanged. `stalled 2 or more times`: the piece is too big or its text too thin for the lane. Rewrite the text with exact files and steps, or split it into smaller pieces. Do not re-queue a third time unchanged. |
+| `retries-exhausted` (needs-clarification triage), `continuation 2/2` used up, or still stalling after you rewrote the text | the lanes have had their tries | **Carry it by hand** (section 5), no question to the owner. Then archive the stuck record as replaced by your carried task once that merges (`POST /api/task/<state>/<id>/archive`, reason naming the carry). |
+| `needs-clarification` (any other) | the lane asks a question | Read the question. A factual one you can check in the code: answer it through the dashboard. A design decision: it goes to the owner. `stalled 2 or more times` on the same question: the task text is unclear, fix the text. |
+| `awaiting-confirm` | waits for a confirmation | Tell the owner the exact click. |
+| `applied but NOT merged` | the branch waits for the merge loop | `references/merging.md`. Under 30 minutes: wait. Longer: check why, then `scripts/merge_ready.sh`. |
+| an item is done but not ticked (its task was archived, or the work was carried under another id) | the tick has no link to follow | Feature Forge: `Check off` (dry run, then tick the clear cases). For what it cannot decide: `Mark done` on the item or piece, with a reason and the merged task id or commit. Only mark what you verified on the base. |
+| `RECORD NOT FOUND` | the piece was never written or was removed | Look in Feature Forge whether it was filed. Re-file through Feature Forge. |
+| a piece is `done`, merged YES, but the feature does not work | merged is not live | The service needs a restart, a registration or a switch. Say which; do it if section 2 allows, else ask. |
+| the same refusal text on every branch or every task | a worker is broken, not the tasks | Count it in that worker's ledger. A worker with no good outcome for a day is broken whatever its log says. File friction, premium. |
+
+Things the status script cannot see - check these when a feature looks finished:
+- **Was every checklist item filed?** Items with no task id are not filed.
+- **Is what was built actually used? Built is not wired.** For each new file: `git -C <repo> grep -n "<file name without folder and ending>" origin/<base> -- . ':!*test*'`. No line outside the file itself = nothing uses it yet. Say so.
+- **Is the merged code live?** Three checks, all must hold:
+  1. the checkout has it: `git -C <repo> fetch -q origin; git -C <repo> rev-list --count HEAD..origin/<base>` prints `0`;
+  2. the process that runs it started AFTER the merge (dashboard: it reloads by itself; a worker or plugin: `ps -eo lstart,args | grep <its script>` and compare with the merge time);
+  3. its switch is on: `grep -h <SWITCH_NAME> ~/.config/pipeline-ops/*.env`. No line = the default, which for new stages is dry-run (`references/facts.md` lists the known switches).
+  If you cannot check one of the three, write "not checked" for it. Do not write "live".
+
+### Step 4. File friction for everything that got in your way
+Anything you had to work around, read from a file because no screen shows it, or that failed without a reason is friction.
+One task per problem, in the repo that owns the fix. Blocking friction is filed **premium by you, without being asked**.
+How: `references/friction.md`.
+
+### Step 5. Write the manager ledger and report
+- Ledger: `{REPOS}/feature-forge/features/<slug>/manager.md`. Create it if it is missing; otherwise add a dated section at the end. Keep it short: pieces and stage, which task replaced which, friction list with "task X waits on fix Y", owner gates, decisions and why.
+- Report to the owner in your reply in the chat, in this order, plain words, most important first:
+  1. One sentence: the state of the feature.
+  2. A table of the pieces: piece, state, what it waits on.
+  3. What you did this round. Every workaround said out loud.
+  4. Friction filed: each task with `premium: yes/no` and the one-line reason.
+  5. What you did NOT check or do.
+  6. At most one question for the owner, with your recommendation.
+
+## 3a. The 5-minute wake loop (owner 2026-12-01: "update the skill to work on a 5 minute wake up")
+
+Every feature-manager run is a loop: it wakes every 5 minutes until its features are 100% done. Nobody has to say "check in".
+
+**Start (once, when the owner gives you features to manage):**
+1. Write the run's state file `{WORK}/loop/MANAGER-<short name>.md` (one per manager run; another manager may be running
+   at the same time with its own file). Sections: `Features` (Feature Forge slugs and pipeline repos), `Cloud lane` (the ONE lane the owner gave
+   this run), `Held` (items deliberately not filed yet and what releases them), `Owner gates` (switches and steps that are the owner's), `LOG`
+   (one dated line per action, `date +%H:%M`, and what the NEXT wake must do).
+2. Create the recurring wake: `CronCreate` with cron `*/5 * * * *` and the prompt
+   `feature-manager wake: read {WORK}/loop/MANAGER-<short name>.md and do one wake (SKILL.md section 3a)`.
+   Write the job id into the state file. A session-only job: if the session ends, the loop ends; say so in the report.
+
+**Each wake (keep it short; a wake with nothing to do is one log line):**
+1. Read the state file. `FM_LANE=<your lane> python3 scripts/wake_status.py`, then `python3 scripts/feature_status.py <words>` for each managed feature.
+2. Act on the attention list with the section 3 table, at most three small actions. A `Held` item whose release condition is now true: file it
+   through Feature Forge (`references/feature-forge-ui.md`).
+3. **Lanes are fed by the lane feeder (section 3b), not by hand.** Check it is running (its Monitor is armed) and read its events since the
+   last wake; act on `NEEDS TEXT FIX` lines and on idle lanes (= parked managed work: answer, requeue, merge).
+4. Log, update the ledgers (step 5), and end the wake. Report to the owner only when something changed: a merge, a stall, a question.
+5. All pieces merged and live: `CronDelete` the job, write the hand-over (section 8), stop.
+
+**Cloud lanes are per manager.** Use only the cloud lane the owner named for this run; never pin to a lane another manager is using.
+Owner 2026-12-01: "Cloud2 is already being used by another feature manager, if you need something built use cloud3". Not named: ask once.
+
+## 3b. Keep the lanes busy: the lane feeder (owner 2026-12-02/03)
+
+"You can use all 10 lanes, but they need to have the work pinned for them or be limited to the priority features."
+"Take those three as your managed features right now. Keep Lanes busy on all of them simultaneously."
+
+1. **Managed list.** The owner names the features. Write their Feature Forge folder names, one per line, into
+   `~/.config/feature-manager/managed-features.txt`. Never add one yourself; ask.
+2. **Settings.** `~/.config/feature-manager/feeder.env` (copy `config/feeder.env.example`; set the paths on a new machine).
+3. **Dry run**, then **run it under a Monitor** and re-arm the Monitor each time it expires:
+   `FEEDER_ENV=~/.config/feature-manager/feeder.env python3 -u scripts/lane_feeder.py 2>&1 | grep --line-buffered -v " SKIP task"`
+4. **Your job while it runs** is what it cannot do: when lanes sit `idle-no-work`, list the managed features' open pieces and unblock them
+   (answer questions, requeue blocked or regressed pieces with the facts, merge ready branches if the owner allowed it). After any merge,
+   check the merged code on real records, not only its tests.
+5. **Dial.** Lanes ranked above the cloud dial stay off even when pinned: ask the owner to raise it if lanes show `disabled` with pass `dial`.
+6. **Another manager on the same machine:** give each its own lanes with `FEEDER_LANES`; two feeders on one lane fight.
+
+Event lines, the unblocking table and the lessons the script encodes: `references/lane-feeder.md`.
+
+## 4. Things that go wrong most often (read once, remember)
+
+- **A piece nobody claims** is the commonest silent stall. Pin it. A pin is lost when the lane splits the task into a hub or review rejects it: pin again.
+- **A lane builds exactly what the task text says, even when the text is wrong.** Read the premise of each piece against the code before it runs for hours. Wrong premise: retire and re-file, do not patch.
+- **Search before filing.** The same idea is often already in another Feature Forge entry or queue. `feature_status.py --list`, the Feature Forge search box, and `grep` over the queues.
+- **Feature Forge drops things.** After applying a Grill proposal check each piece: premium on? dependencies set? Then check the filed record again with `feature_status.py`. Details: `references/feature-forge-ui.md`.
+- **Tests that fail before your change are not your failure, and not a reason to ignore them.** Run the same tests on a clean checkout of the base. If the same ones fail there, say so, name them, and file friction.
+- **A restart of the dashboard is not free.** It rebuilds its branch lists. Always run `scripts/dash.sh watch` after one.
+- **A worker in dry-run does nothing real.** A feature whose last step is "turn the switch on" is not done; tell the owner the exact setting.
+- **Timeouts are not failures.** Check the remote (`git fetch`, then is the commit in the base branch?) before deciding a merge or push failed.
+
+## 5. Carrying a change by hand: when the owner says so, or when a piece has run out of retries
+
+You write code in two cases: the owner said "carry it" for that change, or a piece of a managed feature has run out of retries
+(the row in section 3; owner 2026-12-03: standard operating procedure, no question). A hub piece is carried as its own task that
+names the piece it replaces; the hub piece is archived as replaced when the carry merges. Follow `references/hand-carry.md` exactly: scratch worktree, tests, a mutation check, the task text
+and spec files, `scripts/carry.sh` (real review, then placement), wait for the apply loop, `scripts/merge_ready.sh`.
+A hand carry is still a real task record. If you cannot make the review approve it in two rounds, stop and tell the owner what the review said.
+
+## 6. Scripts (all in `~/.claude/skills/feature-manager/scripts/`)
+
+| Script | What it does | Changes anything? |
+|---|---|---|
+| `feature_status.py <words>` | every piece of a feature: state, premium, lane, branch, merged; attention list | no |
+| `dash.sh health` | load and how fast the dashboard answers | no |
+| `dash.sh restart` then `dash.sh watch` | restart the dashboard; watch it and stop it if the load passes 90 | yes |
+| `CHECK_ONLY=1 merge_ready.sh <repo> <base> <words> <diff or -> <tests>` | is this branch ready to merge? prints READY or NOT READY and why | no |
+| `merge_ready.sh <repo> <base> <words> <diff or -> <tests>` | the same check, then ONE verdict, ONE merge request, and it waits for landing | yes |
+| `record_verdict.py <repo> <branch> <sha> <verdict> <reasons>` | one branch verdict through the dashboard | yes |
+| `carry.sh <name> <repo> <pipeline dir> "<title>" <work dir>` | hand carry: real review, then placement | yes |
+| `fill_record.py` | used by carry.sh | - |
+| `merge_carry.sh <repo> <base> <task number> <reviewed diff> "<title words>" <tests>` | after carry.sh: waits for apply, checks, records the verdict, sends ONE merge request | yes |
+| `file_friction.py [--check] tasks.json` | `--check` first: lists open tasks and Feature Forge entries that match, files nothing; then without it: files friction tasks: looks for an open duplicate, queues one task per fix, sets premium, confirms | yes |
+| `checkoff_candidates.py` | lists unticked checklist items whose task was archived or replaced | no |
+| `overview.py` | every feature, closest to done first (Feature Forge's own counts are newer: trust the page) | no |
+| `merge_carry.sh <repo> <base> <task number> <reviewed diff> "<title words>" <tests>` | the whole merge sequence for a hand carry (waits for apply, scan, check, ONE verdict, ONE merge request); prints `RESULT:` | yes |
+| `overview.py` | every feature at once: pipeline repos first, closest to done first; stalled, unclaimed and applied-unmerged pieces | no |
+| `lane_feeder.py [--dry-run]` | keeps every cloud lane on a pinned task from the managed features (section 3b); `--dry-run` lists candidates and lane states | yes (pins) |
+
+Run a script with no arguments and it prints how to call it.
+
+## 7. Reference files (open only the one you need)
+
+| File | Open it when |
+|---|---|
+| `references/lane-feeder.md` | starting a run; lanes idle; a feeder event you do not understand; moving the skill to another machine |
+| `references/facts.md` | you need a path, a port, a repo, a ledger, a settings file |
+| `references/feature-forge-ui.md` | filing a feature or a piece; running the Grill |
+| `references/lanes-and-projects.md` | a piece is unclaimed; pieces live in a project the lanes do not reach |
+| `references/merging.md` | a branch is applied but not merged; a merge was refused; verdicts |
+| `references/dashboard-health.md` | `dash.sh health` is not clean; high load; after any dashboard restart |
+| `references/friction.md` | filing a friction task; the premium rule; the task text template |
+| `references/hand-carry.md` | the owner said to carry a change yourself |
+| `references/unattended-loop.md` | the owner starts a long-running, unattended run over many features (state file, wake routine, carry-on-stall rules, 5 minute timer) |
+| `references/history.md` | you want to know why a rule exists (dated findings) |
+| `references/handoff-2026-12-01.md` | you are new to this, or a long run just ended: the state of automation and the open work |
+| `references/unattended-loop.md` | the owner starts a long unattended run |
+
+## 8. Done = 100%
+
+Every piece merged. The service live and answering. Every switch the feature needs is on, or the owner has been given the exact setting.
+The owner's first real use is the acceptance. Hand over: what is live, what to click first, and the friction list (open, in flight, fixed).
