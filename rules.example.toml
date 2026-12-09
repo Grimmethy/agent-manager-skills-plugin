@@ -1,0 +1,38 @@
+# Privacy rules for scripts/push_check.py (an example: the real file lives OUTSIDE every repo).
+#
+# Real file: ~/.config/privacy-rules/rules.toml (or the path in PRIVACY_RULES_FILE, or --rules).
+# Copy this file there and fill [names]; the real file holds the private names it blocks, so it never goes in a repo.
+# The same file is meant to be read by every outgoing check (this push check in any repo, the Cletus outgoing filter).
+#
+# [rules]: one list of regular expressions (Python re syntax) per category. A match anywhere in a line is a hit.
+# [names]: plain words per category, matched as whole words, case-insensitive.
+# [allow]: regular expressions; a hit whose matched text matches one of them in full is not a hit.
+# A hit blocks the push. There is no per-line override.
+
+[rules]
+email = ['[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}']
+token = [
+  'ghp_[A-Za-z0-9]{36}',
+  'github_pat_[A-Za-z0-9_]{22,}',
+  'sk-ant-[A-Za-z0-9_-]{20,}',
+  'sk-[A-Za-z0-9]{32,}',
+  'AKIA[0-9A-Z]{16}',
+  'xox[abprs]-[A-Za-z0-9-]{10,}',
+  '-----BEGIN [A-Z ]*PRIVATE KEY-----',
+]
+local_path = [
+  '/home/[A-Za-z0-9._-]+',
+  '/media/[A-Za-z0-9._-]+',
+  '/Users/[A-Za-z0-9._-]+',
+]
+
+[names]
+people = []
+clients = []
+
+[allow]
+patterns = [
+  '[A-Za-z0-9._+-]+@users\.noreply\.github\.com',
+  'noreply@anthropic\.com',
+  'noreply@agent-manager\.local',
+]
