@@ -75,6 +75,7 @@ First run: the AMD Developer Cloud credit, {MODEL_CACHE}/amd-cloud-run/ (memory:
   the AMD Developer Cloud request address on AMD's site after 5). The thank-you page's "Activate" button and the emailed link start the 30 days: hold both until prep is done.
 
 - 2026-12-07 (session 4fb6dd9b): grimm node setup audit: provision-node.sh (FF-9 redo, 5c67981ad) registers on the node not wok, prints the token without saving it, and its heartbeat wait cannot fail; until grimm-as-a-node FF-10 merges, register on wok by hand (src/node-registry.js register) and check wok's registry lastSeen yourself. Details: memory project-grimm-as-a-node-2026-11-14 (2026-12-07 block).
+- 2026-12-09 (session 7c2da030): skills on a new node: clone the skills repo into {REPOS}, set its git identity in the repo (`git config user.name`/`user.email`, the noreply address the other nodes use: a node with no identity makes skill_commit.py stop at the commit), copy the privacy rules file from the primary to ~/.config/privacy-rules/rules.toml, run `scripts/install_push_check.sh .` and `python3 scripts/skill_config.py install`, fill ~/.config/agent-manager-skills/config.toml with this machine's values, move any old skill folders to ~/.claude/skills-backup/<date>/ and run `scripts/move_skills.py link`. Until the node pull exists (skills-tab entry FF-8), run `git pull --ff-only` in the skills checkout after another node saves.
 
 ## Automated
 (none yet)
