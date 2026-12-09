@@ -238,5 +238,15 @@ class OwnFilesTest(unittest.TestCase):
         self.assertEqual([c for (_, _, c, _) in push_check.scan_text('mail ' + EMAIL, rules, 'msg')], ['email'])
 
 
+    def test_example_rules_catch_private_addresses_only(self):
+        rules = push_check.load_rules(str(ROOT / 'rules.example.toml'))
+        dot = '.'
+        caught = ['100' + dot + '80.1.14:7420', '192' + dot + '168.40.11.', '10' + dot + '0.0.1', '172' + dot + '20.1.1']
+        passed = ['100' + dot + '200.1.1', '8' + dot + '8.8.8', 'v1' + dot + '10.2.3', '1' + dot + '19' + '2.168.1.1']
+        for text in caught:
+            self.assertEqual([c for (_, _, c, _) in push_check.scan_text(text, rules, 't')], ['private_ip'], text)
+        for text in passed:
+            self.assertEqual(push_check.scan_text(text, rules, 't'), [], text)
+
 if __name__ == '__main__':
     unittest.main()

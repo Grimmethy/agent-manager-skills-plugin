@@ -1,0 +1,70 @@
+---
+name: system-optimization
+description: Investigate and streamline system load - CPU, disk IO, memory - on wok and every machine in the node registry (grimm, rented GPU boxes, the P40 VM). Measure pressure, name the disk and the processes behind it, apply reversible relief (idle IO class / nice for background drains, restart a runaway daemon by exact pid), file one fix task per cause (premium when it blocks work), and propose SSD moves with measured numbers for the owner to approve. Use when the owner says "the system is slow", "IO is pegged", "CPU load", "get a handle on the load", "optimize the system", "why is everything timing out", or when /proc/pressure/io or cpu avg60 is over 80%, or shell commands and local curls time out.
+---
+
+# System optimization
+
+## Purpose
+Owner, 2026-12-07: "start working on a system optimization skill that handles investigating and streamlining system issues like cpu or i/o loads. We need to get a handle on this." Decisions S1-S4 and the first measurement: `{WORK}/design-system-optimization-2026-12-07.md`. Authority (S1): measure, file and apply reversible tuning without asking; code changes go through the pipeline; system settings (IO scheduler, sysctl, units, mounts) and SSD moves (S2) need the owner's yes each time. Covers every machine in the node registry (S3). Run on demand now; a watchdog-triggered worker takes it over later (S4).
+
+## Steps
+1. **Measure, don't guess.** `python3 scripts/io_snap.py 10` on wok; on another machine `ssh <host> python3 - 10 < scripts/io_snap.py` (grimm: `ssh grimm`; the machine list is the node registry, am-node-registry on :7471, and `ssh` aliases in ~/.ssh/config). Read PSI, the DISK lines and the VERDICT. Under heavy IO, run every command with `timeout` and expect even `ls` of a big HDD folder to take 30 s+.
+   [automated by: system-pressure worker (Feature Forge item to file: "a watchdog-triggered worker that runs io_snap when pressure crosses 80% and records the verdict")]
+
+2. **Name the kind of load** from the VERDICT:
+   - SEEK-BOUND (HDD ~100% busy at under 20 MB/s, ~150-200 ops/s): many small random reads. Culprits are in TOP SCAN (syscall counts) and TOP IO; count the files in the hot folders (`timeout 60 find <dir> -name '*.json' | wc -l`).
+   - THROUGHPUT-BOUND: TOP IO names the big reader/writer (a model load, a copy, a test run).
+   - CPU-BOUND: TOP CPU; a drain using more than 1 CPU-second per second is a hot loop.
+   - MEMORY PRESSURE: `free -g`, then the largest RSS (`ps -eo pid,rss,args --sort=-rss | head`); a model server loaded while a GPU job runs is the usual cause.
+   [stays manual: naming the cause is judgement until the worker exists; the verdict rules are in io_snap.py]
+
+3. **Relieve now (reversible, no asking).**
+   - Background drains to idle IO class and nice 10: `bash scripts/idle_drains.sh` (`--dry` first). It only changes IO priority on a disk whose scheduler is bfq; io_snap's VERDICT says when it is not. Nice always works.
+   - A runaway daemon (hot loop, leaked memory): restart it by exact pid through its own launcher (dash.sh, launch.sh, the drain's trigger), never `pkill -f`, never stop the pipeline.
+   - Never kill a lane mid-draft, a merge, an apply or a git operation; never call Ollama (arbiter rule).
+   [stays manual: live relief is a session call until the worker can do it safely]
+
+4. **Ask for system settings.** The HDD scheduler, sysctls (vm.dirty_*, vfs_cache_pressure), unit limits (IOWeight, CPUWeight) and mounts are the owner's. Ask with the measured reason and the exact command, for example `echo bfq | pkexec tee /sys/block/sda/queue/scheduler` (lasts until reboot; persisting it is a udev rule, a second yes). The owner runs pkexec commands with `! <command>`.
+   [stays manual: system settings need the owner's yes each time]
+
+5. **File one fix per cause** with the friction-report skill (dedupe first; premium when it makes UI steps or stages time out). Typical fixes: a drain that re-reads everything each pass gets an index or change trigger; a folder of tens of thousands of done records gets archived; launch.sh sets idle IO class and nice on every drain; a hot loop gets a wait. Name the measurement (numbers from io_snap) in the task text.
+   [automated by: system-pressure worker (same item as step 1: file the cause it names)]
+
+6. **Propose placement moves with numbers.** Standing owner rules first: the queue and its cache do NOT go on the SSD (frequent rewrites, owner 2026-10-29); hot small reads go to a RAM cache in /dev/shm instead (the approved "shared RAM cache" pattern, /dev/shm/agent-manager-queue-cache); the SSD takes only things with a measured, large win (so far: the hot Ollama model blob in /var/lib/ollama-ssd via symlink); scratch/temp churn is meant for a second HDD the owner plans to add. For anything else (a state file, git metadata, a model blob): copy a sample, time the same read pattern on both, and ask with before/after and the footprint (feedback-ssd-keep-clean, system-disk-layout). Move only on a yes.
+   [stays manual: placement moves need the owner's yes per move (S2)]
+
+7. **Re-measure and report.** Run io_snap again after relief and after each merged fix; report per machine: pressure before/after, the cause, what was changed live, what was filed (premium yes/no), what waits on the owner. Add lessons below.
+   [stays manual: the session report]
+
+## Known causes and how they were fixed (check these first)
+| When | Symptom | Cause | Fix (where) |
+|---|---|---|---|
+| 2026-09-29 | dashboard stutters, wrong tab painted, `/api/summary` 28 s | every 5 s poll json-parsed ~2,400 done records on the HDD; no in-flight guard | mtime-keyed cache + 3 s TTL + single-flight (PR #505), refresh guard (PR #506). Pattern: cache by mtime, one request in flight |
+| 2026-10-29 | P40 lane "down", load ~10, HDD IO 90%+ | 21 GB model could not finish loading from the HDD inside the client's ~150 s window; each retry re-read it (load livelock); also pending/ (3,576 files) scanned up to 3x per tick, 43.8 s cold | model blob to SSD via symlink (/var/lib/ollama-ssd); OLLAMA_LOAD_TIMEOUT=30m, KEEP_ALIVE=-1; queue RAM cache in /dev/shm, one scan per tick. Check `journalctl -u ollama` for "aborting load" loops |
+| 2026-10-31 | HDD 89% | 31 node scripts per watchdog tick each re-reading done/ (1,830 files, 74 MB); lanes.json read 2,446x per claim scan | triggers over polls (feedback-triggers-over-polls): producers announce, consumers register, one clock, slow reconcile; poll-detector + poll workers (project-poll-workers-plan) |
+| 2026-11-02 / 11-10 / 11-12 | workers claim nothing, GPUs idle for hours | memory-pressure marker stuck on swap-full while RAM was fine | gpu-broker mem_pressure.py exit rules, agent-manager-common.sh yields only on real stalls; broker restart after merges |
+| 2026-12-01 | half of Needs-Work judge runs fail "No space left on device" | /dev/shm out of inodes (121k leaked test dirs; judge ran tests with TMPDIR=/dev/shm) | owner-approved sweep of entries older than a day; judge to disk + per-run TMPDIR; daily cleaner on the schedule registry. Check `df -i /dev/shm` |
+| 2026-12-01 | 31,685 re-reviews in 13 days | one id in two queue folders; `mv -n` silently refused | src/review-move.js rewrite. Duplicate records multiply load: count ids across folders |
+| 2026-12-07 | HDD seek-bound at 3-10 MB/s, local curls time out | merger drain re-indexes ~2,000 branches per pass; watchdog sweeps; 28k queue records | filed (merger index, launch.sh idle class); owner switched sda to bfq: `ls` of agent-manager 30 s+ -> 3 ms, local curl timeout -> 6 ms, disk still 100% busy but ops 226 -> 375/s |
+
+Recurring lessons: the HDD is the shared bottleneck (repos, queues, models, /tmp all on sda); the fix is almost always fewer reads (cache by mtime, triggers instead of polls, one scan per tick, archive old records), not more hardware; a retry loop that re-reads a big file is the worst case (look for repeated "aborting/failed/retry" lines); and duplicate or leaked files quietly multiply the work.
+
+## Scripts
+- `scripts/io_snap.py [seconds]` - read-only, stdlib only: PSI, per-disk busy/MB/s/ops/scheduler/mounts, VERDICT, TOP IO (bytes), TOP SCAN (syscalls), TOP CPU. Runs remotely over ssh with `python3 - <secs> < io_snap.py`.
+- `scripts/idle_drains.sh [--dry]` - every process with `--drain` in its command line to ionice idle + nice 10; prints what changed. Reversible (`ionice -c2 -n4 -p <pid>; renice 0 -p <pid>`); lasts until the process exits.
+
+## Learned
+- 2026-12-07 (session 5a0da114): first run, 8-25 min after a reboot. wok's HDD (the repos disk and /tmp) was 100% busy at 3-10 MB/s and 150-200 ops/s: SEEK-BOUND. CPU pressure ~0, memory pressure rose to 40%. agent-manager/queue holds 28,001 JSON records; 101 pipeline queue folders and 182 git repos share the disk. `ls` of agent-manager took >30 s and a curl to the local node registry timed out.
+- 2026-12-07: the HDD's scheduler is mq-deadline, which ignores ionice classes: the drains that already run idle (hub, atomizer, shepherd) and the 21 set idle by hand got no IO priority from it. bfq is available as a module (CONFIG_IOSCHED_BFQ=m); switching needs the owner (step 4).
+- 2026-12-07: merger-tick.js --drain made 281k syscalls and used 10.6 CPU-s in an 8 s window, re-indexing all 2,003 branch keys per pass; the watchdog's branch-defect-readmit-sweep read 65 MB in the same window. These two are the first culprits to file.
+- 2026-12-07: strace -p on a drain is refused (ptrace_scope); use /proc/<pid>/io deltas (io_snap) instead.
+- 2026-12-07 (session 5a0da114): after the owner ran `echo bfq | pkexec tee /sys/block/sda/queue/scheduler`, with the drains already in idle class: interactive reads went from 30 s+ to 3-6 ms while the disk stayed 100% busy (it now serves the dashboard and shells first; background drains get the leftovers). bfq on the seek-bound HDD plus idle-class drains is the first relief to reach for. Made permanent the same day (owner yes): the udev rule (`/etc/udev/rules.d/60-iosched.rules`: ACTION=="add|change", KERNEL=="sd[a-z]", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="bfq"), installed. After the next reboot check `cat /sys/block/sda/queue/scheduler` shows [bfq] (the module is loaded on demand).
+- 2026-12-07: grimm (3 disks, all mq-deadline) was idle: PSI 0/0/0.
+- 2026-12-07 (session 5a0da114): /proc/<pid>/io of a parent INCLUDES the counts of children it has reaped, so io_snap's TOP SCAN can blame a bash loop (a lane's local-worker.sh) for its short-lived children. When a shell process tops TOP SCAN while sitting in do_wait, sample its children (`pgrep -P <pid>` a few times a second) and measure the child's own /proc io. Found this way: task-sources.js (37 s+ per run, 5 s dedupe window) overlapping across lanes.
+- 2026-12-07: merger drain idle pass measured 2.7 M syscalls / 140 CPU-s / 115 s (per-key 11 MB ledger parse + per-key /proc scan); fixed version 7.7 k / 0.85 CPU-s / 1.8 s (pipeline-ops ...-1796679418489, branch head 15b7c40). Switching the invisible drain off plus bfq took io some avg60 82% -> 33%.
+
+## Automated
+(none yet)
+- 2026-12-07 (session 5a0da114): CPU-bound drain with no new log lines: sample /proc/<pid>/stat utime+stime over 5 s and syscr in /proc/<pid>/io; a drain that repeats the same parked decision (overseer: ANSWER-OR-REQUEUE + parked no-free-lane, ~85% CPU, 22k syscalls/s) needs a wait-on-event fix (filed premium pipeline-ops overseer CPU task); relief = renice 10 + ionice -c3 by exact pid.
+- 2026-12-07 (session 5a0da114): CPU-bound evening (cpu some avg60 68%, io 8%): Feature Forge manager drain (server.core.manager --drain) ~50% CPU, 103 MB/s rchar because watch_paths() includes every target repo queue/done, so any finished task wakes a 50-tick drain (filed premium feature-forge ...-1796712310233); dashboard ~50%; overseer ~62%. Relief = renice 10 + ionice -c3 by exact pid.
