@@ -1,0 +1,463 @@
+---
+name: act-as-local-agent
+description: Manually walk one agent-manager adhoc task through the real pipeline stages (orient, plan, implement, review, apply) by doing the work directly instead of delegating to the local Ollama model -- producing a task record indistinguishable from one the real system produced, so it can pass through genuine automated review, apply, and merge. Use this whenever the user wants to "process" a brain-dump entry or adhoc task through agent-manager's real pipeline by hand, wants to "act as the in-app agent / local agent / worker" on a specific task, or references running something "through the same rules the in-app AI has to follow." Also trigger on requests to promote a brain-dump entry into a real task and carry it forward. EVERY use creates a real task record first (the document trail) -- never do the work as an untracked side activity. Covers agent-manager specifically -- the env paths and field names below are that project's, not generic.
+---
+
+# Act as the local agent
+
+This walks ONE agent-manager task through the real pipeline by hand -- orient, plan,
+implement, review, apply -- performing the actual work yourself (reading code, writing a
+real plan, making real edits, running real tests) rather than calling the local Ollama
+model. Review and apply are the two stages that stay REAL: run the actual CLI/daemon,
+never simulate their verdicts.
+
+This exists because doing it the first time (2026-09-26) required reverse-engineering
+`local-draft.js` / `orient-pass.js` / `review-task.js` / `apply-task.js` from scratch, and
+produced three real mistakes along the way. A second real run, using this skill, avoided
+all three of those -- but hit two more of a different shape, plus a serious one that isn't
+really a mistake in the work at all (see step 5's guardrail on where to run review, and
+step 7). Everything below is the corrected
+version of both walk-throughs, not generic advice -- follow the exact field names and file
+paths, they are load-bearing.
+
+## Default pattern: every change is a real task (the document trail)
+
+Owner rule (2026-10-14): when this skill is used, the work is ALWAYS carried by a real agent-manager
+task record -- not just "done in the style of" the pipeline. The record is the document trail: it holds
+the request, the orient notes, the plan and its criteria, the diff, the genuine review votes, and (once
+applied) lands in `queue/done/` with `mergedAt`. A fix made by hand in a worktree with only a chat
+explanation is NOT acceptable under this skill -- it leaves nothing the pipeline, the dashboard or a later
+session can look at.
+
+So, for EVERY request (a brain-dump entry, a bug the user just described, a follow-up found mid-session):
+1. Create the task record first (step 1) -- one task per distinct fix, never one task for two issues; and after orient, ask the pipeline's own question (step 2b): if the work is several independent pieces it becomes a hub of pieces, not one record.
+2. Carry it through orient -> plan -> implement -> review -> apply on that record, stopping for the human
+   between stages.
+3. Put every artefact on the record (orientNotes, planResponse, rawDiff, implementResponse,
+   acceptanceResults, history entries). If it is not on the record, it did not happen.
+
+Preconditions to check BEFORE creating the task (each one bit a real run on 2026-10-14):
+- **Which project's pipeline is active?** `curl -s localhost:7420/api/pipeline/status` -> `activeRepoRoot`.
+  The env file's `AGENT_MANAGER_REPO_ROOT` FOLLOWS the active project: it said `.../videoforge` that day, so
+  sourcing the env file and queueing a task would have put an agent-manager task into VideoForge's queue.
+  Echo `$AGENT_MANAGER_REPO_ROOT` after sourcing and confirm it is the repo the work is for.
+- **Do NOT switch the active project just to apply (verified 2026-10-22).** `scripts/apply-loop.sh` also runs
+  an apply pass for every `pool: true` project in `projects.json` that has approved tasks (under that project's
+  own env, no idle wait), and a premium pass for any registered project's approved premium tasks. A task for a
+  pool project (agent-manager, promptforge, hygiene, ...) only needs its approved record placed in THAT project's
+  `queue/approved/` while another project is active: the virtio-mem task applied that way in under 7 minutes with
+  the chat plugin still active, no stop/start and no plugin restarts. Check the target is `pool: true` (or the
+  task is premium) before placing it; for a non-pool, non-premium project the switch below is still needed.
+- **Switching the active project** (only when the target repo is neither a pool project nor the task premium --
+  apply then only sweeps the ACTIVE project's `queue/approved/`): `POST /api/pipeline/stop`, wait for the
+  workers to drain (60-110 s; poll `ps` for `scripts/(local-worker|review-runner|queue-watcher|apply-loop)`),
+  then `POST /api/pipeline/start {"path": "<consumer repo root>", "includeApply": true, "skipPush": false}`.
+  `includeApply:false` (the route default) leaves approved tasks piling up forever; `skipPush:true` does not
+  stop pushing (apply always pushes) and leaves the checkout on the applied branch. Starting pre-warms the
+  local model (~100 s) before workers appear -- `running:true` with no processes yet is normal.
+  KNOWN BUG until the "stop keeps plugins" task lands: stop also kills the Forge plugin servers
+  (promptforge, characterforge, storyforge, videoforge). Re-run
+  `POST /api/plugins/<name>/ensure-started` for each afterwards (remove a stale
+  `~/.local/state/agent-manager/pids/plugin-<name>.pid` first if its pid is dead).
+- **GPU:** the pipeline and the Forge family must never both hold the GPU. Do not start a Forge render while
+  the pipeline is running; do not leave the pipeline running through one.
+
+**The one principle underneath most of the mistakes in both runs:** never describe a
+verification in the Acceptance block until you have actually performed it in that exact
+form. Run 1's rejections were about *stale* claims (a criterion describing a plan you'd
+already abandoned). Run 2's rejections were about *premature* claims -- writing "confirmed
+to fail against the pre-fix code, then restored" before actually doing that specific
+bypass-and-restore step, or citing a "cross-language parity test" that only existed as a
+manual, throwaway check you'd run and discarded, not as a committed test. Both are the
+same underlying error: describing verification you intend to do, or once did informally,
+as verification you have actually done in the artifact under review. Real review catches
+this reliably -- that's a feature, not friction -- but it costs a wasted model-call cycle
+every time. Before finalizing `implementResponse`, reread your own Acceptance block one
+line at a time and ask, of each claim: did I just run the exact thing this sentence says,
+against the exact code in this diff, or am I describing something I believe should work?
+
+**Process exactly one task at a time, and stop for the human between stages.** Several of
+the real mistakes below were only caught because a human was reading the task record
+along the way. Don't run orient→plan→implement→review→apply end-to-end unattended -- do
+one stage, report what happened, wait to be told to continue.
+
+## 0. Environment
+
+Source the real env file instead of re-typing exports -- forgetting one (`LOCAL_MODEL`,
+specifically) produces a confusing raw Ollama 400 error instead of a clear message:
+
+```bash
+set -a; source {AM_REPO}/agent-manager.env; set +a
+export AGENT_MANAGER_CORE_REPO_ROOT={AM_REPO}
+```
+
+Two repo roots matter and are easy to conflate:
+- `AGENT_MANAGER_REPO_ROOT` (from the env file; it equals whichever project is ACTIVE -- usually
+  `{AM_REPO}`, but verify, see "Default pattern" above) --
+  the **consumer repo the pipeline edits**. Task files, `queue/`, `brain-dump.json` all
+  live under this one. This is where `git log`, `queue/done/`, and the real merge commits
+  show up.
+- `AGENT_MANAGER_CORE_REPO_ROOT` (set above by hand, `{AM_REPO}`)
+  -- agent-manager's **own source**, where you `node`/`git worktree`/run tests from when
+  the work item is a change to agent-manager's own code. This project is self-hosted
+  (agent-manager manages itself), so both roots point at clones of the *same* GitHub repo
+  -- but they are different directories on disk and git operations on one are invisible to
+  the other until pushed+pulled.
+
+`AGENT_MANAGER_APPLY_REPO_ROOT` (`{REPOS}/agent-manager-apply`) is a
+*third* clone the real `apply` stage uses. You never touch it directly -- see step 5.
+
+## 1. Create the task record (ALWAYS -- the first thing you do)
+
+Every use of this skill starts here, whether or not a brain-dump entry exists. Write the request into a
+prompt-context file. `rawText` must be self-contained: the problem, evidence (live observations with dates),
+the wanted behaviour, edit locations if already known, open questions, constraints. `raisedFrom` is
+`brain-dump-<id>` when promoting an entry, otherwise `claude-code-session-<session id> (owner request <date>)`.
+
+```bash
+node src/queue-adhoc-task.js --title "<title>" --prompt-context-file <file.json>
+```
+
+`<file.json>` is `{"rawText": "...", "raisedFrom": "..."}`. This is the exact primitive Chat's own
+`queue_reviewed_task` tool calls (`queueAdhocTask()` in `src/queue-adhoc-task.js`) -- it writes a
+`domain:'default', source:'manual', humanQueued:true` record into `queue/adhoc/`.
+
+**Create it in a SCRATCH pipeline dir, not the live one.** A file written into the live `queue/adhoc/` is
+claimed by a running worker within ~30 s and the local model starts drafting it -- defeating the point of
+doing it yourself. `queueAdhocTask()` takes its destination from `AGENT_MANAGER_PIPELINE_DIR`, so point that
+at a scratchpad dir that contains a copy of the project's `task-domains.json`:
+
+```bash
+SP=<scratchpad>; mkdir -p $SP/am-pipeline && cp <live pipeline dir>/task-domains.json $SP/am-pipeline/
+cd <AGENT_MANAGER_CORE_REPO_ROOT> && set -a && source agent-manager.env && set +a
+export AGENT_MANAGER_PIPELINE_DIR=$SP/am-pipeline AGENT_MANAGER_DOMAINS_PATH=$SP/am-pipeline/task-domains.json
+node src/queue-adhoc-task.js --title "..." --prompt-context-file $SP/am-task/<name>.json
+ls <live pipeline dir>/queue/adhoc | grep <slug>     # must print nothing: it did not leak into the live queue
+```
+Do ALL stages (orient, plan, implement, review iterations) on that scratch copy; the file only enters the
+live queue at step 6, already approved. That scratch file IS the task record -- keep it the single source.
+
+**Writing the prompt-context file: never put the text in an unquoted heredoc.** Backticks and `$` inside
+`<<EOF` are EXECUTED by the shell. On 2026-10-14 a backticked `scripts/stop.sh` in the request text was run
+as a command (harmless only because the cwd was wrong; from the repo it would have stopped the pipeline) and
+the phrase silently vanished from the task text. Use `<<'EOF'` (quoted), or write the file with the Write
+tool, then read the JSON back and check the code names survived.
+
+**If the task came from a brain-dump entry**, `queueAdhocTask()` has zero awareness of it and will not link
+back. Immediately after, stamp the originating entry in `brain-dump.json` yourself (mirroring exactly what
+`/api/brain-dump/<id>/prioritize` does):
+
+```python
+entry["status"] = "actioned"
+entry["queuedTaskId"] = "<the id queueAdhocTask() printed>"
+entry["queuedAt"] = "<now, ISO8601 UTC>"
+```
+
+Writing to `brain-dump.json` may be denied by an auto-mode classifier as a shared-resource
+edit -- if so, stop and ask the human to approve it rather than finding a workaround.
+
+## 2. Orient -- read-only investigation, done by you directly
+
+Real function: `runOrientPass` in `src/orient-pass.js`. **Do this step yourself, by
+reading the actual code** -- do not invoke the local model for it. (This was explicitly
+corrected once already: delegating this step to Ollama defeats the point of the exercise.)
+
+Output contract (`buildOrientPrompt`), as your own investigation report:
+```
+CURRENT STATE: what exists now, 2-4 sentences.
+KEY FILES/SYMBOLS: each as `path:line -- what it is`, only ones you actually read.
+EXISTING PATTERN TO MIRROR: the closest existing thing, with a path:line.
+EDIT LOCATION(S): where the change goes, as specifically as you can.
+OPEN QUESTION: anything genuinely ambiguous, or "none".
+```
+Cite real `path:line`. If you can't confirm something, say "unconfirmed" -- never guess.
+
+**Read the code deeply enough to test your own assumptions before writing the plan.** The
+first real run of this skill designed a "consolidate three duplicate functions" plan from
+a surface read, then discovered mid-implementation that two of the three answer genuinely
+different questions (one checks existence of a path, the other compares two paths for
+equivalence) and can't be merged. Reading `resolveAgainstRepoDetailed`'s actual body
+during orient -- not just its call sites -- would have caught this before the plan was
+even written.
+
+Persist onto the task record:
+```json
+{ "orientNotes": "<the report above>", "oriented": true,
+  "history": [{"stage": "orient-done", "at": "<now>", "detail": "8 turn(s) equivalent -- performed directly by the operator, not delegated"}] }
+```
+
+## 2b. Decomposition check -- after orient, BEFORE you plan (do not skip; it is a pipeline stage)
+
+A task a lane claims goes through the pipeline's decompose pass (hub-tasks plugin, `src/decompose-pass.js`,
+`preliminaryPrompt`): after the blind plan and before any implement tier it asks one question -- *is this ONE
+atomic change a single focused pass can land (touching 2-3 spots in ONE file is still one pass), or does it span
+multiple INDEPENDENT files / subsystems / deliverables that should each be their own piece?* Carrying a task by
+hand skips that stage entirely, so YOU must ask it. Skipping it (2026-10-22) left a 9-file bundle as one record and
+nearly a 20-script conversion as another.
+
+Ask it with the file list orient just gave you. Signals for "split": more than ~3 independent files; two or more
+unrelated deliverables (code + a fixture for something else + docs); each piece needs its own fixture/test; the
+title says "X and Y"; you would have to hold more than a few hundred lines of unrelated source in mind at once.
+Signals for "one pass" or "shrink instead": the pieces cannot be verified independently; orient shows the premise is
+smaller than the task claims (the 2026-10-22 "three rule-breaking files" task had one real file and two comment
+false positives: that is a smaller task, not a hub). Also check the request itself: one task per distinct fix.
+
+If it is multi-part, do NOT implement it as one task. Use the real decompose route (verified end to end 2026-10-22,
+scrapers repo HUB0001, 13 pieces from one 20-script task):
+0. **Since 2026-10-23 the real decompose pass and core's queueSubTasks do more for a piece, and a hand-written proposal should match:**
+   give every piece `files: [exact repo paths it creates or edits]` (a docs-only piece lists only doc paths). queueSubTasks
+   writes it as the piece's `Files:` line, which the diff-sanity gate reads as the authoritative scope; without it the gate falls
+   back to a keyword scan and has wrongly blocked docs-only pieces ('diff only touches documentation') and pieces that add tests to a
+   file their text also says not to touch ('matches forbidden'). Never write 'do not touch X' for a file the piece edits. Put one
+   top-level `contract` (exact names and shapes more than one piece relies on) in the parent's planResponse and repeat it at the
+   top of every piece's rawText, and ground every field/function name in the code before you write it (HUB0007-01 guessed
+   `percent`; the file writes `usedPercentage`). If a piece changes a symbol's return shape, name the callers and tests to update
+   in the same piece. A piece that needs the owner (approval, a design decision) says `owner approval` or `design decision` in its
+   text: queueSubTasks then lists it in the hub record's `ownerGates` so it shows up before the chain reaches it. A piece that needs
+   a file only another open hub's unmerged branch has gets `prerequisiteHubs: ['HUB0006']` and waits for that hub's MERGE.
+1. Write the pieces as `subTaskProposals: [{title, rawText, files?}]` (optional `after: <index>`). Each `rawText` is
+   self-contained: the rule/context, the exact paths to read first, the done-criteria and the test command, because a
+   local model will draft it without the parent open. One concern per piece; prefer a NEW self-contained file over scattered
+   edits; group 2-3 near-identical files per piece; put the shared foundation first and the guard/cleanup piece last; put a
+   prerequisite CHECK inside any piece that needs an earlier, still-unmerged task (it must stop with needs-clarification
+   if the prerequisite is not on main), and never let a piece edit a file whose newer version is on an unmerged branch.
+2. On the parent record (still in your scratch dir, never in the live queue) set `adhocResolution: "decompose"`,
+   `subTaskProposals`, `orientNotes`, `planResponse` (the numbered pieces plus a CRITERIA block), and
+   `implementResponse` = every piece's title AND FULL rawText. The reviewers read `implementResponse`, not
+   `subTaskProposals`: the first review of HUB0001 blocked correctly because the record held 600-character excerpts
+   ("piece 1 ends mid-sentence"). Never truncate. Drop `dependsOn` if prerequisites are handled inside pieces; keep
+   `premiumPriority` (children inherit it). Add the history events (orient-done, plan-done, implement-done).
+3. Run the real `node src/review-task.js` outside `queue/` (a decompose parent has no diff and no acceptanceResults;
+   that is fine), then place the approved record in `queue/approved/`. Apply's `buildDecomposedPlan` calls
+   `queueSubTasks`, which writes the children into `queue/adhoc/` as ONE stacked chain on ONE branch
+   (`agent/decompose-<parent id>`; each child `stacked {branch, seq, total}` and `dependsOn` the previous) and moves the
+   parent to `queue/coordinating/` as a hub (HUBnnnn). NEVER hand-write child files.
+4. Verify what it built (children count, one branch, dependsOn chain, premium inherited), then STOP: lanes claim the
+   pieces in order. To carry a piece by hand later, run the normal steps on THAT child record with its `stacked` field
+   intact. Piece 1 (seq 1) works from `origin/main`; apply then CREATES the shared branch (verified 2026-10-22, HUB0001-01).
+   For seq > 1 work from the hub branch's tip (`stacked.branch` on origin), never from main (follows the stacked-grounding
+   code; not yet exercised by hand).
+   Two caveats found carrying HUB0001-01 by hand:
+   a. **Check the pipeline's `task-domains.json` has an `adhoc` key BEFORE you start.** Hub children carry `domain: "adhoc"`;
+      a pipeline created by the provisioning scripts has only `default`, and review-task.js then refuses with
+      "Unknown task domain: adhoc (valid: default)" before any model call (and a lane would block on it too). Add the
+      standard keys (copy agent-manager's task-domains.json entries, keep existing ones, back the file up) or, better, wait
+      for the task that makes provisioning write the full set.
+   b. **Taking a child out of the queue to carry it makes the coordinator's sweep call it `gone` (= completed)**, which counts as
+      resolved in TERMINAL_GOOD and in core's SIBLING_RESOLVED_STATUSES, so the next piece can be claimed before yours has landed
+      (verified: HUB0001-02 was released while 01 sat in scratch). Since 2026-10-23 (hub-tasks `0d5a52c`) there IS a hold: BEFORE
+      taking the record out run `AGENT_MANAGER_PIPELINE_DIR=<pipeline dir> node <hub-tasks repo>/scripts/carry-hold.js hold <taskId> <who>`;
+      the sweep then reports the piece as `carried` (non-terminal, successors stay held) until its record is back in a queue (the
+      marker clears itself) or 24 hours pass. `release <taskId>` clears it by hand. Not yet exercised on a live hub; without the
+      marker the old advice stands: keep the window short, and check that piece N+1 is harmless if it starts early.
+
+A follow-up fix to a hub that is still coordinating (e.g. a corrective piece found after the hub was claimed) is added with
+`node src/hub-add-piece.js <hubRecordId> --title "..." --prompt-context-file f.json [--files a,b]` run from the core checkout with
+`--pipeline-dir <pipeline dir>` (or `POST /api/hub/<hubRecordId>/pieces`; the id is the hub RECORD id, the file name in
+`queue/coordinating/`, not the HUB#### label). It writes the child on the hub's chain AND appends it to the hub's `subTasks`, so the hub is
+not ready to merge until the piece is built. NEVER hand-place a stacked child instead: the hub's piece list is fixed at decomposition, the
+coordinator does not adopt strays, and the hub would read ready without it (HUB0295-05). A stray already placed is attached with
+`--adopt <childId>`. Run the coordinator sweep afterwards if you want the numbering refreshed at once.
+
+## 3. Plan -- numbered steps + a CRITERIA: block
+
+Real contract (`adhocPlanPrompt` in `src/prompts.js`): a numbered, actionable PLAN, ending
+with a line reading exactly `CRITERIA:` followed by 2-5 bullets. `parseCriteriaBlock`
+(`src/acceptance-criteria.js`) parses lines matching
+`^\s*(?:[-*]|\d+[.)])\s+(.+?)\s*$` immediately after that line -- a blank line ends the
+block, so keep every bullet on its own line with no gaps.
+
+Persist:
+```json
+{ "planResponse": "<full plan text>", "lastGoodPlan": "<same text>",
+  "acceptanceCriteria": ["<bullet 1>", "<bullet 2>", ...],
+  "acceptanceCriteriaSource": "plan-derived",
+  "history": [{"stage": "plan-done", "at": "<now>", "detail": "1 attempt(s), <N> chars, grounded"}] }
+```
+
+**Guardrail -- the mistake that cost two rejected review passes:** if orient (or anything
+during implement) reveals the plan's approach needs revising, updating
+`promptContext.rawText` is not enough. `acceptanceCriteria` must be re-derived to match the
+*new* plan too. Leaving a stale criterion describing the abandoned approach is exactly what
+the real review model caught, twice, the first time this was run -- it is not a corner
+case, it is the default failure mode of a plan revision.
+
+## 4. Implement -- real work, in an isolated worktree, diff as TEXT (not a branch)
+
+Do the actual work in a disposable worktree so nothing touches the live checkouts:
+```bash
+cd <AGENT_MANAGER_CORE_REPO_ROOT-or-REPO_ROOT-as-appropriate>
+git fetch origin -q
+git worktree add -b scratch/<task-id> <scratch-path> origin/master   # NEVER agent/<task-id>: apply creates exactly that branch name, and a branch checked out in your worktree cannot be deleted by apply's pre-cleanup (2026-11-19, 1b: 'fatal: a branch named ... already exists', record blocked). Remove the worktree and branch (git worktree remove --force; git branch -D scratch/<task-id>) before you place the approved record.
+```
+Make the real edits. Run the affected test suites **before** the change (capture a
+baseline) and **after**. If anything fails, check whether it also fails on the clean,
+unmodified baseline before assuming your change caused it -- don't guess either way.
+
+**Critical guardrail -- the single biggest mistake made running this the first time:**
+implement does not create a real branch/commit in the pipeline's own `applyRepoRoot`. That
+is `apply`'s job, and apply runs *after* review approves, not before. Implement only
+produces a *proposed diff as text*. Commit inside your throwaway worktree only far enough
+to extract a real unified diff (`git show <commit> --format=""`), then persist that text
+-- never push or reference that worktree's branch from the task record.
+
+Persist:
+```json
+{
+  "adhocResolution": "implemented",
+  "rawDiff": "<the real unified diff text>",
+  "implementResponse": "<summary>\n\n=== DIFF ===\n<rawDiff>",
+  "acceptanceResults": [ /* see below */ ],
+  "history": [{"stage": "implement-done", "at": "<now>", "detail": "..."}]
+}
+```
+
+`<summary>` must include a literal `Acceptance:` block, one line per criterion:
+`N. <criterion> -- <what check you ran> -- <PASS/FAIL + brief result>`.
+
+**`acceptanceResults` is not auto-derived from that text -- you must compute it yourself
+and put it on the record, or review blocks immediately with zero model calls spent:**
+```bash
+node -e "
+const { parseAcceptanceBlock } = require('./src/acceptance-criteria.js');
+console.log(JSON.stringify(parseAcceptanceBlock(summary)));
+"
+```
+`review-task.js`'s pre-review gate checks `task.acceptanceResults.length` directly, not
+the text of `implementResponse` -- a summary with a perfect-looking Acceptance block still
+gets rejected with zero GPU spent if this field itself is missing.
+
+**Wording guardrail:** `parseAcceptanceBlock`'s pass/fail detector is
+`/\bPASS(?:ED|ES)?\b/i.test(result) && !/\bFAIL(?:ED|S)?\b/i.test(result)`. It searches the
+whole result string for the bare word, so writing "0 fail" inside an otherwise-passing
+result flips it to `pass:false`. Say "no failures" or "clean," not a count containing the
+word "fail."
+
+## 5. Review -- run it for real, but NOT inside a live-watched directory yet
+
+`review-task.js` only ever takes a plain file path as its argument -- it has no idea
+whether that path is inside a directory anything else is watching:
+```bash
+node src/review-task.js <path-to-task.json>
+```
+This makes genuine local-model calls -- you'll see `[local-client] call timing: ...` lines
+in the output when it does. A `[fact-checker] failed to parse targets input... is not
+valid JSON` warning is benign and expected (seen on every single run so far, always
+harmless); it doesn't stop the run. `factCheckVerdict: "flagged"` alongside a real
+`verdict: "approved"` from 2 genuine, substantively-reasoned APPROVE votes is also this
+same benign warning, not a second problem -- don't chase it once you've confirmed the
+votes themselves are real and substantive.
+
+**Do your first review pass(es) on the file in your scratchpad, NOT in `queue/review/`.**
+`queue/review/` is polled by the live `review-runner.sh` daemon on its own cadence. Run 2
+of this skill placed the task there and ran `review-task.js` on it by hand -- no move was
+even involved, just a plain file sitting in a directory something else also watches -- and
+the daemon independently reprocessed an EARLIER, uncorrected snapshot of the same file
+concurrently with the manual runs, forking it into two divergent copies with contradictory
+history (see step 7). Iterate entirely outside `queue/` (a path under your scratchpad
+directory works fine -- the script doesn't care) until you have a real, clean `approved`
+verdict, and only THEN place the file into the real queue at all -- go straight to
+`queue/approved/` (step 6), skipping `queue/review/` entirely, since review already
+genuinely happened.
+
+**Run `review-task.js` with the TARGET repo's env**, not the active project's: set `AGENT_MANAGER_REPO_ROOT`, `AGENT_MANAGER_PIPELINE_DIR` and
+`AGENT_MANAGER_DOMAINS_PATH` to the repo the task is for after sourcing `agent-manager.env` (which follows the ACTIVE project). Reviewing an
+agent-manager diff under the chat-plugin env failed with 'No such file' and a bogus 'node_modules symlink' block (2026-10-23). Also commit only
+the files you changed (`git add <paths>`, never `-A`): an untracked `node_modules` symlink ends up in the diff. A deterministic 'ungrounded-field'
+block (zero model calls) means a term in the record or diff appears in neither the task text nor the repo (it blocked `ALL_CAPS` once):
+reword it, in the diff too if it is in a comment, and re-run.
+
+**When two hub-tasks tasks edit the same lines (decompose-pass.js), carry them one at a time**: apply builds from origin/master, so a second
+diff written against the first's unmerged branch cannot apply. Finish and have the first merged, rebase the second onto master, regenerate
+its diff, refresh the record and re-review.
+
+**If it blocks, read `blockedReason` as a real signal, not noise.** Across both runs, every
+single block was a correct, substantive catch, never a false positive: a missing
+`acceptanceResults` field, a stale acceptance criterion, an overclaimed test, an
+overclaimed verification method (see the principle at the top of this file). Fix the
+actual described problem for real and re-run; don't retry blindly hoping for a different
+roll, and don't just reword the claim without doing the thing it describes.
+
+**Carrying a record that already had failed draft attempts (found 2026-10-31, HUB0012-02, three false blocks):** the reviewers' grounding folds in
+`queue/worklogs/<task id>.json` (get-grounding-source.js), keeping only tiers at or after the record's LATEST `draft-started` history event. A
+hand-carried record has no new such event, so the old attempts' real failing test output ("not ok 26 ... 7 failures") was shown to the voters as
+ground truth next to your passing diff, and they rejected it three times quoting numbers that appear nowhere in your run. Symptom: the votes cite
+test numbers/counts higher than your suite has, while `executedVerification` says passed. Fix BEFORE the first review: append
+`{"stage":"draft-started","at":"<now>","detail":"operator attempt (act-as-local-agent)"}` to `history`. Also drop stale `draftAttempts`,
+`subTaskProposals`, `ncTriage*`, `claimedAt`, `localVotes`, `blockedReason` and truncate huge old history `detail` strings (keep a full copy in scratch).
+Check with `node src/get-grounding-source.js <task.json> | grep -c "<a string from the old failure>"` (must be 0). This is a gap in how the record is
+prepared, not a pipeline bug: the pipeline's own flow always writes `draft-started`.
+
+**A blocked or needs-clarification record you put back in `queue/approved/` can be re-claimed by a lane** (blocked-drain requeues an apply-blocked
+record within ~10 s and a worker then drafts it from scratch). If apply blocks a stacked piece on a stale hub branch, reconcile the branch first
+(merge main into it, keep the hub's version of the conflicting files when the piece rewrites them, push), then re-place the record straight away.
+
+## 6. Approved → apply → merge: hand off, don't simulate
+
+Once `status` is `approved` on your scratchpad copy, place it directly into the real
+queue -- there's no need to pass through `queue/review/` first, since review already
+genuinely happened outside it:
+```bash
+mkdir -p {AM_REPO}/queue/approved
+cp <your-scratchpad-path>/<id>.json {AM_REPO}/queue/approved/<id>.json
+```
+
+**Then stop.** Do not manually run apply, push a branch, or open a PR yourself. The live
+daemon's own automated apply-and-merge sweep picks up `queue/approved/` on its own next
+tick and lands a real merge commit -- you'll see it as `Merge <title> (via dashboard)` in
+`git log`. Confirm it actually happened; don't assume:
+```bash
+git -C {AM_REPO} fetch origin -q
+git -C {AM_REPO} log --oneline -3 origin/master
+find {AM_REPO}/queue -iname "*<task-id-or-slug>*"
+```
+The task's file should now be the single copy, sitting in `queue/done/`, with
+`status:"done"` and `mergedAt` set.
+
+## 7. Always check for duplicate task-id forks -- after a manual move, AND after any
+review pass run against a file already sitting inside `queue/`
+
+Two real incidents, two different triggers:
+- Run 1: while a task's file was being moved by hand between queue directories, the live
+  daemon's own reject-retry sweep independently reprocessed an earlier snapshot of the
+  same task id at the same time. Forked into three files across `done/`, `review/`, and
+  `blocked/`.
+- Run 2: no move was involved at all -- the file was simply *sitting* in `queue/review/`
+  while `review-task.js` was run against it by hand, and `review-runner.sh`'s own polling
+  picked up the same file independently. Forked into two files across `blocked/` and
+  `adhoc/`.
+
+The common thread is not "moving a file" -- it's *a task file existing inside any
+live-watched queue directory while you are also touching it*, whether you move it,
+edit it, or run a script against it in place. Step 5's fix (do all your review iteration
+outside `queue/` entirely) prevents run 2's specific trigger going forward, but check for
+forks anyway after every point where the file was inside `queue/` at all:
+```bash
+find {AM_REPO}/queue -iname "*<task-id-or-slug>*"
+```
+If more than one file for the same task id turns up, read each one's
+`history`/`status`/`mergedAt` to find the real, most-advanced lineage. Save a copy of
+every divergent file as evidence before touching anything (this incident, both times, is
+itself real supporting evidence for the duplicate-task-id-lock work agent-manager needs --
+don't discard it). Reconcile by hand: pick the fullest/most-correct lineage, correct
+anything the fork left stale, verify it OUTSIDE `queue/` again if you touched the diff at
+all, and only then place a single clean file back. Confirm with the human before deleting
+the stale copies.
+
+## Name the approved record by its task id (found 2026-10-24)
+
+When you copy the approved record into `queue/approved/`, the file name MUST be `<task id>.json` (the `id` field inside), never a scratch name like `k.task.json`.
+The apply loop keeps the file name when it moves the record to `done/`, and the hub sweep finds a piece's record by id/file name: with a scratch name the
+piece kept reading `carried` (carry-hold) and the hub never reached `pending-merge`, so its branch never showed in Unmerged Branches (HUB0010, eight pieces).
+Fix after the fact: rename the file in `queue/done/` to `<id>.json`; the next sweep tick clears the marks. The scratchpad helper `place.sh` now does this.
+
+## Zero-vote pass-through (found 2026-12-07, session 4fb6dd9b)
+Check `localVotes` after every review: `verdict: approved` can come with `reviewCaveat: inconclusive-votes` and history "votes: 0/3 real, adhoc pass-through" (each vote call ends after under a second of eval). That is not a real review. Re-running gave the same result twice; it hit ~7% of approvals on 12-05..07. Fix: agent-manager adhoc-reviews-approve-with-0-of-3-real-votes-adhoc-pass-through-...-1796624542521 (premium). Until it merges, say in the report that the carry had no real votes, and lean on the merge loop's checker (tests + mutants) before merge.
+
+## Learned
+- 2026-12-07 (session 5a0da114): a REPAIR hub's pieces may restate code already on the hub branch (HUB0028). Run `git diff main...<hub branch>` before planning a hub piece. Stacked-piece review precheck applies to main (friction agent-manager ...-1796686052409): workaround = AGENT_MANAGER_REPO_ROOT at a clean worktree of the hub branch.
+- 2026-12-07 (session 5a0da114): a test of a drain that waits for changes (trigger.drainLoop) needs its own end: maxIterations does not stop an idle drain, so when you break the fix on purpose to prove a test catches it, the drain waits forever and the hung run can keep writing files. Make the test tick return off after a few passes, run every check under timeout, and after any hung run compare the touched files against the good copy before trusting later results.
+- 2026-12-07 (session 5a0da114): before carrying a piece of a repair hub or a re-filed hub, check whether a sibling or re-filed hub for the same feature already merged: `git log origin/main --oneline -- <piece files>` and look for "Re-filed: <hub>" titles. HUB0028-05 was reviewed and approved, then failed apply because HUB0027 (re-filed HUB0026, same FF-3) merged one minute earlier. Friction filed premium: pipeline-ops ...-1796703771192.
+- 2026-12-08 (session 9b164220): the chat plugin RUNS from {REPOS}/agent-manager-chat-plugin, a separate clone from agent-manager-chat-plugin-am (the pipeline's repo root). After the merge loop merges a plugin fix, fast-forward the running clone (`git merge --ff-only origin/master`, check it is clean first), then restart the plugin by exact pid + `POST /api/plugins/agent-manager-chat-plugin/ensure-started`. It was 14 commits behind; restarting alone would have run old code.
+- 2026-12-08: a fix to model OUTPUT handling must be tested with chunked input, not whole strings: Cletus streams a word in pieces, so a rewrite that passed on whole strings missed live answers twice. Test every split position (PhraseFilterTests' pattern). Live-model checks go through the signed gateway (pf-client-feedback scripts/cletus_gateway_harness.py) after merge and restart, never by calling the model from a worktree.
+- 2026-12-08: the merger can answer MAIN_PUSH_NOT_READY (409) for a minute right after the checker's verdict; it retries by itself and merged within a minute. Not a failure.
