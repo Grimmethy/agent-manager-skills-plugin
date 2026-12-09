@@ -226,7 +226,7 @@ class OwnFilesTest(unittest.TestCase):
     def test_this_repo_passes_its_own_example_rules(self):
         rules = push_check.load_rules(str(ROOT / 'rules.example.toml'))
         hits = []
-        for path in [ROOT / 'README.md', ROOT / 'rules.example.toml', *sorted((ROOT / 'scripts').glob('*')), *sorted((ROOT / 'tests').glob('*.py'))]:
+        for path in [ROOT / 'README.md', ROOT / 'rules.example.toml', ROOT / 'config.example.toml', *sorted((ROOT / 'scripts').glob('*')), *sorted((ROOT / 'tests').glob('*.py'))]:
             if path.is_file():
                 hits += push_check.scan_text(path.read_text(errors='replace'), rules, path.name)
         self.assertEqual(hits, [])

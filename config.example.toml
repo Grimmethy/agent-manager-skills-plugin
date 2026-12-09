@@ -1,0 +1,23 @@
+# Machine values for skill placeholders (scripts/skill_config.py, installed as `skill-config`).
+# The real file lives OUTSIDE the repo: ~/.config/agent-manager-skills/config.toml (or $SKILLS_CONFIG).
+# `skill-config install` copies this example there; then replace every value with this machine's own.
+# A skill writes {NAME}; `skill-config get NAME` (or `render`) gives the value. Add a name here when a skill needs a new one.
+
+[placeholders]
+# Folder that holds the git checkouts (agent-manager and its plugins and pipelines).
+REPOS = "/srv/repos"
+# The agent-manager checkout the pipeline runs from.
+AM_REPO = "/srv/repos/agent-manager"
+# Scratch folder for hand carries, designs and loop notes (on a big disk).
+WORK = "/srv/work"
+# Folder for temporary test files.
+TEST_TMP = "/srv/repos/_work/tmp-tests"
+# The agent-manager state folder.
+AM_STATE = "~/.local/state/agent-manager"
+# The dashboard as seen from this machine, and as the owner's phone reaches it.
+DASHBOARD = "http://localhost:7420"
+DASHBOARD_REMOTE = "http://primary.example:7420"
+# Feature Forge's own server (reach it through the dashboard tab in a browser).
+FEATURE_FORGE = "http://localhost:7466"
+# The primary control node, as an ssh name.
+PRIMARY_NODE = "primary"
