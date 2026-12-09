@@ -1,0 +1,73 @@
+---
+name: check-merge-ready-task
+description: The last gate before a task's branch is merged. Re-checks a pushed agent/* branch from scratch, trusting no earlier verdict - the branch still equals the reviewed diff, it is not stale, it merges cleanly, the tests pass on the trial merge (any failure also fails on clean base), a spot-check of mutants is rejected, the diff does what the task asked and nothing else, no secrets or risky code, prerequisites and rivals are handled - and answers READY or NOT READY with evidence. Activated by /build-loop when a task reaches verdict merge; also usable by hand ("is this task safe to merge?"). It never merges; it records a chat verdict (merge or needs-work) and returns the answer.
+---
+
+# Check merge-ready task
+
+`/build-loop` may merge a task's branch, but only after this check says **READY**. The check is deliberately independent: earlier you built it, the pipeline reviewed it and a verifier looked at it, and any of those can be wrong or out of date. Start from the branch as it is on origin NOW.
+
+Invocation: `/check-merge-ready-task <task id fragment>`.
+
+## Hard rules
+
+- You do not merge here. You read, run tests in scratch worktrees, record ONE verdict, and answer.
+- Everything you run uses scratch worktrees under the session scratchpad and temp directories, never the live checkouts and never the real `~/.local/state`, `~/.config` or `~/.claude`. Remove them at the end.
+- Do not claim a check you did not run. If a check is impossible here (no test runner, the host is too loaded), say so and treat it as NOT READY unless the owner told you to accept it.
+- A failed check is never explained away. Either the branch is fixed (that is `/build-loop`'s repair) or the answer is NOT READY.
+
+## 1. The deterministic facts (one command)
+
+`python3 ~/.claude/skills/check-merge-ready-task/scripts/gather.py <fragment>` (read-only except a `git fetch`). It prints `PASS|FAIL|NOTE <check>: <detail>` lines and `GATHER fails=<n> notes=<m>`. It checks: the pipeline phase, the branch exists and its verdict is a CURRENT chat/manual `merge` for the exact head sha, the list's conflict flag and hub readiness, that the branch commit is identical to the diff the reviewers voted on, commit count and merge commits, `git merge-tree` against the base, whether the base moved under the same files, the files against the task text's FILES line, forbidden paths (node_modules, .venv, queue, secrets, live config), credential-looking and risky added lines, size, `dependsOn` and prerequisite text, and open branches that touch the same files.
+
+- **A HUB branch (many pieces on one branch) is checked commit by commit** (`scripts/hubcheck.py`, run by `gather.py`): each piece commit must carry the added/removed lines of the record in its `Task:` trailer, and a merge commit passes if git's own merge of its parents already equals it (a clean merge) or if a REVIEW of exactly what it changed beyond git's merge was recorded. To record one: carry that delta as a review-only task (`/act-as-local-agent`, real `review-task.js`, never placed), then `python3 scripts/record_merge_review.py <reviewed record.json> <merge sha> --repo <repo root>`; it refuses unless the record is approved with 2 real votes and its diff is this merge's delta. Tests: `python3 -B -m unittest test_hubcheck`.
+- **Any FAIL = NOT READY.** Skip to section 7 (record `needs-work`).
+- Resolve **every NOTE** by reading what it points at, and write one sentence per NOTE in your answer. A NOTE you cannot resolve is NOT READY.
+- The verdict check says a worker `hold`/`merge` is not enough: the merge needs a **chat or manual** verdict for this exact head. If everything else passes you record it yourself in section 7.
+
+## 2. Tests on the trial merge (not on the branch alone)
+
+1. `git worktree add --detach <scratch>/chk origin/<base>` then `git merge --no-commit --no-ff origin/<branch>` in it (abort on conflict = NOT READY). Link `node_modules` / `.venv` from the repo if it has them.
+2. Run the project's tests the way its own docs say (`package.json` scripts.test with explicit file names, `TMPDIR=/dev/shm/<dir>` on this host; Python: the repo's `.venv/bin/python -B -m unittest <dotted modules>`). For the core repo run the touched tests and their neighbours, plus any test that names the changed module; the whole core suite takes 25 to 50 minutes, so run it only if the change is wide, in the background. **Always also run the repo-wide invariant tests on the trial merge, whatever the diff touches** (added 2026-11-10: master's size ratchet went red because no stage ran it): for the core repo that is `src/size-ratchet.test.js` (several minutes; once `scripts/size-ratchet-check.js --base origin/<base>` exists, use that instead) and `src/plugin-import-boundary.test.js`. A branch that grows a frozen file or function past its allowlist cap is NOT READY; if the failure is already there on clean `origin/<base>`, name it as pre-existing and tell the owner the allowlist is stale.
+3. Every failure must be run ALONE on a clean `origin/<base>` worktree. Only failures that also fail there may remain, and you name them. A new failure = NOT READY.
+4. If `gather` said the base moved under the same files, this trial-merge run is the evidence that the combination works; the branch's own test run does not count.
+
+## 3. Mutation spot-check (a change that adds logic or tests)
+
+Pick at least **3** guards at the heart of the change (a core rule, a boundary, an error path), mutate each one in the trial-merge worktree (`sed`/a small script; the mutated text must really appear: a no-change run is not a pass), run the tests that should notice, and require a failure for each. Restore the file after each and make sure `git status` shows only the staged merge. A mutant the tests miss = NOT READY (the branch needs a test). A branch that only moves text or docs is exempt; say so.
+
+## 4. Read the change against the ask
+
+Open the task record (`promptContext.rawText`, the plan's CRITERIA, the Acceptance block) and the diff. Answer in your own words: does the diff do what the task asked, and ONLY that? Re-run two of the Acceptance claims yourself (pick the ones that matter most; a claim that cannot be reproduced = NOT READY). Look for dead code that nothing calls, scope that grew, a changed default that affects something running now.
+
+## 5. The real thing (if the task has one)
+
+If the Acceptance block names a smoke on real data (a real map, a real directory, a real route), repeat it read-only with temp directories and compare counts. For a change that the running system loads, write down the consequence for the owner in the answer: a core dashboard change needs a restart before it shows; a plugin worker replaces itself when its checkout is fast-forwarded; a settings file is read at drain start. Do not restart anything.
+
+## 6. Order and rivals
+
+From the `rival-branches` NOTE and the hub/prerequisite lines: is there an open branch that must merge FIRST (the prerequisite), that this one duplicates, or that would conflict after this one lands? Name the order. A rival that is a plain duplicate or the older copy is for the owner to discard: say which. If merging this branch would make another open branch conflict, say which and what the fix is (usually a re-apply).
+
+## 7. Answer and record
+
+Print exactly this block:
+
+```
+CHECK-MERGE-READY <READY | NOT READY>  branch=<branch>  sha=<8 chars>  base=<base>
+  gather: <fails> fail, <notes> notes (each resolved: ...)
+  tests: <command, counts, pre-existing failures named>
+  mutants: <n spot-checked, n rejected>
+  ask vs diff: <one or two sentences>
+  real-data check: <what, counts> | none in the task
+  order/rivals: <...>
+  after the merge: <restart needed? what the owner should know>
+```
+
+- **READY, auto-class branch (owner decision 2026-11-16): DO NOT record a chat verdict.** First read the checker's class for the branch: `grep -h '<branch>' ~/.local/state/pipeline-ops/checker-ledger.jsonl | tail -1` (or the class in `gather.py`'s scope line). When the class is docs-only, tests-only or new-files-only, the pipeline's merger merges it by itself after the checker writes RECORD-MERGE, and a chat/manual verdict for the head makes the checker answer ALREADY-DECIDED and the merger refuse a non-`worker` verdict, so the branch would sit unmerged (10b, 2026-11-16). Answer READY with the evidence in the block, say "left to the checker, no chat verdict recorded", and let the checker merge it. Only if the checker has written LEAVE-FOR-OWNER or NOT-READY for the head (for example 9a: risky non-test lines) record the chat verdict as below and tell the owner a click is needed.
+- **READY, any other branch (it edits existing files: class other, always LEAVE-FOR-OWNER): record the chat verdict.** Make sure a chat `merge` verdict for this exact head sha is recorded (`POST /api/git/branches/verdicts`, `source: "chat"`; reasons = the evidence above, specific, no claim you did not run) and read it back (`verdict`, `source`, not stale). `/build-loop` will not merge without that, and the owner's "merge" (or a click) does the merge.
+- **NOT READY**: record a chat `needs-work` verdict for the head sha with the specific reasons (they become the repair brief), read it back, and answer NOT READY. Do not discard anything and do not try to fix the branch here.
+
+Then remove your worktrees and temp directories (`git worktree remove --force`, `git worktree prune`), and answer.
+
+## Learned
+- 2026-12-08 (session 4fb6dd9b): `/api/git/unmerged-branches?projects=all` now returns `{branches, scan}`, not a list; task_status.py and gather.py crashed ("'str' object has no attribute 'get'") until patched to read `.branches` (backups `*.bak-2026-12-08-api-shape`). Inventory-plugin: run test files one at a time with `timeout 300` - tests/test_pick.py hangs on clean main (premium task ...1796676566485), which also leaves the verifier with "test facts are unavailable" and no verdict.
