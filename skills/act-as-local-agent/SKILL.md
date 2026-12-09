@@ -5,6 +5,13 @@ description: Manually walk one agent-manager adhoc task through the real pipelin
 
 # Act as the local agent
 
+> **Running this from a node (added 2026-10-18, made machine-agnostic 2026-12-09).** Agent Manager, its checkouts, the review model
+> and the live queue all live on the primary node (`{PRIMARY_NODE}`). From any other node, run every command below on the primary with
+> `ssh {PRIMARY_NODE} '<command>'` (Tailscale SSH; no key needed). The paths in this file are the primary's: fill their placeholders
+> there (`ssh {PRIMARY_NODE} skill-config show`), not on the node. Keep the task record and any worktrees in a scratch dir on the
+> primary's big disk (for example `{REPOS}/.am-scratch/<task>`), never on its system disk, and remove them when done. `localhost:7420`
+> here means the primary's dashboard (`{DASHBOARD_REMOTE}` from a node).
+
 This walks ONE agent-manager task through the real pipeline by hand -- orient, plan,
 implement, review, apply -- performing the actual work yourself (reading code, writing a
 real plan, making real edits, running real tests) rather than calling the local Ollama
