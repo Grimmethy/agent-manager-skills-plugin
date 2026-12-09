@@ -36,5 +36,7 @@ clients = []
 patterns = [
   '[A-Za-z0-9._+-]+@users\.noreply\.github\.com',
   'noreply@anthropic\.com',
+  # eBay's public sale-notification sender (a search term in a shop skill, not a person)
+  'ebay@ebay\.com',
   'noreply@agent-manager\.local',
 ]

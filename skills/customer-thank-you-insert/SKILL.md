@@ -1,0 +1,37 @@
+---
+name: customer-thank-you-insert
+description: Make a branded {BUSINESS_NAME} thank-you insert with a one-time Square Online coupon for a customer's package - find the buyer's orders, pick a code, render the half-letter insert (navy/gold/parchment, goat crest), create the coupon in the Square dashboard, and save the PDF next to the day's shipping labels. Use when the owner says "put an insert in his package", "thank-you letter", "discount code for a repeat buyer", "30% off coupon for <buyer>", or a repeat customer is spotted while shipping.
+---
+
+# Customer thank-you insert
+
+## Purpose
+Owner, 2026-12-07: a repeat eBay buyer (several purchases) should get "an insert into his package with a 30% off deal at the square site... set up the one time discount code and generate an insert with business branding and a thank you letter", and "this needs to be a skill". The insert brings eBay buyers to the {BUSINESS_SHORT} Square site, where there is no eBay fee. Signed **{SIGNER}**, never the owner's first name (owner, 2026-12-07).
+
+## Steps
+1. **Find the buyer and what they bought.** Gmail `from:ebay@ebay.com ("<Full Name>" OR <ebay username>)`: open the "You made the sale" emails and confirm the buyer name in each body (search hits can be other buyers' mail). Note this package's item(s) for the letter. Mention only items you confirmed were theirs.
+   [stays manual: candidate feature "repeat buyer spotted at label time" not described to the owner yet]
+
+2. **Pick the code and terms.** Default: `<SURNAME>30`, 30% off the whole order, one use in total, all products, no minimum, no expiry. Ask only if the owner wants something else (expiry, minimum, a different percent).
+   [stays manual: owner decision per customer]
+
+3. **Render the insert.** `python3 scripts/make_insert.py --name <First> --code <CODE> [--percent 30] [--items "<item names>"] --out "{REPOS}/{BUSINESS_REPO}/ShippingLabels/<date folder>/thank-you-insert-<first>-<last>.pdf"`. It writes `<file>-preview.png` too: Read the preview and check the layout and words before telling the owner. Signer defaults to {SIGNER}.
+   [stays manual: one script call; no feature needed]
+
+4. **Create the coupon in Square.** Square Online coupons (the shop's existing ones) exist only in the Square dashboard; there is no public API for them. In the browser: app.squareup.com dashboard -> Search -> type "coupons" -> "Marketing Coupons" (lands on /dashboard/customers/marketing/coupons) -> Create Coupon. Form: Coupon Name = code; Percentage off -> dropdown "Other Amount" -> Custom Amount 30; Applies to Entire Sale; tick "Limit number of times coupon can be redeemed" (defaults to 1); UNTICK "Set end date" (it is ticked by default with +1 month); description auto-fills. Activate, then confirm the list row shows the code, "Does not expire", Active. The owner signs in; never type credentials. Do not touch the site editor's Publish button.
+   [stays manual: Square has no coupon API; owner sign-in]
+
+5. **Report.** The PDF path, the code and its terms, whether the coupon is live in Square, and print advice: half-letter, "actual size" on letter paper.
+   [stays manual: the session's report]
+
+## Scripts
+- `scripts/make_insert.py` - Pillow only (no reportlab installed). Fonts: URW C059 (Century Schoolbook) from /usr/share/fonts/opentype/urw-base35. Crest cropped from `{BUSINESS_CREST}` (the banner sits beside it). Colours: navy (22,45,110), gold (176,136,52), parchment (247,240,224).
+
+## Learned
+- 2026-12-07 (session 4fb6dd9b): first run for a repeat buyer, code <SURNAME>30. Do not claim "painted by hand" in the letter: not every item is {BUSINESS_SHORT}-painted ({CLIENT_SHORT} consignment); the letter says "picked out and packed with care".
+- 2026-12-07: sign as {SIGNER}, never the owner's first name (owner). The first draft used the first name and had to be redone.
+- 2026-12-07: Square Online's own Coupons button now points to Square Marketing; /dashboard/marketing/coupons is a 404 - use the dashboard search.
+- 2026-12-07: the Square dashboard shows a sign-in page in the automation browser; the owner has to sign in before step 4.
+
+## Automated
+(none yet)

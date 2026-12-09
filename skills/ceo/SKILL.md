@@ -1,0 +1,85 @@
+---
+name: ceo
+description: The owner's current goals (G-1..) and how to weigh work against them (unblocking, goal fit, capability gain, pain, cost/risk, age as tiebreak), with owner pins and stated orderings that always win. Read it when ranking Feature Forge entries, choosing what the lanes or the cloud budget go to, deciding which of two pieces of work comes first, or when the owner says "priority", "what matters most", "rank", "CEO", "what should we work on".
+---
+
+# CEO: goals and how to weigh work
+
+**Status: APPROVED by the owner 2026-12-09 ("Looks good"): goals G-1..G-7 in this order are binding; the weights are starting values the owner may edit.**
+
+## Purpose
+Owner, 2026-12-09: "What do we have in place for automated feature prioritization? Right now I know we have some with the bug fixes but otherwise it's a bit loose. This may end up being one of those high level questions that belongs as part of the CEO skillset." Until now the Feature Forge order was set by filing order plus hand moves, so a premium entry (show similar features before + New) sat at #89 for a week and the atomizer at #152. This skill holds the goals and the weighing rules; the ranking loop (Feature Forge entry "Automatic feature ranking", agent-manager-pipeline-ops) reads it and keeps the one Feature Forge order in line with it. It does not add a second priority layer: owner 2026-12-04, "the feature Forge order should be the single ranking. I don't want a second priority layer on top of it." The loop writes that same order. Companion skill: `principles` (how to build); this one says what to build first. Design doc: {WORK}/design-ceo-prioritization-2026-12-09.md (C1-C5).
+
+## Steps
+1. **Read the goals and weights** below before ranking or choosing work. [automated by: automatic-feature-ranking FF (a) scorer]
+2. **Tag the entry with the goals it serves** (G-n) when it is filed. [automated by: automatic-feature-ranking FF (e) goal-fit tags]
+3. **Score and re-rank when something changes** (new entry, merge, an entry turning red, a goal or weight edit, a repeat sighting); never on a timer. [automated by: automatic-feature-ranking FF (b) event triggers]
+4. **Apply owner pins and stated orderings first**, then the scores. [automated by: automatic-feature-ranking FF (c) pins]
+5. **Show each move with its reason** and a one-tap undo on the phone. [automated by: automatic-feature-ranking FF (d) phone view]
+6. **Change a goal or a weight** when the owner states a new one: edit this file (quote and date), never renumber. [stays manual: goals are the owner's decision]
+
+## Goals (order confirmed by the owner 2026-12-09)
+
+**G-1 Local-only capable.** The system should do its whole job on our own machines, with cloud models as extra speed, not as a crutch.
+Owner, 2026-11-21: "I don't want cloud workers to be the primary at all. I want cloud workers to be extra throughput." And 2026-12-09: hardened means "we no longer have to rely on larger models for throughput". Work serves this goal when it lets a step that needs a cloud model today run on a local lane: atomizing a judgement, narrowing context, adding a local fallback, or a visible waiting state instead of a silent stall. Example: on 2026-12-09 nearly everything that unblocked work (hand carries, the question answerer, both grills, the automatic carries) ran on cloud models while local lanes only drafted; the cloud-to-local promotion items (atomizer FF-24..27) exist to close that. Measure: cloud-dependent call sites and promotions per week, once atomizer FF-24 records cloud use. Sources: memory feedback-cloud-models-are-extra-throughput-only; design-cloud-dependency-promotion-2026-12-09.
+
+**G-2 The owner out of the loop.** The pipeline carries work from request to merged without stopping for the owner, except for money, outward-facing steps, permanent deletes and real product choices.
+Owner, 2026-11-28: "this is an automated development pipeline. I'm actively trying to remove myself from having to be involved as much as possible." And 2026-12-04: "use your best judgment instead of continuing to wait for my response." Work serves this goal when it removes a reason to ask the owner: a bot that can answer a class of question, a gate that can decide by itself, a clearer record so a decision is obvious. Example: the needs-clarification answerer fixes cut the share of questions sent to the owner from 62% to 14% on 2026-12-09; the principles wiring for the grill bot aims lower. Measure: the owner-list share and owner hard stops per day. Sources: memory feedback-owner-wants-out-of-the-loop-2026-11-28, feedback-use-judgment-dont-wait, feedback-waiting-on-owner-is-friction.
+
+**G-3 Phone-first.** Everything the owner or a client needs to see or do works at phone width (375 px), entered through the dashboard's main port.
+Owner, 2026-12-08: "We need to start heavily focusing on making all of our apps work on phones as the primary interface." The owner works almost only from the phone, and bugs show up there that a desktop never shows (Feature Forge would not load on the phone at all). Work serves this goal when it removes a desktop-only control (hover, a wide table, a long drag), makes a screen usable at 375 px, or removes a step that needs the owner at a keyboard (a shell command, a kill). Example: ranking an entry from #226 to #4 is impossible on the phone because Sort only drags inside a small box, so sessions used the order route instead. Measure: open phone-layout findings and steps that need a computer. Sources: memory feedback-phone-is-the-primary-interface, feedback-phone-layout-main-port-only.
+
+**G-4 The system finds and fixes its own failures.** Every failure state has a response, the system notices failures nobody responded to, and it files and drives the fix itself.
+Owner, 2026-12-08: "We need every failure state to have a response and I'd much rather not have to go through and find them myself." Work serves this goal when it adds a trigger, a response, a sweep that finds silent failures, or a dedupe so one problem is one task. Example: the missing-trigger sweep's live pass on 2026-12-09 found 25 failures nobody had seen (a route failing 753 times, plugins that lost their ports) and filed them; the same day the observer was fixed to stop filing duplicates. Measure: findings with no response, time from failure to filed fix, duplicate filings. Sources: design-missing-trigger-sweep-2026-12-08; principles P-1, P-4.
+
+**G-5 Building the process is the point.** Each step done by hand once becomes a system step, a skill first and then an automated item, so the work scales without more owner or session time.
+Owner, 2026-12-05: "The final monocle product is not more important than building the steps that automate its development. Building the process is the point." Work serves this goal when it turns a hand routine into a skill with pointers, or a skill step into a merged, live system step (then the step is trimmed). Example: friction filing went from hand-written tasks to the friction-report skill and then to the sweep's dedupe gate filing findings by itself. Measure: skill steps marked automated versus manual, hand carries per day. Sources: memory feedback-building-the-process-is-the-point; skill-builder.
+
+**G-6 The projects that earn.** The business and client projects keep working and get better: the collectibles shop and its inventory and sales flow, the property research product and its clients, and client work.
+Owner rules across November and December treat these as live operations: sales are recorded and stock zeroed automatically (2026-11-10), client feedback is read and routed through the system (2026-12-07), and client-facing breakage is fixed first within its project. Work serves this goal when it removes manual steps from selling, listing, bookkeeping or client support, or fixes something a customer or client sees. Example: after three carried fixes and a clean test harness, the property product's assistant was switched on for every client on 2026-12-08. Measure: manual steps in the sales and client flows, open client-facing defects. Sources: memory index-sgc-business-and-inventory, index-property-forager-and-clients. (Business specifics stay in those notes, not here.)
+
+**G-7 The creative projects.** The world simulator, the monocle phone, and the story and coloring books are where the system shows what it can make, and what the owner leads with in public.
+Owner, 2026-12-07, on the daily post: "focus on the fun parts. Things like the world simulator, the monocle and the story/coloring books." These projects are also the long-running test beds for the pipeline (many repos, Rust core, hardware design, image generation). Work serves this goal when it moves one of these projects forward, or produces something worth showing (a playable piece, a design result, a finished book). Example: the world simulator grill on 2026-12-06 produced 154 decisions across nine repos, and the monocle phone has its own master repo and decisions log. Measure: merged pieces on these projects, items ready to show. Sources: memory project-worldforge-life-sim-grill-2026-12-06, project-monocle-phone, feedback-daily-post-structure.
+
+## Weighing rules
+
+**Owner pins and stated orderings always win.** Before any score, place what the owner placed: an entry the owner pinned stays at its place; the owner's standing orderings apply as written: feature-management features first (owner 2026-12-01: "Feature manager features are now your top priority"); the question-answering grill never outranks managed features (owner 2026-12-07); on 2026-12-09 the owner put the missing-trigger sweep at #1 with the principles entries folded under it, and "show similar features before + New" at #2. The scores only order what is left, and they never move a pinned entry. A new owner ordering is added here with its quote and date.
+
+**Unblocking.** Work that other work waits on comes first, because finishing it frees everything behind it. Measured from data the system already has: the number of open tasks whose `dependsOn` names this entry's tasks, the Feature Forge items in other entries that wait on it (`deps` and cross-entry references), and how many blocked or coordinating records name it as the cause. Example: the merge loop's own fix holds the merge-gate change, so it scores above work nothing waits on. A dependency that points at a task another repo's queue can never see counts as a defect to report, not as unblocking.
+
+**Goal fit.** Work that serves a stated goal scores above work that serves none, and more for goals higher in the order. Measured from the entry's goal tags (G-n, proposed by the Grill at filing and backfilled once for old entries); an entry with no tag gets no goal score and is listed for tagging. One entry can serve several goals; count the best one fully and the others at half, so a long tag list does not win by itself.
+
+**Capability gain.** Work that makes the system able to do more by itself scores high even when nobody is waiting on it today. Measured by what it removes: a cloud-dependent call site (atomizer FF-24's cloud-use events, once built), a class of owner question (the owner-list share), a manual skill step (the step pointer becomes automated), or a throughput limit (lane failure or retry rate on that stage). Example: the grill-bot principles wiring scores here because it should lower the 14% owner-list share.
+
+**Pain.** Problems people keep hitting come first. Measured from the friction ledger (sightings per fingerprint, distinct sessions and days), the premium flag (blocking friction is filed premium), and stalls (red or yellow feature bars, records parked in needs-clarification or blocked). The sweep's repeat-sightings rule already raises a fix's premium; here repeat sightings also raise its feature's rank.
+
+**Cost and risk.** Between two equally useful entries, the cheaper and safer one goes first, so finished work arrives sooner. Measured from the number of unfinished pieces, the checker ledger (RECORD-NEEDS-WORK and LEAVE-FOR-OWNER rate for that repo), draft attempts per piece in that repo, and whether the work touches protected paths that stop for a person. Cost lowers a score; it never removes an entry from the order (owner 2026-12-04: every request is in scope at filing).
+
+**Age (tiebreak only).** When two entries score the same, the older one goes first, so nothing waits forever by accident. Age never lifts an entry over a higher score.
+
+### Weights (the loop reads this table; the owner edits it)
+
+| Input | Weight |
+|---|---|
+| unblocking (per waiting task or item) | 5 |
+| goal fit (G-1..G-7 in order: 7,6,5,4,3,2,1 points, times) | 3 |
+| capability gain | 4 |
+| pain (per sighting, premium counts as 3 sightings) | 2 |
+| cost/risk (per unfinished piece, per 10% failure rate) | -1 |
+| age | tiebreak only |
+
+## Learned
+- 2026-12-09 (session 5a0da114): drafted from the owner's decisions C1-C5 (design-ceo-prioritization-2026-12-09), CLAUDE.md and the memory feedback notes. Goals, their order and the weights are proposals awaiting the owner's one read. The loop writes the one Feature Forge order (no second priority layer, owner 2026-12-04).
+
+- 2026-12-09 (session 5a0da114): owner approved the goals and their order ("Looks good"). Backup SKILL.md.bak-2026-12-09-before-approve.
+
+- 2026-12-09 (session 5a0da114, first full ranking): scripts/rank_entries.py is the hand-run scorer (gather = FF /api/features + checklists + queue names + only the referenced task records + friction and checker ledgers; rank = pins, then feature-management, then score; age breaks ties). Applied to all 179 open entries; backup {WORK}/ff-order.json.bak-2026-12-09-before-ceo-rank-all (undo = POST that list to the FF order route, then POST /api/features/order/push).
+- 2026-12-09: count friction sightings as distinct DAYS per task, not ledger rows: one auto-filed task had ~100 rows and alone outranked everything (the skill text already says "distinct sessions and days").
+- 2026-12-09: a slug that is also a repo name (feature-forge) matches every mention of the repo; never count those as "named by another entry" (it gave feature-forge 35 false unblocks).
+- 2026-12-09: an entry with no checklist yet has no piece count; it gets the median cost so unsplit entries neither float nor sink. Goal tags come from keywords until each entry carries G-n tags (automatic-feature-ranking FF-3 backfill); 10 entries stayed untagged and ~120 tags were "unsure" (one body hit).
+- 2026-12-09: pinned in place: sweep #1, similar-features #2, principles group #3-6, ranking entries #7-8, Failures tab #9 (sweep Q12, part of the sweep), task-atomizer #10 (cloud-to-local C4 sits with the principles). Then feature-management entries (titles naming the overseer, feature manager or shepherd).
+
+- 2026-12-09 (session 5a0da114): owner 'yes to all' on the first ranking run's gaps: (1) entries the owner placed (Failures tab, atomizer) count as pins; (2) 'feature management' = entries whose work is the overseer/feature-manager loop itself (carrying, grilling, ordering features) - judge by what the work does, not the title word: the feature shepherd's last open piece is a Workers-tab card, so it ranks by score, not as a pin; (3) premium counts once per entry, not per piece.
+
+## Automated
+(none yet)
