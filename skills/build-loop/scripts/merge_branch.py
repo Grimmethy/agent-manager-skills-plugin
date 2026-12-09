@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""Merge ONE branch through the dashboard's own merge route, after /check-merge-ready-task said READY.  The only script in these skills that changes anything.
+
+usage: merge_branch.py <branch> <sha> [--project <repoRoot>] [--lock-wait <seconds>]
+
+- <sha> is the head the check approved. If the branch head or the listing's head differs, it refuses (the branch moved after the check).
+- It re-reads the listing right before the request and refuses unless the branch is listed with a CURRENT chat/manual verdict `merge` for that exact head.
+- STAGGER: only one merge at a time across every build session on this machine (a flock on $BUILD_LOOP_DIR/merge.lock). It waits up to
+  --lock-wait seconds (default 300) for the other session; if the lock is still held it prints WAITED and exits 3: nothing was sent, run it again next tick.
+- It POSTs {} to /api/git/branches/<branch>/merge?project=<repoRoot>. It NEVER sends `force`.
+- A 5xx answer or a timeout is NOT yet a failure: the push may have landed (2026-11-04, twice). It asks the remote itself (fetch, ls-remote,
+  is-ancestor): MERGED if the branch head is in the remote base, otherwise NOT MERGED (exit 4) and the caller retries once.
+- Afterwards it proves the branch is an ancestor of the base. Exit 0 only if that holds.
+- Every run appends one line to $BUILD_LOOP_DIR/merges.jsonl: when, branch, how long it waited for the lock, the HTTP status, how long the request took,
+  the load average and io pressure, and which other heavy processes were running. That is the evidence for "are concurrent sessions slowing the pushes".
+It does not restart anything: if the response lists restartNeeded plugins, it prints them and the owner decides.
+Exit codes: 0 merged, 1 refused / not verified, 3 waited (lock busy, nothing sent), 4 route error and the branch is NOT in the remote base.
+"""
+import fcntl, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+
+HEAVY = r'git (push|fetch|gc|repack)|node --test|mutate_strict|review-task|apply-task|verify-tick|merge_branch|llama-server|qemu'
+
+
+def state_dir(env=None):
+    env = os.environ if env is None else env
+    return env.get('BUILD_LOOP_DIR') or os.path.join(env.get('HOME') or os.path.expanduser('~'), '.local', 'state', 'build-loop')
+
+
+def host_snapshot(read=None, ps=None):
+    """load average, io pressure (some avg10/avg60) and the heavy commands running now; every field None/[] when unreadable."""
+    read = read or (lambda p: open(p).read())
+    out = {'load1': None, 'ioSome10': None, 'ioSome60': None, 'heavy': []}
+    try:
+        out['load1'] = float(read('/proc/loadavg').split()[0])
+    except Exception:
+        pass
+    try:
+        m = re.search(r'some avg10=([\d.]+) avg60=([\d.]+)', read('/proc/pressure/io'))
+        if m:
+            out['ioSome10'], out['ioSome60'] = float(m.group(1)), float(m.group(2))
+    except Exception:
+        pass
+    try:
+        lines = (ps or (lambda: subprocess.run(['ps', '-eo', 'args'], capture_output=True, text=True, timeout=10).stdout))().splitlines()
+        me = os.getpid()
+        out['heavy'] = sorted({re.search(HEAVY, l).group(0) for l in lines if re.search(HEAVY, l) and str(me) not in l})
+    except Exception:
+        pass
+    return out
+
+
+def take_lock(directory, wait, who, sleep=time.sleep, now=time.time, poll=5):
+    """flock the shared merge lock, waiting up to `wait` seconds. Returns (fd, waited, holder); fd is None when still busy."""
+    os.makedirs(directory, exist_ok=True)
+    path = os.path.join(directory, 'merge.lock')
+    fd = os.open(path, os.O_RDWR | os.O_CREAT, 0o644)
+    start = now()
+    while True:
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            os.ftruncate(fd, 0)
+            os.write(fd, json.dumps({'who': who, 'pid': os.getpid(), 'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}).encode())
+            return fd, round(now() - start, 1), None
+        except OSError:
+            if now() - start >= wait:
+                try:
+                    with open(path) as fh:
+                        holder = fh.read().strip() or 'unknown'
+                except OSError:
+                    holder = 'unknown'
+                os.close(fd)
+                return None, round(now() - start, 1), holder
+            sleep(poll)
+
+
+def remote_has(project, sha, base, run=None):
+    """True when `sha` is an ancestor of the REMOTE base head (judged from ls-remote, not from a possibly stale local ref)."""
+    run = run or (lambda cmd, t=120: subprocess.run(cmd, capture_output=True, text=True, timeout=t))
+    try:
+        run(['git', '-C', project, 'fetch', '-q', 'origin'])
+    except Exception:
+        pass
+    try:
+        head = run(['git', '-C', project, 'ls-remote', 'origin', f'refs/heads/{base}']).stdout.split()[0]
+    except Exception:
+        return False
+    return run(['git', '-C', project, 'merge-base', '--is-ancestor', sha, head]).returncode == 0
+
+
+def log_line(directory, entry):
+    try:
+        with open(os.path.join(directory, 'merges.jsonl'), 'a') as f:
+            f.write(json.dumps(entry) + '\n')
+    except OSError:
+        pass
+
+
+def get_json(path):
+    return json.load(urllib.request.urlopen('http://localhost:7420' + path, timeout=120))
+
+
+def post_merge(url):
+    req = urllib.request.Request(url, data=b'{}', headers={'Content-Type': 'application/json'}, method='POST')
+    return json.load(urllib.request.urlopen(req, timeout=600))
+
+
+def main(argv, env=None, get=get_json, post=post_merge, remote=remote_has, snapshot=host_snapshot, sleep=time.sleep, now=time.time, out=print):
+    env = os.environ if env is None else env
+    if len(argv) < 2:
+        out(__doc__); return 2
+    branch, sha = argv[0], argv[1]
+    project = argv[argv.index('--project') + 1] if '--project' in argv else None
+    wait = float(argv[argv.index('--lock-wait') + 1]) if '--lock-wait' in argv else 300.0
+    d = state_dir(env)
+    entry = {'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'branch': branch, 'sha': sha[:8], 'project': project, 'status': None, 'requestS': None, 'result': None}
+
+    rows = get('/api/git/unmerged-branches?projects=all')
+    rows = rows.get('branches', []) if isinstance(rows, dict) else rows   # the route now answers {branches, scan}
+    row = next((r for r in rows if r.get('branch') == branch and (not project or r['project']['repoRoot'] == project)), None)
+    if not row:
+        out('REFUSED: the branch is not on the Unmerged Branches list'); return 1
+    project = project or row['project']['repoRoot']
+    entry['project'] = project
+    if not (row.get('headSha') or '').startswith(sha[:8]) or row.get('stale'):
+        out(f'REFUSED: the listing head is {(row.get("headSha") or "")[:8]} (stale={row.get("stale")}), the check approved {sha[:8]}'); return 1
+    if row.get('verdict') != 'merge' or row.get('source') not in ('chat', 'manual'):
+        out(f'REFUSED: verdict is {row.get("verdict")} from {row.get("source")}, need a current chat/manual merge'); return 1
+    if row.get('willConflict'):
+        out('REFUSED: the listing says it conflicts with the base'); return 1
+
+    fd, waited, holder = take_lock(d, wait, branch, sleep=sleep, now=now)
+    entry['waitedLockS'] = waited
+    if fd is None:
+        entry['result'] = 'waited'; entry.update(snapshot()); entry['lockHolder'] = holder
+        log_line(d, entry)
+        out(f'WAITED: another session is merging ({holder}); nothing was sent, run this again next tick'); return 3
+    try:
+        # the lock holder may have just changed the base: re-read the listing so we never merge on a stale view
+        if waited > 0:
+            rows = get('/api/git/unmerged-branches?projects=all')
+            rows = rows.get('branches', []) if isinstance(rows, dict) else rows   # the route now answers {branches, scan}
+            row2 = next((r for r in rows if r.get('branch') == branch and r['project']['repoRoot'] == project), None)
+            if not row2 or not (row2.get('headSha') or '').startswith(sha[:8]) or row2.get('stale') or row2.get('verdict') != 'merge' or row2.get('willConflict'):
+                entry['result'] = 'refused-after-wait'; log_line(d, entry)
+                out('REFUSED: after waiting for the merge lock the listing no longer shows this branch as a current, conflict-free merge'); return 1
+            row = row2
+        entry.update(snapshot())
+        url = 'http://localhost:7420/api/git/branches/%s/merge?project=%s' % (urllib.parse.quote(branch, safe='/'), urllib.parse.quote(project, safe=''))
+        base = row.get('mainBranch') or 'main'
+        t0 = now()
+        resp, code, err = None, None, None
+        try:
+            resp = post(url)
+        except urllib.error.HTTPError as e:
+            code, err = e.code, e.read()[:400].decode('utf8', 'replace')
+        except Exception as e:
+            code, err = 'error', str(e)[:300]
+        entry['requestS'] = round(now() - t0, 1)
+        if resp is None:
+            entry['status'] = code
+            server_side = code == 'error' or (isinstance(code, int) and code >= 500)
+            if server_side:
+                landed = remote(project, sha, base)
+                entry['result'] = 'landed-despite-error' if landed else 'not-landed'
+                log_line(d, entry)
+                if landed:
+                    out(f'MERGED despite the route answering {code}: the branch head is in the remote {base} (do not merge again)'); return 0
+                out(f'NOT MERGED: the route answered {code} {err} and the branch head is not in the remote {base}; retry once on the next tick'); return 4
+            entry['result'] = 'refused'; log_line(d, entry)
+            out('MERGE REFUSED BY THE DASHBOARD', code, err); return 1
+        entry['status'] = 200
+        out('MERGE RESPONSE', json.dumps({k: resp.get(k) for k in ('succeeded', 'mainBranch', 'warnings', 'restartNeeded')}))
+        base = resp.get('mainBranch') or base
+        ok = remote(project, sha, base)
+        entry['result'] = 'merged' if ok else 'not-verified'; log_line(d, entry)
+        out('VERIFIED merged into origin/%s' % base if ok else 'NOT VERIFIED: the branch head is not an ancestor of origin/%s yet' % base)
+        return 0 if ok else 1
+    finally:
+        try:
+            fcntl.flock(fd, fcntl.LOCK_UN); os.close(fd)
+        except OSError:
+            pass
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
