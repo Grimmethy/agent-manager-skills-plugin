@@ -12,7 +12,8 @@ A placeholder is {NAME} with NAME in capitals, digits and _ (starting with a cap
   skill-config render FILE|-     the text with every known placeholder filled (unknown ones are kept and listed on stderr, exit 1)
   skill-config check FILE...     list the placeholders these files use that this machine's config lacks (exit 1 if any)
   skill-config install           link ~/.local/bin/skill-config to this script and create the config from the example if missing
-Exit 2: the config file is missing or invalid. Python scripts import it: from skill_config import value; value('REPOS').
+Exit 2: the config file is missing or invalid. Python scripts import it: from skill_config import value; value('REPOS'),
+or value('REPOS', missing='{REPOS}') to keep importing on a machine without config.
 Standard library only.
 """
 import argparse
@@ -59,10 +60,20 @@ def load(path=None, env=None):
     return out
 
 
-def value(name, path=None, env=None):
-    """One value for a script; KeyError names the missing placeholder."""
-    values = load(path, env)
+def value(name, path=None, env=None, missing=None):
+    """One value for a script; KeyError names the missing placeholder and ConfigError a missing config.
+    With missing= (a skill script passes its own placeholder text, for example missing='{AM_REPO}') a machine with no config or
+    no such name gets that text instead of an error, so the script still imports (tests, a fresh machine) and a path built from it
+    names the placeholder to fill."""
+    try:
+        values = load(path, env)
+    except ConfigError:
+        if missing is not None:
+            return missing
+        raise
     if name not in values:
+        if missing is not None:
+            return missing
         raise KeyError(f'{name} is not in the skills config ({config_path(path, env)})')
     return values[name]
 

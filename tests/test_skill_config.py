@@ -51,6 +51,16 @@ class LoadTest(Base):
         with self.assertRaises(KeyError):
             skill_config.value('NOPE', env=self.env)
 
+    def test_value_missing_returns_the_given_text_only_when_asked(self):
+        self.assertEqual(skill_config.value('REPOS', env=self.env, missing='{REPOS}'), '/srv/r')
+        self.assertEqual(skill_config.value('NOPE', env=self.env, missing='{NOPE}'), '{NOPE}')
+        gone = {'SKILLS_CONFIG': str(self.tmp / 'missing.toml')}
+        self.assertEqual(skill_config.value('REPOS', env=gone, missing='{REPOS}'), '{REPOS}')
+        with self.assertRaises(skill_config.ConfigError):
+            skill_config.value('REPOS', env=gone)
+        self.cfg.write_text('not toml [')
+        self.assertEqual(skill_config.value('REPOS', env=self.env, missing='{REPOS}'), '{REPOS}')
+
     def test_path_order(self):
         self.assertEqual(skill_config.config_path('/x/cli.toml', {'SKILLS_CONFIG': '/x/env.toml'}), '/x/cli.toml')
         self.assertEqual(skill_config.config_path(None, {'SKILLS_CONFIG': '/x/env.toml'}), '/x/env.toml')
