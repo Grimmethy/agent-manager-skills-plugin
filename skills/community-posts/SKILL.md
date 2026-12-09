@@ -1,6 +1,6 @@
 ---
 name: community-posts
-description: Write and post the daily build log to the {COMMUNITY_SERVER} Discord #clanker-ai-tech channel - gather what was built and explored today, draft it in the house voice, privacy-check it, get the owner's approval, post it, and record replies and ideas. Use when the owner says "daily post", "post to discord", "community post", "build log", "share this in clankers", or when a day has gone by without a summary. Managed by the skill-builder rules: add as we learn, trim as Outreach and the Cletus Community bot take steps over.
+description: Write and post the daily build log to the {COMMUNITY_SERVER} Discord channel clanker-ai-tech - gather what was built and explored today, draft it in the house voice, privacy-check it, get the owner's approval, post it, and record replies and ideas. Use when the owner says "daily post", "post to discord", "community post", "build log", "share this in clankers", or when a day has gone by without a summary. Managed by the skill-builder rules: add as we learn, trim as Outreach and the Cletus Community bot take steps over.
 ---
 
 # Community posts
