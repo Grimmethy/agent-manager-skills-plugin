@@ -1,0 +1,80 @@
+---
+name: machine-onboarding
+description: Bring a new machine into Agent Manager - a rented cloud GPU (AMD Developer Cloud credit, hourly box), one of our own LAN machines (grimm), a VM on our machines (P40 VM) or someone else's machine - so it serves a model and becomes lanes in wok's lanes.json (default), or a full pull node when the owner asks. Covers access and keys, model servers sized to GPU memory, the tunnel or tailnet link, validating and dry-running the lanes, switching them on, checking the Workers tab, running a paid box by busy share, and teardown. Use when the owner says "onboard this machine", "add a machine", "set up the rented GPU", "we got cloud credits", "add grimm/the VM as a lane", "make X a node", or a new GPU or box appears.
+---
+
+# Machine onboarding
+
+## Purpose
+Owner, 2026-12-07: "We're going to need a skill for new machine onboarding." Every machine works the same way once it is in: it serves a model and its lanes claim
+work like any other (node-network D1). The default end state is **lanes** (the machine serves a model, wok runs the workers); a **full pull node** only when the owner
+asks. Long-lived machines join the tailnet; rented, short-lived ones use an SSH tunnel from wok. Design and decisions M1-M4: {WORK}/design-machine-onboarding-2026-12-07.md.
+First run: the AMD Developer Cloud credit, {MODEL_CACHE}/amd-cloud-run/ (memory: project-amd-cloud-credit-run-2026-12).
+
+## Steps
+
+1. **Decide the machine (owner).** Kind (rented / own LAN / VM / someone else's), GPU and memory, how long it lives, and whether repo code may go to it (a rented box is a
+   third party's computer). Someone else's machine: stop here and follow the low-trust node path (step 10). For a paid box, note when billing starts (AMD credit: the
+   30 days start at the activation link; machines bill while they exist, running or not) and do all of steps 3-5 prep before the owner starts the clock.
+   [stays manual: which machine, its cost and sending code to it are the owner's decisions]
+
+2. **Access.** Rented: make a key for this machine only, `ssh-keygen -q -t ed25519 -N "" -C "wok-<name>" -f ~/.ssh/id_ed25519_<name>`; the owner creates the machine in the
+   provider's console (account, billing and verification codes are theirs) and pastes the `.pub`. Own LAN machine or VM: it joins the tailnet (`tailscale up` is run by the
+   owner; never make a tailnet auth key for a throwaway box, M3). Read the GPU and memory over SSH before sizing.
+   [stays manual: accounts, billing, sign-ins and auth keys belong to the owner]
+
+3. **Model servers.** Copy and run `scripts/ollama-servers.sh N MODEL BASE BIND` on the machine. N = about one server per 22 GB of GPU memory for ornith:35b at
+   num_ctx 49152 (one copy each: the arbiter serializes calls per endpoint URL, so separate servers are what makes lanes run in parallel). ornith:35b is an Ollama library
+   model: the machine pulls it at datacenter speed, nothing is uploaded from home. BIND 127.0.0.1 for rented (tunnel), the machine's tailnet IP for tailnet machines.
+   Expect `N/N servers ready`. Do NOT call the servers for generation by hand: the first real call is the dry run (CLAUDE.md, Ollama only through the pipeline).
+   [automated by: grimm-as-a-node FF-9]
+
+4. **Link to wok.** Rented: `scripts/tunnel.sh root@IP N LOCAL_BASE 11435 ~/.ssh/id_ed25519_<name>` in the background; pick free local ports first
+   (`ss -ltn "( sport = :PORT )"`); check `curl -s 127.0.0.1:LOCAL_BASE/api/version`. Tailnet: nothing to run; check the same URL on the tailnet IP from wok.
+   [stays manual: owner M3, one tunnel per short-lived box; revisit if rented boxes become routine]
+
+5. **Lanes, validated and dry-run.** `scripts/machine-lanes.py check --prefix <name> --n N --host <127.0.0.1|tailnet IP> --base <port>` (runs agent-manager's own parser,
+   lanes.json unchanged). Then `export <run dir>/lanes-dryrun.json` and one dry run on a copied real task:
+   `cd {AM_REPO} && AGENT_MANAGER_LANES_PATH=<run dir>/lanes-dryrun.json node src/dry-run.js <task.json> --lane worker-<name>1`
+   Compare its time with the same task on the 3090. A clean dry run = the draft completes with a plan and diff, no infra error.
+   [automated by: machine-lanes-go-live-without-a-restart-new-lanes-start-by-themselves-and-the-workers-tab-adds-a-machine-s-lanes FF-2]
+
+6. **Switch on.** `machine-lanes.py on ...` (backs up lanes.json), then restart the pipeline. **Standing yes (owner M4, 2026-12-07): once step 5's dry run is clean on
+   THIS machine, switch on and restart without asking.** Anything else about the restart (a dirty checkout, a running merge) still follows the usual rules.
+   [automated by: machine-lanes-go-live-without-a-restart-new-lanes-start-by-themselves-and-the-workers-tab-adds-a-machine-s-lanes FF-1 (the standing yes retires when it merges)]
+
+7. **Verify in the UI.** Phone layout (375x812) through the dashboard main port (CLAUDE.md rule 0): Workers tab shows worker-<name>1..N and reviewer-<name>1..N, each
+   claims a task within a few minutes; read network and console. Anything a person cannot see or do there is a finding: file it (premium if it blocks).
+   [stays manual: UI verification by a session is the owner's standing rule]
+
+8. **Run.** Owned machines: always on. Rented: fixed cost, judged by busy share (node-network D4). Watch review / apply / merge behind the new lanes: if they pile up the
+   paid hours are wasted; lower N (`off`, change, `on`) rather than run idle.
+   [automated by: idle-meter-busy-hours-and-idle-reasons-per-lane-and-a-node-s-cost-per-busy-hour]
+
+9. **Teardown (rented).** `machine-lanes.py off`, restart (or stop the worker/reviewer pids), stop the tunnel, the owner destroys the machine in the console, `machine-lanes.py
+   remove`, record results (tasks per lane, tok/s, busy share) in the run's memory note and in **Learned**.
+   [automated by: a-worker-lane-can-be-switched-on-for-a-set-number-of-hours-and-switches-itself-off]
+
+10. **Full node or someone else's machine (only when asked).** Own machine as a pull node: follow grimm-as-a-node (provision-node.sh, token, first heartbeat; memory
+    project-grimm-as-a-node-2026-11-14). Someone else's machine: low-trust node only (holds no wok secrets), approval inbox for outside requests.
+    Own machine: [automated by: grimm-as-a-node FF-10 (Amend FF-9: register on wok, token file, real heartbeat, lanes and units)]
+    Someone else's: [automated by: node-network-phase-3-other-people-s-computers-as-low-trust-nodes-and-an-approval-inbox-for-outside-requests]
+
+## Scripts
+- `scripts/ollama-servers.sh [N] [MODEL] [BASE] [BIND]` - on the machine: install Ollama, pull once, N servers, readiness check.
+- `scripts/tunnel.sh <user@host> <N> <local-base> [remote-base] [key]` - on wok, rented machines: one reconnecting SSH link with N port forwards.
+- `scripts/machine-lanes.py check|export|on|off|remove|status --prefix ...` - the machine's lanes in lanes.json, validated by agent-manager's own parser, backup before every change.
+
+## Learned
+- 2026-12-07 (session 4fb6dd9b): created from the AMD credit prep. Remote non-cloud lanes already work with no code change (grimm rx580 lane on a tailnet URL).
+- 2026-12-07: Forge leases are scoped to the local Ollama by default (gpu-broker comfy_proc.lease_endpoints, FORGE_LEASE_ENDPOINTS unset), so Forge sessions do not pause
+  remote lanes unless that is set to `all`.
+- 2026-12-07: `reviewer: true` on each new lane gives it its own review daemon, so reviews scale with drafting; a lane's worker and reviewer take turns on its endpoint.
+- 2026-12-07: validate lanes without touching the live file: AGENT_MANAGER_LANES_PATH=<copy> for both getLanes and src/dry-run.js.
+- 2026-12-07: AMD Developer Cloud: credit form asks for a planned-use text and one public profile; approval email "within 3 business days" (high demand: write
+  the AMD Developer Cloud request address on AMD's site after 5). The thank-you page's "Activate" button and the emailed link start the 30 days: hold both until prep is done.
+
+- 2026-12-07 (session 4fb6dd9b): grimm node setup audit: provision-node.sh (FF-9 redo, 5c67981ad) registers on the node not wok, prints the token without saving it, and its heartbeat wait cannot fail; until grimm-as-a-node FF-10 merges, register on wok by hand (src/node-registry.js register) and check wok's registry lastSeen yourself. Details: memory project-grimm-as-a-node-2026-11-14 (2026-12-07 block).
+
+## Automated
+(none yet)

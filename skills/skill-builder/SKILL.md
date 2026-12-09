@@ -1,0 +1,57 @@
+---
+name: skill-builder
+description: The rules for the owner's managed skills - how a skill is shaped, how sessions add what they learn, how every manual step names the feature that will automate it, and how steps are trimmed once that feature is merged and live. Use when creating a new skill, adding a lesson to a skill, trimming a skill, moving an old skill to the standard shape, or when the owner says "make this a skill", "add that to the skill", "trim the skill", "skill builder". Also read it whenever a loaded skill opens with "trim due", and whenever the answer to the standing CLAUDE.md check "is there a skill for this? if not, should there be one?" is "there should be one": any repeated or multi-step piece of work with no skill yet.
+---
+
+# Skill builder
+
+Owner, 2026-12-05: "we add to the skill as we learn and trim from it as we automate." Building the process is the point: a skill is the hand-run version of a process the system will own. Decisions K1-K15: {WORK}/design-skill-builder-2026-12-05.md.
+
+## 1. The standard shape (K2)
+Every managed skill's SKILL.md has, in this order:
+1. Frontmatter: `name`, `description` (what it does + the owner's trigger phrases), and `parents: [<Role or skill>, ...]` (owner grill 2026-12-08, Q4/Q10: every skill sits under one or more role skills or parent skills; several allowed). Optional `rare: true` for a skill that is rightly rare (session-startup, machine-onboarding): it is exempt from the 60-day unused review.
+2. **Purpose**: one paragraph, the owner's words where possible, links to the design doc.
+3. **Steps**: numbered. Each step ends with exactly one pointer (K4):
+   - `[automated by: <feature-forge slug> FF-n]` - a filed item will do this step, or
+   - `[stays manual: <reason>]` - an owner decision or a judgement no item should take.
+   A step with neither is a gap: file a Feature Forge item for it (dedupe first, CLAUDE.md 1a), then add the pointer.
+4. **Scripts**: what lives in `scripts/` and how to run it.
+5. **Learned**: dated lessons, newest last: `- 2026-12-05 (session <id>): <lesson>`.
+6. **Automated**: steps that were trimmed: `- 2026-12-06: step 3 -> <slug> FF-4 (merged <sha>, verified live by session <id>)`.
+
+**Role skills** (owner grill 2026-12-08, Q4/Q9/Q16): the top level is a set of role skills, today CEO, Operator, Developer, Creative, Shopkeeper, Security, CustomerService, Accountant; roles are meant to grow and suggest new work. A role skill has frontmatter with no `parents`, a description naming the kinds of work it covers (so a broad request loads the role first), and a **Duties** section instead of Steps: one line per duty, `- <duty>: <skill>, <skill>` or `- <duty>: no skill yet` (an open slot). An agent looking for a skill checks the roles first and works down their indexes. A new skill is added to the duty it covers in each parent role.
+
+**Agent-agnostic** (Q26): SKILL.md is the one format every agent uses (Claude, local-model lanes, cloud lanes, the app). Write steps any agent can follow; a step that needs a Claude-only tool (Skill, Agent, Chrome extension, AskUserQuestion) says so with `[claude-only: <tool>; fallback: <what another agent does>]` after its pointer.
+
+**Use is recorded** (Q12/Q13): every load of a skill is logged as an event once the skills system's usage hook exists; a skill unused for 60 days (owner-settable) goes to the CEO review as justify-or-retire, the owner decides, and a retired skill is archived, never deleted. A skill earns its place by being used: do not make a skill for a one-off.
+
+## 2. Adding as we learn (K3)
+When a session learns something a future run needs (a trap, a better order, a command that works), it adds it at once to **Learned**, dated, with its session id. No asking. If the lesson changes a step, edit the step too. A lesson that is really a missing feature gets filed as an item and becomes a step pointer, not prose.
+
+## 3. Trimming as we automate (K5, K7, K10)
+- A step is trimmed only when its pointed item is **merged and verified live** (not on filing, not on draft).
+- The session that verified the merge trims: replace the step's body with `Done by <slug> FF-n (since <date>).`, add a line to **Automated**, and say so in its report.
+- Backstop for missed trims: loading a skill runs its check (`scripts/check_skill.py <skill dir>`, from the claude-skills repo once built [automated by: claude-skills entry]); until it exists, when you load a managed skill read its pointers and check each item's task state (queue folder / merged) before following a step whose item is merged - if merged, trim it first.
+- Trimming never deletes history: the old step text goes to `archive/<date>/SKILL.md.before-trim` (feature-manager's habit).
+
+## 4. Making a new skill
+1. Grill the owner (grilling skill) on purpose, steps and limits; record the decisions in {WORK}/design-<topic>-<date>.md.
+2. Write SKILL.md in the shape above. Every step gets its pointer; file the missing items.
+3. Add a line to the skill's design doc and the session report.
+
+## 5. The skills repo (K1, K8, K9, K12; renamed and merged 2026-12-08) [automated by: feature-forge skills-tab-on-the-dashboard-skills-nested-under-parents-each-step-marked-by-its-automation-state-dense-and-collapsible M1 item 1 (repo rename + move) and the merged claude-skills FF-1..FF-7 tasks]
+Owner 2026-12-08: one skill system, repo `agent-manager-skills-plugin` (today still Grimmethy/claude-skills; its rename is that entry's first item), with the skills tab, roles, the skills event log and, later, skills run in the app on any agent. Design: {WORK}/design-skills-system-2026-12-08.md. The claude-skills entry is merged into it; add new skill-system items to the skills entry, not the old one.
+Target: skills live in the open repo Grimmethy/claude-skills (MIT, noreply identity), symlinked into ~/.claude/skills. Private details become placeholders filled from a machine-local config not in the repo; client and business skills (read-project-feedback, fill-forge-slots and any naming clients) stay in a private folder; a push check (Cletus C1/C2 rules) blocks emails, tokens, client names and local paths. The owner reviews the cleaned repo once before the first push; pushes stay the owner's. Until the repo exists, edit skills in place and keep backups as `SKILL.md.bak-<date>-<why>`.
+
+## Learned
+- 2026-12-05 (session 445aea1f): created from the owner's skill-builder grill (K1-K15).
+- 2026-12-05: never put personal names in tags, configs or a public skill; use roles.
+- 2026-12-06 (session 5a0da114): A rule the owner states in chat (a standing yes, a retry limit) goes into the skill AND a memory note in the same turn. The memory names the skill line and the condition that retires the rule (usually a feature item merging). A scheduled or looping prompt cannot carry an approval: the permission check refuses prompts that pre-approve gated actions, so the prompt should point to the owner's words and the memory note instead.
+- 2026-12-06: A lesson that names a filed fix gets a pointer to that task id, even when it is not a numbered step, so the trim backstop can find it once the fix merges.
+
+- 2026-12-06 (session 9b2b0589): helper scripts written in a session scratchpad die with it. When a script gets used more than twice in a session, move it into the matching skill's scripts/ the same day; and ask the skill question again each time the work changes kind (owner had to prompt it after 13 FF entry updates and a new investigation workflow).
+
+- 2026-12-08 (session 5a0da114): owner grill on the skills system (Q1-Q30): added `parents:` and `rare:` to the shape, role skills with Duties, the claude-only step marker, recorded use and the 60-day review; section 5 now points at the skills entry and the agent-manager-skills-plugin repo. Existing skills have no `parents:` line yet: the skills entry's M1 item 3 drafts the eight roles and every parents line (owner reviews the draft).
+
+## Automated
+(none yet)
