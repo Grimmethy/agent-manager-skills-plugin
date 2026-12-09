@@ -128,7 +128,7 @@ def main(argv=None, log=print, today=None):
     ap.add_argument('--repo', default=str(HERE.parent))
     ap.add_argument('--rules')
     ap.add_argument('--dry-run', action='store_true')
-    args = ap.parse_args(argv)
+    args = ap.parse_intermixed_args(argv)
     names = skill_names(args.src, args.names)
     ok = True
     if args.step == 'copy':
