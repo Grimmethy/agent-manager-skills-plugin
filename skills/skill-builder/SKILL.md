@@ -65,6 +65,7 @@ Target: skills live in the open repo Grimmethy/claude-skills (MIT, noreply ident
 
 - 2026-12-08 (session 5a0da114): owner grill on the skills system (Q1-Q30): added `parents:` and `rare:` to the shape, role skills with Duties, the claude-only step marker, recorded use and the 60-day review; section 5 now points at the skills entry and the agent-manager-skills-plugin repo. Existing skills have no `parents:` line yet: the skills entry's M1 item 3 drafts the eight roles and every parents line (owner reviews the draft).
 - 2026-12-10: the before-compaction hook fired for real at 479k tokens (70% of the learned 683k) in session 7c2da030 and the update was done with the detail still in context.
+- 2026-12-10: precompact_skill_update.py bug: the transcript's last assistant record can carry model '<synthetic>' (a system-made message); the hook then misses the learned point, uses 160000 and fires all reminders at once (338%). Fix pending (ignore model names in angle brackets).
 
 ## Automated
 (none yet)
