@@ -75,3 +75,7 @@ Close your tab. Report in this order: what you tested and in which mode, require
 
 ## Learned (slow pages, 2026-12-07)
 - Owner 2026-12-07: "Slow loading pages need to become friction reports." Any page or tab slower than ~3 s (skeleton, Loading..., Starting X..., timed out after 8s, SSE disconnected) is measured and filed (friction-report skill). Measure in the page: `await fetch(url)` then `performance.getEntriesByType('resource')` -> queued = requestStart-startTime, TTFB, download; compare with curl of the same URL. 2026-12-07: queued 7.3 s / TTFB 1 s = browser per-host HTTP/1.1 connection queue behind SSE + chat-plugin requests (agent-manager ...-1796708920054).
+
+## Learned (typing into Feature Forge, 2026-12-10)
+- In the phone wrapper (dashboard in an iframe, Feature Forge an iframe inside it) clicks land but typed text never reaches Feature Forge's inputs (search box stayed empty three times). Until the phone-layout task merges, use the desktop exception: open {DASHBOARD_REMOTE}/ in the tab without the wrapper, Forges > Feature Forge; typing works there. Not an app finding (not reproducible on a real phone from here); recorded as a tooling limit.
+- Feature Forge search results show in the RIGHT pane (path list), not as a filter of the left list; click a result to open the entry, then checklist.md for the Add item form at the bottom.
