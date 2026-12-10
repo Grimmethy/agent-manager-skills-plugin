@@ -55,6 +55,7 @@ None of its own: uses `~/.claude/skills/feature-manager/scripts/` (`merge_ready.
 - 2026-12-10 (session 7c2da030): owner asked 'are there reds that need our attention or is grimm handling it': classify every red by WHO resolves it (grimm carry, the operator from the code or checklist, or the owner) before acting. Of 19 reds: 9 cleared by the operator (6 'prerequisite missing' answers where the prerequisite had already merged or the checklist showed it, 1 wrong repo, 1 already built, 1 contradiction settled by the recorded decision), 3 carries, 4 stuck carries on repos grimm cannot claim, 6 owner items.
 - 2026-12-10: read the task text before putting 'needs a new repo / credentials' on the owner list: a draft read the New feature form's Create button as 'create a repository' and blocked itself; the owner said yes to creating a repo that was never needed.
 - 2026-12-10: owner decisions are applied the same turn through the answer route, labelled 'Owner answer <date> (via operator, clear-reds)'; a decision that needs new work in another repo is queued there (queue-adhoc-task with that repo's env) and named in the answer.
+- 2026-12-10: a red whose blocker is 'the diff does not apply' after a node draft can hide a good diff built in the right repo but filed in the wrong one: check it before re-filing (feature-manager Learned 2026-12-10).
 
 ## Automated
 (none yet)
