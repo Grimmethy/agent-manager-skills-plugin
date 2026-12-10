@@ -19,3 +19,7 @@ Skills name no machine, path, host or business (principle P-22). A step that nee
 ## Saving a skill edit (every machine)
 
 A session that changes a skill (a Learned line, a step pointer, wording) saves it for every machine with `python3 scripts/skill_commit.py <NAME> -m "<what changed>"`: it commits only `skills/<NAME>/`, refuses on a privacy hit (nothing is committed), rebases onto the remote and pushes. A conflict pushes nothing and leaves the commit local. New skills and reshaping a skill stay pipeline tasks.
+
+## Shared CLAUDE.md
+
+`claude-md/CLAUDE.md` holds the standing instructions every session on every owned node reads: `python3 scripts/move_skills.py link-claude-md` makes `~/.claude/CLAUDE.md` a link to it (the old file is kept in `~/.claude/skills-backup/<date>/`), and `python3 scripts/skill_commit.py claude-md -m "<what changed>"` saves an edit.

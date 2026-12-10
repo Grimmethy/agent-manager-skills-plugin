@@ -140,5 +140,34 @@ class LinkTest(Base):
         self.assertFalse((self.src / 'alpha').is_symlink())
 
 
+class LinkClaudeMdTest(Base):
+    def test_links_once_keeps_the_old_file_and_refuses_without_a_repo_copy(self):
+        live = self.src.parent / 'CLAUDE.md'
+        self.src.mkdir(parents=True, exist_ok=True)
+        live.write_text('old rules')
+        self.assertEqual(self.run_step('link-claude-md'), 1)
+        self.assertIn('no claude-md/CLAUDE.md', self.lines[0])
+        (self.repo / 'claude-md').mkdir()
+        (self.repo / 'claude-md' / 'CLAUDE.md').write_text('shared rules')
+        self.assertEqual(self.run_step('link-claude-md', '--dry-run'), 0)
+        self.assertFalse(live.is_symlink())
+        self.assertEqual(self.run_step('link-claude-md'), 0, self.lines)
+        self.assertTrue(live.is_symlink())
+        self.assertEqual(live.read_text(), 'shared rules')
+        self.assertEqual((self.src.parent / 'skills-backup' / '2026-12-09' / 'CLAUDE.md').read_text(), 'old rules')
+        self.assertEqual(self.run_step('link-claude-md'), 0)
+        self.assertIn('already linked', self.lines[0])
+
+    def test_refuses_when_the_backup_exists(self):
+        self.src.mkdir(parents=True, exist_ok=True)
+        (self.src.parent / 'CLAUDE.md').write_text('old')
+        (self.repo / 'claude-md').mkdir()
+        (self.repo / 'claude-md' / 'CLAUDE.md').write_text('shared')
+        (self.src.parent / 'skills-backup' / '2026-12-09').mkdir(parents=True)
+        (self.src.parent / 'skills-backup' / '2026-12-09' / 'CLAUDE.md').write_text('earlier')
+        self.assertEqual(self.run_step('link-claude-md'), 1)
+        self.assertFalse((self.src.parent / 'CLAUDE.md').is_symlink())
+
+
 if __name__ == '__main__':
     unittest.main()

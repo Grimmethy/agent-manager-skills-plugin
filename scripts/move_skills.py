@@ -8,6 +8,8 @@ Two steps, run at different times (the copy goes through review before anything 
   link  [NAME...]  replace ~/.claude/skills/<NAME> with a symlink to <repo>/skills/<NAME>. Only when the two hold the same files
                    (after the exclusions below); the old folder is kept under ~/.claude/skills-backup/<date>/<NAME>. A skill that is
                    already a link to the repo copy is left alone; one that differs from the repo copy is refused with the files that differ.
+  link-claude-md   replace ~/.claude/CLAUDE.md with a symlink to <repo>/claude-md/CLAUDE.md (the same standing instructions on every
+                   node, owner 2026-12-09); the old file is kept under ~/.claude/skills-backup/<date>/CLAUDE.md; an existing link to it is left alone.
 No NAME: every skill folder in --from. Never taken: names starting with '.', 'synced' (claude.ai's own synced skills), and inside a
 skill any '*.bak*' file or folder and '__pycache__'. --dry-run prints what would happen and changes nothing.
 Exit 0 when every named skill was handled, 1 when any was skipped or refused, 2 when the privacy rules cannot be read.
@@ -120,9 +122,35 @@ def link_skill(name, src, repo, dry_run, log, today):
     return True
 
 
+def link_claude_md(src, repo, dry_run, log, today):
+    """~/.claude/CLAUDE.md (the parent of --from) becomes a link to <repo>/claude-md/CLAUDE.md; the old file is backed up once."""
+    live = Path(src).parent / 'CLAUDE.md'
+    target = (Path(repo) / 'claude-md' / 'CLAUDE.md').resolve()
+    if not target.is_file():
+        log('CLAUDE.md: REFUSED, the repo has no claude-md/CLAUDE.md')
+        return False
+    if live.is_symlink() and Path(os.path.realpath(live)) == target:
+        log(f'CLAUDE.md: already linked to {target}')
+        return True
+    backup = Path(src).parent / 'skills-backup' / today / 'CLAUDE.md'
+    if live.exists() or live.is_symlink():
+        if backup.exists():
+            log(f'CLAUDE.md: REFUSED, backup {backup} already exists')
+            return False
+    if dry_run:
+        log(f'CLAUDE.md: would link {live} -> {target}' + (f' (old file to {backup})' if live.exists() else ''))
+        return True
+    if live.exists() or live.is_symlink():
+        backup.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(live), str(backup))
+    live.symlink_to(target)
+    log(f'CLAUDE.md: linked {live} -> {target}' + (f', old file kept at {backup}' if backup.exists() else ''))
+    return True
+
+
 def main(argv=None, log=print, today=None):
     ap = argparse.ArgumentParser(description='Copy skills into the repo, then link the machine to the repo copy.')
-    ap.add_argument('step', choices=['copy', 'link'])
+    ap.add_argument('step', choices=['copy', 'link', 'link-claude-md'])
     ap.add_argument('names', nargs='*')
     ap.add_argument('--from', dest='src', default=os.path.expanduser(os.path.join('~', '.claude', 'skills')))
     ap.add_argument('--repo', default=str(HERE.parent))
@@ -139,6 +167,8 @@ def main(argv=None, log=print, today=None):
             return 2
         for n in names:
             ok = copy_skill(n, args.src, args.repo, rules, args.dry_run, log) and ok
+    elif args.step == 'link-claude-md':
+        ok = link_claude_md(args.src, args.repo, args.dry_run, log, today or datetime.date.today().isoformat())
     else:
         day = today or datetime.date.today().isoformat()
         for n in names:

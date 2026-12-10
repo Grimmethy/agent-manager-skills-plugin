@@ -4,7 +4,7 @@
 Owner 2026-12-09: "if something is learned it should be pushed there [GitHub] instead"; small edits (Learned lines, step pointers,
 wording) go straight to the branch, new skills and reshaping a skill stay tasks.
 
-  skill_commit.py NAME... -m "what changed" [--repo R] [--remote origin] [--branch main] [--dry-run]
+  skill_commit.py NAME... -m "what changed"   (NAME is a skill folder, or claude-md for the shared CLAUDE.md) [--repo R] [--remote origin] [--branch main] [--dry-run]
 
 1. Takes only the changes under skills/<NAME>/ (anything else in the checkout is left as it is). No change: exit 0.
 2. Privacy check on every changed text file and file name (scripts/push_check.py rules). A hit: nothing is committed, exit 1.
@@ -36,9 +36,18 @@ def git(repo, *args, check=True):
     return res
 
 
+# Folders that are saved like a skill but do not live under skills/ (owner 2026-12-09: CLAUDE.md is the same on every node).
+EXTRA = {'claude-md': 'claude-md'}
+
+
+def spec(name):
+    """The repo folder a NAME stands for: skills/<name>, or one of EXTRA."""
+    return EXTRA.get(name, f'skills/{name}')
+
+
 def changed_paths(repo, names):
-    """Paths under skills/<name>/ that differ from HEAD or are untracked (deletions included)."""
-    specs = [f'skills/{n}' for n in names]
+    """Paths under each name's folder that differ from HEAD or are untracked (deletions included)."""
+    specs = [spec(n) for n in names]
     out = git(repo, 'status', '--porcelain', '-z', '--untracked-files=all', '--', *specs).stdout
     paths = []
     entries = out.split('\0')
@@ -70,8 +79,8 @@ def privacy_hits(repo, paths, rules):
 def run(args, log):
     repo = Path(args.repo)
     for n in args.names:
-        if not (repo / 'skills' / n).exists() and not git(repo, 'ls-files', '--', f'skills/{n}').stdout.strip():
-            raise Stop(1, f'{n}: no skills/{n} in {repo}')
+        if not (repo / spec(n)).exists() and not git(repo, 'ls-files', '--', spec(n)).stdout.strip():
+            raise Stop(1, f'{n}: no {spec(n)} in {repo}')
     paths = changed_paths(repo, args.names)
     if not paths:
         log('nothing to commit')
@@ -85,12 +94,12 @@ def run(args, log):
         for where, n, c, m in hits:
             log(f'{where}:{n}: [{c}] {push_check.show(c, m)}')
         raise Stop(1, f'{len(hits)} privacy hit(s): nothing committed. Use placeholders (skill-config) instead.')
-    title = f'Skill {", ".join(args.names)}: {args.message}'
+    title = f'{"Skill " + ", ".join(args.names) if "claude-md" not in args.names else "Shared " + ", ".join(args.names)}: {args.message}'
     if args.dry_run:
         log(f'would commit {len(paths)} path(s) as "{title}" and push to {args.remote}/{args.branch}: {", ".join(paths)}')
         return 0
-    git(repo, 'add', '-A', '--', *[f'skills/{n}' for n in args.names])
-    git(repo, 'commit', '-q', '-m', title, '--', *[f'skills/{n}' for n in args.names])
+    git(repo, 'add', '-A', '--', *[spec(n) for n in args.names])
+    git(repo, 'commit', '-q', '-m', title, '--', *[spec(n) for n in args.names])
     git(repo, 'fetch', '-q', args.remote, args.branch)
     rebase = git(repo, 'rebase', '-q', '--autostash', f'{args.remote}/{args.branch}', check=False)
     if rebase.returncode != 0:
