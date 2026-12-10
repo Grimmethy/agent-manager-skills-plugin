@@ -8,8 +8,8 @@ do the skill-builder section 2a update now, then go on with the task.
 
 How full: the usage of the last assistant message in the transcript (input + cache creation + cache read tokens). Where it compacts: learned
 from the transcript's own compact_boundary records (compactMetadata.preTokens, the lowest seen), per model, kept in a small state file; until a model has
-compacted once, SKILL_UPDATE_COMPACT_AT (default 160000) is assumed. It fires once per level (default 0.70 and 0.85 of that point, override
-with SKILL_UPDATE_LEVELS="0.7,0.85") per context segment; a compaction starts a new segment.
+compacted once, SKILL_UPDATE_COMPACT_AT (default 160000) is assumed. It fires once per level (default 0.70, 0.85 and 0.95 of that point,
+owner 2026-12-10; override with SKILL_UPDATE_LEVELS="0.7,0.85,0.95") per context segment; a compaction starts a new segment.
 
 The transcript is read incrementally (from the byte offset of the last run), so a long session costs only its new lines per call.
 State: $SKILL_UPDATE_STATE_DIR (default ~/.local/state/skill-update-hook): <session>.json and compact-points.json.
@@ -21,7 +21,7 @@ import os
 import sys
 
 DEFAULT_COMPACT_AT = 160000
-DEFAULT_LEVELS = (0.70, 0.85)
+DEFAULT_LEVELS = (0.70, 0.85, 0.95)
 
 
 def state_dir():
@@ -104,11 +104,16 @@ def scan(transcript, st, points):
                 st['model'] = msg['model']
 
 
-def instruction(tokens, compact_at, level, last):
+REMINDER_LABELS = ('', 'SECOND REMINDER: ', 'FINAL REMINDER: ')
+
+
+def instruction(tokens, compact_at, index, count):
+    """index: which level fired (0 = first); count: how many levels there are. The last level of several says the compaction is close."""
     pct = round(100 * tokens / compact_at) if compact_at else 0
     head = ('Context is at about %d tokens, %d%% of where this session compacts (about %d). ' % (tokens, pct, compact_at))
-    if last:
-        head = 'SECOND REMINDER: ' + head + 'A compaction is close. '
+    if index > 0:
+        label = 'FINAL REMINDER: ' if index == count - 1 else (REMINDER_LABELS[index] if index < len(REMINDER_LABELS) - 1 else 'REMINDER %d: ' % (index + 1))
+        head = label + head + ('A compaction is imminent. ' if index == count - 1 else 'A compaction is getting close. ')
     return (head + 'Do the skill update NOW, before the compaction, while the detail is still in context: load the skill-builder skill and follow '
             'section "2a. After a context compaction" for the work since the last skill update (record each lesson in the skill it belongs to, '
             'save with skill_commit.py, memory for facts that are not skill material). If everything is already recorded, say so in one line. '
@@ -137,8 +142,8 @@ def run(payload):
     lv = levels()
     due = [x for x in lv if tokens >= x * compact_at and x not in st['fired']]
     if due:
-        st['fired'] = sorted(set(st['fired']) | set(lv[:lv.index(max(due)) + 1]))
-        out = {'hookSpecificOutput': {'hookEventName': event, 'additionalContext': instruction(tokens, compact_at, max(due), max(due) == lv[-1] and len(lv) > 1)}}
+        st['fired'] = sorted(set(st['fired']) | set(due))  # due holds every unfired level up to the highest one reached
+        out = {'hookSpecificOutput': {'hookEventName': event, 'additionalContext': instruction(tokens, compact_at, lv.index(max(due)), len(lv))}}
     save(spath, st)
     if points != before:
         save(ppath, points)

@@ -55,7 +55,7 @@ class PrecompactSkillUpdateTest(unittest.TestCase):
         self.add(assistant(69000))
         self.assertIsNone(self.hook())
 
-    def test_fires_once_at_70_then_once_at_85_then_stays_quiet(self):
+    def test_fires_once_at_70_then_85_then_95_then_stays_quiet(self):
         self.add(assistant(71000))
         first = self.hook()
         self.assertEqual(first['hookEventName'], 'PostToolUse')
@@ -68,13 +68,31 @@ class PrecompactSkillUpdateTest(unittest.TestCase):
         second = self.hook('UserPromptSubmit')
         self.assertEqual(second['hookEventName'], 'UserPromptSubmit')
         self.assertIn('SECOND REMINDER', second['additionalContext'])
-        self.add(assistant(95000))
+        self.assertIn('getting close', second['additionalContext'])
+        self.add(assistant(90000))
+        self.assertIsNone(self.hook())
+        self.add(assistant(95500))
+        third = self.hook()['additionalContext']
+        self.assertIn('FINAL REMINDER', third)
+        self.assertIn('imminent', third)
+        self.add(assistant(99000))
         self.assertIsNone(self.hook())
 
-    def test_jumping_past_both_levels_fires_once_not_twice(self):
+    def test_jumping_past_several_levels_fires_once_with_the_highest(self):
         self.add(assistant(90000))
-        self.assertIn('SECOND REMINDER', self.hook()['additionalContext'])
+        text = self.hook()['additionalContext']
+        self.assertIn('SECOND REMINDER', text)
         self.add(assistant(92000))
+        self.assertIsNone(self.hook())
+        self.add(assistant(96000))
+        self.assertIn('FINAL REMINDER', self.hook()['additionalContext'])
+        self.add(assistant(98000))
+        self.assertIsNone(self.hook())
+
+    def test_jumping_straight_past_95_fires_only_the_final_reminder(self):
+        self.add(assistant(97000))
+        self.assertIn('FINAL REMINDER', self.hook()['additionalContext'])
+        self.add(assistant(98000))
         self.assertIsNone(self.hook())
 
     def test_learns_the_compaction_point_and_a_compaction_starts_a_new_segment(self):
@@ -116,7 +134,11 @@ class PrecompactSkillUpdateTest(unittest.TestCase):
     def test_levels_override(self):
         os.environ['SKILL_UPDATE_LEVELS'] = '0.5'
         self.add(assistant(51000))
-        self.assertNotIn('SECOND REMINDER', self.hook()['additionalContext'])
+        text = self.hook()['additionalContext']
+        self.assertNotIn('REMINDER', text)
+        os.environ['SKILL_UPDATE_LEVELS'] = '0.5,0.9'
+        self.add(assistant(91000))
+        self.assertIn('FINAL REMINDER', self.hook()['additionalContext'])
 
     def test_bad_input_is_silent_and_exits_0(self):
         for stdin in ('', 'not json', '[]', '{}', json.dumps({'session_id': 's', 'transcript_path': '/nope/x.jsonl'})):
