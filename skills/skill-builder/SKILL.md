@@ -64,6 +64,7 @@ Target: skills live in the open repo Grimmethy/claude-skills (MIT, noreply ident
 - 2026-12-06 (session 9b2b0589): helper scripts written in a session scratchpad die with it. When a script gets used more than twice in a session, move it into the matching skill's scripts/ the same day; and ask the skill question again each time the work changes kind (owner had to prompt it after 13 FF entry updates and a new investigation workflow).
 
 - 2026-12-08 (session 5a0da114): owner grill on the skills system (Q1-Q30): added `parents:` and `rare:` to the shape, role skills with Duties, the claude-only step marker, recorded use and the 60-day review; section 5 now points at the skills entry and the agent-manager-skills-plugin repo. Existing skills have no `parents:` line yet: the skills entry's M1 item 3 drafts the eight roles and every parents line (owner reviews the draft).
+- 2026-12-10: the before-compaction hook fired for real at 479k tokens (70% of the learned 683k) in session 7c2da030 and the update was done with the detail still in context.
 
 ## Automated
 (none yet)
