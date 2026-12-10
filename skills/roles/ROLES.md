@@ -1,0 +1,57 @@
+# Roles and Parents
+
+Source of truth for role definitions and parent-child relationships between skills.
+
+Each entry describes one skill in the hierarchy: its id, the role name, its parent skills (skills that this role serves or reports to), and its automation state.
+
+## Schema
+
+Every entry has these fields:
+
+| Field     | Type            | Description                                                              |
+|-----------|-----------------|--------------------------------------------------------------------------|
+| `id`      | string          | Unique identifier matching the skill directory name (e.g. `ceo`).        |
+| `role`    | string          | Human-readable role name (e.g. `CEO`, `Local Agent`).                    |
+| `parents` | array of string | List of parent skill IDs this role is subordinate to. Empty for roots.   |
+| `state`   | string          | Automation state: `draft`, `ready`, or `deprecated`.                     |
+
+## Entries
+
+```yaml
+- id: ceo
+  role: CEO
+  parents: []
+  state: ready
+
+- id: act-as-local-agent
+  role: Local Agent
+  parents: [ceo]
+  state: ready
+
+- id: principles
+  role: Principles
+  parents: [ceo]
+  state: ready
+```
+
+## Adding a new skill
+
+1. Add an entry to this file following the schema above.
+2. Create the skill directory under `skills/<id>/` with a `SKILL.md`.
+3. Run `python3 skills/roles/validate_roles.py` to confirm the hierarchy is valid.
+4. Ensure the change is reviewed by the owner before merging.
+
+## Changing a parent relationship
+
+1. Edit the `parents` array in this file.
+2. Run `python3 skills/roles/validate_roles.py` to confirm no circular dependencies or broken references.
+3. Ensure the change is reviewed by the owner before merging.
+
+## Validation
+
+`skills/roles/validate_roles.py` enforces:
+- Every parent ID references an existing skill directory under `skills/`.
+- No circular dependencies in the parent chain.
+- Each skill has a `SKILL.md` file.
+
+Changes to this file require owner review before merging.
