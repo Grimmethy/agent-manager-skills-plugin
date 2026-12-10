@@ -110,6 +110,7 @@ with its task id. Do not move or edit the lane's record; tell the owner it can b
 | Wrote "3 unknown" style numbers into the summary from memory | copy numbers from the output |
 | A test of mine counted three malformed rows and hit an unrelated limit | read the failing assertion before changing the code |
 | Assumed a ref name; the real one had a time stamp suffix | dry-run on a COPY of live data before the review; it catches wrong assumptions |
+| A test used a stand-in for a script that SOURCES another (local-worker.sh sources orc-common.sh), so the real exit 64 for a missing MODEL_URL never ran; the merged unit would have restart-looped (2026-12-09, session 7c2da030) | when a wrapper execs a real script, copy the real sourced files beside the stand-in, or run the real script once with the unit's exact environment, before the review |
 | The reviewed branch was requeued by the redraft sweep | fixed 2026-11-30 for check-only verdicts; if it happens again, restore the approved record from `$W/approved/` and tell the owner |
 
 ## Two checks added 2026-11-30 (both cost a wasted cycle)
