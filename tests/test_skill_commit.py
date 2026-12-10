@@ -37,6 +37,7 @@ class Base(unittest.TestCase):
         seed = self.clone('seed')
         self.write(seed, 'skills/alpha/SKILL.md', 'line 1\nline 2\nline 3\n')
         self.write(seed, 'skills/beta/SKILL.md', 'beta\n')
+        self.write(seed, 'claude-md/CLAUDE.md', 'rules\n')
         self.git(seed, 'add', '-A')
         self.git(seed, 'commit', '-q', '-m', 'seed')
         self.git(seed, 'push', '-q', 'origin', 'main')
@@ -87,6 +88,14 @@ class SkillCommitTest(Base):
         self.assertIn(' M skills/beta/SKILL.md', status)
         self.assertIn('?? notes.txt', status)
         self.assertTrue(self.lines[-1].startswith('pushed '))
+
+    def test_claude_md_is_saved_like_a_skill(self):
+        self.write(self.here, 'claude-md/CLAUDE.md', 'rules\nnew rule\n')
+        self.write(self.here, 'skills/alpha/SKILL.md', 'alpha edited, not part of this commit\n')
+        self.assertEqual(self.commit_tool('claude-md', '-m', 'new rule'), 0, self.lines)
+        self.assertEqual(self.remote_log()[0], 'Shared claude-md: new rule')
+        self.assertEqual(self.remote_file('claude-md/CLAUDE.md'), 'rules\nnew rule\n')
+        self.assertEqual(self.remote_file('skills/alpha/SKILL.md'), 'line 1\nline 2\nline 3\n')
 
     def test_a_deletion_is_committed(self):
         os.remove(self.here / 'skills' / 'beta' / 'SKILL.md')

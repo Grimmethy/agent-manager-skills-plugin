@@ -16,6 +16,7 @@ import push_check  # noqa: E402
 import skill_config  # noqa: E402
 
 SKILLS = ROOT / 'skills'
+CLAUDE_MD = ROOT / 'claude-md'
 
 
 def skill_dirs(root=SKILLS):
@@ -86,6 +87,13 @@ class SkillsTreeTest(unittest.TestCase):
 
     def test_every_skill_names_itself(self):
         self.assertEqual(misnamed_skills(), [])
+
+
+class SharedClaudeMdTest(unittest.TestCase):
+    def test_claude_md_exists_is_private_free_and_uses_defined_placeholders(self):
+        self.assertTrue((CLAUDE_MD / 'CLAUDE.md').is_file())
+        self.assertEqual(privacy_hits(CLAUDE_MD), [])
+        self.assertEqual(undefined_placeholders(CLAUDE_MD), [])
 
 
 class CheckersCatchFaultsTest(unittest.TestCase):
