@@ -26,6 +26,9 @@ The owner sees the board's red cards (Feature Forge stall colours, entry `stall-
    | drafts with no tools ("This session has no file-editing or shell tools") | counts as a worker fault, not a task failure [automated by: agent-manager task 1796596096883] |
    | first piece held: prior-art search failed | read prior-art.md's failure line; re-run `node scripts/feature-search.js <slug>` from agent-manager with agent-manager.env sourced, one at a time, NO time limit [automated by: pipeline-ops task 1796586029230 (re-run failed searches on events)] |
    | applied but not merged | standing merge yes: `scripts/merge_ready.sh` (feature-manager skill) [automated by: checker carry 1796538429131, checker-index fix 1796592448993] |
+   | "prerequisite not in the tree / gate not met" | check the prerequisite yourself: `dependsOn` records, and FF-n in the gate means the Feature Forge checklist item (`- [x] FF-n ... task: <id>`), not a sibling hub piece. Merged -> answer with the merged task id and date; never drafted -> set the prerequisite premium and leave the red; really open -> leave it (it clears when that lands) |
+   | review failed 2+ times (a real escalation case) | the overseer carries it (to grimm first) once `parkAction` says carry; it reaches grimm only if its pipeline is in the registry's AGENT_MANAGER_NODE_PIPELINE_DIRS, otherwise it waits for a free wok lane. Report which of the two |
+   | already built (the work exists live) | archive through the route with the evidence, then tick the Feature Forge item done in the UI: the route records 'abandoned' |
    | needs the owner (money, deletion, outward posting, credentials, a real design choice nothing settles) | do NOT act; add to `reds-owner-list-<date>.md` |
 
 4. **Carry what failed twice**, one at a time in rank order, AFTER the quick pass: check master first (archive as built with the commit), else `feature-manager/references/hand-carry.md`; merge with `merge_ready.sh` under the standing yes; archive the record it replaces.
@@ -49,6 +52,9 @@ None of its own: uses `~/.claude/skills/feature-manager/scripts/` (`merge_ready.
 - 2026-12-07: carries must put no time limit on any run; a mutation check must stub the model call.
 
 - 2026-12-07: Three carries running suites, mutants and searches in parallel drove load to 54 and IO pressure to 98% (owner hold line: 80% io some avg60). One heavy job at a time across ALL carries; check /proc/pressure/io before starting a suite, mutation run, worktree checkout or prior-art search.
+- 2026-12-10 (session 7c2da030): owner asked 'are there reds that need our attention or is grimm handling it': classify every red by WHO resolves it (grimm carry, the operator from the code or checklist, or the owner) before acting. Of 19 reds: 9 cleared by the operator (6 'prerequisite missing' answers where the prerequisite had already merged or the checklist showed it, 1 wrong repo, 1 already built, 1 contradiction settled by the recorded decision), 3 carries, 4 stuck carries on repos grimm cannot claim, 6 owner items.
+- 2026-12-10: read the task text before putting 'needs a new repo / credentials' on the owner list: a draft read the New feature form's Create button as 'create a repository' and blocked itself; the owner said yes to creating a repo that was never needed.
+- 2026-12-10: owner decisions are applied the same turn through the answer route, labelled 'Owner answer <date> (via operator, clear-reds)'; a decision that needs new work in another repo is queued there (queue-adhoc-task with that repo's env) and named in the answer.
 
 ## Automated
 (none yet)
