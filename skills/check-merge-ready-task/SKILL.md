@@ -71,3 +71,4 @@ Then remove your worktrees and temp directories (`git worktree remove --force`, 
 
 ## Learned
 - 2026-12-08 (session 4fb6dd9b): `/api/git/unmerged-branches?projects=all` now returns `{branches, scan}`, not a list; task_status.py and gather.py crashed ("'str' object has no attribute 'get'") until patched to read `.branches` (backups `*.bak-2026-12-08-api-shape`). Inventory-plugin: run test files one at a time with `timeout 300` - tests/test_pick.py hangs on clean main (premium task ...1796676566485), which also leaves the verifier with "test facts are unavailable" and no verdict.
+- 2026-12-10 (session 7c2da030): Python mutation checks: run with PYTHONDONTWRITEBYTECODE=1 (and remove __pycache__ after restoring). A mutant the same size as the original (max -> min), restored within the same second, leaves a stale .pyc that Python keeps running: the restored code then fails its own tests while inspect.getsource shows correct source.
