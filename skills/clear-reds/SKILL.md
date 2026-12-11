@@ -57,5 +57,8 @@ None of its own: uses `~/.claude/skills/feature-manager/scripts/` (`merge_ready.
 - 2026-12-10: owner decisions are applied the same turn through the answer route, labelled 'Owner answer <date> (via operator, clear-reds)'; a decision that needs new work in another repo is queued there (queue-adhoc-task with that repo's env) and named in the answer.
 - 2026-12-10: a red whose blocker is 'the diff does not apply' after a node draft can hide a good diff built in the right repo but filed in the wrong one: check it before re-filing (feature-manager Learned 2026-12-10).
 
+- 2026-12-11 (session 7c2da030): when the top reds are carries to grimm, read the overseer ledger before guessing (`~/.local/state/agent-manager/overseer-ledger.jsonl`, rows action carry-node-skipped with the reason): 'plan limit (five-hour window, resets <time>)' and 'paused' are the usual ones; the next hourly pass carries once the window resets. A repo not in the node registry's AGENT_MANAGER_NODE_PIPELINE_DIRS can never be carried to grimm (feature-forge, books, readme-keeper): that is the 'grimm on all repos' task. Measured cost of widening to all 76 pipelines: claim read 3894 files in ~0.5 s (fine); the settle-timer orphan walk grows from 33k to 70k files (3 s to 16 s warm), so keep it off the claim path.
+- 2026-12-11: board counts moved 19/206/10 -> 16/218/1 red/yellow/green in one night; reds_now.py in carry-work prints the ranked list.
+
 ## Automated
 (none yet)
