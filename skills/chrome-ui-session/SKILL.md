@@ -90,3 +90,7 @@ Close your tab. Report in this order: what you tested and in which mode, require
 ## Learned (FF New feature form, duplicate question, 2026-12-12)
 - In the short 1346x571 window the Create button sits below the Similar features list and neither wheel nor thumb drag reaches it: click in the Body, press Tab until the pane scrolls it into view (12 Tabs with 6 similar links), then click Create. Friction to file if not yet fixed.
 - With similar features the Create click shows "Add to <closest feature> instead?" in the page (no native dialog); do not choose an answer on a real entry unless asked. Check off hung again (>40 s "Reading every feature"); per-piece Mark done (reason, Save) works, and the checklist file shows the ticks.
+
+## Learned (Feature Forge Add item and File, 2026-12-12)
+- Add item: a title over 120 characters is refused with "title is N characters, max 120" (the form keeps the body); shorten the title in place (click, ctrl+a, type) and press Add item again. Premium: Tab from the body lands on the Premium checkbox, press space. The new item gets its own File button (Premium on shown); File turns it into a task and shows "task adhoc-ff-n-... " under the item. A hint "no Failure states line" appears when the line is not at the start of a line; File still worked.
+- Feature Forge search is word-based now (priority 2): typing "principles skill and plan-time checks" lists the right entry first. After a find/scroll_to, refs go stale on dashboard re-render: re-find right before each click.
