@@ -87,3 +87,6 @@ Close your tab. Report in this order: what you tested and in which mode, require
 - Check off: the dry run can hang (10+ minutes, server at 100% CPU, friction ...1797108030245). Do not stack requests on it: restart the plugin (POST /api/plugins/featureforge/restart) and use Mark done.
 - After a plugin restart the sidebar shows 'Starting Feature Forge...' for a few seconds and the first click on a file can render blank for ~20 s: wait, then click the file again.
 
+## Learned (FF New feature form, duplicate question, 2026-12-12)
+- In the short 1346x571 window the Create button sits below the Similar features list and neither wheel nor thumb drag reaches it: click in the Body, press Tab until the pane scrolls it into view (12 Tabs with 6 similar links), then click Create. Friction to file if not yet fixed.
+- With similar features the Create click shows "Add to <closest feature> instead?" in the page (no native dialog); do not choose an answer on a real entry unless asked. Check off hung again (>40 s "Reading every feature"); per-piece Mark done (reason, Save) works, and the checklist file shows the ticks.
