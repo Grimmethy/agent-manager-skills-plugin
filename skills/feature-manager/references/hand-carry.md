@@ -56,8 +56,15 @@ then the shape in `references/friction.md` (Repo, SAW, WANTED, ACCEPTANCE).
  "orient": "CURRENT STATE: ...\nKEY FILES/SYMBOLS: path:line -- what it is; ...\nEXISTING PATTERN TO MIRROR: ...\nEDIT LOCATION(S): ...\nOPEN QUESTION: none. Decomposition check: ...",
  "plan": "PLAN:\n1. ...\n2. ...",
  "criteria": ["<one sentence>", "<one sentence>"],
+ "principles": [{"id": "P-4", "answer": "<each failure state and who responds>"}],
  "summary": "<what changed, what was measured, the mutants>\n\nAcceptance:\n1. <criterion 1, word for word> -- ran <exact command> (<which tests>) -- PASS\n2. ..."}
 ```
+
+**Citing principles (optional spec key `principles`, 2026-12-12).** `fill_record.py` stores it as `task.plan.principles`, which the principle review
+reads (skills/principles; src/review-principles.js). A hand carry has no plan stage, so without this key it cannot cite one. The review checks every principle the diff
+touches (a new catch that only logs or ignores, a poll loop, a new state/ledger data file, a new limit constant, a direct model call, a new non-Rust module). An uncited
+touched principle fails and names the P-number. A cited one with a non-empty `answer` passes and the answer is recorded in the history line `principles checked: P-4 ok (response: ...)`.
+Cite only what is true (the answer is read by the owner): name the failure states and who responds (P-4), why not Rust (P-2), where the state shows at 375 px (P-5), why no event exists (P-1).
 
 **The rules for these texts. The review enforces them; each miss costs a round.**
 - Every claim is something you ran, in that exact form, against this exact diff. Not something you intend, not something you ran earlier on other code.
@@ -133,3 +140,7 @@ also deletes what landed meanwhile; the review and the checker both passed such 
 - The archive route refuses records already in done/ (final). A replaced carry there is held off by a needs-work verdict on its branch instead.
   CORRECTION 2026-12-09 (session 7c2da030): a needs-work verdict does NOT hold it: the defect-readmit sweep requeued a superseded carry (batch 2, replaced by a merged redo) from done/ 40 minutes later, deleting its branch and putting the old task in pending/ where a lane could rebuild it. After the replacement merges, watch the old record; once it is back in pending/ or adhoc/, archive it there (POST /api/task/<state>/<id>/archive, reason naming the replacement).
 - 2026-12-09: a checker RECORD-MERGE that still lists a surviving mutant or "a test follow-up" is refused by the main-push gate as class other from a worker verdict, and the merger re-sends every ~7 s (pipeline-ops ...1796766243107, premium). Under the standing rule: merge_ready.sh CHECK_ONLY, then merge; a 500 from the route can still land, so check origin/main before retrying.
+
+## Brief template line (2026-12-12)
+Every carry-agent brief ends with: "Run long commands (tests, mutation runs, carry.sh) in the foreground or wait for them to finish. Send your hand-back ONCE, when nothing of yours is running; a stop with background work re-sends the same report."
+

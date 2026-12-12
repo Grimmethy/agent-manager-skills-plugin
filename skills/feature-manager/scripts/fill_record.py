@@ -8,6 +8,9 @@ spec keys (all required):
   plan      the numbered plan (the CRITERIA block is added from 'criteria')
   criteria  list of acceptance criteria, one sentence each
   premium   optional, default true: false for cosmetic or tuning work
+  principles optional: [{"id": "P-4", "answer": "<who responds to each failure state>"}, ...] the principles (skills/principles) the change cites. Stored as
+            task.plan.principles, where the principle review reads them: a cited principle with a non-empty answer passes its check and the answer is
+            recorded as the response; an uncited one the diff touches still fails. Only cite what is true: the answer is read by the owner.
   summary   what was done and measured, ending with an 'Acceptance:' block that has ONE numbered line per criterion, in order:
             '<n>. <the criterion, word for word> -- ran <the exact command> (<which tests>) -- PASS'
 Every claim in the summary must be something you actually ran against this diff. The review catches the rest, at the cost of a round.
@@ -55,6 +58,13 @@ if len(results) != len(criteria) or not all(r.get('pass') for r in results):
     print('the Acceptance block does not have one passing line per criterion (%d criteria, results %s). Fix the summary: one numbered line per criterion, each ending in PASS.'
           % (len(criteria), [r.get('pass') for r in results]))
     sys.exit(1)
+principles = spec.get('principles') or []
+for p in principles:
+    if not (isinstance(p, dict) and isinstance(p.get('id'), str) and p['id'].startswith('P-') and str(p.get('answer', '')).strip()):
+        print("each 'principles' entry needs an id like 'P-4' and a non-empty answer: %r" % (p,))
+        sys.exit(1)
+if principles:
+    task['plan'] = dict(task.get('plan') or {}, principles=[{'id': p['id'], 'answer': p['answer'].strip()} for p in principles])
 task.update({
     'orientNotes': spec['orient'], 'oriented': True, 'planResponse': plan, 'lastGoodPlan': plan, 'acceptanceCriteria': criteria,
     'acceptanceCriteriaSource': 'plan-derived', 'adhocResolution': 'implemented', 'rawDiff': diff,
