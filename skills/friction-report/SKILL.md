@@ -47,3 +47,9 @@ Owner rules (CLAUDE.md): "A workaround is a finding" (rule 2), "check for an exi
 
 ## Automated
 (none yet)
+
+## Learned (2026-12-12)
+- The dedupe gate can call a new finding a SIGHTING of an unrelated task when `keys` are generic words (LEAVE-FOR-OWNER matched the checker-loop task; a Feature Forge slowness finding matched a narrow-layout hub). Use two specific phrases as `keys` and a specific `where`; re-run `--check` and read the 'closest' it prints before filing. A false sighting files nothing.
+- Never put a number, cap or deadline in a filed task that the owner did not set (rule 9): write 'a setting the owner sets in config' or 'measured from the records'.
+- Friction found while a UI step is blocked is premium when the step cannot be completed from the page (Check off never returned), non-premium when a workaround exists and nothing is blocked (false 'lost work' tag).
+
