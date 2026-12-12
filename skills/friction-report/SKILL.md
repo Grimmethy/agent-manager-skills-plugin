@@ -53,3 +53,6 @@ Owner rules (CLAUDE.md): "A workaround is a finding" (rule 2), "check for an exi
 - Never put a number, cap or deadline in a filed task that the owner did not set (rule 9): write 'a setting the owner sets in config' or 'measured from the records'.
 - Friction found while a UI step is blocked is premium when the step cannot be completed from the page (Check off never returned), non-premium when a workaround exists and nothing is blocked (false 'lost work' tag).
 
+## Learned (2026-12-12, later)
+- The dedupe gate matched a new defect as a SIGHTING on the carry that touched the same file (key words in common, same `where`). Give a `where` that names the defect (for example "P-2 new-module detector regex") and keys that only the defect uses ("filters file names", "never start with"); then `--check` says new.
+- Friction that exposes a hazard in code that is merged but not yet wired (a responder that unlinks queue records) is premium and must name the task that would switch it on, so the fix lands first.
