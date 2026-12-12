@@ -79,3 +79,11 @@ Close your tab. Report in this order: what you tested and in which mode, require
 ## Learned (typing into Feature Forge, 2026-12-10)
 - In the phone wrapper (dashboard in an iframe, Feature Forge an iframe inside it) clicks land but typed text never reaches Feature Forge's inputs (search box stayed empty three times). Until the phone-layout task merges, use the desktop exception: open {DASHBOARD_REMOTE}/ in the tab without the wrapper, Forges > Feature Forge; typing works there. Not an app finding (not reproducible on a real phone from here); recorded as a tooling limit.
 - Feature Forge search results show in the RIGHT pane (path list), not as a filter of the left list; click a result to open the entry, then checklist.md for the Add item form at the bottom.
+
+## Learned (Feature Forge from the dashboard tab, 2026-12-12)
+- The Claude tab group's window is 1346 x 571 (short): Feature Forge's right pane scrolls inside itself and mouse-wheel scrolling did not move it. Drag the pane's scrollbar thumb (x about 1304) with `left_click_drag`; after a re-render the content shifts, so screenshot before every click on a small button (a Mark done click once landed on a task tag).
+- Add item form (bottom of checklist.md): Title, Body, Premium (optional), Deps, Add item. The Add item button is below the fold: click in Body, press `Tab` and the form scrolls it into view. Type the Body as one paragraph; put `Repo: ...` and `Milestone 1: in.` in it. Since feature-forge 8b merged, an item without a `Failure states:` line shows a warning (it does not block adding); put the line in new items.
+- Mark done (per piece): button opens an inline form (reason required, task id or commit optional), no native dialog; the right feature is confirmed by the entry header (rank number, Repo line) and by the task id shown on the row. Verify on disk: `grep -n "^\s*- \[( |x)\]" features/<slug>/checklist.md`.
+- Check off: the dry run can hang (10+ minutes, server at 100% CPU, friction ...1797108030245). Do not stack requests on it: restart the plugin (POST /api/plugins/featureforge/restart) and use Mark done.
+- After a plugin restart the sidebar shows 'Starting Feature Forge...' for a few seconds and the first click on a file can render blank for ~20 s: wait, then click the file again.
+
