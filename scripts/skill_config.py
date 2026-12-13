@@ -78,6 +78,25 @@ def value(name, path=None, env=None, missing=None):
     return values[name]
 
 
+_REQUIRED = object()
+
+
+def table_value(table, name, path=None, env=None, missing=_REQUIRED):
+    """One value from any table of the config (value() reads only [placeholders]). Without missing= an absent name raises KeyError;
+    with missing= (even None) that is returned instead. A missing or unreadable config counts as absent."""
+    try:
+        with open(config_path(path, env), 'rb') as fh:
+            data = tomllib.load(fh)
+    except (OSError, tomllib.TOMLDecodeError):
+        data = {}
+    section = data.get(table)
+    if isinstance(section, dict) and name in section:
+        return section[name]
+    if missing is _REQUIRED:
+        raise KeyError(f'[{table}] {name} is not in the skills config')
+    return missing
+
+
 def used(text):
     return sorted(set(PLACEHOLDER.findall(text)))
 

@@ -43,3 +43,16 @@ COMMUNITY_SERVER = "Example Community"
 COMMUNITY_FEATURE = "example-community-bot-feature"
 COMMUNITY_CHANNEL_URL = "https://discord.com/channels/<server id>/<channel id>"
 BUILD_ROOM_URL = "https://discord.com/channels/<server id>/<channel id>"
+
+[agent_manager]
+# This machine's own node id in the agent-manager registry (its id, not the registry's).
+node_id = "node-example"
+# true on the registry host only: the pushed sha is recorded through the registry CLI in registry_repo instead of POST.
+registry_host = false
+# Registry checkout the CLI runs from (registry host only).
+registry_repo = "/srv/repos/agent-manager"
+# Who the CLI records as the sender (registry host only).
+by = "example-signer"
+# Node heartbeat URL (its scheme and host:port are the registry) and the file that holds this node's bearer token.
+node_url = "http://primary.example:7421/heartbeat"
+node_token_file = "~/.config/agent-manager-skills/node-token"

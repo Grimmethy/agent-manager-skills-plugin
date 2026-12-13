@@ -7,8 +7,12 @@ import os
 import shutil
 import subprocess
 import sys
+import json
+import socket
 import tempfile
+import threading
 import unittest
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,6 +34,9 @@ class Base(unittest.TestCase):
         self.old_env = dict(os.environ)
         self.addCleanup(lambda: (os.environ.clear(), os.environ.update(self.old_env)))
         os.environ.update(GIT_ENV)
+        os.environ['SKILLS_CONFIG'] = str(self.tmp / 'no-config.toml')
+        for k in ('AGENT_MANAGER_NODE_URL', 'AGENT_MANAGER_NODE_TOKEN_FILE'):
+            os.environ.pop(k, None)
         self.rules = self.tmp / 'rules.toml'
         self.rules.write_text(RULES)
         self.remote = self.tmp / 'remote.git'
@@ -160,6 +167,95 @@ class SkillCommitTest(Base):
         self.rules.unlink()
         self.assertEqual(self.commit_tool('alpha', '-m', 'x'), 2)
         self.assertEqual(self.remote_log(), ['seed'])
+
+
+class RecordShaTest(Base):
+    """The pushed sha is recorded with a stand-in registry on localhost; a failure is one warning and the push stays pushed."""
+    def setUp(self):
+        super().setUp()
+        self.config = self.tmp / 'skills.toml'
+        self.token = self.tmp / 'token'
+        self.token.write_text('tok-123\n')
+        os.environ['SKILLS_CONFIG'] = str(self.config)
+
+    def configure(self, url):
+        self.config.write_text(f'[agent_manager]\nnode_id = "node-test"\nnode_url = {json.dumps(url + "/heartbeat")}\n'
+                               f'node_token_file = {json.dumps(str(self.token))}\n')
+
+    def stand_in(self, status):
+        seen = []
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_POST(handler):
+                n = int(handler.headers.get('Content-Length', 0))
+                seen.append({'path': handler.path, 'auth': handler.headers.get('Authorization'),
+                             'body': json.loads(handler.rfile.read(n))})
+                handler.send_response(status)
+                handler.end_headers()
+
+            def log_message(handler, *a):
+                pass
+
+        srv = HTTPServer(('127.0.0.1', 0), Handler)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        self.addCleanup(srv.server_close)
+        self.addCleanup(srv.shutdown)
+        return srv, seen
+
+    def closed_url(self):
+        s = socket.socket()
+        s.bind(('127.0.0.1', 0))
+        port = s.getsockname()[1]
+        s.close()
+        return f'http://127.0.0.1:{port}'
+
+    def warnings(self):
+        return [line for line in self.lines if 'warning' in line]
+
+    def test_push_records_the_sha_once(self):
+        srv, seen = self.stand_in(200)
+        self.configure(f'http://127.0.0.1:{srv.server_port}')
+        self.write(self.here, 'skills/alpha/SKILL.md', 'changed\n')
+        self.assertEqual(self.commit_tool('alpha', '-m', 'record'), 0, self.lines)
+        sha = self.git(self.remote, 'rev-parse', 'main').strip()
+        self.assertEqual(len(seen), 1)
+        self.assertEqual(seen[0]['path'], '/skills-sha')
+        self.assertEqual(seen[0]['body'], {'id': 'node-test', 'sha': sha})
+        self.assertEqual(seen[0]['auth'], 'Bearer tok-123')
+        self.assertEqual(self.warnings(), [])
+
+    def test_a_refused_registry_warns_once_and_the_push_stands(self):
+        srv, seen = self.stand_in(401)
+        self.configure(f'http://127.0.0.1:{srv.server_port}')
+        self.write(self.here, 'skills/alpha/SKILL.md', 'changed\n')
+        self.assertEqual(self.commit_tool('alpha', '-m', 'refused'), 0, self.lines)
+        self.assertEqual(len(seen), 1)
+        self.assertEqual(len(self.warnings()), 1)
+        self.assertIn('HTTPError', self.warnings()[0])
+        self.assertNotIn('tok-123', '\n'.join(self.lines))
+        self.assertEqual(self.remote_log()[0], 'Skill alpha: refused')
+
+    def test_an_unreachable_registry_warns_once_and_the_push_stands(self):
+        self.configure(self.closed_url())
+        self.write(self.here, 'skills/alpha/SKILL.md', 'changed\n')
+        self.assertEqual(self.commit_tool('alpha', '-m', 'down'), 0, self.lines)
+        self.assertEqual(len(self.warnings()), 1)
+        self.assertEqual(self.remote_log()[0], 'Skill alpha: down')
+
+    def test_a_missing_token_file_warns_and_posts_nothing(self):
+        srv, seen = self.stand_in(200)
+        self.configure(f'http://127.0.0.1:{srv.server_port}')
+        self.token.unlink()
+        self.write(self.here, 'skills/alpha/SKILL.md', 'changed\n')
+        self.assertEqual(self.commit_tool('alpha', '-m', 'notoken'), 0, self.lines)
+        self.assertEqual(seen, [])
+        self.assertEqual(len(self.warnings()), 1)
+
+    def test_no_registry_configured_is_silent(self):
+        self.write(self.here, 'skills/alpha/SKILL.md', 'changed\n')
+        self.assertEqual(self.commit_tool('alpha', '-m', 'plain'), 0, self.lines)
+        self.assertEqual(self.warnings(), [])
+        self.assertTrue(self.lines[-1].startswith('pushed '))
 
 
 if __name__ == '__main__':
