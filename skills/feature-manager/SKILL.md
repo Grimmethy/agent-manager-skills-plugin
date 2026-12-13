@@ -210,6 +210,8 @@ Owner 2026-12-05: a check-in every 30 minutes; the cron is a backstop, the event
 
 - 2026-12-13: the owner added the allow rule for `kill_orphan.sh *` himself (a session may not edit its own permission settings; the owner runs a one-line `!` command). First use stopped orphan 543662 after 2 h 21 min at 80% CPU. File friction at once when found; do not wait for the owner's reply.
 
+- 2026-12-13 (session 7a7eb23d): my own a filesystem-wide `find` over the model-cache disk and /tmp (backgrounded after the 200 s timeout) kept scanning the disks for 30+ minutes and held IO pressure over 80% with the watchdog heartbeat 562 s stale. Never run a filesystem-wide find in a session: search the one repo, `git log -S`/`git grep`, or a named path; and stop any backgrounded probe with TaskStop as soon as the answer is known.
+
 ## Automated
 - 2026-12-04: lane feeder, 5-minute wake loop, one-task cloud pins, merge_carry bypass -> overseer FF-13/FF-14/FF-23, merge loop (archive/2026-12-04/).
 - 2026-12-06: keeping `~/.config/feature-manager/managed-features.txt` by hand -> overseer FF-24 carry 1796534705006 (merged 2026-12-06; verify live, then remove the fallback mention in step 3).
