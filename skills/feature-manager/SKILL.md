@@ -123,6 +123,27 @@ Local-model blockers measured on the missing-trigger sweep (2026-12-12, 15 piece
     Hand over: what is live, what to click first, the friction list (open, in flight, fixed).
     [stays manual: the owner's first real use is the acceptance]
 
+## Block triage loop (owner 2026-12-13: "investigate the cause of the block and attempt to fix it before trying it through the pipeline again", run unattended overnight)
+Run it on every check-in for the top-ranked feature and every watch-list task that is blocked, stalled or in needs-clarification. One heavy job at a time.
+1. **Read the record before anything else**: history, blockedReason or needsClarification, the last draftAttempts outcomes, and the checker ledger row for its branch. [stays manual: reading the evidence is the operator's judgement]
+2. **Name the failure class** from the table, or call it unknown. [stays manual: judgement; the P-2 row is automated by agent-manager task adhoc-the-plan-step-must-include-the-p-2-answer-...-1797159476435, the sibling-repo row by ...-1797147832492, the extra-files row by the merged apply fix f895c1f36]
+   | Class | Fix before any retry |
+   |---|---|
+   | principle review fails a plan (for example P-2 not cited) | requeue once with the exact missing line in the feedback (operator note), scope stated |
+   | empty draft, no code, first time | nothing, the pipeline retries; second time: hand carry |
+   | lane splits the task and the gates block the split (a failure state or deliverable in no piece) | hand carry as ONE piece; never a third requeue |
+   | lane could not see another repo (list_roots shows only its own) | hand carry (carry agents read sibling repos directly) until the sibling-roots fix is merged |
+   | branch holds files the review never saw ("not the reviewed diff") | confirm the apply fix is live (checkout has it), requeue with the 2-file scope; if it repeats, carry |
+   | tests fail that also fail on a clean copy of the base | skip those exact names in merge_ready.sh and say so in --reason |
+   | checker secrets hit, protected or outward-facing, money, deletion, design decision | the owner: park it on the morning list with the facts, do nothing |
+   | unknown | investigate raw logs and the data, file the friction (premium if it blocks) BEFORE retrying; then one retry |
+3. **Apply the fix, then retry once through the pipeline.** A retry never comes before its fix. [stays manual: the fix is a requeue with facts, a friction task, or a carry]
+4. **Two failures after my own rewrite: hand carry** by a background agent (fresh scratch names, tests vs a clean base, mutation check, carry.sh), then archive the stuck record once its lane has released it. [automated by: overseer entry FF-25 once a cloud lane is on]
+5. **File friction as found, at once**, premium when it blocks; search first. Never wait for the owner's reply. [stays manual: judgement; see friction-report]
+6. **Unattended limits (nobody can approve a prompt):** a merge, hook or settings action that the permission check refuses is NOT retried and NOT worked around: park it on the morning list. Merges happen only through the merge loop (it merges by itself) or merge_ready.sh when the check allows. Never discard, never edit settings, never call the local model, no filesystem-wide find, stop every probe I background. [stays manual: owner rules]
+7. **Morning report**: one summary: what was unblocked and how, friction filed (premium yes/no), carries placed or merged, what waits on the owner and why. [stays manual: the owner reads it]
+Each check-in still writes its one STATE.md line.
+
 ## Scripts (`~/.claude/skills/feature-manager/scripts/`)
 | Script | What it does | Changes anything? |
 |---|---|---|
