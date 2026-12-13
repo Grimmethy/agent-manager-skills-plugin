@@ -100,3 +100,4 @@ Close your tab. Report in this order: what you tested and in which mode, require
 - File on one item once; the next items file by themselves. Check the task record afterwards (File can double-file, see feature-manager).
 - Feature Forge shows in the 375 px wrapper now (stacked list, chips wrap, no horizontal scroll seen) and Done cards show no rank; typing into it still needs the desktop tab. The tab's window is 1346x571: scroll the checklist pane by dragging its scrollbar thumb (x 1304), mouse-wheel scroll stalls.
 - A chained `sleep N; cmd` is blocked by the harness: use a plain re-check on the next turn or Monitor.
+- 2026-12-13 (session 7a7eb23d): write the 375 px iframe wrapper into a FRESH tab showing a non-app page (for example /api/summary), never over the loaded dashboard: the old page's scripts keep running and its connections stall the frame's requests (false 'Could not start the server' after 15 s, requests that never leave the browser).
