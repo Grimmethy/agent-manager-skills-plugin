@@ -146,3 +146,5 @@ Every carry-agent brief ends with: "Run long commands (tests, mutation runs, car
 
 
 - 2026-12-13 NEVER mutate or test a kill/signal path with a real kill. A mutant that removed a `pid <= 1` guard, under a test calling killGroup(1) with the real process.kill, ran kill(-1,SIGKILL) and ended the whole login session twice (desktop, pipeline, lanes). For any change that signals processes: every test injects a fake kill except for children the test itself started, no mutant may remove a signal guard unless the run is inside its own PID namespace (`unshare --user --pid --fork --mount-proc`), and say so in the carry brief.
+
+- 2026-12-13 (session 7a7eb23d) SAFETY, overrides any step above: run EVERY test or mutant command on new or changed code through `~/.claude/skills/feature-manager/scripts/boxed.sh <command>` (its own PID namespace; it refuses to run if it cannot box). A mutant removed a `pid <= 1` guard, a test called the kill helper with 1, and `kill(-1)` ended the owner's whole login session twice. Never mutate or test a kill/signal path with a real kill, even boxed: inject a fake. In a brief to a subagent, write this rule in.
