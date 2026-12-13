@@ -80,6 +80,10 @@ for starring only (no forks, issues, comments or follows). The automated version
 Every daily report / community post links each repo it references with its public GitHub URL so people can find it.
 Private or local-only repos are named without a link (never leak a private URL).
 
+## Investigate before retrying; the fix goes first (owner decision 2026-12-12)
+
+When something fails, find out WHY (raw logs, the record, the data) and fix the cause before running it again. A re-run, requeue or retry comes after the fix, never instead of it. The fix then takes the number one priority spot, ahead of the task it unblocks, because that task depends on it: premium, on the overseer watch list (`~/.config/feature-manager/watch-tasks.txt`), and the critical slot (`POST /api/critical`) when it blocks the top-ranked work and the slot is free. Details: feature-manager skill step 5 and friction-report step 5a. The overseer will do the ordering itself once the `blocks:` link item (overseer-orders entry FF-6) is merged.
+
 ## Friction fix tasks: premium at filing (owner decision 2026-11-17)
 
 **A friction task that blocks work is filed PREMIUM, by you, without being asked.** Blocking = a stage cannot complete (claim, lease, dependsOn, draft, review, apply, merge), a UI step cannot be done, or a task is waiting on this fix. Set it right after filing with the dashboard premium route (`POST /api/task-anywhere/<id>/premium-priority?project=<repoRoot>` body `{"premium":true}`; the CLI `--premium` flag replaces this once HUB0564-01 is merged) and re-read the record to confirm. A hub's premium does not reach its pieces yet (F11): set it on every unfinished piece. Cosmetic or product-feedback friction stays non-premium; say which in the report. Never wait for the owner to say premium.
