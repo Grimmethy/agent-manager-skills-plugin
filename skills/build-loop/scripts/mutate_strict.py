@@ -18,8 +18,9 @@ def snap():
                 except OSError: pass
     return out
 BEFORE=snap()
+BOX = os.path.expanduser('~/.claude/skills/feature-manager/scripts/boxed.sh')   # tests and mutants run in their own PID namespace
 def run():
-    r=subprocess.run(['node','--test']+tests,capture_output=True,text=True,env=env,timeout=300)
+    r=subprocess.run([BOX,'node','--test']+tests,capture_output=True,text=True,env=env,timeout=300)
     m=re.search(r'^# fail (\d+)',r.stdout,re.M); p=re.search(r'^# pass (\d+)',r.stdout,re.M)
     return r, (int(m.group(1)) if m else None), (int(p.group(1)) if p else None)
 r,f,p=run()
