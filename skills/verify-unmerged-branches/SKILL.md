@@ -170,3 +170,5 @@ It resolves project (`?project=<repoRoot>`, url-encoded, needed for any non-acti
 - `git diff master...branch` (three dots) not two; two dots includes unrelated master movement.
 - Stale local refs: always `git fetch --prune` first, and use `origin/<branch>` not the local branch.
 - Do not claim a check you did not run. If the classifier or a timeout stopped something, say so.
+
+- 2026-12-13 (session 7a7eb23d) SAFETY, overrides any step above: run EVERY test or mutant command on new or changed code through `~/.claude/skills/feature-manager/scripts/boxed.sh <command>` (its own PID namespace; it refuses to run if it cannot box). A mutant removed a `pid <= 1` guard, a test called the kill helper with 1, and `kill(-1)` ended the owner's whole login session twice. Never mutate or test a kill/signal path with a real kill, even boxed: inject a fake. In a brief to a subagent, write this rule in.
