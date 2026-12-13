@@ -6,4 +6,5 @@
 # Usage: boxed.sh <command> [args...]
 BOX="unshare --user --map-current-user --pid --fork --mount-proc --kill-child"
 $BOX true 2>/dev/null || { echo "boxed.sh: cannot create a PID namespace on this machine; NOT running the command" >&2; exit 99; }
-exec $BOX "$@"
+# setsid: a new session, so a signal to "my process group" (pid 0) stays in the box too.
+exec $BOX setsid --wait "$@"
