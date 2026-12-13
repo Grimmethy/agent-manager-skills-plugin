@@ -14,13 +14,18 @@ wording) go straight to the branch, new skills and reshaping a skill stay tasks.
 Prints the pushed commit. Exit 2 when the privacy rules cannot be read or the repo is not usable. Standard library only.
 """
 import argparse
+import json
+import os
 import subprocess
 import sys
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import push_check  # noqa: E402
+import skill_config  # noqa: E402
 
 
 class Stop(Exception):
@@ -76,6 +81,54 @@ def privacy_hits(repo, paths, rules):
     return hits
 
 
+# How long the registry may take to answer, in seconds. The owner names the real value (P-9); this is a placeholder guess.
+REGISTRY_TIMEOUT = 10
+
+
+def registry_settings(config=None, env=None):
+    """What this machine needs to report a pushed sha, from [agent_manager] in skill-config. The env names
+    AGENT_MANAGER_NODE_URL and AGENT_MANAGER_NODE_TOKEN_FILE win over the config for the node URL and token file.
+    None when this machine has no registry set up: nothing is recorded and nothing is said."""
+    env = os.environ if env is None else env
+    host = skill_config.table_value('agent_manager', 'registry_host', config, env, missing=None)
+    node_id = skill_config.table_value('agent_manager', 'node_id', config, env, missing=None)
+    if host is None and node_id is None:
+        return None
+    if host:
+        return {'registry_host': True,
+                'repo': skill_config.table_value('agent_manager', 'registry_repo', config, env),
+                'by': skill_config.table_value('agent_manager', 'by', config, env, missing='skill-commit')}
+    if node_id is None:
+        raise KeyError('[agent_manager] node_id is not in the skills config')
+    url = env.get('AGENT_MANAGER_NODE_URL') or skill_config.table_value('agent_manager', 'node_url', config, env)
+    token_file = env.get('AGENT_MANAGER_NODE_TOKEN_FILE') or skill_config.table_value('agent_manager', 'node_token_file', config, env)
+    parts = urllib.parse.urlsplit(url)
+    return {'registry_host': False, 'node_id': node_id, 'registry': f'{parts.scheme}://{parts.netloc}',
+            'token': Path(os.path.expanduser(token_file)).read_text().strip()}
+
+
+def record_sha(sha, log, config=None, env=None):
+    """Tell the registry the pushed skills sha: the registry CLI on the registry host, POST <registry>/skills-sha with this node's
+    own token elsewhere. A failure is one warning line; it never raises, so the push's exit code stands."""
+    try:
+        s = registry_settings(config, env)
+        if s is None:
+            return
+        if s['registry_host']:
+            res = subprocess.run(['node', 'src/node-registry.js', 'skills-sha', sha, '--by', s['by']], cwd=s['repo'],
+                                 capture_output=True, text=True, timeout=REGISTRY_TIMEOUT)
+            if res.returncode != 0:
+                raise RuntimeError(f'registry CLI exited {res.returncode}: {res.stderr.strip()}')
+        else:
+            body = json.dumps({'id': s['node_id'], 'sha': sha}).encode()
+            req = urllib.request.Request(s['registry'] + '/skills-sha', data=body, method='POST',
+                                         headers={'Content-Type': 'application/json', 'Authorization': f'Bearer {s["token"]}'})
+            with urllib.request.urlopen(req, timeout=REGISTRY_TIMEOUT) as resp:
+                resp.read()
+    except Exception as e:
+        log(f'skill_commit: warning: the registry was not told the pushed sha {sha[:12]}: {type(e).__name__}: {str(e).replace(chr(10), " ")[:200]}')
+
+
 def run(args, log):
     repo = Path(args.repo)
     for n in args.names:
@@ -110,6 +163,7 @@ def run(args, log):
         raise Stop(1, f'push refused; the commit stays local: {push.stderr.strip()}')
     sha = git(repo, 'rev-parse', 'HEAD').stdout.strip()
     log(f'pushed {sha[:12]} "{title}" ({len(paths)} path(s))')
+    record_sha(sha, log)
     return 0
 
 
