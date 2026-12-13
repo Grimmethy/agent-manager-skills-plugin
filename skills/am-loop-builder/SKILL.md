@@ -148,3 +148,5 @@ Pitfalls specific to cards: do not hide a lane that is off (it must say so); an 
 ## 10. Report format (each section end)
 
 What was built (files, counts), the evidence (suite totals vs base, mutation survivors closed, browser checks, branch identity), what you did NOT run, any deviation from the filed text and why, and exactly what the owner must do next (merge X, restart Y). Plain text, no fanfare.
+
+- 2026-12-13 (session 7a7eb23d) SAFETY, overrides any step above: run EVERY test or mutant command on new or changed code through `~/.claude/skills/feature-manager/scripts/boxed.sh <command>` (its own PID namespace; it refuses to run if it cannot box). A mutant removed a `pid <= 1` guard, a test called the kill helper with 1, and `kill(-1)` ended the owner's whole login session twice. Never mutate or test a kill/signal path with a real kill, even boxed: inject a fake. In a brief to a subagent, write this rule in.

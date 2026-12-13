@@ -18,6 +18,7 @@ a = ap.parse_args()
 # Python reuses a compiled .pyc when the source's mtime SECOND and size match: two mutations of equal length would then run the PREVIOUS mutation's code and report a
 # false survivor (found by this script's own self-test). Never write bytecode while mutating.
 ENV = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+BOX = os.path.expanduser('~/.claude/skills/feature-manager/scripts/boxed.sh')   # tests and mutants run in their own PID namespace
 path = os.path.join(a.dir, a.file)
 orig = open(path).read()
 muts = json.load(open(a.muts))
@@ -29,7 +30,7 @@ try:
         open(path, "w").write(orig.replace(old, new, 1)); applied += 1
         # Own process group, and on a timeout kill the WHOLE group: subprocess.run(timeout=) kills only the shell, and a mutant that loops forever left its test runner and
         # the child it spawned running for hours (2026-11-02: five stuck runners, one at 2.2 GB, pushed the machine into swap and slowed every build).
-        p = subprocess.Popen(a.cmd, shell=True, cwd=a.dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=ENV, start_new_session=True)
+        p = subprocess.Popen([BOX, "sh", "-c", a.cmd], cwd=a.dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=ENV, start_new_session=True)
         try:
             p.communicate(timeout=a.timeout)
             ok = p.returncode == 0
