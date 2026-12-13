@@ -39,6 +39,7 @@ owner. A note in STATE.md is not a reliable hand-off: whoever has a blocking ite
 | Carry by hand | when a piece or watch-list task has failed twice: the third attempt is the carry (owner 2026-12-03, 2026-12-06); otherwise only on the owner's words |
 | Retire a hub, then record a discard verdict on its branch at once | with the owner's yes or under the judgment rule |
 | Restart the dashboard, a worker, a drain, a plugin or a gateway so merged code goes live | always, through the dashboard: plugins -> Plugins tab Restart (`POST /api/plugins/<name>/restart`); worker lanes -> Workers tab ↻ Restart (`POST /api/instances/<lane>/restart`); dashboard -> `scripts/dash.sh restart`; drains -> restart_drain.sh; gateways -> `systemctl --user`. Never ask the owner to run `kill`, never `kill` a lane or plugin yourself; check the process start time first |
+| Stop an orphaned checker-trial test child (parent is init, inside /tmp/checker-trial-*) | STANDING YES (owner 2026-12-13): only through `bash ~/.claude/skills/feature-manager/scripts/kill_orphan.sh <pid>` (it refuses anything that is not such an orphan; SIGTERM only); report after, and file the friction that left it behind |
 | Merge with `scripts/merge_ready.sh` | STANDING YES (owner 2026-12-06: "Yes you may merge without asking."): a reviewed branch that `merge_ready.sh` calls READY and the checker parked only for class other, surviving mutants, missing trial facts, or 'risky' lines you read and found harmless (owner yes 2026-12-06; a real push/merge/rm -rf/shell exec still goes to the owner); report after. Hard stops (money, deletion, outward-facing repos, design) still need a yes |
 | Turn a switch on (worker mode, act switch, a cloud lane) | the owner's yes each time; give the exact setting. **At most 2 cloud lanes on at once** (owner 2026-12-07, token burn): never propose a third |
 | Create a repo, anything outward-facing | the owner's yes |
@@ -134,6 +135,7 @@ Local-model blockers measured on the missing-trigger sweep (2026-12-12, 15 piece
 | `carry.sh` (with `fill_record.py`) | a hand carry: real review, then placement | yes |
 | `CHECK_ONLY=1 merge_ready.sh <repo> <base> <words> - <test cmd words>` | is a branch ready? (test command as separate words) | no |
 | `merge_ready.sh ...` | the same, then one verdict and one merge request | yes |
+| `kill_orphan.sh <pid>` | stop ONE orphaned checker-trial child (refuses anything else; SIGTERM only) | yes |
 | `restart_drain.sh <pid>` | restart ONE pipeline-ops drain after a merge (SIGTERM, refuses non-drains, waits for the trigger's fresh drain) | yes |
 | `record_verdict.py <repo> <branch> <sha> <verdict> <reasons>` | one branch verdict (a discard after a retire) | yes |
 
@@ -202,6 +204,8 @@ Owner 2026-12-05: a check-in every 30 minutes; the cron is a backstop, the event
 - 2026-12-12: Feature Forge Check off dry run hung 10+ minutes with the server at 100% CPU (friction ...1797108030245). Fallback used: restart the plugin through `POST /api/plugins/featureforge/restart` (also needed after a merge: `restartNeeded`), then per-piece Mark done (reason 120 characters at most, no word ending in a colon, merge commit in the second field); the parent item ticks itself when its last piece does. Plugins show `restartNeeded` in `GET /api/plugins` after a merge: featureforge and grillbot both needed it.
 - 2026-12-12: restart_drain.sh can report 'no new drain after 10 min' while the old drain finishes its pass; it is not a failure: the trigger starts a new drain when there is work. Check `ps` start times, then the ledger for fresh rows.
 - 2026-12-12: pipeline-ops checker RECHECK loop (18,000+ rows on one branch) was two causes: worker-kit took failed entries ignoring backoff/tries, and checker-evidence collected trial facts only for class other. Fixed by carry ...1797103671618 (merged a0b0fe70); a ledger row count per key per day is the quick detector.
+
+- 2026-12-13 (session 7a7eb23d): an orphan from a checker mutation trial (pid with parent 1, cwd in /tmp/checker-trial-*, a test's spawnSync child with no timeout) burned 81% CPU for 76 min, pushed IO to 74% and stalled the watchdog heartbeat (1659 s). Plain `kill <pid>` is refused by the permission check even for a stray; the owner's allow rule for `kill_orphan.sh *` is what lets it just happen. File the friction at once; do not wait for the owner.
 
 ## Automated
 - 2026-12-04: lane feeder, 5-minute wake loop, one-task cloud pins, merge_carry bypass -> overseer FF-13/FF-14/FF-23, merge loop (archive/2026-12-04/).
