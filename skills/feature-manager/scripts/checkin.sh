@@ -15,3 +15,9 @@ for l in sys.stdin: d=json.loads(l);print('checker',d.get('at','')[11:16],d.get(
 # open friction ids: one per line in ~/.config/feature-manager/friction-ids.txt (id suffix), shows the queue folder each sits in
 [ -f ~/.config/feature-manager/friction-ids.txt ] && while read id; do [ -n "$id" ] && echo -n "$id:$(ls "$REPOS"/*/queue/*/*$id* 2>/dev/null | sed 's|.*/queue/||;s|/.*||' | head -1) "; done < ~/.config/feature-manager/friction-ids.txt; echo
 ps -eo pid,pcpu,etime,args --sort=-pcpu | sed -n 2,6p | cut -c1-140
+# orphaned checker-trial children (parent is init, cwd or command in /tmp/checker-trial-*): stop each with
+#   bash ~/.claude/skills/feature-manager/scripts/kill_orphan.sh <pid>   (owner standing yes 2026-12-13)
+for p in $(ps -eo pid=,ppid= | awk '$2==1{print $1}'); do
+  c="$(tr '\0' ' ' < /proc/$p/cmdline 2>/dev/null) $(readlink /proc/$p/cwd 2>/dev/null)"
+  case "$c" in */tmp/checker-trial-*) echo "ORPHAN pid $p ($(ps -o pcpu=,etime= -p $p | tr -s ' ')): $(echo "$c" | cut -c1-110)  -> kill_orphan.sh $p";; esac
+done

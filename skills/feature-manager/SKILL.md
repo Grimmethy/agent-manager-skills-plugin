@@ -144,7 +144,8 @@ Reference files (open only the one you need): `references/unblocking.md` (parked
 
 ## Check-in routine (the owner's 30-minute cron)
 Owner 2026-12-05: a check-in every 30 minutes; the cron is a backstop, the event watcher (step 2) is the wake signal. Each check-in, in this order, then a short report and one line in {WORK}/loop/STATE.md:
-1. `bash scripts/checkin.sh` (read-only): IO and CPU pressure, dashboard health, plugin ports, watchdog heartbeat, lanes claiming (1-2 cloud lanes), last checker rows, where each open friction task sits (`~/.config/feature-manager/friction-ids.txt`: add an id when filing, remove it when merged), top CPU processes.
+1. `bash scripts/checkin.sh` (read-only except as noted): IO and CPU pressure, dashboard health, plugin ports, watchdog heartbeat, lanes claiming (1-2 cloud lanes), last checker rows, where each open friction task sits (`~/.config/feature-manager/friction-ids.txt`: add an id when filing, remove it when merged), top CPU processes.
+1a. Every `ORPHAN pid ...` line the script prints is stopped at once with `bash ~/.claude/skills/feature-manager/scripts/kill_orphan.sh <pid>` (standing yes, owner 2026-12-13; the owner's allow rule is in place): no asking, one line in the report, and if the same cause shows again check that the friction task for it (checker-trial child left behind) is still open.
 2. Pressure over the hold line (IO 80% avg60, or CPU high with no new log lines): system-optimization skill (measure by pid, renice/ionice relief, file one task per cause).
 3. Overseer: carries running, parked or repeated rows, out-of-retries pieces -> step 6 table (two failures -> hand carry).
 4. Watch list: stalled, out of retries, needs-clarification -> unblock per the tables.
