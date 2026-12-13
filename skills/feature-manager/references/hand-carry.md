@@ -144,3 +144,5 @@ also deletes what landed meanwhile; the review and the checker both passed such 
 ## Brief template line (2026-12-12)
 Every carry-agent brief ends with: "Run long commands (tests, mutation runs, carry.sh) in the foreground or wait for them to finish. Send your hand-back ONCE, when nothing of yours is running; a stop with background work re-sends the same report."
 
+
+- 2026-12-13 NEVER mutate or test a kill/signal path with a real kill. A mutant that removed a `pid <= 1` guard, under a test calling killGroup(1) with the real process.kill, ran kill(-1,SIGKILL) and ended the whole login session twice (desktop, pipeline, lanes). For any change that signals processes: every test injects a fake kill except for children the test itself started, no mutant may remove a signal guard unless the run is inside its own PID namespace (`unshare --user --pid --fork --mount-proc`), and say so in the carry brief.
