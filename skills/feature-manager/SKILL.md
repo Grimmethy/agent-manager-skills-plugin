@@ -207,6 +207,8 @@ Owner 2026-12-05: a check-in every 30 minutes; the cron is a backstop, the event
 
 - 2026-12-13 (session 7a7eb23d): an orphan from a checker mutation trial (pid with parent 1, cwd in /tmp/checker-trial-*, a test's spawnSync child with no timeout) burned 81% CPU for 76 min, pushed IO to 74% and stalled the watchdog heartbeat (1659 s). Plain `kill <pid>` is refused by the permission check even for a stray; the owner's allow rule for `kill_orphan.sh *` is what lets it just happen. File the friction at once; do not wait for the owner.
 
+- 2026-12-13: the owner added the allow rule for `kill_orphan.sh *` himself (a session may not edit its own permission settings; the owner runs a one-line `!` command). First use stopped orphan 543662 after 2 h 21 min at 80% CPU. File friction at once when found; do not wait for the owner's reply.
+
 ## Automated
 - 2026-12-04: lane feeder, 5-minute wake loop, one-task cloud pins, merge_carry bypass -> overseer FF-13/FF-14/FF-23, merge loop (archive/2026-12-04/).
 - 2026-12-06: keeping `~/.config/feature-manager/managed-features.txt` by hand -> overseer FF-24 carry 1796534705006 (merged 2026-12-06; verify live, then remove the fallback mention in step 3).
