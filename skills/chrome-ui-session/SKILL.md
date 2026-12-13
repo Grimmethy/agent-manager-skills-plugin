@@ -101,3 +101,8 @@ Close your tab. Report in this order: what you tested and in which mode, require
 - Feature Forge shows in the 375 px wrapper now (stacked list, chips wrap, no horizontal scroll seen) and Done cards show no rank; typing into it still needs the desktop tab. The tab's window is 1346x571: scroll the checklist pane by dragging its scrollbar thumb (x 1304), mouse-wheel scroll stalls.
 - A chained `sleep N; cmd` is blocked by the harness: use a plain re-check on the next turn or Monitor.
 - 2026-12-13 (session 7a7eb23d): write the 375 px iframe wrapper into a FRESH tab showing a non-app page (for example /api/summary), never over the loaded dashboard: the old page's scripts keep running and its connections stall the frame's requests (false 'Could not start the server' after 15 s, requests that never leave the browser).
+
+## Learned (desktop width inside a phone-size tab, 2026-12-13)
+- When `resize_window` does not change the tab (frame stays about 526x647) and Feature Forge's right pane is too narrow to use, scale its iframe from the dashboard page: set it `position:fixed; left:0; top:0; width:1100px; height:1340px; transform:scale(innerWidth/1100); transform-origin:0 0; z-index:99999`. Clicks and typing work through the scale. This is the desktop-width exception: say so in the report.
+- In the raw checklist editor a click lands about one row high (click 7 px below the row you want), and the toolbar buttons shift when the header changes (Save moved from x 436 to 383, and the old spot became Set critical): screenshot right before pressing Save.
+- A Feature Forge item's `Failure states:` line must read `state -> responder by deadline`, or the item shows a warning.
