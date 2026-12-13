@@ -94,3 +94,9 @@ Close your tab. Report in this order: what you tested and in which mode, require
 ## Learned (Feature Forge Add item and File, 2026-12-12)
 - Add item: a title over 120 characters is refused with "title is N characters, max 120" (the form keeps the body); shorten the title in place (click, ctrl+a, type) and press Add item again. Premium: Tab from the body lands on the Premium checkbox, press space. The new item gets its own File button (Premium on shown); File turns it into a task and shows "task adhoc-ff-n-... " under the item. A hint "no Failure states line" appears when the line is not at the start of a line; File still worked.
 - Feature Forge search is word-based now (priority 2): typing "principles skill and plan-time checks" lists the right entry first. After a find/scroll_to, refs go stale on dashboard re-render: re-find right before each click.
+
+## Learned (Feature Forge items, 2026-12-13)
+- Add item: a `Failure states: none (reason)` line must be on its OWN line in checklist.md or the form keeps saying 'no Failure states line'. Add it with Edit (raw editor) then Save; click far to the right of the line you want to end (x about 1150) and press Return: clicking mid-text inserts inside the `<!-- premium ... deps: -->` header. ctrl+z several times restores a bad insert.
+- File on one item once; the next items file by themselves. Check the task record afterwards (File can double-file, see feature-manager).
+- Feature Forge shows in the 375 px wrapper now (stacked list, chips wrap, no horizontal scroll seen) and Done cards show no rank; typing into it still needs the desktop tab. The tab's window is 1346x571: scroll the checklist pane by dragging its scrollbar thumb (x 1304), mouse-wheel scroll stalls.
+- A chained `sleep N; cmd` is blocked by the harness: use a plain re-check on the next turn or Monitor.
