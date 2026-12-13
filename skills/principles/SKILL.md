@@ -171,6 +171,13 @@ Everything is written as if it will be open sourced tomorrow, because almost all
 - Review check: a literal business name or abbreviation, client, person, hostname, IP, account or /home or /media path in code, skill, doc, fixture or message; a test fixture that holds a private-looking value as a literal.
 - Source: grill 2026-12-09 (grimm session, skills open source); skills-tab entry FF-7.
 
+**P-23 Plan the whole problem, build it in stages.** While planning, write down the solution for the whole problem even when only part of it will be built now.
+The plan names every part (all the kinds of item, all the views, the migration, the follow-up work) and marks each one in this stage or a later stage, so nobody has to come back and re-plan. A later stage is documented well enough to build, not a vague "future work". The first stage is chosen so that nothing in it has to be undone for the later ones.
+- Why: owner 2026-12-12, grilling the unified work queue: "I know it's a lot but it saves us the step of going back. ... during the planning phase, prefer to at least document the solution for the whole problem even if we don't build it all right away."
+- Plan question: what is the whole problem, which parts are built in this stage, and where is each later part written down (Milestone lines, items marked later)?
+- Review check: a plan or request that covers only the first stage and says nothing about the rest; a later stage described in one vague line; a first-stage design that the later stages would have to undo.
+- Source: grill 2026-12-12 (work-queue entry); memory `feedback-plan-whole-problem-build-in-stages`.
+
 ## Scripts
 (none yet)
 
