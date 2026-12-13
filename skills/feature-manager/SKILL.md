@@ -233,6 +233,8 @@ Owner 2026-12-05: a check-in every 30 minutes; the cron is a backstop, the event
 
 - 2026-12-13 (session 7a7eb23d): my own a filesystem-wide `find` over the model-cache disk and /tmp (backgrounded after the 200 s timeout) kept scanning the disks for 30+ minutes and held IO pressure over 80% with the watchdog heartbeat 562 s stale. Never run a filesystem-wide find in a session: search the one repo, `git log -S`/`git grep`, or a named path; and stop any backgrounded probe with TaskStop as soon as the answer is known.
 - 2026-12-13 (session 7a7eb23d): an overseer 'GRILL waiting-on-owner' line is not necessarily the owner's: read the reason. Both cases today were false (a proposal refused for piece-id deps; 'public repo' matched as a hard stop), each leaving entries with 0 items and one holding the only Grill slot.
+- 2026-12-13 (session 7a7eb23d): 'prior-art hold adopt-pending' is often no question at all: read features/<slug>/adopt-pending and the first line of prior-art.md. A retry text with status done/nothing-found and no use/adapt row is a stale marker nothing removes (four WorldForge features). Filed premium in feature-forge; trim when merged.
+- 2026-12-13 (session 7a7eb23d): before filing a Grill-made item: the entry's repo must be set in the header (a 'repo:' line followed by prose on the same line is not read, File answers 'choose the repo first'), and a piece that names another repo must be taken out into its own later task.
 
 ## Automated
 - 2026-12-04: lane feeder, 5-minute wake loop, one-task cloud pins, merge_carry bypass -> overseer FF-13/FF-14/FF-23, merge loop (archive/2026-12-04/).
