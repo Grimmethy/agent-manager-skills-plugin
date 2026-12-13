@@ -235,6 +235,7 @@ Owner 2026-12-05: a check-in every 30 minutes; the cron is a backstop, the event
 - 2026-12-13 (session 7a7eb23d): an overseer 'GRILL waiting-on-owner' line is not necessarily the owner's: read the reason. Both cases today were false (a proposal refused for piece-id deps; 'public repo' matched as a hard stop), each leaving entries with 0 items and one holding the only Grill slot.
 - 2026-12-13 (session 7a7eb23d): 'prior-art hold adopt-pending' is often no question at all: read features/<slug>/adopt-pending and the first line of prior-art.md. A retry text with status done/nothing-found and no use/adapt row is a stale marker nothing removes (four WorldForge features). Filed premium in feature-forge; trim when merged.
 - 2026-12-13 (session 7a7eb23d): before filing a Grill-made item: the entry's repo must be set in the header (a 'repo:' line followed by prose on the same line is not read, File answers 'choose the repo first'), and a piece that names another repo must be taken out into its own later task.
+- 2026-12-13 (session 7a7eb23d): after a carry merges and Check off finds nothing (the item still names the held lane record), use Mark done with the merge commit; then CHECK that the next item filed. A refused auto-file says nothing: press File on it and read the refusal (today: 'Failure states: none (reason).' with a period after the bracket).
 
 ## Automated
 - 2026-12-04: lane feeder, 5-minute wake loop, one-task cloud pins, merge_carry bypass -> overseer FF-13/FF-14/FF-23, merge loop (archive/2026-12-04/).
