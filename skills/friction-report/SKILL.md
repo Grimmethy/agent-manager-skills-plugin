@@ -63,3 +63,6 @@ Owner rules (CLAUDE.md): "A workaround is a finding" (rule 2), "check for an exi
 - 2026-12-14 (session 448952a0): run it as `python3 scripts/file_friction.py` (it is not executable); each entry's key is `repo` (not project) and needs a `why` line.
 - 2026-12-14 (session 42bb24e0): the filing run files even when its 'similar open' list holds the same finding (skills/roles red test filed twice). Run --check first and read those titles before filing; archive a duplicate with POST /api/task-anywhere or /api/task/<state>/<id>/archive?project=<repoRoot>.
 - 2026-12-14 (session 448952a0): `repo` is the project label in projects.json, not the repo name (the chat plugin's is `agent-manager-chat-plugin-am`); a wrong label fails with a KeyError.
+
+## Learned (2026-12-14)
+- A SAW that counts 'stuck' things must have run every gate that can refuse them, or say which gate was checked. A 'log looks frozen' claim needs the process's real log target (`ls -l /proc/<pid>/fd/1`) before it is written down.
