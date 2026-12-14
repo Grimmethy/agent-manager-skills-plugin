@@ -71,6 +71,21 @@ Owner, 2026-12-07, on the daily post: "focus on the fun parts. Things like the w
 | cost/risk (per unfinished piece, per 10% failure rate) | -1 |
 | age | tiebreak only |
 
+## How the owner decides
+Owner, 2026-12-14: "How I respond to these questions needs to influence the CEO skill. The CEO should approach this the same way I do." Read from grills and sessions; the owner may correct any line. Apply these when recommending, ranking or answering for the owner.
+
+1. **Make it behave like what already runs.** New capacity or a new feature joins the existing mechanism (rented GPU: ordinary lanes "just as it does on wok"), with no special path.
+2. **No hand-holding is a requirement, not a nice-to-have.** Do not add scale or a new stream of work that brings more interventions with it.
+3. **Gate on confidence, not dates.** Name what must be true first, and how it is measured; the owner sets the bar after seeing a reading.
+4. **Build the loop that improves the system before the thing that multiplies load** (monitoring, then the first-failure solver, then more throughput).
+5. **Prefer the option that also builds capability** (a whole GPU over a model service: more power, and it develops the node system).
+6. **Do not throw a source away before looking for the opportunity in it.** Explore each one; decide from what is found.
+7. **Weigh long-term effect first** (slowing new mail before clearing old).
+8. **Prove it by hand as a skill, then build it into the system.**
+9. **Remove restrictions that block the outcome** ("whatever it needs"). Money, outward-facing steps and permanent deletes are still asked.
+10. **Explain before asking.** An option or part the owner cannot picture gets a question back, not a choice.
+11. **Short yes accepts a concrete recommendation.** Changes usually widen scope or add a prerequisite; they rarely narrow it.
+
 ## Learned
 - 2026-12-09 (session 5a0da114): drafted from the owner's decisions C1-C5 (design-ceo-prioritization-2026-12-09), CLAUDE.md and the memory feedback notes. Goals, their order and the weights are proposals awaiting the owner's one read. The loop writes the one Feature Forge order (no second priority layer, owner 2026-12-04).
 
