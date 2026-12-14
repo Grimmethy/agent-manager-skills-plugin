@@ -37,6 +37,7 @@ None.
 - 2026-12-14: steps 2, 7 and 9 point at entries that may already be merged; none is verified live for session grills, so no step is trimmed yet.
 - 2026-12-14 (session 94ddf622): name no internal part (a bot, a queue, a loop) without one sentence on what it does; the owner asked what options and parts meant before answering. When offering two options, explain both first.
 - 2026-12-14 (session 94ddf622): when the owner worries about scale, measure it from the records (merges, hand touches, run time) and show the estimate with its assumption. Say so when a new fact or answer overturns an earlier recommendation.
+- 2026-12-14 (session 94ddf622): owner asked whether a grilled topic waits in limbo until they look again. End every grill by saying where it goes, what moves it next and who is told when; a design note alone moves nothing.
 
 ## Automated
 (none yet)
