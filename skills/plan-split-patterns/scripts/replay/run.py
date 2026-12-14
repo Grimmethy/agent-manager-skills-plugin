@@ -41,10 +41,10 @@ def build():
 
 def go(limit):
     done=set()
-    if os.path.exists(S+'/results.jsonl'):
-        done={json.loads(l)['id'] for l in open(S+'/results.jsonl')}
+    if os.path.exists(os.environ.get('RESULTS',S+'/results.jsonl')):
+        done={json.loads(l)['id'] for l in open(os.environ.get('RESULTS',S+'/results.jsonl'))}
     n=0
-    for r in json.load(open(S+'/sample.json')):
+    for r in json.load(open(os.environ.get('SAMPLE',S+'/sample.json'))):
         t=r['task']
         if t['id'] in done or n>=limit: continue
         n+=1
@@ -62,7 +62,7 @@ def go(limit):
         except subprocess.TimeoutExpired:
             res={'verdict':'error','why':'timed out waiting'}
         row={'id':t['id'],'kind':r['kind'],'label':r['label'],'was':r['was'],'at':r['at'],'title':str(t['title'])[:90],**res}
-        open(S+'/results.jsonl','a').write(json.dumps(row)+'\n')
+        open(os.environ.get('RESULTS',S+'/results.jsonl'),'a').write(json.dumps(row)+'\n')
         print(row['kind'],'| was',row['was'],'| now',row['verdict'],len(row.get('pieces',[])) or '',row.get('secs'),'s |',row['title'][:60],str(row.get('why',''))[:200],flush=True)
 
 if sys.argv[1]=='build': build()
