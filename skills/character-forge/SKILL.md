@@ -11,12 +11,12 @@ Owner, 2026-12-14: "The goal here is to fully populate [the] character forge ent
 
 ## Steps
 1. **Find the entry.** Search CharacterForge before making a new one; a character has one entry. [stays manual: whether two names are one character]
-2. **Check the card.** `forge_character.py check <slug>`. The keywords are what gets drawn: fix phrases an image model reads literally, and look for words that fight the wanted style. Change the card only with the owner's yes, and keep a copy of the old one. [automated by: character-forge-fill FF card check]
+2. **Check the card.** `forge_character.py check <slug>`. The keywords are what gets drawn: fix phrases an image model reads literally, and look for words that fight the wanted style. Change the card only with the owner's yes, and keep a copy of the old one. [automated by: character-creation-from-the-characterforge-entry-check-the-card-queue-a-test-batch-fill-the-slots: card check]
 3. **Agree the look.** Name the style in words and compare with the art already on the entry. Say what the old art gets wrong and why before rendering more. [stays manual: the owner's taste]
-4. **Queue a test batch.** `forge_character.py batch <slug> --name "test 1" --style "..." --negative "..."`: one picture per role, linked to the entry. Use `--drop` for card words that fight the style in this test. [automated by: character-forge-fill FF test batch button]
+4. **Queue a test batch.** `forge_character.py batch <slug> --name "test 1" --style "..." --negative "..."`: one picture per role, linked to the entry. Use `--drop` for card words that fight the style in this test. [automated by: character-creation-from-the-characterforge-entry-check-the-card-queue-a-test-batch-fill-the-slots: test batch button]
 5. **Run the queue.** Rendering takes the GPU from the local models (lanes and the chat bot go quiet), so the owner says when. Run it from PromptForge's job queue. [stays manual: owner's GPU call]
 6. **The owner looks.** Show a contact sheet and the entry. Change one thing at a time between tests and record what each change did under Learned. [stays manual: owner review]
-7. **Fill the slots.** When the look is agreed, write it on the card, then queue the remaining slots, or use fill-forge-slots for many entries. Its never-reject, never-delete rule holds: the owner ranks and removes, which also frees slots held by old art. [automated by: character-forge-fill FF fill entry]
+7. **Fill the slots.** When the look is agreed, write it on the card, then queue the remaining slots, or use fill-forge-slots for many entries. Its never-reject, never-delete rule holds: the owner ranks and removes, which also frees slots held by old art. [automated by: character-creation-from-the-characterforge-entry-check-the-card-queue-a-test-batch-fill-the-slots: fill entry]
 8. **Use the pictures.** Avatar, emotes and posts come from the owner's picks. Uploading anywhere needs the owner's yes, and anything sold needs the model's licence cleared first. [stays manual: outward-facing]
 
 ## Scripts
