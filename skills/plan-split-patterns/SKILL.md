@@ -46,3 +46,7 @@ Owner, 2026-12-13: "investigate tasks that result in split into a hub ... identi
 
 ## Automated
 - 2026-12-14: step 2's per-hub record -> yield-loop FF-5 (merged 8d3fdd9b, run on live data).
+
+## Replaying the size check on past splits
+`scripts/replay/` runs the current size check on past split originals and one-piece tasks, on in-memory copies (no queue writes). Set `REPOS` and `REPLAY_DIR` (scratch), source agent-manager.env, then: write `projects.json` (from agent-manager's projects.json) and `hubfiles.txt` (`grep -rlE '"decomposeHub": *true|"adhocResolution": *"decompose"'` over each pipeline queue) into REPLAY_DIR, `index.py`, `run.py build`, `run.py go`. `p40.env` in REPLAY_DIR holds the model lines copied from the lane to run on (LOCAL_MODEL, OLLAMA_URL, LOCAL_KEEP_ALIVE).
+- 2026-12-14 (session cb40d18d): first run, 55 tasks, about 1 h. The env file's LOCAL_MODEL may not be the resident model: the client then waits for ever without an error; use a running lane's settings. "Built in one piece" controls include hand-built and many-attempt tasks, so judge over-splitting only on lane-built, first-attempt ones (filter that in `build` next time).
