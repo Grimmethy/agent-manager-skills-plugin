@@ -24,7 +24,7 @@ Owner, 2026-12-14: "We'll need to learn from the existing business skills but we
 2. **Search, then read.** Gmail connector: `search_threads`, then `get_thread` for the whole thread before judging it. Search by sender, subject words and date; default window for a triage is the last 48 hours plus anything unanswered from the two weeks before. Query labels by display name, not id, and cross-check an empty result with `list_labels` before saying "nothing there". Without a connected mailbox, work from the pasted text and ask what was promised lately.
    [claude-only: Gmail connector; fallback: ask the owner to paste or forward the messages] [stays manual: one search call]
 
-3. **Sort into three buckets.**
+3. **Sort into three buckets.** When asked to pick a reply apart, set each question we asked against what came back (answered, deflected, skipped), separate what it commits to from what it guesses ("likely", "should"), and say who still has to be asked.
    - **Needs you:** a decision only the owner can make, money moving, an unhappy customer, a deadline, a promise now due, anything legal, or anything you could not classify. Rank by what goes wrong if it waits a day, not by arrival.
    - **Drafted:** a reply is written and waiting for a yes.
    - **Handled:** receipts, newsletters, notices, sign-in mail, cold sales pitches. Reported as a count by kind, never as a list.
@@ -47,7 +47,7 @@ Owner, 2026-12-14: "We'll need to learn from the existing business skills but we
 5. **Draft the reply.** Answer the question first; match the length of what came in; plain words. Never state a price, date, quantity, remedy or promise the owner has not already made or written down. For an unhappy customer draft the acknowledgement only and put the fix in needs-you. No filler ("I hope this email finds you well", "just circling back", "please don't hesitate"). Customer mail for the shop is signed "{SIGNER}" with {BUSINESS_NAME}, never the owner's first name; for any other mailbox use the sign-off in the mailbox notes, or ask once and add it there. Read the voice profile named in the mailbox notes if there is one; otherwise say the draft has no voice profile.
    [automated by: email-handling-skill-one-managed-skill-for-reading-sorting-and-answering-email-edited-as-we-learn FF-3]
 
-6. **Show, then send or save.** Show recipient, subject and the full text of each draft, and say which mailbox it will go from. On a yes, send exactly that text; after any change, show it again. Saving a Gmail draft (`create_draft`) when the owner asked for a draft needs no further yes. Check the recipient address against the thread, not a display name.
+6. **Show, then send or save.** Show recipient, subject and the full text of each draft, and say which mailbox it will go from. On a yes, send exactly that text; after any change, show it again. Saving a Gmail draft (`create_draft`) when the owner asked for a draft needs no further yes. Check the recipient address against the thread, not a display name. After sending a message that needs an answer, note the thread id and the fallback contact in project memory, so the next run checks for the reply.
    [stays manual: sending under the owner's name is the owner's decision]
 
 7. **File finished mail only when asked.** "Clean up my inbox" means: list what would be archived or labelled, by count and kind, then act on a yes. Use the labels that already exist. Archive, never delete. Do not click links or unsubscribe without a yes.
@@ -67,6 +67,10 @@ None of its own. The sale step uses the inventory plugin's commands (step 4).
 - 2026-12-14 (session 94ddf622): before picking apart a reply, check the To address of what we sent: a letter that greeted one company had gone to its partner company, so the answer was not from the party being asked. Also list other sent threads to the same party still unanswered.
 - 2026-12-14 (session 94ddf622): a bare company word in a Gmail search pulls in shop promotions; search by sender domain (and check for look-alike marketing domains such as .co next to .com). Search results are large: use specific queries and pageSize 10, and THREAD_VIEW_METADATA_ONLY when only dates and senders are needed.
 - 2026-12-14 (session 94ddf622): to find a signed contract, search the e-signature service's sender address. The 'signing complete' mail carries the executed PDF; the 'please sign' mail holds only signing links (never open them). One signing session can cover several documents, so check that each one has its own completed copy.
+- 2026-12-14 (session 94ddf622): when a company may not have delivered something, read its public help centre for what a buyer receives (welcome mail, sender, portal) and search the mailbox for that mail. Its absence is evidence to cite, not proof.
+- 2026-12-14 (session 94ddf622): to find a client login, follow the company's own support links and help centre; never guess look-alike domains, type credentials or press reset on the owner's behalf.
+- 2026-12-14 (session 94ddf622): attachments are read with the Gmail attachment tool, which saves a local copy that can then be read. An engagement letter can point to another agreement for what is included and set extra fees, so read it through.
+- 2026-12-14 (session 94ddf622): a message from the owner that is cut off is not a yes. Say what you guessed, show the draft and ask.
 
 ## Automated
 (none yet)
