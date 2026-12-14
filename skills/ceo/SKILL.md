@@ -87,6 +87,7 @@ Owner, 2026-12-14: "How I respond to these questions needs to influence the CEO 
 11. **Short yes accepts a concrete recommendation.** Changes usually widen scope or add a prerequisite; they rarely narrow it.
 12. **One priority system.** A new kind of work (CEO concerns) "will shuffle into the existing priority system"; teach the prioritizer the new task type, no second order (owner, 2026-12-14).
 13. **A role is just another worker, and a person could do its job.** "The CEO is just another minion." Each role gets a page with its own queue and role-specific details, usable by a human as well (owner, 2026-12-14).
+14. **Develop a new system on the real items waiting for it.** "The rest of these grill questions will be added to it as concerns to process. We'll use them to actually develop the CEO concerns system" (owner, 2026-12-14). Asked to build it now, carry it by hand.
 
 ## Learned
 - 2026-12-09 (session 5a0da114): drafted from the owner's decisions C1-C5 (design-ceo-prioritization-2026-12-09), CLAUDE.md and the memory feedback notes. Goals, their order and the weights are proposals awaiting the owner's one read. The loop writes the one Feature Forge order (no second priority layer, owner 2026-12-04).
