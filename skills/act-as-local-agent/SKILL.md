@@ -474,3 +474,4 @@ Check `localVotes` after every review: `verdict: approved` can come with `review
 - 2026-12-13 (session cb40d18d): carrying your own Feature Forge items: filed items can turn into queue tasks while you build them (pending `adhoc-ff-n-...` for work you are carrying under another id). Before step 1 look for the item's task and carry THAT record (hold it), and after the merge check `queue/*/adhoc-ff-*` for copies that a lane would rebuild.
 - 2026-12-13 (session cb40d18d): after merging worker code (`local-draft.js`, `draft-context.js`) no restart is needed: workers start a new node process per task.
 - 2026-12-13 (session cb40d18d): a wait loop on `pgrep -f <name>` matches its own shell and never ends; wait on an output marker or a pid.
+- 2026-12-13 (session cb40d18d): a wait loop that uses `pgrep -f <pattern>` matches its own command line and never ends. Wait on the exact pid or on a file the job writes.
