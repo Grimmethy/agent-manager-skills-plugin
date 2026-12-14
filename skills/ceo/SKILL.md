@@ -80,6 +80,7 @@ Owner, 2026-12-07, on the daily post: "focus on the fun parts. Things like the w
 - 2026-12-09: pinned in place: sweep #1, similar-features #2, principles group #3-6, ranking entries #7-8, Failures tab #9 (sweep Q12, part of the sweep), task-atomizer #10 (cloud-to-local C4 sits with the principles). Then feature-management entries (titles naming the overseer, feature manager or shepherd).
 
 - 2026-12-09 (session 5a0da114): owner 'yes to all' on the first ranking run's gaps: (1) entries the owner placed (Failures tab, atomizer) count as pins; (2) 'feature management' = entries whose work is the overseer/feature-manager loop itself (carrying, grilling, ordering features) - judge by what the work does, not the title word: the feature shepherd's last open piece is a Workers-tab card, so it ranks by score, not as a pin; (3) premium counts once per entry, not per piece.
+- 2026-12-14 (session 448952a0): in a CEO-level planning grill the owner wants broad strokes and moonshot recommendations ("shooting for the moon"); never recommend narrowing or phasing there, break down afterwards. Record each round's decisions in a design document at once. Until the grill-topic entry is built, its lessons are kept here.
 
 ## Automated
 (none yet)
