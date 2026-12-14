@@ -252,6 +252,7 @@ Owner 2026-12-05: a check-in every 30 minutes; the cron is a backstop, the event
 - 2026-12-14 (session 7a7eb23d): `hub-add-piece.js --before <piece>` refuses a blocked anchor: requeue it first (dashboard /requeue with {"feedback": ...}), then add at once.
 - 2026-12-14 (session 7a7eb23d): `while ls a/x-*.json b/x-*.json` exits at once when any one glob is empty; wait with `find ... -name` instead.
 - 2026-12-14 (session 7a7eb23d): a branch the verifier holds for a "rival" stays held after the rival is discarded; check the rival is gone and the trial merge is clean, then ask the owner before merge_ready.sh. With known base failures, pass the changed and neighbouring tests as quoted globs: env HOME=<temp> node --test "src/overseer*.test.js".
+- 2026-12-14 (session 7a7eb23d, owner): do not hand-write a slow feature's pieces ("a ghost in the machine error"); leave them to the lanes, measure each piece (times, attempts, failure, model, wait between pieces) and fix the system. Carry only pipeline fixes that block. This overrides step 6 for feature pieces unless the owner asks.
 
 ## Automated
 - 2026-12-04: lane feeder, 5-minute wake loop, one-task cloud pins, merge_carry bypass -> overseer FF-13/FF-14/FF-23, merge loop (archive/2026-12-04/).
