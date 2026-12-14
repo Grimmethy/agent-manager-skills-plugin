@@ -20,7 +20,7 @@ Owner, 2026-12-14: "The goal here is to fully populate [the] character forge ent
 8. **Use the pictures.** Avatar, emotes and posts come from the owner's picks. Uploading anywhere needs the owner's yes, and anything sold needs the model's licence cleared first. [stays manual: outward-facing]
 
 ## Scripts
-`scripts/forge_character.py` (`check`, `batch`; `--dry-run` shows the jobs without queuing). Set `CHARACTERFORGE_URL` when the forge does not answer on localhost.
+`scripts/forge_character.py` (`check`, `batch`, `label`; `--dry-run` shows the jobs without queuing). To fill an entry, or when certain pictures are wanted (emotes, poses), write a shots file (`[{"role", "label", "words"}]`) and pass `--shots`; after the run, `label <slug>` puts each shot's name on its picture. Set `CHARACTERFORGE_URL` when the forge does not answer on localhost.
 
 ## Learned
 - 2026-12-14 (session 448952a0): "two heads tall", meant as chibi proportions, is the likely reason most of one character's art had two or three heads. Say "big head, small body".
