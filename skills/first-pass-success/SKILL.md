@@ -40,3 +40,4 @@ Rules for every step (owner 2026-12-13): follow the ghost in the machine protoco
 
 ## Automated
 - 2026-12-14: steps 1 and 5 use the first-pass report (yield-loop FF-1) in place of hand queries of the failure files.
+- 2026-12-14 (session 42bb24e0): yield loop state at 10:41Z: replies save to yield-progress.jsonl (resume after a cancel not yet seen); arbiter class audit made 8 of ~121 replies in 30 minutes. First replies often wrong because the prompt names the answers but defines none and does not ask for the line that shows why the build stopped: give every closed-list answer a definition BEFORE a long live run, since a prompt change discards saved replies. After merging worker code, restart the drain from its card (Turn off, wait for it to exit, Turn on): it keeps the code it started with.
