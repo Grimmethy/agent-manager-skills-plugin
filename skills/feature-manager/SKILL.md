@@ -271,6 +271,7 @@ Owner 2026-12-05: a check-in every 30 minutes; the cron is a backstop, the event
 - 2026-12-14: restart the watchdog with `python3 scripts/restart_watchdog.py` (exact pid from the pid file, same environment; standing yes after a queue-watcher.sh merge). The heartbeat is written once per loop round, so an old heartbeat can be a long round (70 min seen), and while it lasts the plugin triggers (merger, checker, drains) do not run: check the checker ledger's mtime.
 - 2026-12-14: restart_drain.sh needs the node process's pid, not the flock wrapper's: `pgrep -f '^/usr/bin/node .*bin/hub-tick.js --drain$'`.
 - 2026-12-14: merge_ready.sh NOT READY on one test: run the same files on clean base; if it fails there too, pass "--test-skip-pattern=<name part>" as one quoted word and name the skip in --reason.
+- 2026-12-14: unattended runs: a permission prompt stalls everything (4 h lost running a new restart_watchdog.py). Run only forms known not to prompt, park the rest for the owner and keep building; brief background agents the same way.
 
 ## Automated
 - 2026-12-04: lane feeder, 5-minute wake loop, one-task cloud pins, merge_carry bypass -> overseer FF-13/FF-14/FF-23, merge loop (archive/2026-12-04/).
