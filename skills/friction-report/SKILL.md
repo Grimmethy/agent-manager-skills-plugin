@@ -68,3 +68,4 @@ Owner rules (CLAUDE.md): "A workaround is a finding" (rule 2), "check for an exi
 ## Learned (2026-12-14)
 - A SAW that counts 'stuck' things must have run every gate that can refuse them, or say which gate was checked. A 'log looks frozen' claim needs the process's real log target (`ls -l /proc/<pid>/fd/1`) before it is written down.
 - 2026-12-14 (session 42bb24e0): under heavy disk load the dedupe gate passes its 120 s subprocess limit and file_friction.py dies with TimeoutExpired: run it through a small wrapper that raises the subprocess timeout, in the background.
+- 2026-12-14 (session cb40d18d): a `--check` answer of SIGHTING can point at a record that is in no queue folder or at an unrelated task (both keys happened to occur). Open the match first; if it is not the same problem, pick keys that are specific to this one (a file or log string) and file.
