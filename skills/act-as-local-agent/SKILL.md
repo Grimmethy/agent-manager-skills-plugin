@@ -475,3 +475,4 @@ Check `localVotes` after every review: `verdict: approved` can come with `review
 - 2026-12-13 (session cb40d18d): after merging worker code (`local-draft.js`, `draft-context.js`) no restart is needed: workers start a new node process per task.
 - 2026-12-13 (session cb40d18d): a wait loop on `pgrep -f <name>` matches its own shell and never ends; wait on an output marker or a pid.
 - 2026-12-13 (session cb40d18d): a wait loop that uses `pgrep -f <pattern>` matches its own command line and never ends. Wait on the exact pid or on a file the job writes.
+- 2026-12-13 (session cb40d18d): a principle block 'the plan did not cite P-n' is answered in the record's `plan.principles` = [{id, answer}], not in the plan text. After changing a shared core function, run every test file that mentions it (and the plugin repos that call it) against a clean master run; a hand-picked list missed an end-to-end test and the checker sent the branch back.
