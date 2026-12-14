@@ -267,6 +267,7 @@ Owner 2026-12-05: a check-in every 30 minutes; the cron is a backstop, the event
 - 2026-12-14 (session 7a7eb23d): in a long unattended run the owner wants check-ins every 10 minutes, not 30. One background agent carries features, a second carries system fixes; give each new item to them with SendMessage.
 - 2026-12-14: two reviewers can take one record a minute apart, leaving an approved copy in done/ and a blocked copy in blocked/. The done copy (applied) is the real one; never requeue the blocked one.
 - 2026-12-14: under io pressure above 75% file_friction.py --check can fail on its 120 s dedupe-gate limit (TimeoutExpired); nothing was filed, run it again when the load drops.
+- 2026-12-14 (carry FF-3 work-queue): the merge checker answers NOT-READY for more than 1500 added lines, so a whole-hub carry does not merge by itself (merge_ready.sh only with the owner's words). A browser check or other script under test/ is run by `node --test`: keep it outside. After the merge, `POST /api/hub/<id>/retire?project=<repo>` with reason 'replaced by <carry id>' archives the hub and its unfinished pieces in one call (refused while one is in drafting/ or review/; the single-task archive refuses an id that also sits in done/).
 
 ## Automated
 - 2026-12-04: lane feeder, 5-minute wake loop, one-task cloud pins, merge_carry bypass -> overseer FF-13/FF-14/FF-23, merge loop (archive/2026-12-04/).
