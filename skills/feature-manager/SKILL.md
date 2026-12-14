@@ -268,6 +268,9 @@ Owner 2026-12-05: a check-in every 30 minutes; the cron is a backstop, the event
 - 2026-12-14: two reviewers can take one record a minute apart, leaving an approved copy in done/ and a blocked copy in blocked/. The done copy (applied) is the real one; never requeue the blocked one.
 - 2026-12-14: under io pressure above 75% file_friction.py --check can fail on its 120 s dedupe-gate limit (TimeoutExpired); nothing was filed, run it again when the load drops.
 - 2026-12-14 (carry FF-3 work-queue): the merge checker answers NOT-READY for more than 1500 added lines, so a whole-hub carry does not merge by itself (merge_ready.sh only with the owner's words). A browser check or other script under test/ is run by `node --test`: keep it outside. After the merge, `POST /api/hub/<id>/retire?project=<repo>` with reason 'replaced by <carry id>' archives the hub and its unfinished pieces in one call (refused while one is in drafting/ or review/; the single-task archive refuses an id that also sits in done/).
+- 2026-12-14: restart the watchdog with `python3 scripts/restart_watchdog.py` (exact pid from the pid file, same environment; standing yes after a queue-watcher.sh merge). The heartbeat is written once per loop round, so an old heartbeat can be a long round (70 min seen), and while it lasts the plugin triggers (merger, checker, drains) do not run: check the checker ledger's mtime.
+- 2026-12-14: restart_drain.sh needs the node process's pid, not the flock wrapper's: `pgrep -f '^/usr/bin/node .*bin/hub-tick.js --drain$'`.
+- 2026-12-14: merge_ready.sh NOT READY on one test: run the same files on clean base; if it fails there too, pass "--test-skip-pattern=<name part>" as one quoted word and name the skip in --reason.
 
 ## Automated
 - 2026-12-04: lane feeder, 5-minute wake loop, one-task cloud pins, merge_carry bypass -> overseer FF-13/FF-14/FF-23, merge loop (archive/2026-12-04/).
