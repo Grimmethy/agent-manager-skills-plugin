@@ -99,7 +99,7 @@ class PrecompactSkillUpdateTest(unittest.TestCase):
         # default point is 100000; the session really compacts at 400000, so 71000 must no longer fire after it learned that
         self.add(assistant(71000), assistant(390000), boundary(400000), assistant(30000))
         self.assertIsNone(self.hook())  # learned 400000; 30000 is 7.5%
-        points = json.load(open(os.path.join(self.state, 'compact-points.json')))
+        points = json.load(open(os.path.join(self.state, 'compact-points-v2.json')))
         self.assertEqual(points, {'claude-test': 400000})
         self.add(assistant(281000))
         text = self.hook()['additionalContext']
@@ -129,7 +129,49 @@ class PrecompactSkillUpdateTest(unittest.TestCase):
         # 2026-12-10 session 7c2da030 compacted at 683426 and later at 967190; warning at 70% of the later one would come after the earlier one
         self.add(assistant(600000), boundary(683426), assistant(50000), assistant(900000), boundary(967190), assistant(40000))
         self.hook()
-        self.assertEqual(json.load(open(os.path.join(self.state, 'compact-points.json'))), {'claude-test': 683426})
+        self.assertEqual(json.load(open(os.path.join(self.state, 'compact-points-v2.json'))), {'claude-test': 683426})
+
+    def points(self):
+        path = os.path.join(self.state, 'compact-points-v2.json')
+        return json.load(open(path)) if os.path.exists(path) else {}
+
+    def compaction(self, pre, trigger='auto', minutes=0):
+        """A reply at 10:00 and a compaction `minutes` later."""
+        reply = dict(assistant(50000), timestamp='2026-12-13T10:00:00.000Z')
+        done = boundary(pre)
+        done['compactMetadata']['trigger'] = trigger
+        done['timestamp'] = '2026-12-13T%02d:%02d:00.000Z' % (10 + minutes // 60, minutes % 60)
+        self.add(reply, done)
+
+    def test_a_hand_typed_compaction_is_not_where_the_session_compacts(self):
+        # 2026-12-13: one /compact at 87936 made every reminder fire between 62k and 84k
+        self.compaction(87936, trigger='manual')
+        self.hook()
+        self.assertEqual(self.points(), {})
+
+    def test_an_idle_compaction_is_not_where_the_session_compacts(self):
+        self.compaction(201797, minutes=54)
+        self.hook()
+        self.assertEqual(self.points(), {})
+
+    def test_a_compaction_soon_after_a_reply_is_learned(self):
+        self.compaction(368000, minutes=20)
+        self.hook()
+        self.assertEqual(self.points(), {'claude-test': 368000})
+
+    def test_the_idle_gap_is_a_setting(self):
+        os.environ['SKILL_UPDATE_IDLE_MINUTES'] = '10'
+        self.addCleanup(os.environ.pop, 'SKILL_UPDATE_IDLE_MINUTES', None)
+        self.compaction(368000, minutes=20)
+        self.hook()
+        self.assertEqual(self.points(), {})
+
+    def test_the_old_points_file_is_not_read(self):
+        os.makedirs(self.state)
+        with open(os.path.join(self.state, 'compact-points.json'), 'w') as f:
+            json.dump({'claude-test': 87936}, f)
+        self.add(assistant(65000))  # 74% of the old value, 65% of the default 100000
+        self.assertIsNone(self.hook())
 
     def test_levels_override(self):
         os.environ['SKILL_UPDATE_LEVELS'] = '0.5'

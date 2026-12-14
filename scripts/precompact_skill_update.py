@@ -7,21 +7,26 @@ anything. So this hook watches how full the context is and, when it nears the po
 do the skill-builder section 2a update now, then go on with the task.
 
 How full: the usage of the last assistant message in the transcript (input + cache creation + cache read tokens). Where it compacts: learned
-from the transcript's own compact_boundary records (compactMetadata.preTokens, the lowest seen), per model, kept in a small state file; until a model has
-compacted once, SKILL_UPDATE_COMPACT_AT (default 160000) is assumed. It fires once per level (default 0.70, 0.85 and 0.95 of that point,
+from the transcript's own compact_boundary records (compactMetadata.preTokens, the lowest seen), per model, kept in a small state file. Only a compaction
+that happened because the context was full counts: not one typed by hand (trigger manual), and not one of an idle session (SKILL_UPDATE_IDLE_MINUTES or more
+after the last reply, default 50; measured 2026-12-13 on 103 auto compactions: 73 within 20 minutes, 30 between 53 and 57, none between). Until a model has
+compacted that way once, SKILL_UPDATE_COMPACT_AT (default 160000) is assumed. It fires once per level (default 0.70, 0.85 and 0.95 of that point,
 owner 2026-12-10; override with SKILL_UPDATE_LEVELS="0.7,0.85,0.95") per context segment; a compaction starts a new segment.
 
 The transcript is read incrementally (from the byte offset of the last run), so a long session costs only its new lines per call.
-State: $SKILL_UPDATE_STATE_DIR (default ~/.local/state/skill-update-hook): <session>.json and compact-points.json.
+State: $SKILL_UPDATE_STATE_DIR (default ~/.local/state/skill-update-hook): <session>.json and compact-points-v2.json (the first file also learned from hand
+typed and idle compactions, so it is no longer read).
 It never fails the session: any error yields no output and exit code 0.
 Installed in ~/.claude/settings.json on every owned node next to the compact hook (skill-builder section 2a says how).
 """
 import json
 import os
 import sys
+from datetime import datetime
 
 DEFAULT_COMPACT_AT = 160000
 DEFAULT_LEVELS = (0.70, 0.85, 0.95)
+DEFAULT_IDLE_MINUTES = 50  # see the module text: the gap that tells an idle compaction from a full one
 
 
 def state_dir():
@@ -43,6 +48,30 @@ def default_compact_at():
         return int(os.environ.get('SKILL_UPDATE_COMPACT_AT') or DEFAULT_COMPACT_AT)
     except ValueError:
         return DEFAULT_COMPACT_AT
+
+
+def idle_minutes():
+    try:
+        return float(os.environ.get('SKILL_UPDATE_IDLE_MINUTES') or DEFAULT_IDLE_MINUTES)
+    except ValueError:
+        return DEFAULT_IDLE_MINUTES
+
+
+def minutes_between(a, b):
+    """Minutes from timestamp a to timestamp b, or None when either is missing or unreadable."""
+    try:
+        x, y = (datetime.fromisoformat(str(t).replace('Z', '+00:00')) for t in (a, b))
+        return (y - x).total_seconds() / 60
+    except (ValueError, TypeError):
+        return None
+
+
+def filled_the_context(record, last_reply_at):
+    """True when this compact_boundary tells where a full context compacts."""
+    if (record.get('compactMetadata') or {}).get('trigger') != 'auto':
+        return False
+    gap = minutes_between(last_reply_at, record.get('timestamp'))
+    return gap is None or gap < idle_minutes()
 
 
 def load(path, empty):
@@ -90,13 +119,14 @@ def scan(transcript, st, points):
         if r.get('type') == 'system' and r.get('subtype') == 'compact_boundary':
             pre = (r.get('compactMetadata') or {}).get('preTokens')
             model = st.get('model')
-            if model and isinstance(pre, int) and pre > 0:
+            if model and isinstance(pre, int) and pre > 0 and filled_the_context(r, st.get('replyAt')):
                 points[model] = min(int(points.get(model) or pre), pre)  # the earliest compaction seen: warn in time for the worst case
             st['tokens'] = 0
             st['fired'] = []
             continue
         msg = r.get('message')
         if r.get('type') == 'assistant' and isinstance(msg, dict):
+            st['replyAt'] = r.get('timestamp')
             t = usage_tokens(msg.get('usage'))
             if t:
                 st['tokens'] = t
@@ -130,7 +160,7 @@ def run(payload):
         return None
     sdir = state_dir()
     spath = os.path.join(sdir, ''.join(c for c in session if c.isalnum() or c in '-_') + '.json')
-    ppath = os.path.join(sdir, 'compact-points.json')
+    ppath = os.path.join(sdir, 'compact-points-v2.json')
     st = load(spath, {})
     st.setdefault('fired', [])
     points = load(ppath, {})
