@@ -256,6 +256,8 @@ Owner 2026-12-05: a check-in every 30 minutes; the cron is a backstop, the event
 - 2026-12-14 (session 7a7eb23d): `POST /api/instances/<lane>/assign-task` on a running lane CANCELS its current task (answer says preempted). Look at drafting/<lane> first and say so. `/api/pin-task` is only for a lane that is off.
 - 2026-12-14 (session 7a7eb23d): the critical slot only sorts a lane's claim from pending/; the dispatch queue lanes read first ignores it (friction ...1797241433436). Until fixed, check the task's dispatch position after setting it.
 - 2026-12-14 (session 7a7eb23d): 'claude did not answer within 100000 ms' is the cloud gateway's 100 s limit, not the task (fix: cloud-providers HUB0016, premium). A draft can also have acceptance criteria DROPPED because the sandbox lacks the toolchain (advisory 'dropped N plan-derived acceptance criterion(s)'): run that check yourself before calling the feature done.
+- 2026-12-14 (session 7a7eb23d): adding pieces ahead of a hub's last piece: anchor must be adhoc/pending; a draft stranded in drafting/ is freed with `reclaim-orphaned-drafts.js --borrowed <lane> <id>` (env from `pool-projects.js --env-args <pipeline> <instances>`), then add with `hub-add-piece.js --before`, run the hub-tasks coordinator-sweep, and CHECK the later piece's dependsOn: a folded tests-only piece leaves it released early.
+- 2026-12-14: pool sweep logs are in the watchdog's temp HOME_LOGS (`ls -l /proc/<pool-sweeps pid>/fd/1`), not in ~/.local/state; old pool-*.log there are not evidence that sweeps stopped.
 
 ## Automated
 - 2026-12-04: lane feeder, 5-minute wake loop, one-task cloud pins, merge_carry bypass -> overseer FF-13/FF-14/FF-23, merge loop (archive/2026-12-04/).
