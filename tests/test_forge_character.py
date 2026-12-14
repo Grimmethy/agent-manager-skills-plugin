@@ -14,10 +14,17 @@ MODEL = {'model': 'm', 'steps': '8', 'cfg': '4.5'}
 
 
 class ForgeCharacterTests(unittest.TestCase):
+    jobs = ()
+
     def run_main(self, argv, keywords, images=()):
         posted = []
 
-        def api(url, body=None):
+        def api(url, body=None, method=None):
+            if '/api/jobs?' in url:
+                return {'jobs': list(self.jobs)}
+            if method == 'PATCH':
+                posted.append((url.rsplit('/', 1)[1], body))
+                return {}
             if body is not None:
                 posted.append(body)
                 return {'job': {'id': f'job-{len(posted)}'}}
@@ -41,7 +48,7 @@ class ForgeCharacterTests(unittest.TestCase):
     def test_a_batch_queues_one_linked_job_per_role_with_a_free_slot(self):
         out, posted = self.run_main(['batch', 'X', '--style', 'flat colors'], 'goat', [{'role': 'pose'}] * forge.SLOTS)
         self.assertEqual(len(posted), len(forge.ROLES) - 1)
-        self.assertIn('full, nothing queued for: pose', out)
+        self.assertIn('no free slot, not queued: pose', out)
         first = posted[0]
         self.assertEqual(first['destination'], {'kind': 'characterforge', 'slug': 'X', 'role': 'neutral-reference'})
         self.assertIn('flat colors', first['positive'])
@@ -52,6 +59,22 @@ class ForgeCharacterTests(unittest.TestCase):
         self.assertEqual(posted, [])
         job = forge.job({'keywords': 'goat, White Sticker Border'}, 'X', 'pose', 'b', 's', MODEL, drop='white sticker border')
         self.assertNotIn('Sticker', job['positive'])
+
+    def test_shots_keep_their_names_and_never_overfill_a_role(self):
+        shots = [{'role': 'expression', 'label': f'emote-{n}', 'words': f'(word{n}:1.3)'} for n in range(3)]
+        jobs, full = forge.plan({'keywords': 'goat'}, 'X', [{'role': 'expression'}] * 7, shots, 'b', 's', MODEL,
+                                waiting=['expression'])
+        self.assertEqual([j['purpose'] for j in jobs], ['b: emote-0', 'b: emote-1'])
+        self.assertEqual(full, ['emote-2'])
+        self.assertTrue(jobs[0]['positive'].startswith(f'{forge.QUALITY}, (word0:1.3), goat'))
+        self.assertNotEqual(jobs[0]['seeds'], jobs[1]['seeds'])
+
+    def test_label_names_only_rendered_pictures_still_wearing_a_job_number(self):
+        self.jobs = [{'id': 'job-1', 'purpose': 'b: emote-Wave'}]
+        images = [{'id': 'a', 'tag': 'job-job-1-5', 'source': {'job': 'job-1'}},
+                  {'id': 'b', 'tag': 'kept-name', 'source': {'job': 'job-1'}}, {'id': 'c', 'tag': 'job-x', 'source': None}]
+        _, posted = self.run_main(['label', 'X'], 'goat', images)
+        self.assertEqual(posted, [('a', {'tag': 'emote-Wave'})])
 
     def test_an_unknown_role_is_refused(self):
         with self.assertRaises(ValueError):
