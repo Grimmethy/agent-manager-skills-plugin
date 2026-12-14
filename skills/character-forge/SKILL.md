@@ -26,6 +26,8 @@ Owner, 2026-12-14: "The goal here is to fully populate [the] character forge ent
 - 2026-12-14 (session 448952a0): "two heads tall", meant as chibi proportions, is the likely reason most of one character's art had two or three heads. Say "big head, small body".
 - 2026-12-14 (session 448952a0): the forge's neutral preset is watercolor and it excludes cel shading and sharp digital lineart, so a flat sticker character rendered through it comes out painted. Name the style per batch.
 - 2026-12-14 (session 448952a0): a card save (`POST /api/characters`) writes every known field from the request, so a partial body empties the rest. Read the whole card, change it, send it all back, and compare with the copy you kept.
+- 2026-12-14 (session 448952a0): when the owner names existing art as the look: put it on the entry as approved, set it as the entry image and write the card's words from it. Words only approximate it (PromptForge has no reference-picture option).
+- 2026-12-14 (session 448952a0): to clear an entry the owner asks to empty: copy its images folder first, remove each through the forge, and remove queued jobs that still carry the old words.
 
 ## Automated
 (none yet)
