@@ -85,6 +85,7 @@ Owner, 2026-12-07, on the daily post: "focus on the fun parts. Things like the w
 - 2026-12-09 (session 5a0da114): owner 'yes to all' on the first ranking run's gaps: (1) entries the owner placed (Failures tab, atomizer) count as pins; (2) 'feature management' = entries whose work is the overseer/feature-manager loop itself (carrying, grilling, ordering features) - judge by what the work does, not the title word: the feature shepherd's last open piece is a Workers-tab card, so it ranks by score, not as a pin; (3) premium counts once per entry, not per piece.
 - 2026-12-14 (session 448952a0): in a CEO-level planning grill the owner wants broad strokes and moonshot recommendations ("shooting for the moon"); never recommend narrowing or phasing there, break down afterwards. Record each round's decisions in a design document at once. Until the grill-topic entry is built, its lessons are kept here.
 - 2026-12-14 (session 448952a0): G-8 added (owner yes). Goals are never renumbered, so position and number differ; GOAL_POINTS in rank_entries.py carries the order.
+- 2026-12-14 (session 448952a0): owner: the CEO skill is the FIRST grill step. CEO grills the big questions and turns them into smaller questions for each role, which has its own targeted grill; more layers are added until planning is thorough on local models (the built-in Feature Forge Grill never covers a topic).
 
 ## Automated
 (none yet)
