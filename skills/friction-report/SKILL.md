@@ -59,3 +59,4 @@ Owner rules (CLAUDE.md): "A workaround is a finding" (rule 2), "check for an exi
 ## Learned (2026-12-12, later)
 - The dedupe gate matched a new defect as a SIGHTING on the carry that touched the same file (key words in common, same `where`). Give a `where` that names the defect (for example "P-2 new-module detector regex") and keys that only the defect uses ("filters file names", "never start with"); then `--check` says new.
 - Friction that exposes a hazard in code that is merged but not yet wired (a responder that unlinks queue records) is premium and must name the task that would switch it on, so the fix lands first.
+- 2026-12-14 (session 7a7eb23d): `--check` reported no similar open task while one with the same subject sat in pending/ (file name and test name in its title). Also grep the queue file names for the file or test name before filing: `ls <pipeline>/queue/*/ | grep <name>`.
