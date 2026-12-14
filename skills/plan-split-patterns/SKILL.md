@@ -20,6 +20,8 @@ Owner, 2026-12-13: "investigate tasks that result in split into a hub ... identi
 ## Scripts
 `export SPLIT_OUT=<scratch folder on the big disk>`, then in order `python3 <skill>/scripts/probe.py` (writes a large record cache), `analyze.py`, `tables.py` (writes `tables.txt`). The queue read is the Agent Manager checkout's (`AGENT_MANAGER_CORE_REPO_ROOT`, else `skill-config get AM_REPO`). `SPLIT_CUT=YYYY-MM-DD` sets where the recent columns start (default: 30 days ago).
 
+`python3 <skill>/scripts/hub_cost.py <queue dir> <HUBnnnn>` (read-only, seconds): per piece, filed-to-approved, wait before first draft, drafts, blocks, requeues.
+
 ## Learned
 - 2026-12-13: queue counts at the start: coordinating 493, done 4938, blocked 215, needs-clarification 780.
 - 2026-12-13: `plan-step-split.js` already splits a task's own numbered plan steps, but only after an implement pass has given up.
