@@ -241,6 +241,7 @@ Owner 2026-12-05: a check-in every 30 minutes; the cron is a backstop, the event
 - 2026-12-13 (session 7a7eb23d): carry.sh's fact-check gate blocks a diff that uses an outside identifier the task text never names (a pytest environment variable): name it in the task text and run again. A piece that keeps failing may need files from another repo that its lane cannot read: check that first and carry it.
 - 2026-12-13 (session 7a7eb23d): plain `timeout` does not end a `boxed.sh` run (unshare ignores SIGTERM): a mutant that hangs keeps growing in memory. Watch each mutant run and stop your own box by exact pid with SIGKILL. A model answer format (schema) that omits a field a later check requires fails every large and small run alike: read the raw answers before blaming size or the GPU.
 - 2026-12-13 (session 7a7eb23d): a ready piece that is in pending/ but not in dispatch-queue.json: run the overseer's readFleet and see whether it is in pieces or rest. The overseer's finished-dependency rule (doneIds) and the lanes' (isDependencySatisfied) differ for stacked hub pieces stamped pending-merge. [automated by: agent-manager-pipeline-ops task ...1797214609478]
+- 2026-12-13 (session 7a7eb23d): the premium route takes `{"enabled": true|false}`. A body `{"premium": false}` is ignored and SETS premium (enabled defaults to true). Read the record back after every change, on removal too.
 
 ## Automated
 - 2026-12-04: lane feeder, 5-minute wake loop, one-task cloud pins, merge_carry bypass -> overseer FF-13/FF-14/FF-23, merge loop (archive/2026-12-04/).
