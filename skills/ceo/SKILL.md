@@ -88,6 +88,7 @@ Owner, 2026-12-07, on the daily post: "focus on the fun parts. Things like the w
 - 2026-12-14 (session 448952a0): owner: the CEO skill is the FIRST grill step. CEO grills the big questions and turns them into smaller questions for each role, which has its own targeted grill; more layers are added until planning is thorough on local models (the built-in Feature Forge Grill never covers a topic).
 - 2026-12-14 (session 448952a0): layered grill worked by hand on the Cletus plan (CEO, then Developer, Security, Operator, Community Manager, Creative, CustomerService, Shopkeeper, then back to CEO). The return round matters: it found two real conflicts between role answers (client data, what counts as dangerous). Always end by comparing the role briefs and bringing conflicts back.
 - 2026-12-14 (session 448952a0): the method, the standing questions per role and what the owner changed are in layered-grill.md beside this file; read it before a planning grill. Community Manager is a ninth role (owner).
+- 2026-12-14 (session 94ddf622): owner wants outside mail (newsletters, partner and promo mail) mined for opportunities. Count them as leads, not votes: one sender repeating counts once, a match to a filed entry adds one note, new ones go on a short list the owner marks yes or no, with who benefits and why not. The owner chose to grill each one.
 
 ## Automated
 (none yet)
