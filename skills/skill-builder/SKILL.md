@@ -69,3 +69,4 @@ Target: skills live in the open repo Grimmethy/claude-skills (MIT, noreply ident
 
 ## Automated
 (none yet)
+- 2026-12-13 (session 42bb24e0): two gaps in the before-compaction update. (1) precompact_skill_update.py takes the smallest preTokens ever seen per model, manual /compact included: one hand compaction at 87936 made all three reminders fire near 62k-84k and then stay silent until the real point (~368k). (2) An idle session is compacted about 55 min after its last reply (idleCompaction, seen at 200k-260k); no hook event happens while idle and the SessionStart hook only adds text, so no update runs until the owner returns, after the detail is gone. Until the fix is merged, run section 2a at the end of a long stretch of work without waiting for a reminder.
