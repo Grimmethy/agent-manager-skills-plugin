@@ -71,7 +71,7 @@ for t in T:
     tid=os.path.basename(m.group(1))[:-5]; prem='no'
     if g.get('action')=='file': gate('filed',dict(finding(t),fingerprint=g['fingerprint'],taskId=tid))
     if t['premium']:
-        req=urllib.request.Request(f"http://localhost:7420/api/task-anywhere/{urllib.parse.quote(tid)}/premium-priority?project={urllib.parse.quote(p['repoRoot'])}",data=json.dumps({"enabled": True,'enabled':True,'by':'operator-ui'}).encode(),headers={'Content-Type':'application/json'},method='POST')
+        req=urllib.request.Request(f"http://localhost:7420/api/task-anywhere/{urllib.parse.quote(tid)}/premium-priority?project={urllib.parse.quote(p['repoRoot'])}",data=json.dumps({'enabled':True,'by':'operator-ui'}).encode(),headers={'Content-Type':'application/json'},method='POST')
         try:
             with urllib.request.urlopen(req,timeout=60) as x: pass
         except Exception as e: prem=f'SET FAILED {e}'
