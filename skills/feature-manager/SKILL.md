@@ -264,6 +264,9 @@ Owner 2026-12-05: a check-in every 30 minutes; the cron is a backstop, the event
 - 2026-12-14: a lane can abandon a draft with no log line (not only on an error): a drafting/<lane> record whose lane heartbeat names another task is stranded; free it with the reclaim script.
 - 2026-12-14: a port showing blank in checkin.sh under io pressure is usually its 8 s curl limit; recheck with a longer one. Disk hogs found that day: watchdog temp HOME_LOGS stale/ copies and a 1.7 GB hub-drain.log (measure by pid with /proc/<pid>/io).
 - 2026-12-14: several carries: give one background agent the list and add more with SendMessage, so only one heavy job runs at a time.
+- 2026-12-14 (session 7a7eb23d): in a long unattended run the owner wants check-ins every 10 minutes, not 30. One background agent carries features, a second carries system fixes; give each new item to them with SendMessage.
+- 2026-12-14: two reviewers can take one record a minute apart, leaving an approved copy in done/ and a blocked copy in blocked/. The done copy (applied) is the real one; never requeue the blocked one.
+- 2026-12-14: under io pressure above 75% file_friction.py --check can fail on its 120 s dedupe-gate limit (TimeoutExpired); nothing was filed, run it again when the load drops.
 
 ## Automated
 - 2026-12-04: lane feeder, 5-minute wake loop, one-task cloud pins, merge_carry bypass -> overseer FF-13/FF-14/FF-23, merge loop (archive/2026-12-04/).
