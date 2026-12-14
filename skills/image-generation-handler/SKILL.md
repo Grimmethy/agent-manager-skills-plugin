@@ -30,6 +30,7 @@ Run the script as `python3 scripts/batch_run.py <command>` from this skill's fol
 - 2026-12-14: review and merge use a local model on the main card, so build and merge anything the run depends on BEFORE starting it. POST /api/jobs/window only records a booking; nothing else honours it.
 - 2026-12-14: the served PromptForge can be a hand branch behind master; check `readlink /proc/<server pid>/cwd`. Forge mode is refused while disk pressure (io some avg10) is 50% or more, and the pipeline's own loops can hold it there: the refusal changes nothing; wait for a calm moment, never kill pipeline processes.
 - 2026-12-14: never start ComfyUI outside a render session while the pipeline runs: a lane reclaims the card and kills it the moment it answers. A cold ComfyUI start on a busy drive can exceed the 300 s limit (Forge mode then rolls back); the next attempt has the files cached. Start the supervisor directly (`python3 -m scripts.jobs.window_run --hours H` from the up-to-date promptforge checkout) only when the served PromptForge is behind.
+- 2026-12-14: first real run: cold ComfyUI start ~18 min and first model load ~16 min on a busy HDD, then 8.1 s a picture (SDXL 896x1152, 8 steps, 3090); the queue estimate (41 min for 814) was less than half the truth. Test pictures were worth it: the trees came out as animals. When Forge mode's 50% disk gate cannot be met, the CLI runner `python -m scripts.jobs run` takes the GPU session itself (no pipeline pause); use it only under the owner's 80% limit and say so.
 
 ## Automated
 (none yet)
