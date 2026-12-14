@@ -1,0 +1,31 @@
+---
+name: character-forge
+description: Take a character in CharacterForge from a bare or half-made card to an entry full of pictures that can be used - check the card, agree a look, queue a test batch, then fill the slots. Use when the owner says "fill out this character", "populate the CharacterForge entry", "character creation", "render test images for X", or a character needs an avatar, emotes or reference art.
+parents: [ceo]
+---
+
+# Character forge creation
+
+## Purpose
+Owner, 2026-12-14: "The goal here is to fully populate [the] character forge entry with images we can use. Character Forge Creation is going to need to be a skill. There are systems in place already and we need an easy way to handle them." The systems are CharacterForge (the card and its picture slots, ten per role), PromptForge (the render queue) and fill-forge-slots (the whole-library batch). This skill is the one-character path through them.
+
+## Steps
+1. **Find the entry.** Search CharacterForge before making a new one; a character has one entry. [stays manual: whether two names are one character]
+2. **Check the card.** `forge_character.py check <slug>`. The keywords are what gets drawn: fix phrases an image model reads literally, and look for words that fight the wanted style. Change the card only with the owner's yes, and keep a copy of the old one. [automated by: character-forge-fill FF card check]
+3. **Agree the look.** Name the style in words and compare with the art already on the entry. Say what the old art gets wrong and why before rendering more. [stays manual: the owner's taste]
+4. **Queue a test batch.** `forge_character.py batch <slug> --name "test 1" --style "..." --negative "..."`: one picture per role, linked to the entry. Use `--drop` for card words that fight the style in this test. [automated by: character-forge-fill FF test batch button]
+5. **Run the queue.** Rendering takes the GPU from the local models (lanes and the chat bot go quiet), so the owner says when. Run it from PromptForge's job queue. [stays manual: owner's GPU call]
+6. **The owner looks.** Show a contact sheet and the entry. Change one thing at a time between tests and record what each change did under Learned. [stays manual: owner review]
+7. **Fill the slots.** When the look is agreed, write it on the card, then queue the remaining slots, or use fill-forge-slots for many entries. Its never-reject, never-delete rule holds: the owner ranks and removes, which also frees slots held by old art. [automated by: character-forge-fill FF fill entry]
+8. **Use the pictures.** Avatar, emotes and posts come from the owner's picks. Uploading anywhere needs the owner's yes, and anything sold needs the model's licence cleared first. [stays manual: outward-facing]
+
+## Scripts
+`scripts/forge_character.py` (`check`, `batch`; `--dry-run` shows the jobs without queuing). Set `CHARACTERFORGE_URL` when the forge does not answer on localhost.
+
+## Learned
+- 2026-12-14 (session 448952a0): "two heads tall", meant as chibi proportions, is the likely reason most of one character's art had two or three heads. Say "big head, small body".
+- 2026-12-14 (session 448952a0): the forge's neutral preset is watercolor and it excludes cel shading and sharp digital lineart, so a flat sticker character rendered through it comes out painted. Name the style per batch.
+- 2026-12-14 (session 448952a0): a card save (`POST /api/characters`) writes every known field from the request, so a partial body empties the rest. Read the whole card, change it, send it all back, and compare with the copy you kept.
+
+## Automated
+(none yet)

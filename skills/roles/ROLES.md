@@ -42,6 +42,11 @@ Every entry has these fields:
   role: Chat Handler
   parents: [ceo]
   state: draft
+
+- id: character-forge
+  role: Character Forge
+  parents: [ceo]
+  state: draft
 ```
 
 ## Adding a new skill
