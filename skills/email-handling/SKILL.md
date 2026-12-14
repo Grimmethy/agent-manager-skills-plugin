@@ -32,6 +32,8 @@ Owner, 2026-12-14: "We'll need to learn from the existing business skills but we
    [automated by: email-handling-skill-one-managed-skill-for-reading-sorting-and-answering-email-edited-as-we-learn FF-2]
 
 4. **Hand off what has its own tool.**
+   - **A buyer offer on a marketplace listing:** `offer-handling` skill (Shopkeeper). It expires, so it goes to the top of needs-you.
+     [stays manual: the price is the owner's decision]
    - **eBay sale or shipping-label mail:** standing order, no asking: record the sale and zero or end the other channel's listing. From {REPOS}/inventory-plugin: back up `data/inventory.db`, then `PYTHONPATH=src:{REPOS}/crosslister/src python3 -m inventory sales email --days 3`; then `python3 -m inventory actions list`, and `actions approve <id>` plus `actions run` for the sale-driven ones only. Any other listing change still needs a yes.
      [automated by: a-sale-shows-its-real-money-the-moment-it-happens-... FF-10]
    - **Product feedback, support tickets, chat reports:** `pf-client-feedback` skill.
