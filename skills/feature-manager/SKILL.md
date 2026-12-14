@@ -275,6 +275,9 @@ Owner 2026-12-05: a check-in every 30 minutes; the cron is a backstop, the event
 - 2026-12-14 (session 7a7eb23d): tick a page item only after the LIVE page shows real rows. data-page FF-5 passed review and 65 tests on fixtures, then showed 'All 0' live: it asks for kinds feature|fix and the live order file held only task rows. Check the page's own request and the data file behind it, not just the route's total.
 - 2026-12-14: parallel carries each running whole suites drove io to 96-99% with swap full; with more than one carry agent, brief them from the start: targeted test files only, no whole suite above 80% avg60.
 - 2026-12-14: a carry agent that ends 'waiting on its own background work' can resend its report several times; take the newest state from the branch and queue, not the report.
+- 2026-12-14: carry briefs say: no `find`/recursive grep from the repos folder (use `git grep` in a named repo). Two agents' finds ran 1 h 37 min on the seek-bound disk.
+- 2026-12-14: to pause carries, SendMessage each 'PAUSE: start nothing, stop your own test runs, report state'; delete the check-in cron (its prompt says to start the next entry).
+- 2026-12-14: agent-manager-pipeline-ops main's drain tests write the LIVE work-queue order file (writer used the account home, not the test HOME) until the order-file carry merges; do not run them without a scratch HOME check.
 
 ## Automated
 - 2026-12-04: lane feeder, 5-minute wake loop, one-task cloud pins, merge_carry bypass -> overseer FF-13/FF-14/FF-23, merge loop (archive/2026-12-04/).
