@@ -18,6 +18,8 @@ Owner, 2026-12-09: "What do we have in place for automated feature prioritizatio
 5. **Show each move with its reason** and a one-tap undo on the phone. [automated by: automatic-feature-ranking FF (d) phone view]
 6. **Change a goal or a weight** when the owner states a new one: edit this file (quote and date), never renumber. [stays manual: goals are the owner's decision]
 
+7. **Move waiting concerns forward, once a day while the concerns system is new** (owner, 2026-12-14: "The ordinary concerns will end up being moved forward in priority by the priority decider. It's likely something we'll need to run every day for a while."). Say which moved and why. By hand until the decider handles concerns. [automated by: ceo-concerns-a-queue-task-type-the-ceo-worker-breaks-down-or-hands-to-a-role-with-a-dashboard-page-for-each-role, later item: concerns in the priority decider]
+
 ## Goals (order confirmed by the owner 2026-12-09)
 
 **G-1 Local-only capable.** The system should do its whole job on our own machines, with cloud models as extra speed, not as a crutch.
