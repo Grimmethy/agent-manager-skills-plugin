@@ -29,6 +29,7 @@ Owner, 2026-12-14: "The goal here is to fully populate [the] character forge ent
 - 2026-12-14 (session 448952a0): when the owner names existing art as the look: put it on the entry as approved, set it as the entry image and write the card's words from it. Words only approximate it (PromptForge has no reference-picture option).
 - 2026-12-14 (session 448952a0): to clear an entry the owner asks to empty: copy its images folder first, remove each through the forge, and remove queued jobs that still carry the old words.
 - 2026-12-14 (session 448952a0): a generic cast is a kind "group" entry with member entries (`group` field), a trade is an archetype in its faction with a form; objects (vehicles, equipment) go to ObjectForge and render to its images folder. The human form's keywords say "realistic proportions": drop it (`--drop`) for a chibi style. Pose words for people do not fit trees or animals: write the shots per kind.
+- 2026-12-14 (session 448952a0): character cards and images are gitignored in the characterforge repo (no history, no second copy). After creating or rewriting cards, copy characters/ to {REPOS}/_content-backup/characterforge-characters/ until a real save system exists.
 
 ## Automated
 (none yet)
