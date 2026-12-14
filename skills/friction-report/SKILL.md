@@ -47,6 +47,7 @@ Owner rules (CLAUDE.md): "A workaround is a finding" (rule 2), "check for an exi
 - 2026-12-07 (session 4fb6dd9b): upgraded the --check search to in-flight work: a fix already drafted and applied sits in done/ with no mergedAt until it merges, and the old search (open folders only) missed it, so a duplicate would be built twice. Backup: scripts/file_friction.py.bak-2026-12-07-before-inflight.
 - 2026-12-09 (session 5a0da114): tasks.json takes an optional "dependsOn" list (same-repo task ids) passed to queue-adhoc-task.js --depends-on; a carry had to file by hand because the script could not. Backup .bak-2026-12-09-depends-on.
 - 2026-12-10 (session 7c2da030): the --check gate files a SIGHTING (not a new task) when every key appears in one open record; generic keys (file, function or field names) matched an unrelated change-review diff and the friction landed there. Use keys that name the problem in words ('after its resetsAt has passed'), and add identifiers in the text, not the keys.
+- 2026-12-14: under heavy disk load the dedupe gate can exceed its 120 s limit and file_friction.py dies with a traceback having filed nothing; check the queue folders and run it again later.
 
 ## Automated
 (none yet)
