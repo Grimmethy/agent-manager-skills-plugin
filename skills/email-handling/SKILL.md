@@ -73,6 +73,7 @@ None of its own. The sale step uses the inventory plugin's commands (step 4).
 - 2026-12-14 (session 94ddf622): a message from the owner that is cut off is not a yes. Say what you guessed, show the draft and ask.
 - 2026-12-14 (session 94ddf622): a backlog cleanup of about 9,000 conversations takes minutes in the Gmail web page and is impractical one thread at a time through the connector. Count by sender by walking the unread search pages and reading each row's sender address from the page. Gmail finishes a bulk action in the background; watch the label list counts until they settle before the next step.
 - 2026-12-14 (session 94ddf622): the select-all-matching link appears only after sorting by most recent and re-ticking the page box; Label as sits under the three-dot menu and opens on click plus Right arrow.
+- 2026-12-14 (session 94ddf622): before proposing unsubscribes, run a read-only scout pass (a helper agent can do the reading) for opportunities; the owner prefers finding value in senders to removing them outright.
 
 ## Automated
 (none yet)
