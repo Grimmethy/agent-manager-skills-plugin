@@ -50,7 +50,7 @@ Owner, 2026-12-14: "We'll need to learn from the existing business skills but we
 6. **Show, then send or save.** Show recipient, subject and the full text of each draft, and say which mailbox it will go from. On a yes, send exactly that text; after any change, show it again. Saving a Gmail draft (`create_draft`) when the owner asked for a draft needs no further yes. Check the recipient address against the thread, not a display name. After sending a message that needs an answer, note the thread id and the fallback contact in project memory, so the next run checks for the reply.
    [stays manual: sending under the owner's name is the owner's decision]
 
-7. **File finished mail only when asked.** "Clean up my inbox" means: list what would be archived or labelled, by count and kind, then act on a yes. Use the labels that already exist. Archive, never delete. Do not click links or unsubscribe without a yes.
+7. **File finished mail only when asked.** "Clean up my inbox" means: list what would be archived or labelled, by count and kind, then act on a yes. Use the labels that already exist. Archive, never delete. Do not click links or unsubscribe without a yes. For bulk changes use the Gmail web page, not the connector: search, select the page, "Select all conversations that match", act, confirm. Before marking a backlog read, tag it with a label so it can be found again.
    [stays manual: the owner's inbox layout]
 
 8. **Report.** Needs-you first, ranked; then drafts waiting; then handed off; then the handled count. Short enough to read on a phone. End with the one question that needs an answer, if there is one.
@@ -71,6 +71,8 @@ None of its own. The sale step uses the inventory plugin's commands (step 4).
 - 2026-12-14 (session 94ddf622): to find a client login, follow the company's own support links and help centre; never guess look-alike domains, type credentials or press reset on the owner's behalf.
 - 2026-12-14 (session 94ddf622): attachments are read with the Gmail attachment tool, which saves a local copy that can then be read. An engagement letter can point to another agreement for what is included and set extra fees, so read it through.
 - 2026-12-14 (session 94ddf622): a message from the owner that is cut off is not a yes. Say what you guessed, show the draft and ask.
+- 2026-12-14 (session 94ddf622): a backlog cleanup of about 9,000 conversations takes minutes in the Gmail web page and is impractical one thread at a time through the connector. Count by sender by walking the unread search pages and reading each row's sender address from the page. Gmail finishes a bulk action in the background; watch the label list counts until they settle before the next step.
+- 2026-12-14 (session 94ddf622): the select-all-matching link appears only after sorting by most recent and re-ticking the page box; Label as sits under the three-dot menu and opens on click plus Right arrow.
 
 ## Automated
 (none yet)
