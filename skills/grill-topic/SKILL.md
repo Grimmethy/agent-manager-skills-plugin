@@ -38,6 +38,8 @@ None.
 - 2026-12-14 (session 94ddf622): name no internal part (a bot, a queue, a loop) without one sentence on what it does; the owner asked what options and parts meant before answering. When offering two options, explain both first.
 - 2026-12-14 (session 94ddf622): when the owner worries about scale, measure it from the records (merges, hand touches, run time) and show the estimate with its assumption. Say so when a new fact or answer overturns an earlier recommendation.
 - 2026-12-14 (session 94ddf622): owner asked whether a grilled topic waits in limbo until they look again. End every grill by saying where it goes, what moves it next and who is told when; a design note alone moves nothing.
+- 2026-12-14 (session 94ddf622): before recommending that the owner switch on a bot or feature, read its real hit rate from its records. The question answerer was recommended as letting work resume; in trial it had answered 6 of 75.
+
 
 ## Automated
 (none yet)
