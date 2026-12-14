@@ -246,6 +246,8 @@ Owner 2026-12-05: a check-in every 30 minutes; the cron is a backstop, the event
 - 2026-12-13 (session 7a7eb23d): `dash.sh health` "conflict checkouts" counts running `git worktree` processes, not merge conflicts; a non-zero value during a carry is normal.
 - 2026-12-13 (session 7a7eb23d): prior-art.md `status: done` can still carry `labels: pending` for most results. Count `not labelled` rows; the busy-GPU overflow used the first cloud gateway even when that lane was off (agent-manager ...1797218084356; labels never resumed: ...1797218094532, not premium). [step 4]
 - 2026-12-13 (session 7a7eb23d, owner: "exactly the outcome I wanted"): a stall fix is reported only after P-24: sweep the other copies of the rule on real records (run them side by side), say what let it through and why nothing reported it, file that. Do it unasked.
+- 2026-12-14 (session 7a7eb23d): "is this dependency finished" has one read-only rule, agent-manager src/dependency-release.js (`dependencyReleased`); require it, never copy it. Verify it is merged first.
+- 2026-12-14 (session 7a7eb23d): run agent-manager tests with a temporary HOME: src/node-claim-skip-premium.test.js writes fake leases into the real node ledger and then fails for hours.
 
 ## Automated
 - 2026-12-04: lane feeder, 5-minute wake loop, one-task cloud pins, merge_carry bypass -> overseer FF-13/FF-14/FF-23, merge loop (archive/2026-12-04/).
