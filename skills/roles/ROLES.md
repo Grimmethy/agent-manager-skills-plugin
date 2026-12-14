@@ -47,6 +47,11 @@ Every entry has these fields:
   role: Character Forge
   parents: [ceo]
   state: draft
+
+- id: image-generation-handler
+  role: Image Generation Handler
+  parents: [ceo]
+  state: draft
 ```
 
 ## Adding a new skill
