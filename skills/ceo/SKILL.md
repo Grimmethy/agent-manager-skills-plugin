@@ -86,6 +86,7 @@ Owner, 2026-12-07, on the daily post: "focus on the fun parts. Things like the w
 - 2026-12-14 (session 448952a0): in a CEO-level planning grill the owner wants broad strokes and moonshot recommendations ("shooting for the moon"); never recommend narrowing or phasing there, break down afterwards. Record each round's decisions in a design document at once. Until the grill-topic entry is built, its lessons are kept here.
 - 2026-12-14 (session 448952a0): G-8 added (owner yes). Goals are never renumbered, so position and number differ; GOAL_POINTS in rank_entries.py carries the order.
 - 2026-12-14 (session 448952a0): owner: the CEO skill is the FIRST grill step. CEO grills the big questions and turns them into smaller questions for each role, which has its own targeted grill; more layers are added until planning is thorough on local models (the built-in Feature Forge Grill never covers a topic).
+- 2026-12-14 (session 448952a0): layered grill worked by hand on the Cletus plan (CEO, then Developer, Security, Operator, Community Manager, Creative, CustomerService, Shopkeeper, then back to CEO). The return round matters: it found two real conflicts between role answers (client data, what counts as dangerous). Always end by comparing the role briefs and bringing conflicts back.
 
 ## Automated
 (none yet)
