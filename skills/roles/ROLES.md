@@ -32,6 +32,11 @@ Every entry has these fields:
   role: Principles
   parents: [ceo]
   state: ready
+
+- id: grill-topic
+  role: Grill
+  parents: [ceo]
+  state: draft
 ```
 
 ## Adding a new skill
