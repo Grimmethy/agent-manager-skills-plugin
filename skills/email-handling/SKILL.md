@@ -64,6 +64,8 @@ None of its own. The sale step uses the inventory plugin's commands (step 4).
 
 ## Learned
 - 2026-12-14: first version. Adapted from the small-business skills plus the standing rules on sales, signing and sending.
+- 2026-12-14 (session 94ddf622): before picking apart a reply, check the To address of what we sent: a letter that greeted one company had gone to its partner company, so the answer was not from the party being asked. Also list other sent threads to the same party still unanswered.
+- 2026-12-14 (session 94ddf622): a bare company word in a Gmail search pulls in shop promotions; search by sender domain (and check for look-alike marketing domains such as .co next to .com). Search results are large: use specific queries and pageSize 10, and THREAD_VIEW_METADATA_ONLY when only dates and senders are needed.
 
 ## Automated
 (none yet)
