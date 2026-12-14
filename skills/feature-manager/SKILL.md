@@ -248,6 +248,9 @@ Owner 2026-12-05: a check-in every 30 minutes; the cron is a backstop, the event
 - 2026-12-13 (session 7a7eb23d, owner: "exactly the outcome I wanted"): a stall fix is reported only after P-24: sweep the other copies of the rule on real records (run them side by side), say what let it through and why nothing reported it, file that. Do it unasked.
 - 2026-12-14 (session 7a7eb23d): "is this dependency finished" has one read-only rule, agent-manager src/dependency-release.js (`dependencyReleased`); require it, never copy it. Verify it is merged first.
 - 2026-12-14 (session 7a7eb23d): run agent-manager tests with a temporary HOME: src/node-claim-skip-premium.test.js writes fake leases into the real node ledger and then fails for hours.
+- 2026-12-14 (session 7a7eb23d): read a finished hub branch against the item ACCEPTANCE before it merges: passing piece reviews let a placeholder expand function and missing row names through. grep the branch for "placeholder", "for now", "in a real implementation". Friction filed (agent-manager, review gap).
+- 2026-12-14 (session 7a7eb23d): `hub-add-piece.js --before <piece>` refuses a blocked anchor: requeue it first (dashboard /requeue with {"feedback": ...}), then add at once.
+- 2026-12-14 (session 7a7eb23d): `while ls a/x-*.json b/x-*.json` exits at once when any one glob is empty; wait with `find ... -name` instead.
 
 ## Automated
 - 2026-12-04: lane feeder, 5-minute wake loop, one-task cloud pins, merge_carry bypass -> overseer FF-13/FF-14/FF-23, merge loop (archive/2026-12-04/).
