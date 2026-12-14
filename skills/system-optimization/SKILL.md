@@ -64,6 +64,7 @@ Recurring lessons: the HDD is the shared bottleneck (repos, queues, models, /tmp
 - 2026-12-07 (session 5a0da114): /proc/<pid>/io of a parent INCLUDES the counts of children it has reaped, so io_snap's TOP SCAN can blame a bash loop (a lane's local-worker.sh) for its short-lived children. When a shell process tops TOP SCAN while sitting in do_wait, sample its children (`pgrep -P <pid>` a few times a second) and measure the child's own /proc io. Found this way: task-sources.js (37 s+ per run, 5 s dedupe window) overlapping across lanes.
 - 2026-12-07: merger drain idle pass measured 2.7 M syscalls / 140 CPU-s / 115 s (per-key 11 MB ledger parse + per-key /proc scan); fixed version 7.7 k / 0.85 CPU-s / 1.8 s (pipeline-ops ...-1796679418489, branch head 15b7c40). Switching the invisible drain off plus bfq took io some avg60 82% -> 33%.
 - 2026-12-14 (session 94ddf622): never grep the whole repos folder on the HDD: it ran past 3 minutes and pushed other commands past their timeouts. Name the repos and use `git grep`.
+- 2026-12-14 (session 448952a0): ComfyUI cold start from the HDD took 18-23 min while drains and another session's tests ran (io some 70-94%); idle_drains changed 16 processes and was not enough. A model or app load off sda needs a quiet slot or an SSD move (owner's yes, with measured numbers).
 
 ## Automated
 (none yet)
