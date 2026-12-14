@@ -35,6 +35,8 @@ None.
 - 2026-12-14 (session 448952a0): written from `{WORK}/grill-patterns-2026-12-14.md` (23 design documents and 15 hand grill records). About 9 in 10 marked recommendations were accepted; the changes mostly widened scope, rejected cautious or temporary options and removed invented limits. Questions most often added later: failure states, visibility and privacy, what the end user sees.
 - 2026-12-14: a hand grill usually ran 3 to 5 rounds; the built-in panel grill mostly ran one, and failed on grounding (wrong repo, contradicting recorded decisions, invented caps).
 - 2026-12-14: steps 2, 7 and 9 point at entries that may already be merged; none is verified live for session grills, so no step is trimmed yet.
+- 2026-12-14 (session 94ddf622): name no internal part (a bot, a queue, a loop) without one sentence on what it does; the owner asked what options and parts meant before answering. When offering two options, explain both first.
+- 2026-12-14 (session 94ddf622): when the owner worries about scale, measure it from the records (merges, hand touches, run time) and show the estimate with its assumption. Say so when a new fact or answer overturns an earlier recommendation.
 
 ## Automated
 (none yet)
