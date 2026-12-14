@@ -26,6 +26,8 @@ Run the script as `python3 scripts/batch_run.py <command>` from this skill's fol
 
 ## Learned
 - 2026-12-14: created from the owner's request. Jobs carry their own destination, so pictures link to their entry as they are made; a render run is PromptForge's "Run queue" (Forge mode pauses the pipeline and unloads the local model).
+- 2026-12-14: every render run records setup, teardown, model and LoRA swaps and each picture (PromptForge `python3 -m scripts.jobs times`, once the change merges): give the owner those numbers in step 7's report.
+- 2026-12-14: review and merge use a local model on the main card, so build and merge anything the run depends on BEFORE starting it. POST /api/jobs/window only records a booking; nothing else honours it.
 
 ## Automated
 (none yet)
