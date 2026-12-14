@@ -1,0 +1,31 @@
+---
+name: image-generation-handler
+description: Run a queued picture batch from start to report - preflight (what is queued, time, which card can render), test pictures first, the render run, watching, release, labelling and contact sheets. Use when the owner says "run the queue", "batch process", "render the pictures", "run the image batch", or asks how a render is going.
+parents: [ceo]
+---
+
+# Image generation handler
+
+## Purpose
+Owner, 2026-12-14: "We need an Image Generation Handler skill for running these batches and I'd like it filed and built before you batch process." One way to run whatever is waiting in PromptForge's job queue without surprising anyone: the owner says when, sees test pictures first, and gets a report. Entry: image-generation-handler-one-skill-that-runs-a-queued-picture-batch-safely-from-start-to-report. Filling the queue belongs to the skill that knows the subject (character-forge).
+
+## Steps
+Run the script as `python3 scripts/batch_run.py <command>` from this skill's folder.
+
+1. **Preflight** (`preflight`, or `preflight --card <id>` when the owner named a card). It prints what is queued, the estimate, free disk and every reason a run cannot start. If it says a card cannot host, tell the owner that and stop: do not render on another card without asking. [stays manual: the choice of card is the owner's]
+2. **Mark the test pictures urgent** (one per new subject; POST /api/jobs/<id>/edit {"priority":"urgent"}), then `preview`: everything else is held. [stays manual: judgement of what needs a test]
+3. **Ask for the yes.** A run takes the graphics card: the local lanes and local chat replies pause until it ends. Never run without the owner's words for this run. [stays manual: the owner decides when]
+4. **Run** with `start --hours <H> --owner-yes "<the owner's words>"`. Only PromptForge renders; never call ComfyUI. [automated by: image-generation-handler-one-skill-that-runs-a-queued-picture-batch-safely-from-start-to-report]
+5. **Watch** with `status`; `stop` ends it after the picture in hand. [automated by: image-generation-handler-one-skill-that-runs-a-queued-picture-batch-safely-from-start-to-report]
+6. **Show the test pictures** and wait. On a yes: `release`, then steps 3-5 for the rest. On a change: edit the held jobs, never delete a picture. [stays manual: the owner judges the art]
+7. **After the run**: `status` shows Forge mode off and the pipeline back (if not, say so); `report` gives counts and failures; for character entries run the character-forge `label <slug>` and make contact sheets for the owner. [automated by: image-generation-handler-one-skill-that-runs-a-queued-picture-batch-safely-from-start-to-report]
+8. **Rendering on a second card** (for example the P40) is refused by the broker today. [automated by: render-picture-batches-on-a-second-card-the-forge-session-can-run-on-the-p40-vm]
+
+## Scripts
+- `scripts/batch_run.py preflight|preview|start|status|stop|release|report`. PROMPTFORGE_URL and AGENT_MANAGER_URL override the local defaults. The ids held by `preview` are kept in ~/.local/state/image-generation-handler/held.json so `release` puts back only those.
+
+## Learned
+- 2026-12-14: created from the owner's request. Jobs carry their own destination, so pictures link to their entry as they are made; a render run is PromptForge's "Run queue" (Forge mode pauses the pipeline and unloads the local model).
+
+## Automated
+(none yet)
