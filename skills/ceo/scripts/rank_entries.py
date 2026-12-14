@@ -30,7 +30,7 @@ OPEN = ['adhoc', 'pending', 'needs-clarification', 'coordinating', 'blocked', 'd
 ALL_STATES = OPEN + ['done', '_archived_no_action', '_superseded', 'discarded']
 
 WEIGHTS = {'unblock': 5, 'goal': 3, 'capability': 4, 'pain': 2, 'cost': -1}
-GOAL_POINTS = {1: 7, 2: 6, 3: 5, 4: 4, 5: 3, 6: 2, 7: 1}
+GOAL_POINTS = {1: 8, 2: 7, 8: 6, 3: 5, 4: 4, 5: 3, 6: 2, 7: 1}
 
 # Goal keywords (G-n). A tag needs a title hit or >= 2 body hits; one body hit = "unsure".
 GOAL_WORDS = {
@@ -41,9 +41,10 @@ GOAL_WORDS = {
     4: ['stutter', 'loops', 'swap', 'waives', 'traffic monitor', 'failure state', 'stall', 'stuck', 'friction', 'sweep', 'health', 'crash', 'recover', 'dedupe', 'duplicate', 'silent', 'watchdog', 'no response'],
     5: ['skill', 'automate', 'worker loop', 'by hand', 'hand-run', 'trim'],
     6: ['trade', 'tax filing', 'payment', 'finances', 'books shows', 'books records', 'shopping', 'video publishing', 'content calendar', 'intake', 'webcam', 'learn content', 'ebay', 'inventory', 'square', 'sales', 'listing', 'propertyforager', 'property forager', 'pfscraper', 'cletus', 'clients', 'outreach', 'leads', 'taxharvest',
-        'bookkeep', value('BUSINESS_KEYWORD', missing='{BUSINESS_KEYWORD}'), 'zillow', 'county', 'customer', 'newsletter', 'discord', 'cap rate'],
+        'bookkeep', value('BUSINESS_KEYWORD', missing='{BUSINESS_KEYWORD}'), 'zillow', 'county', 'customer', 'newsletter', 'cap rate'],
     7: ['partcad', 'worldforge', 'world sim', 'village', 'monocle', 'story', 'coloring', 'authorforge', 'characterforge', 'promptforge', 'comfyui', 'picture book',
         'game', 'cadforge', 'bomforge', 'modding', 'questforge', 'eventforge', 'settingforge', 'objectforge', 'cad model'],
+    8: ['cletus', 'discord'],
 }
 CAPABILITY = {
     'cloud call site': GOAL_WORDS[1][:9],

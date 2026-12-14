@@ -5,7 +5,7 @@ description: The owner's current goals (G-1..) and how to weigh work against the
 
 # CEO: goals and how to weigh work
 
-**Status: APPROVED by the owner 2026-12-09 ("Looks good"): goals G-1..G-7 in this order are binding; the weights are starting values the owner may edit.**
+**Status: APPROVED by the owner 2026-12-09 ("Looks good"): goals G-1..G-7 in this order are binding (G-8 added third by the owner 2026-12-14); the weights are starting values the owner may edit.**
 
 ## Purpose
 Owner, 2026-12-09: "What do we have in place for automated feature prioritization? Right now I know we have some with the bug fixes but otherwise it's a bit loose. This may end up being one of those high level questions that belongs as part of the CEO skillset." Until now the Feature Forge order was set by filing order plus hand moves, so a premium entry (show similar features before + New) sat at #89 for a week and the atomizer at #152. This skill holds the goals and the weighing rules; the ranking loop (Feature Forge entry "Automatic feature ranking", agent-manager-pipeline-ops) reads it and keeps the one Feature Forge order in line with it. It does not add a second priority layer: owner 2026-12-04, "the feature Forge order should be the single ranking. I don't want a second priority layer on top of it." The loop writes that same order. Companion skill: `principles` (how to build); this one says what to build first. Design doc: {WORK}/design-ceo-prioritization-2026-12-09.md (C1-C5).
@@ -25,6 +25,9 @@ Owner, 2026-11-21: "I don't want cloud workers to be the primary at all. I want 
 
 **G-2 The owner out of the loop.** The pipeline carries work from request to merged without stopping for the owner, except for money, outward-facing steps, permanent deletes and real product choices.
 Owner, 2026-11-28: "this is an automated development pipeline. I'm actively trying to remove myself from having to be involved as much as possible." And 2026-12-04: "use your best judgment instead of continuing to wait for my response." Work serves this goal when it removes a reason to ask the owner: a bot that can answer a class of question, a gate that can decide by itself, a clearer record so a decision is obvious. Example: the needs-clarification answerer fixes cut the share of questions sent to the owner from 62% to 14% on 2026-12-09; the principles wiring for the grill bot aims lower. Measure: the owner-list share and owner hard stops per day. Sources: memory feedback-owner-wants-out-of-the-loop-2026-11-28, feedback-use-judgment-dont-wait, feedback-waiting-on-owner-is-friction.
+
+**G-8 Cletus, the front door.** (third in the order, after G-2) Anyone can walk into our Discord, watch the work happen, talk to Cletus, ask about the shop and help shape what comes next; the owner runs the whole operation from that same conversation, and others learn by watching.
+Owner, 2026-12-14: "I'd actually like to be able to use Cledus in the discord as a replacement for terminal interaction. It's more visible and people can see what we're doing that way. The very act of interacting with the AI could be a community building practice." Work serves this goal when it makes Cletus reachable, quick and dependable in Discord, lets a terminal job be started, watched or approved there, lets members see and shape the work, or hardens him against rule breaking and leaks. Example: replies as soon as a lane frees, a thread per job, private topics refused in public. Measure: days on schedule in a row, reply time, rule breaks found and fixed, member ideas shipped. Design: {WORK}/design-ceo-cletus-discord-2026-12-14.md.
 
 **G-3 Phone-first.** Everything the owner or a client needs to see or do works at phone width (375 px), entered through the dashboard's main port.
 Owner, 2026-12-08: "We need to start heavily focusing on making all of our apps work on phones as the primary interface." The owner works almost only from the phone, and bugs show up there that a desktop never shows (Feature Forge would not load on the phone at all). Work serves this goal when it removes a desktop-only control (hover, a wide table, a long drag), makes a screen usable at 375 px, or removes a step that needs the owner at a keyboard (a shell command, a kill). Example: ranking an entry from #226 to #4 is impossible on the phone because Sort only drags inside a small box, so sessions used the order route instead. Measure: open phone-layout findings and steps that need a computer. Sources: memory feedback-phone-is-the-primary-interface, feedback-phone-layout-main-port-only.
@@ -62,7 +65,7 @@ Owner, 2026-12-07, on the daily post: "focus on the fun parts. Things like the w
 | Input | Weight |
 |---|---|
 | unblocking (per waiting task or item) | 5 |
-| goal fit (G-1..G-7 in order: 7,6,5,4,3,2,1 points, times) | 3 |
+| goal fit (in order G-1, G-2, G-8, G-3..G-7: 8,7,6,5,4,3,2,1 points, times) | 3 |
 | capability gain | 4 |
 | pain (per sighting, premium counts as 3 sightings) | 2 |
 | cost/risk (per unfinished piece, per 10% failure rate) | -1 |
@@ -81,6 +84,7 @@ Owner, 2026-12-07, on the daily post: "focus on the fun parts. Things like the w
 
 - 2026-12-09 (session 5a0da114): owner 'yes to all' on the first ranking run's gaps: (1) entries the owner placed (Failures tab, atomizer) count as pins; (2) 'feature management' = entries whose work is the overseer/feature-manager loop itself (carrying, grilling, ordering features) - judge by what the work does, not the title word: the feature shepherd's last open piece is a Workers-tab card, so it ranks by score, not as a pin; (3) premium counts once per entry, not per piece.
 - 2026-12-14 (session 448952a0): in a CEO-level planning grill the owner wants broad strokes and moonshot recommendations ("shooting for the moon"); never recommend narrowing or phasing there, break down afterwards. Record each round's decisions in a design document at once. Until the grill-topic entry is built, its lessons are kept here.
+- 2026-12-14 (session 448952a0): G-8 added (owner yes). Goals are never renumbered, so position and number differ; GOAL_POINTS in rank_entries.py carries the order.
 
 ## Automated
 (none yet)
