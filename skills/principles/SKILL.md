@@ -5,7 +5,7 @@ description: The owner's base rules for building software, numbered P-1.. so pla
 
 # Principles
 
-**Status: APPROVED by the owner 2026-12-09 (all 21). Binding: plans answer them and reviews check them.**
+**Status: APPROVED by the owner 2026-12-09 (all 21; P-22 to P-24 added by the owner since). Binding: plans answer them and reviews check them.**
 
 ## Purpose
 Owner, 2026-12-09: "an indexed principles file that established sort of base expectations ... Triggers over polls; What languages to prefer; Write code right the first time rather than fixing it; Other rules we've established over our time building this." And: "build it right and we don't have to fix it." This skill is for agents across all future projects (decision P1). Each principle has: the rule, why (owner's words and date), the plan question a plan must answer, the review check a reviewer applies, and its source. Design doc: {WORK}/design-principles-2026-12-09.md.
@@ -178,6 +178,13 @@ The plan names every part (all the kinds of item, all the views, the migration, 
 - Review check: a plan or request that covers only the first stage and says nothing about the rest; a later stage described in one vague line; a first-stage design that the later stages would have to undo.
 - Source: grill 2026-12-12 (work-queue entry); memory `feedback-plan-whole-problem-build-in-stages`.
 
+**P-24 Fix the bug, its copies, and its source.** A bug fix is not finished until the same mistake has been swept for, and what let it happen is fixed.
+The full loop is: find the bug, fix it, build an automated sweep that finds earlier hidden forms of it (in code and in existing records, including ones already affected without anyone noticing), fix or file what the sweep finds, find what let the bug happen (a missing check, test, rule or step), and fix that source so the mistake is caught or cannot be written. The sweep stays in the system and runs again when something changes (P-1); it is not a one-time search. A fix may skip the sweep or the source step only with a stated reason, such as a plain typo. Done wrong: on 2026-12-13 the prior-art labelling bug was fixed for a missing name field without looking for other ways a label could be lost, and the same symptom came back as a bare repo name the same evening. P-6 covers building the mechanism for a stuck item; this rule covers the defect itself and where it came from.
+- Why: owner 2026-12-13: "Find the bug, fix the bug, build an automated sweep to find previous hidden forms of the bug, fix the bugs, find the source of the bug, fix the source of the bug".
+- Plan question: what is the general form of this bug, what sweep finds other cases, what let it through, and what changes to stop it?
+- Review check: a bug fix with no sweep result and no source fix, and no stated reason why neither applies.
+- Source: session grill 2026-12-13 (owner approved the wording).
+
 ## Scripts
 (none yet)
 
@@ -189,6 +196,8 @@ The plan names every part (all the kinds of item, all the views, the migration, 
 - 2026-12-09 (session 5a0da114): P-14 widened to 'reuse before building' (code, drafts, branches; grills propose amending), owner Q2/Q3 2026-12-09. Backup SKILL.md.bak-2026-12-09-before-p14-reuse.
 
 - 2026-12-11 (session 7c2da030): the labels `- Plan:` and `- Review:` were renamed `- Plan question:` and `- Review check:` (text unchanged) because the plan-time check (src/plan-principles.js, FF-1 src/principles.js loadPrinciples) only reads those two labels; with the short ones it found no principle at all ('has no P-n entry with a Plan question: line') and the plan check did nothing. Owner asked 2026-12-11 to draft the plan questions; they already existed. Backup SKILL.md.bak-2026-12-11-labels.
+
+- 2026-12-13 (session 7a7eb23d): owner asked which principles cover the full bug loop (none did as a whole) and approved adding P-24. Backup SKILL.md.bak-2026-12-13-before-p24.
 
 ## Automated
 (none yet)
