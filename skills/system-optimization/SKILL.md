@@ -47,6 +47,7 @@ Owner, 2026-12-07: "start working on a system optimization skill that handles in
 | 2026-12-01 | half of Needs-Work judge runs fail "No space left on device" | /dev/shm out of inodes (121k leaked test dirs; judge ran tests with TMPDIR=/dev/shm) | owner-approved sweep of entries older than a day; judge to disk + per-run TMPDIR; daily cleaner on the schedule registry. Check `df -i /dev/shm` |
 | 2026-12-01 | 31,685 re-reviews in 13 days | one id in two queue folders; `mv -n` silently refused | src/review-move.js rewrite. Duplicate records multiply load: count ids across folders |
 | 2026-12-07 | HDD seek-bound at 3-10 MB/s, local curls time out | merger drain re-indexes ~2,000 branches per pass; watchdog sweeps; 28k queue records | filed (merger index, launch.sh idle class); owner switched sda to bfq: `ls` of agent-manager 30 s+ -> 3 ms, local curl timeout -> 6 ms, disk still 100% busy but ops 226 -> 375/s |
+| 2026-12-14 | HDD seek-bound all day (2-3 MB/s, 160-190 ops/s, io some 88-97%), checks and the dedupe gate time out | ~9 pipeline drains/sweeps each walk every pool project's queue/done; 83k leaked folders in _work/tmp-tests + 23k in /tmp (tmpfiles cleaner walks them); carry agents' `find` over the repos folder (1.6 h); parallel test runs | filed: shared record index (pipeline-ops), test temp leak (agent-manager); stopped the finds by pid |
 
 Recurring lessons: the HDD is the shared bottleneck (repos, queues, models, /tmp all on sda); the fix is almost always fewer reads (cache by mtime, triggers instead of polls, one scan per tick, archive old records), not more hardware; a retry loop that re-reads a big file is the worst case (look for repeated "aborting/failed/retry" lines); and duplicate or leaked files quietly multiply the work.
 
@@ -65,6 +66,9 @@ Recurring lessons: the HDD is the shared bottleneck (repos, queues, models, /tmp
 - 2026-12-07: merger drain idle pass measured 2.7 M syscalls / 140 CPU-s / 115 s (per-key 11 MB ledger parse + per-key /proc scan); fixed version 7.7 k / 0.85 CPU-s / 1.8 s (pipeline-ops ...-1796679418489, branch head 15b7c40). Switching the invisible drain off plus bfq took io some avg60 82% -> 33%.
 - 2026-12-14 (session 94ddf622): never grep the whole repos folder on the HDD: it ran past 3 minutes and pushed other commands past their timeouts. Name the repos and use `git grep`.
 - 2026-12-14 (session 448952a0): ComfyUI cold start from the HDD took 18-23 min while drains and another session's tests ran (io some 70-94%); idle_drains changed 16 processes and was not enough. A model or app load off sda needs a quiet slot or an SSD move (owner's yes, with measured numbers).
+- 2026-12-14 (session 7a7eb23d): when background agents are running, look for their `find`/`grep` over the repos folder first (`bfs -S dfs ... findutils-default` is Claude's find): two ran 1 h 37 min unnoticed. Brief every agent: use `git grep` / `git ls-files` in a named repo, never a find from {REPOS}.
+- 2026-12-14: sample processes in D state for 60 s and then their open files under {REPOS} for 30 s; together they name the folder being walked when per-process byte counts look tiny.
+- 2026-12-14: with idle_drains changing 0 processes and bfq already on, there is no reversible relief left; only fewer reads help.
 
 ## Automated
 (none yet)
