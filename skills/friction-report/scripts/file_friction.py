@@ -16,7 +16,10 @@ def add(repo,title,premium,why,keys,text): T.append(dict(repo=repo,title=title,p
 #        python3 file_friction.py <tasks.json>           (files; run only after --check found no real duplicate)
 # tasks.json = [{"repo": "<project label in agent-manager projects.json>", "title": "...", "premium": true|false, "why": "one line: why premium or not",
 #                "keys": ["two words or phrases used to look for an open task that already covers it"], "text": "the task text: SAW / COST / WANTED / ACCEPTANCE",
-#                optional "dependsOn": ["<task id in the SAME repo>", ...] (cross-repo dependsOn is not supported yet)}]
+#                optional "dependsOn": ["<task id in the SAME repo>", ...] (cross-repo dependsOn is not supported yet),
+#                optional "blocks": ["<task id or Feature Forge feature name this fix unblocks>", ...], optional "severity": "red"|"orange"|"yellow"}]
+# Every task is filed as kind friction. The Work queue and dispatch put a fix above a feature only when `blocks` names that feature or a task of it
+# (owner 2026-12-14): a fix that names nothing sits below all features. severity: red blocks work now, orange blocks something not urgent, yellow blocks nothing.
 # It looks for similar OPEN tasks first (prints them: read them, a real duplicate must not be filed), queues one adhoc task per entry in the repo
 # that owns the fix, sets premium through the dashboard route when premium is true, re-reads the record, and prints one line per task.
 # Blocking friction is premium without being asked; cosmetic or product friction is not. Say which in the report.
@@ -24,7 +27,7 @@ def add(repo,title,premium,why,keys,text): T.append(dict(repo=repo,title=title,p
 CHECK='--check' in sys.argv; args=[a for a in sys.argv[1:] if a!='--check']
 if not args: sys.exit("usage: file_friction.py [--check] <tasks.json>")
 for t in json.load(open(args[0])): add(t["repo"], t["title"], bool(t.get("premium")), t.get("why", ""), t.get("keys") or [t["title"][:30]], t["text"])
-for t,src in zip(T,json.load(open(args[0]))): t.update({k:src[k] for k in ("kind","where","dependsOn") if src.get(k)})   # optional gate fields
+for t,src in zip(T,json.load(open(args[0]))): t.update({k:src[k] for k in ("kind","where","dependsOn","blocks","severity") if src.get(k)})   # optional gate fields
 # The dedupe gate (missing-trigger sweep FF-1, owner grill 2026-12-08 Q10): one fingerprint ledger shared with the sweep. A known failure (same kind + where)
 # or a strong match (every key in one open record) is a SIGHTING on that task, not a new filing; repeat sightings raise its priority (FF-2).
 # Optional per entry: "kind" (default workaround) and "where" (the file, route or stage; default the first key). Skipped, with a note, until the gate is merged.
@@ -61,23 +64,29 @@ for t in T:
         out.append((t['repo'],t['title'][:70],'CHECK ONLY, not filed | '+gl,'',dup)); continue
     g=gate('check',finding(t))
     if g.get('action')=='sighted':
-        out.append((t['repo'],t['title'][:50],f"SIGHTED {g['taskId']} ({g.get('sightings')} sightings), not filed",'',dup)); continue
+        lost=' (blocks NOT added to it)' if t.get('blocks') else ''
+        out.append((t['repo'],t['title'][:50],f"SIGHTED {g['taskId']} ({g.get('sightings')} sightings), not filed{lost}",'',dup)); continue
     pc=f"{value('WORK', missing='{WORK}')}/friction/{re.sub(r'[^a-z0-9]+','-',t['title'].lower())[:50]}.json"
     json.dump({'rawText':t['text'],'raisedFrom':RF},open(pc,'w'))
     env=dict(os.environ,AGENT_MANAGER_REPO_ROOT=p['repoRoot'],AGENT_MANAGER_PIPELINE_DIR=p['pipelineDir'],AGENT_MANAGER_DOMAINS_PATH=p['pipelineDir']+'/task-domains.json')
-    r=subprocess.run(['node','src/queue-adhoc-task.js','--title',t['title'],'--prompt-context-file',pc,'--domain','adhoc']+(['--depends-on',','.join(t['dependsOn'])] if t.get('dependsOn') else []),cwd=AM,env=env,capture_output=True,text=True,timeout=120)
+    cmd=['node','src/queue-adhoc-task.js','--title',t['title'],'--prompt-context-file',pc,'--domain','adhoc','--kind','friction']
+    if t.get('dependsOn'): cmd+=['--depends-on',','.join(t['dependsOn'])]
+    if t.get('blocks'): cmd+=['--blocks',t['blocks'] if isinstance(t['blocks'],str) else ','.join(t['blocks'])]
+    if t.get('severity'): cmd+=['--severity',t['severity']]
+    r=subprocess.run(cmd,cwd=AM,env=env,capture_output=True,text=True,timeout=120)
     m=re.search(r'queued adhoc task:\s*(\S+\.json)',r.stdout)
     if not m: out.append((t['repo'],t['title'][:50],'FAILED',(r.stderr or r.stdout)[:160])); continue
     tid=os.path.basename(m.group(1))[:-5]; prem='no'
     if g.get('action')=='file': gate('filed',dict(finding(t),fingerprint=g['fingerprint'],taskId=tid))
     if t['premium']:
-        req=urllib.request.Request(f"http://localhost:7420/api/task-anywhere/{urllib.parse.quote(tid)}/premium-priority?project={urllib.parse.quote(p['repoRoot'])}",data=json.dumps({'enabled':True,'by':'operator-ui'}).encode(),headers={'Content-Type':'application/json'},method='POST')
+        req=urllib.request.Request(f"http://localhost:7420/api/task-anywhere/{urllib.parse.quote(tid)}/premium-priority?project={urllib.parse.quote(p['repoRoot'])}",data=json.dumps({'premium':True,'enabled':True,'by':'operator-ui'}).encode(),headers={'Content-Type':'application/json'},method='POST')
         try:
             with urllib.request.urlopen(req,timeout=60) as x: pass
         except Exception as e: prem=f'SET FAILED {e}'
     back=[g for g in glob.glob(f"{q}/*/{tid}.json")]
     rec=json.load(open(back[0])) if back else {}
     if t['premium']: prem='yes' if rec.get('premiumPriority') else 'NOT SET'
-    out.append((t['repo'],tid,f"premium: {prem}",t['why'],t['dup']))
+    blocked=','.join(rec.get('blocks') or []) or ('nothing: it sits below all features' if t['premium'] else 'nothing')
+    out.append((t['repo'],tid,f"premium: {prem} | blocks: {blocked}",t['why'],t['dup']))
 json.dump(out,open(value('WORK', missing='{WORK}')+'/friction/filed.json','w'),indent=1)
 for o in out: print(o[0],'|',o[1][-70:],'|',o[2],'| similar open:',o[4] if len(o)>4 else '')
