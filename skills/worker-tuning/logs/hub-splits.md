@@ -43,4 +43,4 @@ Cases: none yet (needs the fixes above first, then five agreed answers).
 | 2026-12-14 | evidence, checker | 'one file too large' accepted on case 10 quoting only the request: file size is never shown | open: show the size of each named file and require it | wrong answer accepted |
 | 2026-12-14 | plumbing | Case 9: GPU arbiter wait timed out, not asked | open | the worker keeps it queued |
 
-Proposed answers, awaiting the owner: 6 (1796522569948) several behaviours; 7 (1797115302109#chain1) split not needed; 8 (HUB0137-03) waits on something not built; 9 (r4-safe-downloader, 1793344535425) several behaviours; 10 (HUB0814-03) split not needed.
+Cases 6-10, answers agreed by the owner 2026-12-14 (owner: keep working on the local model): 6 (1796522569948) several behaviours; 7 (1797115302109#chain1) split not needed; 8 (HUB0137-03) waits on something not built; 9 (r4-safe-downloader, 1793344535425) several behaviours; 10 (HUB0814-03) split not needed.
