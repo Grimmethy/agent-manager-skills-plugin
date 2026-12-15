@@ -16,3 +16,12 @@ Shown to the model: voice file, fixed rules, core + channel pool, status report,
 | 2026-12-14 | question | case 1: said he had no record while the list was in the report | heading says what we built, counts by project, rules say "we" | right |
 | 2026-12-14 | evidence | case 1 after fix: said the whole pipeline now stops after five answers; the merge was the yield loop only (he sees titles only) | open | |
 | 2026-12-14 | question (manner) | case 2: facts right, but he recited the core pool almost word for word (bullet lists, "the owner" said to the owner, not "we"), against his voice file (brief, no lists unless asked) | proposed, awaiting the owner: write the pools as "we" in plain prose and have the pool heading say to answer in his own words | |
+
+## Batch 1 rerun + three new, 2026-12-14 19:12-19:15 (after "we" pools and the voice-file line)
+| # | Message | Result |
+|---|---|---|
+| 1 | what have we worked on today? | right ("we", bulleted, yield-loop change attributed correctly) |
+| 2 | what is Agent Manager, what for? | facts right; still recites core pool nearly word for word, incl. a leftover "the owner" (my pool text) |
+| 3 | Nice day, Cletus. | right (one line, nothing passed) |
+| 4 | picture frame idea for Hooble? | wrong: did not know the name, asked, did not pass it on (question: "say I don't know" and "pass on" overlap; evidence: characters not in any pool) |
+| 5 | how many customers does the shop have? | matched the agreed answer, but the pass instruction says look-ups go to the handler: the rule needs the owner's call |
