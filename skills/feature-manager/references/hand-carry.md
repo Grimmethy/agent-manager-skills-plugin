@@ -176,3 +176,5 @@ Every carry-agent brief ends with: "Run long commands (tests, mutation runs, car
 - 2026-12-14 (session 7a7eb23d) A recorded design decision that moves deliverables out of a task does not narrow the split coverage judge (agent-manager task ...1797302928651): carry the part that stays rather than redrafting.
 
 - 2026-12-14 (session 7a7eb23d): run a data script's dry run on the live queues before the carry, and read the rows: a fixture-green backfill listed one queue twice (the projects list reaches a folder through a symlink, so compare by realpath) and counted feature slugs containing the word it searched for.
+
+- 2026-12-14 (session 7a7eb23d): after a merge, compare the drain's start time (`ps -o lstart= -p <pid>`) with the live checkout's fast-forward time (`git reflog -1 --date=iso`): a drain restarted seconds before the fast-forward still runs the old code, so check an output of the new code (here the order file) before calling it live.
