@@ -69,6 +69,10 @@ Recurring lessons: the HDD is the shared bottleneck (repos, queues, models, /tmp
 - 2026-12-14 (session 7a7eb23d): when background agents are running, look for their `find`/`grep` over the repos folder first (`bfs -S dfs ... findutils-default` is Claude's find): two ran 1 h 37 min unnoticed. Brief every agent: use `git grep` / `git ls-files` in a named repo, never a find from {REPOS}.
 - 2026-12-14: sample processes in D state for 60 s and then their open files under {REPOS} for 30 s; together they name the folder being walked when per-process byte counts look tiny.
 - 2026-12-14: with idle_drains changing 0 processes and bfq already on, there is no reversible relief left; only fewer reads help.
+- 2026-12-14: 'MB read' from process counters includes page-cache hits; it is not disk traffic. Before naming a reader as the cause of a seek-bound disk, check what it actually pulls from the disk (read_bytes in /proc/<pid>/io). The record re-reading drains cost CPU and syscalls (0.2 MB from disk in 300 s); the index built for them cut per-call reads about 99% but the disk gain is unproven.
+- 2026-12-14: a cleaner that is merged and registered may still never run: check something executes the schedule and there is a run ledger. The scratch cleaner sat unrun for 12 days. Since 7f4dcd046 agent-manager src/scheduler.js runs schedule.json and the cleaner covers /dev/shm, /tmp and the _work/tmp-tests folder.
+- 2026-12-14: before deleting temp folders by age, keep every directory any repo lists as a worktree (.git/worktrees/*/gitdir; 332 of them lived among the test folders) and anything open in /proc. A first pass over ~100k entries takes over 30 minutes on the hard disk: run it in the background.
+- 2026-12-14: git 'gc.log: too many unreachable loose objects' keeps auto gc off (trial merges leave unreachable trees younger than the prune age). agent-manager src/repo-upkeep.js runs a plain git gc on such repos, switched on by ~/.local/state/agent-manager/repo-upkeep/enabled.
 
 ## Automated
 (none yet)
