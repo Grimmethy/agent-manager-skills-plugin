@@ -28,6 +28,7 @@ Owner, 2026-12-14: "The handler will be Cletus' interface with the backend." and
 - 2026-12-14 (session 448952a0): when the bot answers wrong, read what it was given before blaming the model: it had the day's merges but nothing said they were what 'we worked on'. Then ask it the same question again after the fix.
 - 2026-12-14 (session 448952a0): only a listed request wakes the handler; the bot's plain replies wake nobody (the owner declined having every reply watched). To check an answer, read the channel with `handler.py new`.
 - 2026-12-14 (session 448952a0): a '(Passed to my handler.)' line is not proof: the model can write it itself. Check `cletus_requests.py open` or requests.jsonl; run only one `wait` at a time.
+- 2026-12-15 (session 448952a0): the owner tells the handler through Cletus that a missing ability must be BUILT ('workarounds aren't going to cut it'): do not post by hand to a third party in the meantime; file items on the closest Feature Forge entry (community manager) and say so in the reply. A message to a named member needs the owner's yes on the wording in the terminal first. Start `wait` only with run_in_background (a plain ampersand is not tracked), and never stop it with pkill -f on its own name: the pattern matches your own shell.
 
 ## Automated
 (none yet)
