@@ -47,3 +47,4 @@ Model: ornith:35b, dry-run. One line per fault.
 
 ## 2026-12-15 13:15 batch of five (first-pass cause answers, ornith) shown to the owner in Discord
 - 1, 3, 4 agreed (draft missed the task). 2: answer 'already in the task or code' for a diff that does not apply (script missing): wrong, an answer is missing for a broken diff. 5: two failing tests that may predate the change: doubtful, an answer is missing for a test that already failed. Four of five got the same answer: question/answers fault until shown otherwise. Waiting on the owner's agreement; the batch file is not moved.
+- 2026-12-15 13:17 owner (Discord, 'confirm it'): taken as agreeing with the read of the five: 1,3,4 right; 2 wrong; 5 doubtful. Next per skill: fix the answer list (add 'diff does not apply' and 'test already failing') and rerun the same five before five new ones. Batch file not moved. If the owner meant another item, this line is wrong.
