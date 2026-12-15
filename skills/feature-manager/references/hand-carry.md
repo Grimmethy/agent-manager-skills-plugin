@@ -174,3 +174,5 @@ Every carry-agent brief ends with: "Run long commands (tests, mutation runs, car
 
 - 2026-12-14 (session 7a7eb23d) Archiving a lane record has two side effects in Feature Forge: an archive reason that names a merged task id (or a commit sha) ticks the item, and the archive can auto-file the next item at once (seen twice: a piece the carry had already built, and a "Milestone 2: later" piece). When only part of an item was built, word the reason without any task id or sha so the item stays open; after every archive, read the entry's notes.md for "filed automatically".
 - 2026-12-14 (session 7a7eb23d) A recorded design decision that moves deliverables out of a task does not narrow the split coverage judge (agent-manager task ...1797302928651): carry the part that stays rather than redrafting.
+
+- 2026-12-14 (session 7a7eb23d): run a data script's dry run on the live queues before the carry, and read the rows: a fixture-green backfill listed one queue twice (the projects list reaches a folder through a symlink, so compare by realpath) and counted feature slugs containing the word it searched for.
