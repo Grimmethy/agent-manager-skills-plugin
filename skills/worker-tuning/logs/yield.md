@@ -48,3 +48,16 @@ Model: ornith:35b, dry-run. One line per fault.
 ## 2026-12-15 13:15 batch of five (first-pass cause answers, ornith) shown to the owner in Discord
 - 1, 3, 4 agreed (draft missed the task). 2: answer 'already in the task or code' for a diff that does not apply (script missing): wrong, an answer is missing for a broken diff. 5: two failing tests that may predate the change: doubtful, an answer is missing for a test that already failed. Four of five got the same answer: question/answers fault until shown otherwise. Waiting on the owner's agreement; the batch file is not moved.
 - 2026-12-15 13:17 owner (Discord, 'confirm it'): taken as agreeing with the read of the five: 1,3,4 right; 2 wrong; 5 doubtful. Next per skill: fix the answer list (add 'diff does not apply' and 'test already failing') and rerun the same five before five new ones. Batch file not moved. If the owner meant another item, this line is wrong.
+
+## 2026-12-15 gate turns 1-4 (session 42bb24e0): the answer-list change made the answers worse
+| Turn | Change before it | Right | Benchmark | Count |
+|---|---|---|---|---|
+| 1 | gate built, nine agreed cases | 7 of 9 | 52% (323 of 617, week of 12-07) | 1 |
+| 2 | definition fix 'quote is never an error line' | 6 of 9 | 52% | 2 |
+| 3 | two new answers 'the diff did not apply', 'a test that already failed' | 2 of 9 | 52% | 0 (reset) |
+| 4 | the two answers narrowed ('never because a reviewer rejected ...'); turn row now names misses | 4 of 9 | 52% | 0 |
+- Turn 4 misses: three 'a building choice' cases (HUB1315-02, HUB1313-02, HUB1313-03) answered 'needs an owner decision'; adhoc-watchdog-tick answered 'the diff did not apply'; HUB1313-04 answered 'a test that already failed'.
+- The real first-attempt benchmark the gate uses is 52%, not the 31-35% quoted by hand: it counts first attempts by the week they were decided.
+- The owner called HUB1313-04 doubtful at 13:15 (the two failing tests may predate the change), so 'a test that already failed' may be the right answer there; the agreed case still says 'the draft did not do what the task asked'. A case answer changes only by the owner's agreement.
+- Lesson: every definition added to the list shifts answers on cases it is not for (three building-choice cases moved to 'needs an owner decision'); with temperature 0 the shift is repeatable, so look at the miss list before the next change, never guess a second time.
+- Process lessons: the gate's turn key reads files on disk, so restart the worker after each merge (friction filed); a merge by the merge loop happens within minutes sometimes, so a script waiting for a remote branch must also accept 'already merged'.
