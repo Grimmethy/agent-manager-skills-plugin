@@ -34,7 +34,8 @@ for t,src in zip(T,json.load(open(args[0]))): t.update({k:src[k] for k in ("kind
 GATE=os.environ.get('DEDUPE_GATE_BIN') or value('REPOS', missing='{REPOS}')+'/agent-manager-pipeline-ops/bin/dedupe-gate.js'
 def gate(cmd,obj):
     if not os.path.exists(GATE): return {'error':'dedupe gate not installed yet'}
-    r=subprocess.run(['node',GATE,cmd,json.dumps(obj)],capture_output=True,text=True,timeout=120)
+    try: r=subprocess.run(['node',GATE,cmd,json.dumps(obj)],capture_output=True,text=True,timeout=int(os.environ.get('DEDUPE_GATE_TIMEOUT') or 120))
+    except subprocess.TimeoutExpired: return {'error':'the dedupe gate did not answer in time (not run for this entry; any matches listed with it come from this script search of the queues)'}   # one slow gate must not end the run (friction row 2731); the limit stays 120 s unless a test sets it
     try: return json.loads(r.stdout.strip().splitlines()[-1])
     except Exception: return {'error':(r.stderr or r.stdout)[:160]}
 def finding(t): return {'kind':t.get('kind') or 'workaround','where':t.get('where') or t['keys'][0],'repo':t['repo'],'keys':t['keys'],'title':t['title'],'whatSeen':t['title'],'by':RF,'blocksWork':t['premium']}
