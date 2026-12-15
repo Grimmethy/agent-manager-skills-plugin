@@ -27,7 +27,7 @@ Model: ornith:35b, dry-run. One line per fault.
 | HUB1313-02-create-releasedirtycloneblocks-for-a-single-repo | a building choice |
 | HUB1313-03-wire-the-release-call-into-the-clean-branch | a building choice |
 
-## Batch 4 (the group "review REJECT", not "design question"; 2026-12-14, answers proposed, NOT yet agreed)
+## Batch 4 (the group "review REJECT", not "design question"; 2026-12-14; the four proposed answers agreed by the owner, the rejected record still open)
 | Record | Model | Proposed |
 |---|---|---|
 | adhoc-watchdog-tick-held-30-minutes | the draft did not do what the task asked | same |
@@ -38,3 +38,5 @@ Model: ornith:35b, dry-run. One line per fault.
 
 - checker: an answer's definition must use the answer's own words, or the model copies the definition and is rejected.
 - plumbing: after a batch is released the worker may move to another group, so a batch names its group before it is compared with the last one.
+
+- A changed definition changes every prompt, so the stored replies no longer match and the same records are asked again (which is the rerun step 7 wants).
