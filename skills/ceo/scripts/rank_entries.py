@@ -30,7 +30,7 @@ OPEN = ['adhoc', 'pending', 'needs-clarification', 'coordinating', 'blocked', 'd
 ALL_STATES = OPEN + ['done', '_archived_no_action', '_superseded', 'discarded']
 
 WEIGHTS = {'unblock': 5, 'goal': 3, 'capability': 4, 'pain': 2, 'cost': -1}
-GOAL_POINTS = {1: 8, 2: 7, 8: 6, 3: 5, 4: 4, 5: 3, 6: 2, 7: 1}
+GOAL_POINTS = {1: 9, 2: 8, 8: 7, 9: 6, 3: 5, 4: 4, 5: 3, 6: 2, 7: 1}
 
 # Goal keywords (G-n). A tag needs a title hit or >= 2 body hits; one body hit = "unsure".
 GOAL_WORDS = {
@@ -45,6 +45,7 @@ GOAL_WORDS = {
     7: ['partcad', 'worldforge', 'world sim', 'village', 'monocle', 'story', 'coloring', 'authorforge', 'characterforge', 'promptforge', 'comfyui', 'picture book',
         'game', 'cadforge', 'bomforge', 'modding', 'questforge', 'eventforge', 'settingforge', 'objectforge', 'cad model'],
     8: ['cletus', 'discord'],
+    9: ['context window', 'context management', 'context budget', 'wiki link', 'wiki-link', 'indexing', 'index file', 'compaction', 'compact', 'second look', 'token budget', 'summariz', 'skills as context'],
 }
 CAPABILITY = {
     'cloud call site': GOAL_WORDS[1][:9],
