@@ -35,3 +35,4 @@ Owner, 2026-12-07: a repeat eBay buyer (several purchases) should get "an insert
 
 ## Automated
 (none yet)
+- 2026-12-15 (session 94ddf622): date folders under ShippingLabels use M-D-YY (12-7-26, 12-15-26); `mkdir -p` it before make_insert.py. Four eBay sales to one buyer within minutes (the counteroffer buyer) is one order: one insert, `--items "four painted <set name> miniatures"`. The built-in letter says "come back to us again and again" (a repeat buyer): when the buyer's earlier purchases are not confirmed, tell the owner and offer a neutral wording rather than printing the claim.
