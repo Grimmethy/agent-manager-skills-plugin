@@ -36,3 +36,8 @@ Shown to the model: voice file, fixed rules, core + channel pool, status report,
 |---|---|---|
 | 6 | What is Hooble afraid of, and what does she carry? | (a) gear from the page; the page states no fear, only the blind spot, so say that |
 | 2026-12-14 | model | case 6: gear right; invented a fear of dragons "she'd never admit", against the page (question assumed a fear; page was in the prompt) | proposed, awaiting the owner: book heading says never to fill in what a page does not say, even when the question assumes it; rerun on another character (history holds this answer) | |
+
+## 2026-12-14 20:23, the no-fill rule
+7 "What is Lucky afraid of, and what does he carry?": fear right ("the page doesn't say"); gear partly wrong (said the page lists nothing carried; it names a cane, watch chain, hat, book, tools).
+| 2026-12-14 | checker | wrote "(Passed to my handler.)" himself, copied from history; no request was recorded | proposed: strip the system notes from his reply in code, and treat one as a pass | |
+| 2026-12-14 | evidence | 29 of 44 allowed pages hold sections marked private/never public; all were in the prompt | narrowed to the 15 unmarked pages (config); proposed: skip marked sections in code | |
