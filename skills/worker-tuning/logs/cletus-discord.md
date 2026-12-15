@@ -53,3 +53,10 @@ Lucky question: answer right but near word for word my handler's earlier reply (
 ## 2026-12-15 12:14 owner asks about the CEO bot (live, owner's own account)
 - "tell me about the CEO bot": said he did not know it (no note about the CEO role) and passed it on: right, the evidence was missing (core pool lacks the roles).
 - "why did I build the CEO bot": answered "the character book doesn't say" (wrong source named for a non-character question), then guessed, labelled as an inference, and passed it on. Fault: cites the character book when the question is not about a character. Open.
+
+## 2026-12-15 review of the day's live conversations (owner asked for my take, then 'file the fixes')
+- Plumbing/answers: three owner requests ended with a promise ('I'll file...') and no PASS line: silent drops. Fix filed premium (code check for promises) ...-1797338486581.
+- Question: short follow-ups ('it', 'them', 'fix it', 'confirm it') answered with 'point me to it' though the referent was a few messages up; he also passed without writing the referent. Fix filed ...-1797341170109; context item FF-6 on cletus-context-pools (he sees the handler's last replies and open requests).
+- Evidence: no note about the roles (CEO) in the core pool: FF-4. No list of what he can read: FF-5; private D&D channels were invisible to the bot (403 Missing Access) until the owner added the bot to the category; startup check filed ...-1797338678079.
+- Model: named the character book as the source for a non-character question; promised what the handler would accept; wrote a mention of the server id into his reply (mentions are off, so no ping). Fixes filed ...-1797341180878 and ...-1797341157763.
+- Method lesson: read the whole day's exchanges before fixing one cause; five of the faults came from what he is shown (context), not from the model.
