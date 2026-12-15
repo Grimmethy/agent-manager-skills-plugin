@@ -15,3 +15,5 @@ Read on 2026-12-14 before any model call (step 2 of the skill), the five newest 
 | answers | No answer for a split that was right (the work cannot be smaller), and "several behaviours" overlaps "not needed" without the pieces | Owner to agree the list |
 
 Cases: none yet (needs the fixes above first, then five agreed answers).
+
+2026-12-14: the evidence and plumbing rows above are fixed (pipeline-ops merge 0f095c2c; chain step titles read from the cut event, an imported item's source-project file no longer listed as named). Same five records rebuilt and read; no model called. The answers row is open: proposed a sixth answer "the split was right" to the owner with five cases.
