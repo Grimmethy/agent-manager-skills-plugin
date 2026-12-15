@@ -100,11 +100,12 @@ A single concern handed to one profession is not enough for a wide project. For 
 5. **Re-read the file at every state change** (a concern handed, answered, closed; an owner decision; a merge), not on a timer; then say which profession is blocked and on what, and what the owner must decide.
 6. **Decision log**: every decision with its date; owner decisions marked OWNER.
 7. **Never act outward** (dial, post, send, submit, pay) without the owner's yes for that action; test data on a third party's site only with the owner's pick.
-7a. (see 8-10 below)
-[automated by: none yet - the program tracker view and event re-read are a Feature Forge entry to be filed through the UI (Feature Forge: CEO program owner)]
 8. **The CEO delegates, never does the work** (owner 2026-12-15). When the CEO finds itself doing work it asks what kind of job this is and which profession should do it, then hands it over. Its own work is knowing, planning, tracking, unblocking and reporting.
 9. **Check-ins and stalls.** Professions give periodic check-ins on their tracked items, or the CEO checks on them. When a tracked item stalls the CEO is told and helps the profession through it; a tracked item that stays stalled with no active work to resolve it is unacceptable.
 10. **Report to the owner directly, daily at least**, through a channel interface that is not tied to one program (Discord through the community bot first; an in-house channel later).
+11. **Paid and third-party training is a program input** (owner 2026-12-15: "if we can't train the system on paid training materials then there is no point in paying for training"). Save what the owner's account may see, as it arrives (trigger, not timer), learn from it in our own words, keep it private. Before planning a harvest read the provider's PUBLIC terms page (no sign-in) and record the quoted limits in the program file: typical limits are personal or internal use only, no copies, no derivative works, access ended at the provider's discretion. Say plainly what the terms mean for each use (private notes: probably fine; reuse in our own course material or a public repo: not without the owner's decision).
+12. **When the owner asks for a variant with a third-party or identity problem** (a bot speaking as the owner, recording people who do not know), file the request with the safe mode as the recommendation, say in one paragraph what changed and why, and offer the riskier mode as the owner's choice per case. Never silently drop the ask and never build the risky version by default.
+13. **Roles can be added** (owner 2026-12-15: Student, Teacher): file a Developer concern that names the role's job, a role skill with Duties, the Profession Concerns menu entry and this skill's role list, and the owner reviews the new skills before they go live.
 [automated by: none yet - Feature Forge entry "CEO program owner" to be filed through the UI]
 
 ## Learned
@@ -139,3 +140,5 @@ A single concern handed to one profession is not enough for a wide project. For 
 
 ## Automated
 (none yet)
+- 2026-12-15 (session 94ddf622): run a program as a file in {WORK} plus a STATE block at its end (what is filed, what is watched, the next step) written before a context compaction; after the compaction the state block is how the next window resumes. Add a one-line decision per owner answer the same turn.
+- 2026-12-15 (session 94ddf622): a fix that blocks the program must be traced to its real cause before carrying: the sign-in fix branch looked red for code reasons and was red because the check environment had no installed packages. Run the branch's own test in a boxed scratch worktree first (act-as-local-agent Learned).
