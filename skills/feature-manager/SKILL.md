@@ -280,6 +280,10 @@ Owner 2026-12-05: a check-in every 30 minutes; the cron is a backstop, the event
 - 2026-12-14: agent-manager-pipeline-ops main's drain tests write the LIVE work-queue order file (writer used the account home, not the test HOME) until the order-file carry merges; do not run them without a scratch HOME check.
 - 2026-12-14: carry briefs must say 'never edit a queue record by hand; if only an edit would fix it, report it'. A carry agent removed the 'abandoned' field from two archived records after an archive released their dependents (rule 4 broken; the archive behaviour is filed ...1797294720472).
 - 2026-12-14: check a carry agent's factual claims against the record before repeating or acting on them (one said a task was not premium when it was, which would have left a lane free to rebuild merged work). After a partial carry of a friction task, archive the original as replaced and file only the remainder.
+- 2026-12-14 (session 7a7eb23d): a red item whose plan is rejected three times for 'not covering the original request' usually spans two repos; a recorded answer narrowing it does not reach the split-coverage judge. Carry the in-repo half, add the other half as its own item on the host repo's entry (an answer that says 'queue it separately' queues nothing by itself).
+- 2026-12-14: never tick an item with an unmet acceptance line, even to stop auto-filing; say so in carry briefs. If one was ticked that way, tell the owner and make the missing-part fix premium.
+- 2026-12-14: do not tell the owner a review or gate change will wait for them: since 2026-12-12 a file path alone stops no merge. Ask if they want it held.
+- 2026-12-14: a shared module with host copies releases as VERSION + package.json + README, commit on main, annotated tag v<version>, then the module's vendor script from that tag in the host repo. Pushing the tag to a public repo needs the owner's yes.
 
 ## Automated
 - 2026-12-04: lane feeder, 5-minute wake loop, one-task cloud pins, merge_carry bypass -> overseer FF-13/FF-14/FF-23, merge loop (archive/2026-12-04/).
