@@ -77,6 +77,7 @@ None of its own. The sale step uses the inventory plugin's commands (step 4).
 - 2026-12-14 (session 94ddf622): the select-all-matching link appears only after sorting by most recent and re-ticking the page box; Label as sits under the three-dot menu and opens on click plus Right arrow.
 - 2026-12-14 (session 94ddf622): before proposing unsubscribes, run a read-only scout pass (a helper agent can do the reading) for opportunities; the owner prefers finding value in senders to removing them outright.
 - 2026-12-14 (session 94ddf622): before recommending a mail offer or survey, check it is still open (open the page without answering) and read the deadline in the body: one offer arrived after its own claim date. To clear a sender's expired mail, search from:<domain> {"ad credit" coupon "limited time" "claim by" "register now"} with THREAD_VIEW_SUMMARY, trash by thread (recoverable), keep account and terms notices, and report the count.
+- 2026-12-14 (session 94ddf622): recording a sale does not fill eBay's real fees. Check them: in {REPOS}/books `./run ebay-api <entity> <orderId>...` (or `scripts/backfill_ebay.py <entity> --since <date>`), then in inventory-plugin `inventory sales event <tmp>/ebay-order-updated` with one plain-text file per order id, only for orders that already have a sale row (the handler records and zeroes unknown ones). Back up the ledger folder and data/inventory.db first. Needed until the listener (HTML sale mail) and the JSON pointer fixes are merged.
 
 ## Automated
 (none yet)
