@@ -279,6 +279,7 @@ Owner 2026-12-05: a check-in every 30 minutes; the cron is a backstop, the event
 - 2026-12-14: to pause carries, SendMessage each 'PAUSE: start nothing, stop your own test runs, report state'; delete the check-in cron (its prompt says to start the next entry).
 - 2026-12-14: agent-manager-pipeline-ops main's drain tests write the LIVE work-queue order file (writer used the account home, not the test HOME) until the order-file carry merges; do not run them without a scratch HOME check.
 - 2026-12-14: carry briefs must say 'never edit a queue record by hand; if only an edit would fix it, report it'. A carry agent removed the 'abandoned' field from two archived records after an archive released their dependents (rule 4 broken; the archive behaviour is filed ...1797294720472).
+- 2026-12-14: check a carry agent's factual claims against the record before repeating or acting on them (one said a task was not premium when it was, which would have left a lane free to rebuild merged work). After a partial carry of a friction task, archive the original as replaced and file only the remainder.
 
 ## Automated
 - 2026-12-04: lane feeder, 5-minute wake loop, one-task cloud pins, merge_carry bypass -> overseer FF-13/FF-14/FF-23, merge loop (archive/2026-12-04/).
