@@ -111,6 +111,7 @@ Owner, 2026-12-14: "How I respond to these questions needs to influence the CEO 
 - 2026-12-14 (session 94ddf622): owner wants outside mail (newsletters, partner and promo mail) mined for opportunities. Count them as leads, not votes: one sender repeating counts once, a match to a filed entry adds one note, new ones go on a short list the owner marks yes or no, with who benefits and why not. The owner chose to grill each one.
 - 2026-12-14 (session 94ddf622): working concerns with the owner, one at a time: let the CEO worker decide first (by hand, `local-worker.sh worker-ceo --once` with AGENT_MANAGER_DISPATCH_TASK_ID; it yields while a render holds the card, so retry in a loop), then do the named role's check yourself, write it on the concern, report in a few lines and ask one question. Seen so far: the CEO gives empty reasons and does not know what already exists. A live security gap: the owner wants it premium and carried by the session itself.
 - 2026-12-14 (session 94ddf622): owner: investigate opportunity items ONE at a time, never as a list, with full context in each (what it is, conditions, deadline, whether it is still open, what we would need ready, recommendation).
+- 2026-12-14 (session 94ddf622): owner: in CEO mode do not file tasks or requests, or do the work, yourself. The CEO investigates, recommends, and HANDS each concern to the role equipped for it (Profession Concerns > Hand to a role) with a brief; that role files and does the work.
 
 ## Automated
 (none yet)
