@@ -26,3 +26,15 @@ Model: ornith:35b, dry-run. One line per fault.
 | HUB1291-05-set-sidebar-feature-forge-dot-tooltip | a building choice |
 | HUB1313-02-create-releasedirtycloneblocks-for-a-single-repo | a building choice |
 | HUB1313-03-wire-the-release-call-into-the-clean-branch | a building choice |
+
+## Batch 4 (the group "review REJECT", not "design question"; 2026-12-14, answers proposed, NOT yet agreed)
+| Record | Model | Proposed |
+|---|---|---|
+| adhoc-watchdog-tick-held-30-minutes | the draft did not do what the task asked | same |
+| HUB1295-05-make-the-approved-record-writer-create-missing-queue-folders | rejected: wrote "the task or the code" for the answer "the task or code" | unsure: the stop was a diff that would not apply |
+| HUB1310-01-confirm-the-single-api-stream-route | the draft did not do what the task asked | same |
+| HUB1313-01-confirm-blocked-record-schema | the draft did not do what the task asked | same |
+| HUB1313-04-add-idempotent-sweepdirtycloneblocks | the draft did not do what the task asked | same by the definition; the two failing tests already failed before the change |
+
+- checker: an answer's definition must use the answer's own words, or the model copies the definition and is rejected.
+- plumbing: after a batch is released the worker may move to another group, so a batch names its group before it is compared with the last one.
