@@ -1,0 +1,24 @@
+# Yield worker (agent-manager-pipeline-ops): why did a task fail on its first build
+
+Model: ornith:35b, dry-run. One line per fault.
+
+| Date | Kind | Seen | Fix | Result on the same cases |
+|---|---|---|---|---|
+| 2026-12-14 | question | The answers had no definitions | pipeline-ops 9d91a4c9 | not measured: no case set yet |
+| 2026-12-14 | evidence, checker | Stops with no reason text, silent records counted, lines from outside the first build | pipeline-ops 19821781 | not measured |
+| 2026-12-14 | plumbing | A wait for the GPU that ran out ended the run | pipeline-ops 4785ef09 | n/a |
+| 2026-12-14 | plumbing | The queue records were read three times a run (over 20 minutes each) | pipeline-ops 26fec30a | n/a |
+| 2026-12-14 | plumbing | A slow watchdog sweep stopped every worker trigger for over an hour | agent-manager 5003b8acc | n/a |
+| 2026-12-14 | checker | The draft's own status label was accepted as proof: 34 of 41 "needs an owner decision" answers quoted it | pipeline-ops 56afe5e4 | not measured |
+| 2026-12-14 | plumbing | A cause with a verdict is not judged again after a prompt change | by hand: drop the stored verdict | open |
+| 2026-12-14 | answers | No answer for "the draft should have decided how to build it"; those went to "needs an owner decision" | pipeline-ops 9bbf8347 (also: hold after five, YIELD_BATCH) | first five: 1 right, 1 rejected by the quote check, 3 wrong |
+| 2026-12-14 | evidence | The task text is shown as it reads today, with a later decision block appended to it | open | - |
+
+## Cases (first five; answers proposed by the session, NOT yet agreed by the owner)
+| Record | Proposed answer |
+|---|---|
+| HUB1315-02-record-the-dirt-writer-in-the-dirty-clone-hold | a building choice |
+| HUB0937-02-wire-classifier-into-pipeline-executor | missing prerequisite or wrong repo |
+| HUB1291-05-set-sidebar-feature-forge-dot-tooltip | a building choice |
+| HUB1313-02-create-releasedirtycloneblocks-for-a-single-repo | a building choice |
+| HUB1313-03-wire-the-release-call-into-the-clean-branch | a building choice |
