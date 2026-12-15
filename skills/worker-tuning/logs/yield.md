@@ -41,3 +41,4 @@ Model: ornith:35b, dry-run. One line per fault.
 
 - A changed definition changes every prompt, so the stored replies no longer match and the same records are asked again (which is the rerun step 7 wants).
 - 2026-12-14 (session 42bb24e0): a dashboard merge does not update the worker's local checkout. Run 'git merge --ff-only origin/main' there and check that the changed line is present BEFORE releasing a held batch, or the old question is asked again.
+- 2026-12-15 (session 42bb24e0): batch 5 (rerun of the same five after the wording fix): four right again; HUB1295-05 still 'already in the task or code' quoting a missing-file error, so the definition now says the quote is never an error or missing-file line. The owner is tired of babysitting the tuning rounds: the goal moves to the CEO skill as a concern.
