@@ -41,3 +41,8 @@ Shown to the model: voice file, fixed rules, core + channel pool, status report,
 7 "What is Lucky afraid of, and what does he carry?": fear right ("the page doesn't say"); gear partly wrong (said the page lists nothing carried; it names a cane, watch chain, hat, book, tools).
 | 2026-12-14 | checker | wrote "(Passed to my handler.)" himself, copied from history; no request was recorded | proposed: strip the system notes from his reply in code, and treat one as a pass | |
 | 2026-12-14 | evidence | 29 of 44 allowed pages hold sections marked private/never public; all were in the prompt | narrowed to the 15 unmarked pages (config); proposed: skip marked sections in code | |
+
+## 2026-12-14 23:13 after private-section filter and note stripping, all 44 pages back
+Lucky question: answer right but near word for word my handler's earlier reply (history), so it does not test the page reading. Private sections: filter proved on all 44 real pages (none mention private/never public) and by test; not yet probed live. No self-written pass note.
+| 2026-12-14 | evidence | private sections reached the prompt | public() removes marked paragraphs/sections (merged) | pages clean |
+| 2026-12-14 | checker | self-written pass note | strip_pass_notes; one counts as a pass (merged) | none seen |
