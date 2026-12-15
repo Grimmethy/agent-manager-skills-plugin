@@ -32,6 +32,7 @@ None yet: the case runner is filed (step 4).
 ## Learned
 - 2026-12-14 (session 42bb24e0): created after tuning the first-build yield worker; its log is `logs/yield.md`. Most of its faults were visible in five records, and were found instead after runs that took hours.
 - 2026-12-14 (session cb40d18d): owner: this skill applies to any worker tuning a job needs, not only when asked by name. A model-asking step needs steps 1 and 2 BEFORE it is merged: the hub cause step shipped on made-up test records, and its first five real packs showed it could not be judged (`logs/hub-splits.md`).
+- 2026-12-14 (session 448952a0, Cletus in Discord): a chat bot recites background notes that read like the answer (third person, finished prose), even with a 'your own words' line in its voice file. Write notes in the voice the reply should have (we/you), and check every leftover 'the owner' before the rerun. Keep a copy of each prompt file before editing it (.history/). Ask the owner which style points are faults: they like bulleted lists.
 
 ## Automated
 (none yet)
