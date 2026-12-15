@@ -32,3 +32,4 @@ Owner, 2026-12-14: "The handler will be Cletus' interface with the backend." and
 
 ## Automated
 (none yet)
+- 2026-12-15 (session 446f4d77): Cletus promised work ('I'll file...') with no PASS line three times; friction ...1797338486581 filed premium (code check for promises). Until merged: when the owner asks for an action in Discord and Cletus replies with a promise, check the request list for it.
