@@ -26,6 +26,7 @@ Owner, 2026-12-14: "The handler will be Cletus' interface with the backend." and
 - 2026-12-14 (session 448952a0): replies the bot makes are posted by the bot account, so the channel cannot tell the handler's answers from the local model's; the log is the record of which were the handler's.
 - 2026-12-14 (session 448952a0): the bot now keeps a request list (`python cletus_requests.py open|wait` in the plugin); run `wait` in the background while acting as handler so the bot can say a handler is there. Only the owner's own words get listed; a listed request needs its reply before `done`.
 - 2026-12-14 (session 448952a0): when the bot answers wrong, read what it was given before blaming the model: it had the day's merges but nothing said they were what 'we worked on'. Then ask it the same question again after the fix.
+- 2026-12-14 (session 448952a0): only a listed request wakes the handler; the bot's plain replies wake nobody (the owner declined having every reply watched). To check an answer, read the channel with `handler.py new`.
 
 ## Automated
 (none yet)
