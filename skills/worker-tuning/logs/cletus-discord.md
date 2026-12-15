@@ -25,3 +25,8 @@ Shown to the model: voice file, fixed rules, core + channel pool, status report,
 | 3 | Nice day, Cletus. | right (one line, nothing passed) |
 | 4 | picture frame idea for Hooble? | wrong: did not know the name, asked, did not pass it on (question: "say I don't know" and "pass on" overlap; evidence: characters not in any pool) |
 | 5 | how many customers does the shop have? | matched the agreed answer, but the pass instruction says look-ups go to the handler: the rule needs the owner's call |
+
+## Rerun after the pass rule, 2026-12-14 19:23-19:26
+1 right. 2 facts right, still word for word, INCLUDING "without the owner having to step in" although the pool no longer says it: he copies his own earlier answer from channel history. 3 right. 4 now right (said he did not know, passed on). 5 now right (said he did not know, passed on). Handler replied to 4 and 5 (5 held back: shop figure, readable channel).
+| 2026-12-14 | question/answers | cases 4, 5: "don't know" and "pass on" overlapped | owner: whatever he cannot answer or do is passed (cletus_orders PASS_INSTRUCTION) | both pass |
+| 2026-12-14 | evidence | case 2: an earlier answer in the history is repeated, stale wording with it | open | |
