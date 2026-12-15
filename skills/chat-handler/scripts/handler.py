@@ -56,6 +56,30 @@ def record(entry):
         f.write(json.dumps(entry) + '\n')
 
 
+def entries(name):
+    try:
+        with open(os.path.join(state_dir(), name), encoding='utf-8') as f:
+            text = f.read()
+    except FileNotFoundError:
+        return []
+    out = []
+    for line in text.splitlines():
+        try:
+            out.append(json.loads(line))
+        except ValueError:
+            continue  # a half-written line
+    return out
+
+
+def listed_request(message_id):
+    '''The entry the bot put on its request list for this message, or None.'''
+    return next((r for r in entries('requests.jsonl') if str(r.get('id')) == str(message_id)), None)
+
+
+def answered(message_id):
+    return any(e.get('posted') and str(e.get('message')) == str(message_id) for e in entries('log.jsonl'))
+
+
 def new_messages(config, api=call):
     '''Messages after the cursor, oldest first. 100 is the most Discord returns in one read.'''
     after = cursor()
@@ -73,13 +97,18 @@ def new_messages(config, api=call):
 def reply(config, message_id, text, check, api=call):
     '''Post as a reply that notifies only the person replied to. Text the filter blocks is never posted.'''
     text = text.strip()
+    request = listed_request(message_id)
+    if request and answered(message_id):
+        raise ValueError('that request already has its reply')
+    # A listed request is answered where it was asked, which may be a thread.
+    channel = (request or {}).get('channel_id') or config['channel_id']
     if not text or len(text) > LIMIT:
         raise ValueError(f'the reply must be 1 to {LIMIT} characters')
     verdict = check(text)
     if verdict.blocked:
         record({'message': message_id, 'blocked': verdict.categories})
         raise ValueError('the sharing filter blocked the reply: ' + ', '.join(verdict.categories))
-    sent = api(config['token'], f"/channels/{config['channel_id']}/messages",
+    sent = api(config['token'], f"/channels/{channel}/messages",
                {'content': text, 'message_reference': {'message_id': message_id, 'fail_if_not_exists': False},
                 'allowed_mentions': {'parse': [], 'replied_user': True}})
     record({'message': message_id, 'posted': sent['id'], 'by': 'handler'})
@@ -91,7 +120,12 @@ def done(message_id, outcome, why):
         raise ValueError('outcome is one of: ' + ', '.join(OUTCOMES))
     if not why.strip():
         raise ValueError('say why')
+    request = listed_request(message_id)
+    if request and not answered(message_id):
+        raise ValueError('that request was asked through the bot: reply to it before closing it')
     record({'message': message_id, 'outcome': outcome, 'why': why.strip()})
+    if request:
+        return  # listed requests are tracked by the list; the cursor belongs to what `new` has shown
     furthest = max(cursor(), int(message_id))  # read before opening: opening for writing empties the file
     with open(os.path.join(state_dir(), 'cursor'), 'w') as f:
         f.write(str(furthest))

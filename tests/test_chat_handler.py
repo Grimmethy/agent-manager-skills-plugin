@@ -74,6 +74,31 @@ class HandlerTests(unittest.TestCase):
                 handler.reply(CONFIG, '10', text, check, self.api)
         self.assertEqual(self.calls, [])
 
+    def listed(self, channel='77'):
+        with open(os.path.join(self.dir, 'requests.jsonl'), 'w') as f:
+            f.write(json.dumps({'id': '10', 'channel_id': channel, 'words': 'build it'}) + '\n')
+
+    def test_a_listed_request_gets_one_reply_where_it_was_asked(self):
+        self.listed()
+        handler.reply(CONFIG, '10', 'built', passes, self.api)
+        with self.assertRaises(ValueError):
+            handler.reply(CONFIG, '10', 'built again', passes, self.api)
+        self.assertEqual([path for path, _ in self.calls], ['/channels/77/messages'])
+
+    def test_a_listed_request_cannot_be_closed_without_its_reply(self):
+        self.listed()
+
+        def down(token, path, body=None):
+            raise OSError('discord is down')
+        with self.assertRaises(OSError):
+            handler.reply(CONFIG, '10', 'built', passes, down)
+        with self.assertRaises(ValueError):
+            handler.done('10', 'did', 'built it')
+        handler.reply(CONFIG, '10', 'built', passes, self.api)
+        handler.done('10', 'did', 'built it')
+        self.assertEqual(self.log()[-1]['outcome'], 'did')
+        self.assertEqual(handler.cursor(), 0)
+
 
 if __name__ == '__main__':
     unittest.main()
