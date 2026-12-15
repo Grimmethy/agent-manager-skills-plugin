@@ -38,6 +38,11 @@ Every entry has these fields:
   parents: [ceo]
   state: draft
 
+- id: marketing
+  role: Marketing
+  parents: [ceo]
+  state: draft
+
 - id: chat-handler
   role: Chat Handler
   parents: [ceo]
