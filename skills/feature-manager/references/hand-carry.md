@@ -178,3 +178,13 @@ Every carry-agent brief ends with: "Run long commands (tests, mutation runs, car
 - 2026-12-14 (session 7a7eb23d): run a data script's dry run on the live queues before the carry, and read the rows: a fixture-green backfill listed one queue twice (the projects list reaches a folder through a symlink, so compare by realpath) and counted feature slugs containing the word it searched for.
 
 - 2026-12-14 (session 7a7eb23d): after a merge, compare the drain's start time (`ps -o lstart= -p <pid>`) with the live checkout's fast-forward time (`git reflog -1 --date=iso`): a drain restarted seconds before the fast-forward still runs the old code, so check an output of the new code (here the order file) before calling it live.
+
+## Learned (2026-12-15, session 7a7eb23d, friction run)
+- `POST /api/git/unmerged-branches/scan-project` takes the project LABEL (for example `inventory-plugin`); `merge_ready.sh` needs the repoRoot the branch list shows (`{REPOS}/<repo>`).
+- A merge request that prints REFUSED, or drops the connection, can still have landed: check origin/<base> before rerunning.
+- An archive request through the dashboard can take over 3 minutes: never resend while one is in flight.
+- The merger can ignore a branch the checker just approved (the branch list still shows the older verdict): rescan, then `merge_ready.sh`. Premium friction filed in pipeline-ops.
+- The deferred-work gate reads a phrase like "left for the owner" in carry text as handed-over work: word acceptance lines without it.
+- `carry.sh review` wants P-2 cited for a new non-Rust module.
+- Never stop a process with `pkill -f` / `pgrep -f`: a carry agent killed its own shell that way. Exact pids only.
+- Friction filed after the ranking change (2026-12-14): a fix outranks a feature only when it names it in `blocks`; file every blocking fix with `blocks` set, or pin it.
