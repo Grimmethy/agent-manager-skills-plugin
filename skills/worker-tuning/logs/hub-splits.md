@@ -44,3 +44,10 @@ Cases: none yet (needs the fixes above first, then five agreed answers).
 | 2026-12-14 | plumbing | Case 9: GPU arbiter wait timed out, not asked | open | the worker keeps it queued |
 
 Cases 6-10, answers agreed by the owner 2026-12-14 (owner: keep working on the local model): 6 (1796522569948) several behaviours; 7 (1797115302109#chain1) split not needed; 8 (HUB0137-03) waits on something not built; 9 (r4-safe-downloader, 1793344535425) several behaviours; 10 (HUB0814-03) split not needed.
+
+## Run 4 (2026-12-14): ten cases, first tier only, after offering only provable answers (pipeline-ops, merging)
+| Date | Kind | Seen | Fix | Result on the same cases |
+|---|---|---|---|---|
+| 2026-12-14 | answers, model | Offered answers the case could not prove | offeredFor | first tier 4 of 10 (was 1 of 9) |
+| 2026-12-14 | model | 'split was right' / 'not needed' taken when unsure, 0 right of 4 | only the escalation tier may end on them | saved replies re-read: 5 right, 1 wrong (case 1), 4 to the second tier |
+| 2026-12-14 | checker | Quote shortened with '...' refused though the answer was right (case 9) | each piece between the dots must be shown | case 9 right |
