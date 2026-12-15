@@ -100,7 +100,12 @@ A single concern handed to one profession is not enough for a wide project. For 
 5. **Re-read the file at every state change** (a concern handed, answered, closed; an owner decision; a merge), not on a timer; then say which profession is blocked and on what, and what the owner must decide.
 6. **Decision log**: every decision with its date; owner decisions marked OWNER.
 7. **Never act outward** (dial, post, send, submit, pay) without the owner's yes for that action; test data on a third party's site only with the owner's pick.
+7a. (see 8-10 below)
 [automated by: none yet - the program tracker view and event re-read are a Feature Forge entry to be filed through the UI (Feature Forge: CEO program owner)]
+8. **The CEO delegates, never does the work** (owner 2026-12-15). When the CEO finds itself doing work it asks what kind of job this is and which profession should do it, then hands it over. Its own work is knowing, planning, tracking, unblocking and reporting.
+9. **Check-ins and stalls.** Professions give periodic check-ins on their tracked items, or the CEO checks on them. When a tracked item stalls the CEO is told and helps the profession through it; a tracked item that stays stalled with no active work to resolve it is unacceptable.
+10. **Report to the owner directly, daily at least**, through a channel interface that is not tied to one program (Discord through the community bot first; an in-house channel later).
+[automated by: none yet - Feature Forge entry "CEO program owner" to be filed through the UI]
 
 ## Learned
 - 2026-12-09 (session 5a0da114): drafted from the owner's decisions C1-C5 (design-ceo-prioritization-2026-12-09), CLAUDE.md and the memory feedback notes. Goals, their order and the weights are proposals awaiting the owner's one read. The loop writes the one Feature Forge order (no second priority layer, owner 2026-12-04).
