@@ -51,3 +51,14 @@ Cases 6-10, answers agreed by the owner 2026-12-14 (owner: keep working on the l
 | 2026-12-14 | answers, model | Offered answers the case could not prove | offeredFor | first tier 4 of 10 (was 1 of 9) |
 | 2026-12-14 | model | 'split was right' / 'not needed' taken when unsure, 0 right of 4 | only the escalation tier may end on them | saved replies re-read: 5 right, 1 wrong (case 1), 4 to the second tier |
 | 2026-12-14 | checker | Quote shortened with '...' refused though the answer was right (case 9) | each piece between the dots must be shown | case 9 right |
+
+## Run 5 (2026-12-15): five new hubs, first tier only, merged code 392464b4 (proposed answers, not yet agreed by the owner)
+| Case (id) | Proposed answer | First tier |
+|---|---|---|
+| 11 (adhoc-re-filed-hub0005-...-1796313383482#chain1) | split not needed | split was right: goes to the second tier |
+| 12 (brain-dump-sort-bd-1795246905732-...) | split not needed | split was right: goes to the second tier |
+| 13 (adhoc-the-first-map-load-...-1797319132648#chain1) | several behaviours | several behaviours (right, accepted) |
+| 14 (HUB0013-02-wire-psycopg-dsn-...) | waits on something not built yet | file too large, quote refused: goes to the second tier |
+| 15 (HUB1078-01-add-pin-lane-...) | split not needed | several behaviours (wrong, accepted; the split had ONE piece) |
+| 2026-12-15 | model | A split into one piece cannot have separated behaviours, yet 'several behaviours' was accepted | open: offer it only when pieces >= 2 | 42 of 509 unexplained hubs have one piece |
+Over 15 cases the first tier ends on 8 answers (6 right) and sends 7 up (about 240 of 509 hubs would reach the second tier).
