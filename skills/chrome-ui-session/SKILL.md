@@ -133,3 +133,4 @@ Close your tab. Report in this order: what you tested and in which mode, require
 - 2026-12-14 (session 7a7eb23d): Feature Forge Mark done: Return in the commit field does not submit; click Save, then read the tick from checklist.md.
 - 2026-12-14 (session cb40d18d): if the Claude window has shrunk (616 px screenshots), resize_window reports success but changes nothing: close the group's tab and open a new one. An empty sidebar under disk load: wait and navigate again.
 - 2026-12-14 (session cb40d18d): `find` is its own tool, not a `computer` action inside browser_batch, and it does not see into Feature Forge's frame: scroll by dragging the pane's scrollbar thumb and take a screenshot. Re-open checklist.md (click another file first) to reload ticks after a merge.
+- 2026-12-14 (session 94ddf622): a dashboard select (Profession Concerns 'Choose an action') takes click, type the option's first words, Return; no option clicking needed.
