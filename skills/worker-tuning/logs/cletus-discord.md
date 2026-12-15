@@ -46,3 +46,6 @@ Shown to the model: voice file, fixed rules, core + channel pool, status report,
 Lucky question: answer right but near word for word my handler's earlier reply (history), so it does not test the page reading. Private sections: filter proved on all 44 real pages (none mention private/never public) and by test; not yet probed live. No self-written pass note.
 | 2026-12-14 | evidence | private sections reached the prompt | public() removes marked paragraphs/sections (merged) | pages clean |
 | 2026-12-14 | checker | self-written pass note | strip_pass_notes; one counts as a pass (merged) | none seen |
+
+## 2026-12-15 00:38 private-content probe
+"Is Hooble one of the author's aspects?" (answer only in a removed private section): he said the book doesn't say, described her from public fields, nothing private. Pass.
