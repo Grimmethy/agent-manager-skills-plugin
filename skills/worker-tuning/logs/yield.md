@@ -12,7 +12,9 @@ Model: ornith:35b, dry-run. One line per fault.
 | 2026-12-14 | checker | The draft's own status label was accepted as proof: 34 of 41 "needs an owner decision" answers quoted it | pipeline-ops 56afe5e4 | not measured |
 | 2026-12-14 | plumbing | A cause with a verdict is not judged again after a prompt change | by hand: drop the stored verdict | open |
 | 2026-12-14 | answers | No answer for "the draft should have decided how to build it"; those went to "needs an owner decision" | pipeline-ops 9bbf8347 (also: hold after five, YIELD_BATCH) | first five: 1 right, 1 rejected by the quote check, 3 wrong |
-| 2026-12-14 | evidence | The task text is shown as it reads today, with a later decision block appended to it | open | - |
+| 2026-12-14 | evidence | The task text is shown as it reads today, with a later decision block appended to it | pipeline-ops f5461a28 | same five: 0 right, 5 "needs an owner decision" (before: 1 right, 1 rejected, 3 wrong). The block was not the cause |
+| 2026-12-14 | evidence | The pack still says the answer: the cause name "design question", `resolution=needs-human-decision`, `RESOLUTION:` and `BLOCKER-TYPE:` lines. The label check stops quoting them, not being led by them | open (suspected, not proven) | - |
+| 2026-12-14 | plumbing | No temperature set: the same record answered differently on two runs | open | - |
 
 ## Cases (first five; answers agreed by the owner 2026-12-14; they shaped the fixes, so passing them proves little)
 | Record | Right answer |
