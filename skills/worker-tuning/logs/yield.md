@@ -14,8 +14,8 @@ Model: ornith:35b, dry-run. One line per fault.
 | 2026-12-14 | answers | No answer for "the draft should have decided how to build it"; those went to "needs an owner decision" | pipeline-ops 9bbf8347 (also: hold after five, YIELD_BATCH) | first five: 1 right, 1 rejected by the quote check, 3 wrong |
 | 2026-12-14 | evidence | The task text is shown as it reads today, with a later decision block appended to it | open | - |
 
-## Cases (first five; answers proposed by the session, NOT yet agreed by the owner)
-| Record | Proposed answer |
+## Cases (first five; answers agreed by the owner 2026-12-14; they shaped the fixes, so passing them proves little)
+| Record | Right answer |
 |---|---|
 | HUB1315-02-record-the-dirt-writer-in-the-dirty-clone-hold | a building choice |
 | HUB0937-02-wire-classifier-into-pipeline-executor | missing prerequisite or wrong repo |
