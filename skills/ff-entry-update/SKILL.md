@@ -47,6 +47,9 @@ Chat session files: `~/.local/state/agent-manager-chat-plugin/sessions/.agent-ma
 - 2026-12-14 (session 94ddf622): the feature manager auto-files item 1 of a brand-new entry within seconds of Add item (not only later items), so to carry an item yourself have the build ready before adding it, or look for its task record at once. File then answers 'already filed as <id>'.
 - 2026-12-14 (session 94ddf622): auto-filing ignores 'Milestone 2: later' text. To keep a later-stage item written but not built, add a dependency name that is no item (for example `deps: FF-1, owner-go`) in the raw checklist editor; removing it releases the item.
 - 2026-12-14 (session 94ddf622): `Failure states: none (reason)` must end at the closing parenthesis; a full stop after it shows the misleading warning ''none' needs a reason'.
+- 2026-12-14 (session 7a7eb23d): every new item body also needs a line `Failure states: <state> -> <responder> by <deadline>` (or `none (reason)`), or the card shows a readiness warning. Put it in with the P-5 line.
+- 2026-12-14 (session 7a7eb23d): an amend item does not change tasks already queued from older items; they still carry the old text. Say which in the report, check whether a worker could claim them, and remember that archiving one releases whatever depends on it.
+- 2026-12-14 (session 7a7eb23d): a search phrase can match a different entry than the one meant; search a verbatim phrase from that entry's request.md and check the result's path before adding anything.
 
 ## Automated
 (none yet)
