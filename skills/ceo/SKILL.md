@@ -113,6 +113,7 @@ Owner, 2026-12-14: "How I respond to these questions needs to influence the CEO 
 - 2026-12-14 (session 94ddf622): owner: investigate opportunity items ONE at a time, never as a list, with full context in each (what it is, conditions, deadline, whether it is still open, what we would need ready, recommendation).
 - 2026-12-14 (session 94ddf622): owner: in CEO mode do not file tasks or requests, or do the work, yourself. The CEO investigates, recommends, and HANDS each concern to the role equipped for it (Profession Concerns > Hand to a role) with a brief; that role files and does the work.
 - 2026-12-14 (session 94ddf622): owner: for now, before handing a concern over, assess what EACH existing profession would gain from it (including 'nothing'), then recommend who leads and who advises; more than one profession can receive it.
+- 2026-12-14 (session 94ddf622): a concern holds ONE role and only the CEO has a worker: a handed concern sits in queue/concerns until a session acts as that role. There is no advisor slot: put who leads and who advises, with any advice already gathered, in the handoff reason.
 
 ## Automated
 (none yet)
