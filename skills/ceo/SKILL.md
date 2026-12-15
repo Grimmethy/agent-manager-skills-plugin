@@ -117,6 +117,7 @@ Owner, 2026-12-14: "How I respond to these questions needs to influence the CEO 
 - 2026-12-14 (session 94ddf622): when an idea is taken from another repo, give back: draft a friendly note with something useful and a link to our public repo that uses it; post only after the owner's yes to the exact text. When the owner says 'file it as a concern to the appropriate profession', file it and then hand it to that role in the same step (the File form leaves it with the CEO).
 - 2026-12-14 (session 94ddf622): reading a newsletter for the owner: check each claim at its source (it had '2,400 victims' for 2,428 downloads), present in batches of three with full detail and a verdict each, file only what the owner picks and hand it to a role in the same step.
 - 2026-12-14 (session 94ddf622): the owner tires of long reading lists: after about four batches ask whether to go on, and when asked what is next, check mail for money and deadlines first (accepted offers, sales, cancellations) before offering the concern pool.
+- 2026-12-14 (session 94ddf622): a new profession takes two changes: its id and label in {REPOS}/agent-manager/src/concern-roles.json, and its role skill plus a skills/roles/ROLES.md entry in the skills repo. A skill that serves two roles names both in `parents:`.
 
 ## Automated
 (none yet)
