@@ -91,6 +91,17 @@ Owner, 2026-12-14: "How I respond to these questions needs to influence the CEO 
 13. **A role is just another worker, and a person could do its job.** "The CEO is just another minion." Each role gets a page with its own queue and role-specific details, usable by a human as well (owner, 2026-12-14).
 14. **Develop a new system on the real items waiting for it.** "The rest of these grill questions will be added to it as concerns to process. We'll use them to actually develop the CEO concerns system" (owner, 2026-12-14). Asked to build it now, carry it by hand.
 
+## Programs (owner 2026-12-15): the CEO owns work that spans many professions
+A single concern handed to one profession is not enough for a wide project. For a project that touches most professions, the CEO runs it as a **program**: one private file in `{WORK}` named `program-<topic>-<date>.md`, never in this repo (it holds names and terms). The CEO is accountable for it end to end, not just for delegating.
+1. **Know the goal in the owner's words** and keep it at the top of the file, with the owner's feelings and limits (who to trust, what to protect).
+2. **Know the other side**: learn every system and party the program touches (the partner's site, its forms and limits, what the other side gains), read-only first, and write it down. Public records only for people and companies; nothing private.
+3. **One plan, one line per profession**, each with a status (open, doing, done, blocked-on-owner) and what it waits on. A profession's concern is handed to it only with the owner's yes.
+4. **Gate first**: put the question that could stop the whole program (law, money, trust) first and do not build past it.
+5. **Re-read the file at every state change** (a concern handed, answered, closed; an owner decision; a merge), not on a timer; then say which profession is blocked and on what, and what the owner must decide.
+6. **Decision log**: every decision with its date; owner decisions marked OWNER.
+7. **Never act outward** (dial, post, send, submit, pay) without the owner's yes for that action; test data on a third party's site only with the owner's pick.
+[automated by: none yet - the program tracker view and event re-read are a Feature Forge entry to be filed through the UI (Feature Forge: CEO program owner)]
+
 ## Learned
 - 2026-12-09 (session 5a0da114): drafted from the owner's decisions C1-C5 (design-ceo-prioritization-2026-12-09), CLAUDE.md and the memory feedback notes. Goals, their order and the weights are proposals awaiting the owner's one read. The loop writes the one Feature Forge order (no second priority layer, owner 2026-12-04).
 
@@ -118,6 +129,8 @@ Owner, 2026-12-14: "How I respond to these questions needs to influence the CEO 
 - 2026-12-14 (session 94ddf622): reading a newsletter for the owner: check each claim at its source (it had '2,400 victims' for 2,428 downloads), present in batches of three with full detail and a verdict each, file only what the owner picks and hand it to a role in the same step.
 - 2026-12-14 (session 94ddf622): the owner tires of long reading lists: after about four batches ask whether to go on, and when asked what is next, check mail for money and deadlines first (accepted offers, sales, cancellations) before offering the concern pool.
 - 2026-12-14 (session 94ddf622): a new profession takes two changes: its id and label in {REPOS}/agent-manager/src/concern-roles.json, and its role skill plus a skills/roles/ROLES.md entry in the skills repo. A skill that serves two roles names both in `parents:`.
+
+- 2026-12-15 (session 94ddf622): Programs section added at the owner's request; first program tracks the FSBO calls project (file in {WORK}, private).
 
 ## Automated
 (none yet)
