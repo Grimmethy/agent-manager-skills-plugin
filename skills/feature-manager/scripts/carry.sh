@@ -45,7 +45,7 @@ F=$(ls "$W/carry-$n"/*.json | head -1)
 st=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('status'))" "$F")
 if [ "$st" != approved ]; then
   echo "REVIEW RESULT: $st (NOT approved). Reason:"
-  python3 -c "import json,sys;t=json.load(open(sys.argv[1]));print(str(t.get('blockedReason') or '(none on the record: read the review log)')[:1500])" "$F"
+  python3 "$HERE/review_reason.py" "$F" "$W/review-$n.log"
   echo "Fix the work or the texts for THAT reason, then run this again. Never reword values to slip past a gate: fix what the gate found, or tell the owner."
   exit 1
 fi
