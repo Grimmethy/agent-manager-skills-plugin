@@ -30,3 +30,9 @@ Shown to the model: voice file, fixed rules, core + channel pool, status report,
 1 right. 2 facts right, still word for word, INCLUDING "without the owner having to step in" although the pool no longer says it: he copies his own earlier answer from channel history. 3 right. 4 now right (said he did not know, passed on). 5 now right (said he did not know, passed on). Handler replied to 4 and 5 (5 held back: shop figure, readable channel).
 | 2026-12-14 | question/answers | cases 4, 5: "don't know" and "pass on" overlapped | owner: whatever he cannot answer or do is passed (cletus_orders PASS_INSTRUCTION) | both pass |
 | 2026-12-14 | evidence | case 2: an earlier answer in the history is repeated, stale wording with it | open | |
+
+## Character book, 2026-12-14 19:59
+| # | Message | Right kind and content |
+|---|---|---|
+| 6 | What is Hooble afraid of, and what does she carry? | (a) gear from the page; the page states no fear, only the blind spot, so say that |
+| 2026-12-14 | model | case 6: gear right; invented a fear of dragons "she'd never admit", against the page (question assumed a fear; page was in the prompt) | proposed, awaiting the owner: book heading says never to fill in what a page does not say, even when the question assumes it; rerun on another character (history holds this answer) | |
