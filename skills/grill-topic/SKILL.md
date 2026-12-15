@@ -26,7 +26,13 @@ Owner, 2026-12-12: "We use it way too often to be unable to make edits as we lea
 13. **End with a one-page summary and get a yes** before anything is filed. Filing is a separate step: one entry per repo, linked, with the phone layout and failure states stated. [stays manual: the owner confirms]
 14. **Do not start a grill unasked**, and do not press a feature's Grill button: filing records the request and stops. [stays manual: owner rule 2026-12-07]
 15. **Come back after real runs**: the first run exposes questions no plan asked. [automated by: after-a-managed-piece-merges-check-it-is-wired-and-works-on-real-records-and-report-what-still-needs-a-switch]
-16. **Add the lessons** to Learned the same day and save with `skill_commit.py`. [automated by: grill-topic-a-managed-skill-for-grilling-the-owner-edited-as-we-learn-and-distilled-from-the-past-grills FF-3]
+16. **Skill update** (the last action of every grill, after the lessons are settled). The candidates are the lessons this grill taught, each one sentence in the Learned format. Then:
+   a. **Dedup**: compare each candidate with the `## Learned` lines of this same skill. Normalise both by trimming, collapsing runs of whitespace to one space, lower-casing, and dropping the leading date and any `(session ...)` tag. A candidate that matches is `duplicate`, with `dedup_of` set to the full text of the matched Learned line. A match in another skill does not count.
+   b. **Append** each remaining candidate under `## Learned` as `- <today's date>: <lesson>`. If none remain, add nothing and the status is `no-new-lessons`. `added_lines` is the number of lines appended.
+   c. **Save** (only when lines were added): `python3 scripts/skill_commit.py grill-topic -m "<what changed>"`. A zero exit is `updated`. A non-zero exit is `refused:<reason>`, where the reason is its first error line. The edit stays in the working tree; do not revert it.
+   d. **Log** one outcome record with `python3 scripts/skill_usage_log.py append '<json>'`, holding `grill_id` (this grill's id), `skill` `grill-topic`, `event` `outcome`, `status`, `added_lines`, `dedup_of` (or null) and `ts` (ISO 8601 UTC). The script writes one line and never rewrites the file. If it exits non-zero, do not create the file and do not retry.
+   e. **Final message**: end with exactly one of these lines, using this precedence: a refused commit gives `Skill update: refused (<reason>)`; a failed log write gives `Skill update: log not written (<reason>)`; no new lessons (or only duplicates) gives `Skill update: no new lessons`; otherwise `Skill update: <what was added>`.
+   [automated by: grill-topic-a-managed-skill-for-grilling-the-owner-edited-as-we-learn-and-distilled-from-the-past-grills FF-3]
 
 ## Scripts
 None.
@@ -42,4 +48,4 @@ None.
 - 2026-12-14 (session 94ddf622): grilling a concern that came from a newsletter: the step 1 lookup (mail history, memory, repos) showed the shop existed and a tool for it was already built, which changed every question; re-read the source mail for any deadline before repeating it.
 
 ## Automated
-(none yet)
+Skill update
