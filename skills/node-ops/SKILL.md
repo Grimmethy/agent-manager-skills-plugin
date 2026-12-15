@@ -52,3 +52,4 @@ Owner, 2026-12-07: "Can you open a terminal on grimm and paste it in? If I have 
 
 ## Automated
 (none yet)
+- 2026-12-14 (session 42bb24e0): a non-interactive ssh shell does not have skill-config on PATH: call $HOME/.local/bin/skill-config, and check the target folder exists before ln -s (an empty value made a dangling skill link, and 'ls <link>' still printed its name).
