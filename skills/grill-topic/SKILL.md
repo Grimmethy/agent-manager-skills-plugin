@@ -49,3 +49,4 @@ None.
 
 ## Automated
 Skill update
+- 2026-12-15 (session 42bb24e0): a full layered grill of a CEO concern took six role rounds and a return round; before round 1 compute the rates you will need (here hub splits per day and an estimate of tasks entering) because the owner asks for them mid-grill and a missing denominator becomes its own task. Put the cost of an owner's earlier answer in the next round when it changes a gate (the gate would go live after one more clean run); the owner accepted the lower bar on purpose ('it's better than the standard'). Role rounds that do not apply (CustomerService, Shopkeeper) are skipped with one sentence; Accountant joins when a cloud model costs money.
