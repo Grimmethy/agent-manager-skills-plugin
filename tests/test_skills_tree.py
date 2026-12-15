@@ -62,9 +62,15 @@ def unparsable_scripts(root=SKILLS):
 NAME = re.compile(r'\A---\n(?:.*\n)*?name:\s*(\S+)\s*\n(?:.*\n)*?---\n')
 
 
+# Folders under skills/ that hold shared files and are not skills (skills/roles: ROLES.md and validate_roles.py); named here, not guessed.
+NOT_SKILLS = {'roles'}
+
+
 def misnamed_skills(root=SKILLS):
     bad = []
     for d in skill_dirs(root):
+        if d.name in NOT_SKILLS:
+            continue
         f = d / 'SKILL.md'
         if not f.is_file():
             bad.append((d.name, 'no SKILL.md'))
@@ -119,6 +125,7 @@ class CheckersCatchFaultsTest(unittest.TestCase):
         self.skill('broken', {'SKILL.md': '---\nname: broken\n---\n', 'scripts/b.py': 'def (:\n'})
         self.skill('misnamed', {'SKILL.md': '---\nname: other\n---\n'})
         self.skill('bare', {'notes.md': 'x'})
+        self.skill('roles', {'ROLES.md': 'x'})
         self.assertEqual([(w, c) for (w, _, c, _) in privacy_hits(self.tmp)], [('leaky/SKILL.md', 'private_ip')])
         self.assertEqual(undefined_placeholders(self.tmp), [('unknown/SKILL.md', 'NOT_DEFINED_ANYWHERE')])
         self.assertEqual([w for (w, _) in unparsable_scripts(self.tmp)], ['broken/scripts/b.py'])
