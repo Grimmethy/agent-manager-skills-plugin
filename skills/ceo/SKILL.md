@@ -115,6 +115,7 @@ Owner, 2026-12-14: "How I respond to these questions needs to influence the CEO 
 - 2026-12-14 (session 94ddf622): owner: for now, before handing a concern over, assess what EACH existing profession would gain from it (including 'nothing'), then recommend who leads and who advises; more than one profession can receive it.
 - 2026-12-14 (session 94ddf622): a concern holds ONE role and only the CEO has a worker: a handed concern sits in queue/concerns until a session acts as that role. There is no advisor slot: put who leads and who advises, with any advice already gathered, in the handoff reason.
 - 2026-12-14 (session 94ddf622): when an idea is taken from another repo, give back: draft a friendly note with something useful and a link to our public repo that uses it; post only after the owner's yes to the exact text. When the owner says 'file it as a concern to the appropriate profession', file it and then hand it to that role in the same step (the File form leaves it with the CEO).
+- 2026-12-14 (session 94ddf622): reading a newsletter for the owner: check each claim at its source (it had '2,400 victims' for 2,428 downloads), present in batches of three with full detail and a verdict each, file only what the owner picks and hand it to a role in the same step.
 
 ## Automated
 (none yet)
