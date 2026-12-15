@@ -35,3 +35,12 @@ Cases: none yet (needs the fixes above first, then five agreed answers).
 | 1795869129463 | the split was not needed |
 | arch-import-anomalyco-opencode-161 | files not named in the request |
 | 1797102892680#chain1 | several behaviours in one request |
+
+## Run 3 (2026-12-14): cases 2 and 5 on the second tier, five new hubs (6-10), merged code a28251d5
+| Date | Kind | Seen | Fix | Result |
+|---|---|---|---|---|
+| 2026-12-14 | model | First tier on cases 1-10: 1 agreed of 9 answered | open | second tier: 8 of 8 asked (6-8 against proposed answers) |
+| 2026-12-14 | evidence, checker | 'one file too large' accepted on case 10 quoting only the request: file size is never shown | open: show the size of each named file and require it | wrong answer accepted |
+| 2026-12-14 | plumbing | Case 9: GPU arbiter wait timed out, not asked | open | the worker keeps it queued |
+
+Proposed answers, awaiting the owner: 6 (1796522569948) several behaviours; 7 (1797115302109#chain1) split not needed; 8 (HUB0137-03) waits on something not built; 9 (r4-safe-downloader, 1793344535425) several behaviours; 10 (HUB0814-03) split not needed.
