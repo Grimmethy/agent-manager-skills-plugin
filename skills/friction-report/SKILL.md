@@ -50,6 +50,8 @@ Owner rules (CLAUDE.md): "A workaround is a finding" (rule 2), "check for an exi
 - 2026-12-14: under heavy disk load the dedupe gate can exceed its 120 s limit and file_friction.py dies with a traceback having filed nothing; check the queue folders and run it again later.
 - 2026-12-16 (session cb40d18d): `--check` said 'new' for apply leaving the live checkout on a kept branch, while `ls <repo>/queue/*/ | grep -iE 'apply.*(checkout|push)'` showed a premium pending task with the same cause (adhoc-apply-rewrites-the-live-checkout-...-1797247391061). Grep the queue FILE NAMES with 2-3 symptom words before filing, read the match, and add a sighting to its `promptContext.rawText` (edit the record JSON in place while it is in pending; back it up first; number the sighting after the existing ones) instead of filing. File separately only the part it does not cover (here: a rejected non-fast-forward push retried forever), narrower, naming both. A friction fix that blocks a merge is carried by hand once filed: take its record out of pending at once so a lane does not draft it too.
 
+- 2026-12-16 (session 94ddf622): owner: file friction THE MOMENT it is seen, never batch it for the end or leave it in a report as 'described, not filed'. Reports lost findings that way (four Feature Forge editor findings from an agent sat unfiled until the owner asked). A subagent that meets friction files it (or hands me the exact text to file in the same turn); I file each hand-back finding before I write my report.
+
 ## Automated
 (none yet)
 
