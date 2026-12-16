@@ -188,3 +188,17 @@ Every carry-agent brief ends with: "Run long commands (tests, mutation runs, car
 - `carry.sh review` wants P-2 cited for a new non-Rust module.
 - Never stop a process with `pkill -f` / `pgrep -f`: a carry agent killed its own shell that way. Exact pids only.
 - Friction filed after the ranking change (2026-12-14): a fix outranks a feature only when it names it in `blocks`; file every blocking fix with `blocks` set, or pin it.
+
+## Learned (2026-12-16, friction run 2026-12-14/15; the run itself is the `friction-run` skill)
+- Test interpreters: feature-forge tests need `{REPOS}/feature-forge/.venv/bin/python` (flask); agent-manager python dashboard tests need `{AM_REPO}/.venv/bin/python` run with cwd `python/dashboard` (or its tests folder); hygiene tests need `NODE_PATH={REPOS}` and a `node_modules/agent-manager` link in the worktree. Always pass the venv python to `merge_ready.sh` by ABSOLUTE path (a relative one exits 127).
+- A merge test-name pattern must not match a test that is already red on the base: use an anchored pattern, and name each skip in `--reason`.
+- Two carries that append to the same test file, or edit adjacent lines of one `index.html`, conflict: carry and merge one, then rebase the second and re-carry it under a new name; the first record of the pair stays as a rival (archive it, never discard).
+- The merge words must be unique among remote branches: a rebased re-carry shares its words with its rival, so use the numeric id suffix as the word.
+- Unique names per carry (worktree, branch word, log, status and meta files): parallel agents otherwise overwrite each other's files. Never put two mutation runs in one worktree (they race), and run a helper script alone before backgrounding an `&&` chain after it (a backgrounded chain turned a clean exit into exit 1).
+- A branch pushed for the owner as `owner-merge/<name>` is not seen by the merge route, which only lists `agent/*`: when the owner says yes, push the SAME commit unchanged as `agent/owner-merge-<name>-<id>`, check it equals the saved reviewed diff, then merge it. The first merge request is often refused "not on the Unmerged Branches list" even after the scan; request it again once.
+- A carry for a pipeline-ops task uses the pipeline directory (`...-pipeline`), not the repo directory. `git worktree add -C <repo> <relative path>` lands inside the repo: use an absolute worktree path under `{WORK}`.
+- `sed -i` on a bash script that is running does not change the running copy: stop it by exact pid and start it again.
+- Review texts that bit carries: a new line that polls needs a `poll-ok:` note, and the task text must not name a script that is not in the repo.
+- Waiting: a foreground `sleep` is blocked here. Wait with a background command (an `until` loop on a log line or a `find`, started with run_in_background) and read its result when it exits; do not poll with repeated short calls.
+- The archive route can take 10 minutes under IO load (it scans every queue): run it in the background, never resend it, never chain a merge behind it. Check the record's folder before deciding it failed.
+- The archive route refuses a record while another record lists it in dependsOn: pass body `dependents: release` only when the dependent should now run. A record archived WITHOUT release leaves its dependents waiting for ever and no route releases them afterwards (agent-manager friction ...1797354221759, non-premium, open at 2026-12-16): check the dependents first, and say so in the log line.

@@ -284,6 +284,7 @@ Owner 2026-12-05: a check-in every 30 minutes; the cron is a backstop, the event
 - 2026-12-14: never tick an item with an unmet acceptance line, even to stop auto-filing; say so in carry briefs. If one was ticked that way, tell the owner and make the missing-part fix premium.
 - 2026-12-14: do not tell the owner a review or gate change will wait for them: since 2026-12-12 a file path alone stops no merge. Ask if they want it held.
 - 2026-12-14: a shared module with host copies releases as VERSION + package.json + README, commit on main, annotated tag v<version>, then the module's vendor script from that tag in the host repo. Pushing the tag to a public repo needs the owner's yes.
+- 2026-12-16 (session 082917074746, friction run 2026-12-14/15): a long self-directed clear-down of a list of fix tasks (snapshot, one log line per task, park-and-continue, successors) is its own skill now: `friction-run`; its test, merge and archive traps are in `references/hand-carry.md` (Learned 2026-12-16). Pointers checked that day and left: agent-manager 1796373211508 and pipeline-ops 1796521533420 are merged but not verified live, the others are still open or archived unbuilt (1797214609478).
 
 ## Automated
 - 2026-12-04: lane feeder, 5-minute wake loop, one-task cloud pins, merge_carry bypass -> overseer FF-13/FF-14/FF-23, merge loop (archive/2026-12-04/).
