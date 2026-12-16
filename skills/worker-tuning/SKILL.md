@@ -39,3 +39,10 @@ None yet: the case runner is filed (step 4).
 
 ## Automated
 (none yet)
+
+## Learned (2026-12-15 overnight gate run, session 42bb24e0)
+- 2026-12-15: an unattended script that stops a worker by pid and merges ahead of the checker was refused twice by the permission check (it stops a process the session did not start); it ran only after the owner said 'go ahead and run it'. Do the carrying and the read-only waiting unattended; ask once for the stop, merge and restart.
+- 2026-12-15: a gate or tuning run must record WHICH cases missed and what was answered in its own row (gate row 'misses:'); a row with totals only left a 2-of-9 turn undiagnosable. Never pick the next change before the miss list is read.
+- 2026-12-15: a drain in disk wait (state D) does not stop on SIGTERM for minutes; wait up to 40 minutes for its exit, never kill -9. A merge by the merge loop can land within minutes: a wait for a remote branch must also accept 'already merged'.
+- 2026-12-15: every added answer shifts answers on cases it is not for (3 building-choice cases moved to 'needs an owner decision'); the agreed case set is 9 cases, so one case is 11 points: a change of one case flips a turn.
+- 2026-12-15: the report's first-pass rate (31%, window 12-09 on) and the gate's weekly benchmark (52%, week of 12-07) disagree; reconcile before going live. The step back (owner 2026-12-15): the loop only LABELS failures; the fixes that merged came from reading real failed builds (11 cut-off drafts, a replay of 5 stopped tasks).
