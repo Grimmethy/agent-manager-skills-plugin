@@ -50,6 +50,7 @@ Chat session files: `~/.local/state/agent-manager-chat-plugin/sessions/.agent-ma
 - 2026-12-14 (session 7a7eb23d): every new item body also needs a line `Failure states: <state> -> <responder> by <deadline>` (or `none (reason)`), or the card shows a readiness warning. Put it in with the P-5 line.
 - 2026-12-14 (session 7a7eb23d): an amend item does not change tasks already queued from older items; they still carry the old text. Say which in the report, check whether a worker could claim them, and remember that archiving one releases whatever depends on it.
 - 2026-12-14 (session 7a7eb23d): a search phrase can match a different entry than the one meant; search a verbatim phrase from that entry's request.md and check the result's path before adding anything.
+- 2026-12-16 (session cb40d18d): in the Feature Forge checklist the File button sits ABOVE the next item's heading and belongs to the item whose text ends just above it; read the text above the button before clicking. File opens 'File this item?' with Confirm about 18 px below and slightly left of the button; screenshot first (a click at a guessed y hit nothing). 'Carry by hand' appears under the item's 'task adhoc-... · adhoc' line after filing and turns into 'Stop carrying'. A browser_batch whose action names an unknown tool aborts the whole batch before any click.
 
 ## Automated
 (none yet)
