@@ -14,7 +14,7 @@ const groups = require(path.join(PO, 'src/yield-groups.js'));
 const inv = require(path.join(PO, 'src/yield-investigate.js'));
 const report = require(path.join(PO, 'src/yield-report.js'));
 const s = report.settings(process.env);
-const from = process.env.PACK_FROM || '2026-12-09';
+const from = process.env.PACK_FROM || '2026-12-01';
 const { records } = src.loadRecords(src.projectQueues(src.readProjects(s.projectsPath)), { sinceMs: Date.parse(from) });
 const builds = measure.firstBuilds(records, [], { from, to: new Date(Date.now() + 864e5).toISOString() });
 const key = (b) => { try { return groups.groupKey(groups.stopFacts(b)); } catch { return ''; } };
