@@ -1,7 +1,7 @@
 ---
 name: worker-tuning
 description: Make a new or changed worker's model answers right before trusting them - write the question and the answers down, check what the model is shown, keep real cases with agreed answers, judge five at a time and show the owner, log each fault by kind, fix one cause, rerun the same cases. Use when a worker or lane that asks a model to judge something is new, gives odd or one-sided answers, has its prompt, answer list or evidence changed, or the owner says "tune the worker", "lane tuning", "why is it answering that", "check its answers".
-parents: [am-loop-builder]
+parents: [am-loop-builder, Developer]
 ---
 
 # Worker tuning

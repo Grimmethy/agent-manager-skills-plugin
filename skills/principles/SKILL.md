@@ -1,6 +1,7 @@
 ---
 name: principles
 description: The owner's base rules for building software, numbered P-1.. so plans and reviews can cite them. Read it before planning or reviewing any work in any project, and answer every principle that applies in the plan's "Principles" section. Use when planning a task, writing a plan stage, reviewing a diff, starting a new project or repo, or when the owner says "principles", "base expectations", "our rules", "build it right the first time".
+parents: [Developer]
 ---
 
 # Principles

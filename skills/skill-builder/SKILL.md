@@ -1,6 +1,7 @@
 ---
 name: skill-builder
 description: The rules for the owner's managed skills - how a skill is shaped, how sessions add what they learn, how every manual step names the feature that will automate it, and how steps are trimmed once that feature is merged and live. Use when creating a new skill, adding a lesson to a skill, trimming a skill, moving an old skill to the standard shape, or when the owner says "make this a skill", "add that to the skill", "trim the skill", "skill builder". Also read it whenever a loaded skill opens with "trim due", and whenever the answer to the standing CLAUDE.md check "is there a skill for this? if not, should there be one?" is "there should be one": any repeated or multi-step piece of work with no skill yet.
+parents: [Developer]
 ---
 
 # Skill builder

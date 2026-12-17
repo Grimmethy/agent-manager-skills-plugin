@@ -1,6 +1,7 @@
 ---
 name: check-merge-ready-task
 description: The last gate before a task's branch is merged. Re-checks a pushed agent/* branch from scratch, trusting no earlier verdict - the branch still equals the reviewed diff, it is not stale, it merges cleanly, the tests pass on the trial merge (any failure also fails on clean base), a spot-check of mutants is rejected, the diff does what the task asked and nothing else, no secrets or risky code, prerequisites and rivals are handled - and answers READY or NOT READY with evidence. Activated by /build-loop when a task reaches verdict merge; also usable by hand ("is this task safe to merge?"). It never merges; it records a chat verdict (merge or needs-work) and returns the answer.
+parents: [Developer]
 ---
 
 # Check merge-ready task

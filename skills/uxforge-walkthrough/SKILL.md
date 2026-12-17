@@ -1,6 +1,7 @@
 ---
 name: uxforge-walkthrough
 description: Drive a UI flow (the agent-manager dashboard or a Forge app) in the browser as a real user would, record every friction point with evidence, and turn them into uxforge scenario files, a run log in the uxforge repo and Agent Manager fix tasks. Use when the owner says "do it as a user", "walk through", "record friction", "test this flow", or asks for a repeatable UI/process friction test; also when an operator action (merge a branch, retire a hub, approve a task) was just done by hand and its friction should be captured.
+parents: [Developer]
 ---
 
 # uxforge walkthrough (a manual pass that the harness will later repeat)

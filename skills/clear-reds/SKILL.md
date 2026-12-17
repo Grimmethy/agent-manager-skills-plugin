@@ -1,6 +1,7 @@
 ---
 name: clear-reds
 description: Clear the red (hard-stalled) features on the Feature Forge board - snapshot the reds, triage every one by its cause (answer, re-file, re-run search, carry), batch the owner-only decisions into one list with enough background to decide, and report. Use when the owner says "clear the reds", "knock out the reds", "solve the first five reds", "keep clearing reds", or the board shows features red in the Blocked chip. Built from the 2026-12-06/07 sweeps (65 -> 19 reds).
+parents: [Developer]
 ---
 
 # Clear reds

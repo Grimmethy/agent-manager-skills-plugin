@@ -1,6 +1,7 @@
 ---
 name: feature-manager
 description: Manage the owner's Feature Forge features until every piece is merged and live. The overseer (agent-manager-pipeline-ops) pins lanes and orders the work by itself; you are SUPPORT - you watch the event stream, unblock what the overseer cannot (questions, wrong task text, pieces out of retries, merges the checker parks), file friction, and report. Use when the owner says "manage this feature", "support the build", "make sure FF-n goes through", "feature manager", "check in", "status" on a managed feature. Written to be followed step by step - run the scripts, read their output, follow the tables, do not improvise.
+parents: [Developer]
 ---
 
 # Feature manager

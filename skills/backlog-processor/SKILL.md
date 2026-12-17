@@ -1,6 +1,7 @@
 ---
 name: backlog-processor
 description: Long-running backlog processor WITH file access - drains an agent-manager backlog bucket (unmerged-branch Needs-Work pool now; blocked and needs-clarification tasks next) by combining the chat plugin's work with the operator's own git/test verification. Use for overnight or multi-hour runs when file access is allowed. For tuning the chat itself use backlog-processor-chat-only.
+parents: [Developer]
 ---
 
 # Backlog processor (file access)

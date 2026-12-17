@@ -1,6 +1,7 @@
 ---
 name: build-loop
 description: Drive an agent-manager task from placed to MERGED on a 1-minute loop. Each tick runs one read-only status check (scripts/task_status.py: queue stage, branch, branch verdict, merged or not), then does at most one thing, then schedules the next tick 60 seconds out. It REPAIRS the task when it lands in hold, needs-work, blocked or needs-clarification (max 3 attempts), and when the branch reaches verdict merge it runs /check-merge-ready-task and, only if that answers READY, merges that one branch through the dashboard's merge route (scripts/merge_branch.py) and proves it landed. It never discards, never force-merges, never pushes. Use when the owner says "/build-loop <task>", "babysit this task", "take it all the way to merged", or after placing a task carried with act-as-local-agent.
+parents: [Developer]
 ---
 
 # Build loop

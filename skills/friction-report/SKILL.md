@@ -1,6 +1,7 @@
 ---
 name: friction-report
 description: File a friction report - something in the system that got in the way of a person or a session (a UI step that cannot be done, a workaround through an API or script, a stalled stage, a misleading message, a missing step) - as one Agent Manager task per fix in the repo that owns it, after searching Feature Forge and the open queues for an existing request, with premium set when it blocks work, and a report line per task. Use when the owner says "file friction", "file that as friction", "report this", "that's a finding", or whenever a session hits a workaround, a refused or silent UI step, or a stall it had to route around (CLAUDE.md rule 2: a workaround is a finding).
+parents: [Developer]
 ---
 
 # Friction report

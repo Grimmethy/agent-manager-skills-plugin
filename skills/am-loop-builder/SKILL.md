@@ -1,6 +1,7 @@
 ---
 name: am-loop-builder
 description: Turn a loop an operator runs by hand (drain a stalled-task bucket, verify branches, drain Needs Work, triage a queue, any repeated judge-then-act routine) into a reliable, repeatable Agent Manager worker -- define its exact scope (one item per tick, a closed list of outcomes, the evidence each needs, hard limits), split it into script stages (a model call only where judgement needs one), run it as a watchdog TRIGGER plus ONE perpetual DRAIN (no timer, no run-time cap; a lane only when the work is a model-drafted diff), give it a plugin-repo home, build it as premium task records carried through the real pipeline, run it dry-run until 3 consecutive clean runs (owner 2026-12-07: never a timer), then flip it live, and show it as a standard Workers-tab card. Use when the owner says "turn this loop into a worker", "make this repeatable", "atomize this", "define the scope of the loop", "build a worker for X", or asks for a standard way to build one. Built from the 2026-11-02 stalled-task and branch-verifier workers and the 2026-11-03 Needs-Work worker (agent-manager-pipeline-ops); reuse it, do not re-derive it.
+parents: [Developer]
 ---
 
 # Agent Manager loop builder

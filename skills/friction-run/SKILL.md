@@ -1,7 +1,7 @@
 ---
 name: friction-run
 description: Run a long, self-directed clear-down of a LIST of fix or friction tasks without stopping - snapshot the list to a run file, one log line per task, staleness check first, carry or archive each one, park anything that needs a decision and carry on, hand over to a successor agent when context fills, then one final summary with the owner decisions asked one at a time. Use when the owner says "start carrying these friction tasks", "keep cooking through work", "clear the backlog", "carry the list", "long-running cleanup", "work down the fix list", "keep going until the list is done", or hands over an ordered list of tasks to clear unattended. Built from the 2026-12-14/15 friction run (50+ snapshot rows, 12 hand-backs, several agents).
-parents: [Operator, feature-manager]
+parents: [Operator, feature-manager, Developer]
 ---
 
 # Friction run

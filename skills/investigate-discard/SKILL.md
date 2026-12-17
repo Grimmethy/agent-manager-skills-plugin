@@ -1,6 +1,7 @@
 ---
 name: investigate-discard
 description: Investigate WHY a branch ended up discarded or discard-bound in Agent Manager - trace it from the unmerged agent/* branch back to the task that made it, the stage that failed, and what happened to the work around it - then label a root cause and append a case to the grill-bot's case ledger. Use when the owner says "investigate this discard", "why did this get discarded", "look into the discards pool", or when walking the grill-bot review screen and a hold looks like a dead end. Read-only: it never discards, deletes, merges or edits a task record.
+parents: [Developer]
 ---
 
 # Investigate a discard

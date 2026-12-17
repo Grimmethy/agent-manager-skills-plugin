@@ -33,6 +33,11 @@ Every entry has these fields:
   parents: [ceo]
   state: ready
 
+- id: developer
+  role: Developer
+  parents: [ceo]
+  state: draft
+
 - id: grill-topic
   role: Grill
   parents: [ceo]
