@@ -82,3 +82,4 @@ None of its own. The sale step uses the inventory plugin's commands (step 4).
 
 ## Automated
 (none yet)
+- 2026-12-16 (session 94ddf622): looking for an old account's login: search the sender-side first (the company's domain, the old address); a hit on the OLD address itself can be Google security alerts that name this mailbox as the account's recovery email, which means the old Google account can be recovered from here and its Password Manager reached. Search by the old address, not only the company name.
