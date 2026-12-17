@@ -1,6 +1,7 @@
 ---
 name: verify-unmerged-branches
 description: Verify every branch in agent-manager's Unmerged Branches tab for value and validity -- find each branch's hub, check the diff is behavior-preserving or correct, run the affected tests in a scratch worktree, catch duplicates and inert halves, and give a merge / hold / discard verdict per branch. Use when the user says "verify the unmerged branches", "check the unmerged branches", "another round of unmerged branch verification", "/verify-unmerged-branches", or asks whether an agent/* branch is worth merging. It records each verdict on the branch's card (border color + badge) through the verdict endpoint, and does NOT merge or discard unless the user then asks. Covers agent-manager specifically (paths, endpoints and field names below are that project's).
+parents: [Developer]
 ---
 
 # Verify unmerged branches

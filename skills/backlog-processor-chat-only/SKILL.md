@@ -1,6 +1,7 @@
 ---
 name: backlog-processor-chat-only
 description: Long-running backlog processor WITHOUT file access - the operator acts strictly as a human user of the agent-manager dashboard and the chat plugin, so the run measures and tunes the chat system itself. Drains the Unmerged Branches Needs-Work pool now; blocked and needs-clarification buckets next. Use when the goal is to test the chat, or when file access is not allowed.
+parents: [Developer]
 ---
 
 # Backlog processor (chat only, no file access)

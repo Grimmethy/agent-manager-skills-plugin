@@ -1,6 +1,7 @@
 ---
 name: chrome-ui-session
 description: Drive a web UI (a Forge app, the agent-manager dashboard, any local page) in the owner's real Brave through the Claude-in-Chrome extension, either to VERIFY a build works in a real browser or to WALK THROUGH it as a first-time user, then file friction reports. Use when the owner says "chrome extension session", "test the UI", "look through X in the browser", "pretend to be a user", "verify it in Brave", or after you build or change any web UI. Covers launching Brave, tab and coordinate habits, dialog traps, safe test data, evidence, and how to file what you find. For a formal, repeatable scenario file and run log in the uxforge repo use the uxforge-walkthrough skill on top of this one.
+parents: [Developer]
 ---
 
 # Chrome UI session

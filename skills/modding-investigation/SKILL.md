@@ -1,6 +1,7 @@
 ---
 name: modding-investigation
 description: Investigate how a game, program, device firmware, closed app or GitHub/source repo is built, to mod it, integrate with it or learn from its design - record the purpose and basis, gather what is published (developer talks, wiki, shipped source, data files, community maps like DFHack df-structures), get the official build, then run headless Ghidra on the owned copy with the community names imported, and write a private structure report plus design notes. Use when the owner says "investigate <game>", "how is X built", "can we mod X", "peek at the code", "reverse engineer X for a mod", "use Ghidra on X", "how does this repo do X", "map this codebase", "where would we hook into X", or asks what a game's or repo's system has to teach WorldForge or another project. Built from the Last Oasis melee mod (2026-10-14) and the Dwarf Fortress study (2026-12-06).
+parents: [Developer]
 ---
 
 # Modding investigation

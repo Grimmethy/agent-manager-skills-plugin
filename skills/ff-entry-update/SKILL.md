@@ -1,6 +1,7 @@
 ---
 name: ff-entry-update
 description: Change or extend Feature Forge entries that are already filed (new owner decisions, milestone tags, amend pieces, new items) and file a new entry end to end, through each entry's Grill in the dashboard Feature Forge tab - message, wait, check the diff, apply, save, end, create the repo if new, file in dependency order, verify on disk. Use when the owner says "update the entries", "apply the grill decisions to Feature Forge", "tag every task in/out of the milestone", "file this in Feature Forge", or after any owner grill whose decisions touch filed entries. Built from the 2026-12-06 WorldForge update (13 entries, 134 tasks) and the modding-investigator filing.
+parents: [Developer]
 ---
 
 # Feature Forge entry update

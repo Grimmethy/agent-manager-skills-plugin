@@ -1,6 +1,7 @@
 ---
 name: act-as-local-agent
 description: Manually walk one agent-manager adhoc task through the real pipeline stages (orient, plan, implement, review, apply) by doing the work directly instead of delegating to the local Ollama model -- producing a task record indistinguishable from one the real system produced, so it can pass through genuine automated review, apply, and merge. Use this whenever the user wants to "process" a brain-dump entry or adhoc task through agent-manager's real pipeline by hand, wants to "act as the in-app agent / local agent / worker" on a specific task, or references running something "through the same rules the in-app AI has to follow." Also trigger on requests to promote a brain-dump entry into a real task and carry it forward. EVERY use creates a real task record first (the document trail) -- never do the work as an untracked side activity. Covers agent-manager specifically -- the env paths and field names below are that project's, not generic.
+parents: [Developer]
 ---
 
 # Act as the local agent

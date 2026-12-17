@@ -1,6 +1,7 @@
 ---
 name: repo-examination
 description: Examine an existing GitHub repo hands-on to decide how much of it a feature should use - Depend, Depend on our fork, Build on its format, Fork/vendor, Borrow ideas, or Ignore - by installing it in HDD scratch, running its own example and a small test package shaped like ours, mapping its coverage item by item against the feature's checklist, showing the results as screenshots, and putting the level question to the owner. Use when the owner says "examine this repo", "what level of use do we get from X", "should we build on X", "deep dive X", or when prior-art search rates a repo use/adapt. Built from the PartCAD run 2026-12-05/06.
+parents: [Developer]
 ---
 
 # Repo examination

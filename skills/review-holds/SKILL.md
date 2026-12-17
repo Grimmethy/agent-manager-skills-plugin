@@ -1,6 +1,7 @@
 ---
 name: review-holds
 description: Work through the Hold pool of Agent Manager's Unmerged Branches using the grill-bot review screen (:7467) - pre-screen every bot-answered hold with the dossier signals and a covering-tests differential, read the clean ones, Accept only where you independently agree with the bot, leave doubts on hold, then SEND the decisions to the dashboard as branch verdicts (merge and discard) so the branches actually leave Hold. Use when the owner says "go through the hold pool", "review the holds", "check the next N grill bot verdicts", "send the merge verdicts", or "move the discards". Never merges, never deletes a branch, never presses the dashboard's Discard button.
+parents: [Developer]
 ---
 
 # Review the Hold pool
