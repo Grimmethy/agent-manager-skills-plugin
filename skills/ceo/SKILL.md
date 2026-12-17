@@ -181,6 +181,7 @@ A single concern handed to one profession is not enough for a wide project. For 
 
 - 2026-12-15 (session 94ddf622): G-9 Context management added fourth by the owner (position chosen by the session, owner may move it); GOAL_POINTS now 9..1 and GOAL_WORDS has keywords for it. Goals are never renumbered.
 - 2026-12-17 (session cb40d18d): added ADDITIONS to 'In a developer session' (challenge checklist, summary-based claims, standing rules, recognisable replies, owner-only examples) and the owner made them official the same day; the rest of that section stays a draft. The sender marker was set the same day: `CEO-` first, one `<Role>-` for every role.
+- 2026-12-17 (session cb40d18d): owner on a post-merge test run: 'wouldn't it be better to build it in as part of the merge process so that we catch things before they merge?' Prefer a gate BEFORE the merge to a check after it; a check after can only report. Before building any after-the-fact check, read what the merge path already tests and where it can be stale (the merger re-checked head, listing, textual conflict but not 'main moved since the tests ran'). Owner then said 'Do it, then carry it': a yes to the recommendation includes setting premium and carrying.
 
 ## Automated
 (none yet)
