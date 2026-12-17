@@ -9,6 +9,13 @@ parents: [ceo]
 ## Purpose
 Owner, 2026-12-12: "We use it way too often to be unable to make edits as we learn." This is our own, editable version of the plugin `grilling` skill (design tree, frontier, rounds, recommended answers), with what our past grills taught. Every grill adds to it.
 
+## Start
+- Run once per grill, on the grill-start event: `python3 scripts/skill_usage_log.py pending grill-topic` (poll-ok: one-shot read on the grill-start event, not a loop or timer). It prints the grill_ids that loaded this skill and have no outcome record.
+- For each pending grill_id: append an outcome with `python3 scripts/skill_usage_log.py append '{"grill_id":"<id>","skill":"grill-topic","event":"outcome","status":"skipped","added_lines":0,"dedup_of":null,"ts":"<ISO 8601 UTC>"}'`, tell the owner which grill has no update, and run step 16 on that grill's saved round file (step 9) if its lessons are still there. Never rewrite the log file.
+- If `pending` exits non-zero, print `Skill update: log not written (<reason>)` and continue the grill.
+- This reminder is advisory. It never gates this grill's lesson save or its outcome record.
+- Then record this grill as loaded: `python3 scripts/skill_usage_log.py append '{"grill_id":"<this grill's id>","skill":"grill-topic","event":"loaded","status":"skipped","added_lines":0,"dedup_of":null,"ts":"<ISO 8601 UTC>"}'`.
+
 ## Steps
 
 1. **Look up the facts before round 1**: what exists in code, what is actually running (built is not running), filed entries and open queue tasks. State them. Never ask the owner for a fact you can find. While a lookup runs, ask the questions that do not depend on it. [stays manual: judgement about what matters] [claude-only: Agent; fallback: look the facts up between rounds]
@@ -16,7 +23,7 @@ Owner, 2026-12-12: "We use it way too often to be unable to make edits as we lea
 3. **Ask in rounds** of 3 to 8 numbered questions in plain words, each with a recommended answer worded so "yes" accepts it. Ask only questions that no open answer depends on. Format per question: title, question, "➡️" recommendation. [stays manual: the questions are the work]
 4. **Recommend the fullest coherent answer**, not a narrowed or temporary one. At goal level ask nothing about phasing or implementation; break down afterwards. [stays manual: judgement]
 5. **Invent no numbers**: no cap, limit, expiry, threshold or duration in a recommendation unless the owner or the code gave it. If one seems needed, ask it as a question. [stays manual: judgement]
-6. **Default recommendations**: a trigger, not a timer; a new automatic behaviour off until it has run dry cleanly 3 times; reversible, never delete; local model first, escalate and then fix why it failed; premium when it blocks work; reuse or unify before adding a system. [stays manual: the owner may change any of them]
+6. **Default recommendations**: a trigger on the event that changes state, not a scheduled check; a new automatic behaviour off until it has run dry cleanly 3 times; reversible, never delete; local model first, escalate and then fix why it failed; premium when it blocks work; reuse or unify before adding a system. [stays manual: the owner may change any of them]
 7. **Cover in every plan**: failure states and who responds; where the owner sees it, at 375 px; what the end user sees; privacy and who may command it; how it is stopped; how merged code goes live; which repo; what "stage 1 done" means and how it is proven. [automated by: grill-agent-a-feature-s-grill-runs-as-five-focused-stages-on-opus-and-learns-from-the-owner-s-answers]
 8. **Answer pushback**: when the owner answers with a question or their own design, answer it, restate the decision, confirm, and record their version and short words. [stays manual: conversation]
 9. **Save every round at once** to `{WORK}/design-<topic>-<date>.md`, with a "resume here" line, owner answers marked apart from session ones. [automated by: grill-agent-a-feature-s-grill-runs-as-five-focused-stages-on-opus-and-learns-from-the-owner-s-answers]
@@ -34,6 +41,9 @@ Owner, 2026-12-12: "We use it way too often to be unable to make edits as we lea
    e. **Final message**: end with exactly one of these lines, using this precedence: a refused commit gives `Skill update: refused (<reason>)`; a failed log write gives `Skill update: log not written (<reason>)`; no new lessons (or only duplicates) gives `Skill update: no new lessons`; otherwise `Skill update: <what was added>`.
    [automated by: grill-topic-a-managed-skill-for-grilling-the-owner-edited-as-we-learn-and-distilled-from-the-past-grills FF-3]
 
+## Automated
+- Skill update (step 16): runs as the last action of every grill. The pending reminder in ## Start is the automated check that catches a grill whose update was skipped.
+
 ## Scripts
 None.
 
@@ -41,7 +51,7 @@ None.
 - 2026-12-14 (session 448952a0): written from `{WORK}/grill-patterns-2026-12-14.md` (23 design documents and 15 hand grill records). About 9 in 10 marked recommendations were accepted; the changes mostly widened scope, rejected cautious or temporary options and removed invented limits. Questions most often added later: failure states, visibility and privacy, what the end user sees.
 - 2026-12-14: a hand grill usually ran 3 to 5 rounds; the built-in panel grill mostly ran one, and failed on grounding (wrong repo, contradicting recorded decisions, invented caps).
 - 2026-12-14: steps 2, 7 and 9 point at entries that may already be merged; none is verified live for session grills, so no step is trimmed yet.
-- 2026-12-14 (session 94ddf622): name no internal part (a bot, a queue, a loop) without one sentence on what it does; the owner asked what options and parts meant before answering. When offering two options, explain both first.
+- 2026-12-14 (session 94ddf622): name no internal part (a bot, a queue, a background job) without one sentence on what it does; the owner asked what options and parts meant before answering. When offering two options, explain both first.
 - 2026-12-14 (session 94ddf622): when the owner worries about scale, measure it from the records (merges, hand touches, run time) and show the estimate with its assumption. Say so when a new fact or answer overturns an earlier recommendation.
 - 2026-12-14 (session 94ddf622): owner asked whether a grilled topic waits in limbo until they look again. End every grill by saying where it goes, what moves it next and who is told when; a design note alone moves nothing.
 - 2026-12-14 (session 94ddf622): before recommending that the owner switch on a bot or feature, read its real hit rate from its records. The question answerer was recommended as letting work resume; in trial it had answered 6 of 75.

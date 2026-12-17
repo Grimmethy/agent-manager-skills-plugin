@@ -6,6 +6,7 @@ a model, a remote, or a real log path.
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -173,6 +174,48 @@ class UsageLogTest(unittest.TestCase):
         rec = _make_record(status='refused:duplicate')
         r = _run('append', json.dumps(rec), env=env)
         self.assertEqual(r.returncode, 0, r.stderr)
+
+
+class SkillWiringTextTests(unittest.TestCase):
+    SKILL = Path(__file__).resolve().parent.parent / 'skills' / 'grill-topic' / 'SKILL.md'
+
+    def setUp(self):
+        self.lines = self.SKILL.read_text(encoding='utf-8').splitlines()
+        self.text = '\n'.join(self.lines)
+
+    def test_pending_line_before_loaded_append(self):
+        pending = [i for i, l in enumerate(self.lines) if 'skill_usage_log.py pending grill-topic' in l]
+        loaded = [i for i, l in enumerate(self.lines)
+                  if 'skill_usage_log.py append' in l and '"event":"loaded"' in l]
+        self.assertTrue(pending, 'no pending line')
+        self.assertTrue(loaded, 'no loaded-append line')
+        self.assertLess(pending[0], loaded[0])
+
+    def test_visible_forms_present(self):
+        for form in ('Skill update: <what was added>',
+                     'Skill update: no new lessons',
+                     'Skill update: refused (',
+                     'Skill update: log not written ('):
+            self.assertIn(form, self.text)
+
+    def test_automated_section_names_skill_update(self):
+        start = self.text.index('## Automated')
+        end = self.text.find('\n## ', start + 1)
+        section = self.text[start:end if end != -1 else None]
+        self.assertIn('Skill update', section)
+
+    def test_only_annotated_line_has_timer_or_loop_wording(self):
+        annotated = [l for l in self.lines if 'poll-ok:' in l]
+        self.assertEqual(len(annotated), 1)
+        self.assertIn('poll-ok: one-shot read on the grill-start event, not a loop or timer',
+                      annotated[0])
+        pattern = re.compile(
+            r'\b(timer|loop|poll|interval|cron|sleep|setTimeout|setInterval)\b|while true',
+            re.IGNORECASE)
+        for n, l in enumerate(self.lines, 1):
+            if 'poll-ok:' in l:
+                continue
+            self.assertIsNone(pattern.search(l), f'line {n}: {l}')
 
 
 if __name__ == '__main__':
