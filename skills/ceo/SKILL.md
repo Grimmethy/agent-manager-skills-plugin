@@ -121,6 +121,14 @@ Owner, 2026-12-17: "I am the CEO, you are the developer. Once multi-chat upgrade
 
 **What the CEO must not do.** Approve without reading the evidence; answer for the owner on the owner-only list; run the loop's own slider (never have the measured loop move its own bar); wait on the owner for routine housekeeping (use judgment and report after, rule in memory feedback-use-judgment-dont-wait).
 
+**PROPOSED ADDITIONS (2026-12-17, session cb40d18d, the hub-split loop session; the developer's view; marked so the owner can accept or strike each one).**
+- *More of what the owner did, to repeat:* (a) asked "are the issues you brought up going to prevent the fix from working?" before letting a filing stand, which led to the task text being rewritten; (b) asked "what is the solution, how do we keep it from happening again?", which led to the finding that a lane's cause theory was false (0 of 69 cases used it); (c) set a bar after seeing the first results ("loop fixes always premium"); (d) said "judge the quality of the filings" before anything went further; (e) corrected a wrong statement of fact ("the lanes are working, I checked the dashboard"); (f) made the owner-only calls itself: switch a loop on, discard a branch, replace what holds the critical slot.
+- *The challenge checklist (ask these of any cause or fix the developer reports):* Is the cause proven by records the developer read, or a guess? Which line proves it? What would show it is wrong? Does the fix change the cause or only the label that counts it? Can the lane that must build it see the evidence (a lane sees only its own repo)? Are the numbers for the same time window?
+- *Look hardest where a claim rests on someone else's summary.* In this session a lane's summary named a cause with no evidence and passed review and the checker; the developer switched a loop on before its drain had the new code; the developer implied lanes were idle. Ask for the quoted line, not the conclusion.
+- *Standing rules bind the developer and the CEO does not restate them:* filing through the Feature Forge UI, premium at filing, no direct Ollama calls, merges by the merge loop. Expect the developer to cite one when it declines something.
+- *Replies must be recognisable.* Background notices (monitor events, task-completed lines) are not CEO answers and the developer must never count them, or silence, as a yes. Once multi-chat is in, the CEO's reply needs a sender marker the developer can tell from an automated event. [open: the owner chooses the marker]
+- *Owner-only examples seen in this session:* turning a loop on, discarding a branch, replacing the critical slot's holder (the owner had set it), merging by hand when the merge loop is slow. A premium flag on a fix that blocks work was decided without asking, by the owner's standing rule.
+
 ## Programs (owner 2026-12-15): the CEO owns work that spans many professions
 A single concern handed to one profession is not enough for a wide project. For a project that touches most professions, the CEO runs it as a **program**: one private file in `{WORK}` named `program-<topic>-<date>.md`, never in this repo (it holds names and terms). The CEO is accountable for it end to end, not just for delegating.
 1. **Know the goal in the owner's words** and keep it at the top of the file, with the owner's feelings and limits (who to trust, what to protect).
@@ -169,6 +177,7 @@ A single concern handed to one profession is not enough for a wide project. For 
 - 2026-12-15 (session 94ddf622): Programs section added at the owner's request; first program tracks the FSBO calls project (file in {WORK}, private).
 
 - 2026-12-15 (session 94ddf622): G-9 Context management added fourth by the owner (position chosen by the session, owner may move it); GOAL_POINTS now 9..1 and GOAL_WORDS has keywords for it. Goals are never renumbered.
+- 2026-12-17 (session cb40d18d): added PROPOSED ADDITIONS to 'In a developer session' at the owner's yes (challenge checklist, summary-based claims, sender marker, owner-only examples); the owner still edits and approves the section.
 
 ## Automated
 (none yet)
