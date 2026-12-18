@@ -54,6 +54,7 @@ Owner rules (CLAUDE.md): "A workaround is a finding" (rule 2), "check for an exi
 - 2026-12-16 (session 94ddf622): owner: file friction THE MOMENT it is seen, never batch it for the end or leave it in a report as 'described, not filed'. Reports lost findings that way (four Feature Forge editor findings from an agent sat unfiled until the owner asked). A subagent that meets friction files it (or hands me the exact text to file in the same turn); I file each hand-back finding before I write my report.
 
 - 2026-12-17 (session 94ddf622): a tasks.json entry's `blocks` takes plain task ids only; a feature name or sentence makes queueAdhocTask refuse ('blocks id is not a plain task id') and the run prints only FAILED (the reason is in {WORK}/friction/filed.json). When what waits is an entry with no task yet, leave `blocks` out and name the entry in the text; nothing was filed by the failed run, so just run it again.
+- 2026-12-18 (session 94ddf622): when `--check` answers SIGHTING on an unrelated task (generic keys) or says the dedupe gate did not answer in time, read the match, search the queues by the symptom words yourself, rewrite `keys` as two phrases only this problem uses, name the closest related task and why it differs in the text, and file with the plain run (no --check) in the background; it filed premium with `blocks` set. Then add the id to ~/.config/feature-manager/watch-tasks.txt and friction-ids.txt (step 5a).
 ## Automated
 (none yet)
 
