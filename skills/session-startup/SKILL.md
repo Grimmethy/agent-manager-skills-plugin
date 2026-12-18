@@ -47,3 +47,4 @@ Owner, 2026-12-07 (after the owner-requested reboot): "It seems to me that we sh
 
 ## Automated
 (none yet)
+- 2026-12-18 (session 94ddf622): after the owner's reboot the P40 VM (`virsh list --all`: p40-passthrough) was SHUT OFF, so worker-p40 logged 'model endpoint ... not answering ... claiming nothing' for 40 minutes before anyone looked. Add to step 1: `virsh list --all` and the worker-p40 log tail; start it with `virsh start p40-passthrough` (no prompt), then the VM's model server `/api/tags` answers 200 within about 90 s. Also after a reboot: worker-3090 lane may need switching back on (`POST /api/instances/worker-3090/enabled {"enabled":true}`) if it was switched off for a GPU fault, and the session crons survive a wok reboot when the Claude session itself does.
