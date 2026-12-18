@@ -56,3 +56,10 @@ by = "example-signer"
 # Node heartbeat URL (its scheme and host:port are the registry) and the file that holds this node's bearer token.
 node_url = "http://primary.example:7421/heartbeat"
 node_token_file = "~/.config/agent-manager-skills/node-token"
+
+# One table per peer Claude session that `peer-status NAME` (scripts/peer_status.py) reads over ssh. Read-only; real values stay in the machine config.
+[peers.example]
+ssh = "peer-node"                          # ssh alias or host of the peer's machine
+session_dir = "~/.claude/sessions"         # folder on the peer with one <pid>.json per Claude session
+reply_file = "~/handoff/peer-reply.md"     # file on the peer the session writes its replies to
+session_name = "example peer session"      # optional: the session's own name (default: the table name)

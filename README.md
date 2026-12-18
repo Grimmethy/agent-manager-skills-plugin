@@ -23,3 +23,5 @@ A session that changes a skill (a Learned line, a step pointer, wording) saves i
 ## Shared CLAUDE.md
 
 `claude-md/CLAUDE.md` holds the standing instructions every session on every owned node reads: `python3 scripts/move_skills.py link-claude-md` makes `~/.claude/CLAUDE.md` a link to it (the old file is kept in `~/.claude/skills-backup/<date>/`), and `python3 scripts/skill_commit.py claude-md -m "<what changed>"` saves an edit.
+
+`python3 scripts/peer_status.py <NAME>` reads, over one read-only ssh, the state of another Claude session (a peer terminal on another machine): running or idle and since when, the last line of its reply file, and whether its screen is locked; an unreachable peer is said so with the last time a read worked. The peer is described in a `[peers.<NAME>]` table of the machine config (`config.example.toml`), never in the repo.
