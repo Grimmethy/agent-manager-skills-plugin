@@ -120,7 +120,7 @@ Local-model blockers measured on the missing-trigger sweep (2026-12-12, 15 piece
     said out loud), friction filed with premium yes/no, what you did not check, at most one question with a recommendation.
     [automated by: overseer entry FF-22 (daily digest) for the routine part; stays manual: answering the owner in chat]
 
-12. **Done = 100%.** Every piece merged, the service live and answering, every switch on or its exact setting given to the owner.
+12. **Done = 100%.** Every piece merged, the service live and answering, every switch on or its exact setting given to the owner. A switch that is built but NOT on is filed as a CEO concern (owner 2026-12-17): `POST /api/concerns {title, body, premium}` through the Concerns tab, naming the switch, its value, since when and why it may be off; check each hand-over and every off, dry-run or shadow mode you meet. [automated by: concern 'finished work that is not switched on' (filed 2026-12-17)]
     Hand over: what is live, what to click first, the friction list (open, in flight, fixed).
     [stays manual: the owner's first real use is the acceptance]
 
