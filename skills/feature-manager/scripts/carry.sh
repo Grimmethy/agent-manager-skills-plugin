@@ -38,7 +38,10 @@ mkdir -p "$W/carry-$n" "$W/pl-$n" "$W/approved"; rm -f "$W/carry-$n"/*.json; rm 
   F=$(ls "$W/carry-$n"/*.json 2>/dev/null | head -1); [ -n "$F" ] || { echo "the task record was not created: read $W/queue-$n.log"; exit 1; }
   python3 "$HERE/fill_record.py" "$F" "$W/$n-spec.json" || exit 1
   export AGENT_MANAGER_CORE_REPO_ROOT=$A AGENT_MANAGER_PIPELINE_DIR=$PD AGENT_MANAGER_DOMAINS_PATH=$PD/task-domains.json
-  echo "review running (the local model, a few minutes) ..."
+  # Owner 2026-12-17: with the local model down, a carry can be reviewed by a cloud lane instead. Set
+  # CARRY_REVIEW_OLLAMA_URL to an enabled cloud gateway from lanes.json (and CARRY_REVIEW_MODEL); unset = the local model as before.
+  if [ -n "${CARRY_REVIEW_OLLAMA_URL:-}" ]; then export OLLAMA_URL="$CARRY_REVIEW_OLLAMA_URL"; [ -n "${CARRY_REVIEW_MODEL:-}" ] && export LOCAL_MODEL="$CARRY_REVIEW_MODEL"; echo "review through $OLLAMA_URL (${LOCAL_MODEL:-default model})"; fi
+  echo "review running (a few minutes) ..."
   node src/review-task.js "$F" > "$W/review-$n.log" 2>&1
 ) || exit 1
 F=$(ls "$W/carry-$n"/*.json | head -1)
