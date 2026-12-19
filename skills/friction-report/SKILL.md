@@ -40,6 +40,8 @@ Owner rules (CLAUDE.md): "A workaround is a finding" (rule 2), "check for an exi
 - tasks.json: `[{"repo": "<project label>", "title": "<= 120 chars", "premium": true, "why": "one line: why premium or not", "keys": ["phrase 1", "phrase 2", "function_name"], "blocks": ["<task id or feature name>"], "severity": "red", "text": "SAW ... COST ... WANTED ... ACCEPTANCE ..."}]` (`blocks` and `severity` are optional)
 - The feature-manager skill's `scripts/file_friction.py` only runs this one.
 
+**Before writing any item or task text, size it:** plan-split-patterns, "Sizing before filing" (owner 2026-12-19: no hubs).
+
 ## Learned
 - 2026-12-07 (session 4fb6dd9b): created at the owner's request after four friction tasks were filed by hand in one session (claude-client E2BIG, NC bot model key, two AuthorForge grill gaps) without the script.
 - 2026-12-07: projects.json lists agent-manager twice ({AM_REPO} and a symlinked second path to the same checkout); the second is a symlink to the first, so both reach the same queue. Not a bug.
