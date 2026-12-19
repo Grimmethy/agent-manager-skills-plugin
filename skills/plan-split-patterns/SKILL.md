@@ -1,6 +1,6 @@
 ---
 name: plan-split-patterns
-description: Find why tasks get decomposed into a hub in the middle of a build, find the patterns that predict it, and move the split into the plan phase. Use when the owner says "why did this split into a hub", "reduce hub decompositions", "improve the plan phase", "split tasks smaller up front". For why first builds FAIL use first-pass-success.
+description: Find why tasks get decomposed into a hub in the middle of a build, find the patterns that predict it, and move the split into the plan phase. Use when the owner says "why did this split into a hub", "reduce hub decompositions", "improve the plan phase", "split tasks smaller up front". Also use BEFORE writing or adding any Feature Forge item or task by hand in a terminal ("add this to the entry", "file this", "break it down"): see Sizing before filing. For why first builds FAIL use first-pass-success.
 parents: [Developer]
 ---
 
@@ -8,6 +8,14 @@ parents: [Developer]
 
 ## Purpose
 Owner, 2026-12-13: "investigate tasks that result in split into a hub ... identify patterns that we can use to split the tasks generated into smaller parts in the initial plan so that we reduce the number of hub decompositions mid build. The goal is to improve the plan phase overall."
+
+## Sizing before filing (any terminal that writes an item or task)
+Owner, 2026-12-19: "We are actively trying to reduce the number of HUB tasks that get generated ... improve the planning phase, including what happens in terminal, to try and break down the plan to small enough pieces that no hubs get generated." Do these BEFORE typing anything into Feature Forge.
+S1. Read the code the change touches and list the files. A piece you cannot name a file for is a design question, not a piece: settle it first. [stays manual: design judgement]
+S2. Cut so that each piece changes ONE source file (plus its test) in ONE repo, does ONE behaviour, and can prove itself in a lane (tests; no live machine or real browser inside the piece). Signs it is still too big: "and" in the title, numbered wants, "every ...", two machines, a new module plus its wiring. [stays manual: judgement]
+S3. Order the pieces as a chain with `deps:`; each merges before the next starts and leaves main working. Fix the function names and signatures a later piece calls in the earlier piece's body. The last piece is the wiring that makes the behaviour visible; every acceptance criterion is owned by exactly one piece. [stays manual: judgement]
+S4. Run `scripts/size_check.py <drafts.json>` and fix every finding. A clean result is necessary, not enough: the lint passed three drafts on 2026-12-19 that named no file at all. [stays manual: the script is the check; wiring it into Add item is a candidate Feature Forge item]
+S5. Any size warning Feature Forge shows after Add item means re-cut before the item is filed, never "the lane can split it". A premium item can be auto-filed within a minute, so check the drafts first. [stays manual]
 
 ## Steps
 1. Find every split: task records that became hubs, however they were split. Queue is `{AM_REPO}/queue/<stage>/*.json`; read `coordinating`, `done`, `blocked`, `needs-clarification`, `pending`, `adhoc` only. Never glob all of `queue/` (worklogs and node-packages make it run over 5 minutes). [stays manual: no split report exists yet - file it after the first analysis]
@@ -43,6 +51,7 @@ Owner, 2026-12-13: "investigate tasks that result in split into a hub ... identi
 - 2026-12-14: splits now make a chain of separate tasks, never a new hub (agent-manager merge cf8b23c8a, src/split-chain.js, live in the checkout 12-14 03:03); HUB0001 predates it. Not yet seen on a real split. A chain cut by layer would merge each layer green and still miss the feature, so the criterion-ownership check above still applies. `src/split-check.js` (file and symbol rules) had no caller outside itself on 12-14.
 - 2026-12-13 (session cb40d18d): first run of hub-splits.js on live data (2,526 rows; 544 with activity since 12-07): size check during planning 275, empty 'split it' answers 101, node draft answer 93, chose to split while building 66, gave up with partial edits 3. The empty answers are wasted runs, not hubs: likely the cheapest cause to fix first.
 - 2026-12-14: moved into the skills repo; the one-off drill-down scripts stayed behind.
+- 2026-12-19 (escalation terminal): a session wrote four items by hand without loading this skill (nothing in its description covered writing items). The first ("one-shot lane": new module, node push, cleanup, audit, Workers tab) was auto-filed, the size check cut it into 6, review rejected the cut 3 times and it parked in needs-clarification about 70 minutes after filing. Hence the Sizing section.
 
 ## Automated
 - 2026-12-14: step 2's per-hub record -> yield-loop FF-5 (merged 8d3fdd9b, run on live data).
