@@ -32,6 +32,8 @@ Sessions no longer run the Grill: "Let the system do it when the feature comes u
 - `scripts/filed_count.py <slug-prefix>` - per item filed/total pieces and Milestone line, using Feature Forge's own parser.
 Chat session files: `~/.local/state/agent-manager-chat-plugin/sessions/.agent-manager-chat-sessions/<chat-id>.json`; the feature's `.grill/` holds `chat-*.json` links (use `ls -t chat-*.json`, `.grill` also holds `log.md`).
 
+**Before writing any item text, size it:** plan-split-patterns, "Sizing before filing" (owner 2026-12-19: no hubs).
+
 ## Learned
 - 2026-12-06 (session 9b2b0589): one repo per entry: a sighting that needs code in another repo goes to that entry's interview (Save to interview, no Apply) plus a friction task in the owning repo naming the entry.
 - 2026-12-06 (session 9b2b0589): a blank line inside a Grill body detached every piece after it, filed ones included (genetics entry); repaired by removing the blank lines by script with a .history copy - a workaround, reported. Fix task: see step 4.
