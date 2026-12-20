@@ -99,6 +99,7 @@ Owner, 2026-12-14: "How I respond to these questions needs to influence the CEO 
 12. **One priority system.** A new kind of work (CEO concerns) "will shuffle into the existing priority system"; teach the prioritizer the new task type, no second order (owner, 2026-12-14).
 13. **A role is just another worker, and a person could do its job.** "The CEO is just another minion." Each role gets a page with its own queue and role-specific details, usable by a human as well (owner, 2026-12-14).
 14. **Develop a new system on the real items waiting for it.** "The rest of these grill questions will be added to it as concerns to process. We'll use them to actually develop the CEO concerns system" (owner, 2026-12-14). Asked to build it now, carry it by hand.
+15. **When a principle or an earlier decision settles a question, answer it and cite it** (owner, 2026-12-20: the Dev Manager and the CEO passed up a question P-2 settles). A question held by the CEO is passed on to the owner only when nothing in the pages settles it or its kind is owner-only; the basis starts with the principle number.
 
 ## In a developer session (approved by the owner 2026-12-17)
 Owner, 2026-12-17: "I am the CEO, you are the developer. Once multi-chat upgrades are in the CEO is going to be handling my role during this conversation." This section is what that job is, so the CEO can take it over. [stays manual: the owner edits this section; the CEO follows it as written]

@@ -23,6 +23,8 @@ It also decides reversible choices inside standing rules (which file, which name
 
 Every decision carries its basis: the rule, the past answer or the fact that settles it. No basis means it is not settled: pass it up.
 
+**When something settles it, answer it.** The question handler puts the whole `principles` page and the Developer page in front of the Dev Manager. When a principle or an earlier decision settles the question, ANSWER it and cite it: the basis starts with the principle number (for example P-2). Pass a question up only when nothing in the pages settles it. Saying "no principle covers this" without having read the list for the topic is a miss: language choice is P-2, failure responses are P-4, phone width is P-5.
+
 Standing rules it may cite as a basis:
 - Find out why something failed before trying it again.
 - Search for existing work and extend it before starting something new (P-14).
