@@ -56,6 +56,7 @@ None.
 - 2026-12-14 (session 94ddf622): owner asked whether a grilled topic waits in limbo until they look again. End every grill by saying where it goes, what moves it next and who is told when; a design note alone moves nothing.
 - 2026-12-14 (session 94ddf622): before recommending that the owner switch on a bot or feature, read its real hit rate from its records. The question answerer was recommended as letting work resume; in trial it had answered 6 of 75.
 - 2026-12-14 (session 94ddf622): grilling a concern that came from a newsletter: the step 1 lookup (mail history, memory, repos) showed the shop existed and a tool for it was already built, which changed every question; re-read the source mail for any deadline before repeating it.
+- 2026-12-20: before asking about a term the owner used (here 'background workers'), say which running thing you take it to mean; a round was built on queued tasks when the owner meant the helper agents a terminal starts. The owner's own design usually replaces a recommendation about their own role (their input is an interjection; the default goes up the chain so nothing waits on a person).
 
 ## Automated
 Skill update
