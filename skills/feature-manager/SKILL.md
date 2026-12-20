@@ -334,6 +334,7 @@ Owner 2026-12-05: a check-in every 30 minutes; the cron is a backstop, the event
 - 2026-12-19 (escalation terminal): wok escalation 'no-free-lane' was caused by leftover pinnedWorker stamps in pending/ with no pin record (readPin null): overseer-fleet counts the lane busy. Find them across every projects.json pipelineDir and clear with agent-manager src/pinned-lane.js unpin(taskId, laneId, {queueDir}), saving a copy first.
 - 2026-12-20 (session feaf1f1e): to put a merged chat plugin change live: in the running clone `git fetch -q origin && git merge --ff-only origin/master` (without the fetch it says already up to date), restart through the plugin restart route, then poll the chat page until 200. The restart answer can say health false and the page 502 for a while on a busy disk; that is not a failed restart.
 - 2026-12-20 (session feaf1f1e): in the Claude CLI `--allowedTools` only pre-approves; `--tools Read,Grep,Glob --strict-mcp-config` is what restricts. A UI toggle that says Edits off is not proof: check the flags the child process is started with.
+- 2026-12-20 (session feaf1f1e): a chat takes a profile's persona only when its profession is chosen; a chat set to a profession before the profile existed keeps persona empty and loads no pages. Choose the profession again, then test.
 
 ## Automated' in separate small saves to avoid the clash.
 
