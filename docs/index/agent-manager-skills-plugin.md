@@ -1,10 +1,15 @@
 # agent-manager-skills-plugin: repo map
 
 <!-- wiki-index:start -->
+## Written about this repo
+
+- [[doc/agents/codebase-map]]
+
 ## Areas
 
 - [[doc/index/agent-manager-skills-plugin-root|./]] -- 5 files
 - [[doc/index/agent-manager-skills-plugin-claude-md|claude-md/]] -- 1 file
+- [[doc/index/agent-manager-skills-plugin-docs-agents|docs/agents/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-scripts|scripts/]] -- 10 files
 - [[doc/index/agent-manager-skills-plugin-skills-act-as-local-agent|skills/act-as-local-agent/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-act-as-local-agent-scripts|skills/act-as-local-agent/scripts/]] -- 2 files
