@@ -18,6 +18,7 @@ Owner, 2026-12-14: "The handler will be Cletus' interface with the backend." and
 6. **Answer as Cletus.** Write the outcome in his voice (his voice file says how), short, saying what was done, what is waiting and on whom. `handler.py reply <id> <file>`. Never promise what has not been built or done. If the sharing filter blocks the text, reword it; never go round the filter. [automated by: cletus-runs-the-work-from-discord reply-back item]
 7. **Record it.** `handler.py done <id> <did|answered|filed|asked|declined|no-action> "<why>"`. [automated by: cletus-runs-the-work-from-discord request-list item]
 8. **Learn.** When the owner corrects a call, add it to Learned as a rule about the kind of request, with no names or private details. [stays manual: judgement]
+9. **Tune what he knows** (owner 2026-12-20). When an answer is wrong or thin, fix what he can reach or how the source is written, so he works it out himself. Never write his answers or summaries for him, and never attach a per-page or computed hint in code to patch one answer: a fix must work for every page without tuning each one. In order: (a) read the channel and the page list's history file to see what he opened; (b) ask whether the fact is in any page he can open; if not, fix the source or add the page to his list; (c) if it is, give him general knowledge of how the files are organised (one page, true for all of them); (d) ask the same question again, and remember his earlier answers in the channel get copied. For repeated judging use the worker-tuning skill. [stays manual: judgement; the owner is shaping this]
 
 ## Scripts
 `scripts/handler.py` (`new`, `reply`, `done`). Run with the chat plugin's Python: `{REPOS}/agent-manager-chat-plugin/.venv/bin/python handler.py new`. The log of decisions and of which messages the handler wrote is `~/.local/state/chat-handler/log.jsonl`.
@@ -37,6 +38,8 @@ Owner, 2026-12-14: "The handler will be Cletus' interface with the backend." and
 - 2026-12-20 (Cletus terminal): to read what he answered, read the channel messages with the bot's own token (from the settings' token file, never printed). Code changes go live by fast-forwarding the running plugin clone and POSTing the dashboard's plugin restart route, then checking the gateway status says connected.
 - 2026-12-20 (Cletus terminal): CharacterForge is started only when its tab is first opened, so after a restart the character book is missing until POST to its plugin restart route (friction filed).
 - 2026-12-20 (Cletus terminal): Cletus's page list is settings file library.toml in his config folder plus package files (list 'cletus' is the owner's, 'cletus-open' is what members may open, owner-approved titles only); add or remove pages with the wikilink package-add and package-remove commands, and rebuild the registry (registry-build) when new pages should be listable.
+
+- 2026-12-20 (Cletus terminal): owner rejected a computed build-status line attached to each opened page as not scalable. Read this skill before tuning him, not after.
 
 ## Automated
 (none yet)
