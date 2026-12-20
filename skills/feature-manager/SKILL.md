@@ -336,6 +336,7 @@ Owner 2026-12-05: a check-in every 30 minutes; the cron is a backstop, the event
 - 2026-12-20 (session feaf1f1e): in the Claude CLI `--allowedTools` only pre-approves; `--tools Read,Grep,Glob --strict-mcp-config` is what restricts. A UI toggle that says Edits off is not proof: check the flags the child process is started with.
 - 2026-12-20 (session feaf1f1e): a chat takes a profile's persona only when its profession is chosen; a chat set to a profession before the profile existed keeps persona empty and loads no pages. Choose the profession again, then test.
 - 2026-12-20 (session feaf1f1e): restarting the chat plugin kills any turn still waiting on a model and leaves a blank reply. Before restarting, check no chat is busy (GET the plugin's api/chat/sessions, field busy). A carry that adds an app-start step must point its test at a scratch chat store and assert it did: one first run swept the real chats.
+- 2026-12-20 (session feaf1f1e): a blank chat reply was not the model: the chat service was restarted while the turn waited (placeholder row, no audit or timings, restart time in the plugin log). Check for a restart before blaming the model. Delivering text into a chat (the inject route) records a user turn and does not call the model, so anything that must make a chat act needs its own turn start.
 
 ## Automated' in separate small saves to avoid the clash.
 
