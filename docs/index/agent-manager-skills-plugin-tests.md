@@ -1,0 +1,27 @@
+# agent-manager-skills-plugin: tests/
+
+<!-- wiki-index:start -->
+Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
+
+## test
+
+- `tests/test_answer_rule.py` -- It defines a unittest class verifying that two SKILL.md files contain specific answer-and-cite instructions.
+- `tests/test_batch_run.py` -- Tests for batch_run.py using a fake PromptForge to verify job holding, releasing, and starting logic.
+- `tests/test_chat_handler.py` -- Tests for a chat handler script, covering new messages, done, reply, and listed request behaviors.
+- `tests/test_compact_skill_update.py` -- Tests for compact_skill_update.py covering compaction injection, bad input handling, non-compaction filtering, subprocess execution, and skill builder content.
+- `tests/test_file_friction.py` -- Tests filing friction tasks via file_friction.py scripts and verifying the resulting records in a temp pipeline.
+- `tests/test_file_friction_gate.py` -- Tests that file_friction.py --check reports entries when the dedupe gate hangs or exits without answering.
+- `tests/test_forge_character.py` -- Tests for the character fill script using unittest with mocked API calls.
+- `tests/test_grill_topic_update.py` -- It contains Python unittest tests for a skill usage log script, covering append, pending, and summary commands.
+- `tests/test_move_skills.py` -- The file contains Python unittest cases for a move_skills script, testing copy and link operations with privacy checks.
+- `tests/test_plan_split_scripts.py` -- Tests three plan-split-patterns scripts on a fake Agent Manager checkout using unittest.
+- `tests/test_precompact_skill_update.py` -- It contains Python unit tests for a script that triggers skill updates before context compaction.
+- `tests/test_push_check.py` -- Tests for push_check.py and install_push_check.sh using unittest with temporary git repos.
+- `tests/test_review_reason.py` -- A Python unit test file for the review_reason module's reason function.
+- `tests/test_roles_validator.py` -- Tests for validate_roles.py covering valid roles, missing files, broken references, missing SKILL.md, and circular dependencies.
+- `tests/test_skill_commit.py` -- A Python unittest file testing scripts/skill_commit.py with a bare remote, two clones, git identity, and a rules file.
+- `tests/test_skill_config.py` -- Tests for skill_config.py using temporary files and HOME, covering loading, commands, and installation.
+- `tests/test_skill_reader.py` -- A Python unittest file testing a skill reader script with fixtures and malformed input cases.
+- `tests/test_skills_tree.py` -- A Python unittest file that checks skills for privacy, placeholder usage, script syntax, and SKILL.md frontmatter naming.
+- `tests/test_unlinked_skills.py` -- Unit tests for scripts/unlinked_skills.py covering session start checks, private skills, and resume sources.
+<!-- wiki-index:end -->
