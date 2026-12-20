@@ -43,6 +43,8 @@ Owner, 2026-12-14: "The handler will be Cletus' interface with the backend." and
 
 - 2026-12-20 (Cletus terminal): feature pages say only what is wanted; status sits in checklist files, which for a whole programme are several times larger than the bot's room, so he cannot work status out from them. The fix belongs in how the source is indexed (status on generated index pages he can follow), agreed with the owner before building. His earlier answers in the channel history get copied into new ones: a retest is only clean if the new instructions say the pages beat earlier answers.
 
+- 2026-12-20 (Cletus terminal): before restarting the chat plugin, check no chat turn is running: GET http://127.0.0.1:7420/api/plugins/agent-manager-chat-plugin/proxy/api/chat/sessions, field busy. A restart killed another session's waiting turn and left a blank reply.
+
 ## Automated
 (none yet)
 - 2026-12-15 (session 446f4d77): Cletus promised work ('I'll file...') with no PASS line three times; friction ...1797338486581 filed premium (code check for promises). Until merged: when the owner asks for an action in Discord and Cletus replies with a promise, check the request list for it.
