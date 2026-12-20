@@ -38,6 +38,11 @@ Every entry has these fields:
   parents: [ceo]
   state: draft
 
+- id: dev-manager
+  role: Dev Manager
+  parents: [ceo]
+  state: draft
+
 - id: grill-topic
   role: Grill
   parents: [ceo]
