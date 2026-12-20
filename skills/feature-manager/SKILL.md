@@ -331,6 +331,7 @@ Owner 2026-12-05: a check-in every 30 minutes; the cron is a backstop, the event
 - 2026-12-19 (WikiLinks terminal): when a needs-clarification or blocked task names files that do not exist, the operator's answer needs a 'Files:' line with the real paths; prose alone did not correct the plan's target, and the next plan blocked on 'missing-file target(s)' (FF-11 step 3).
 - 2026-12-19 (escalation terminal): the publish-if-behind.sh path in the 12-10 line above does not exist on the primary node; do not rely on it. Check the node's HEAD instead (node-ops Learned 2026-12-19). Escalation carries: most sends to the node timed out and the wok fallback found no free lane because stale pinnedWorker stamps in pending/ mark lanes as busy (overseer-fleet laneIsFree).
 - 2026-12-19: owner, on a critical feature waiting for lanes: 'I want you to carry it if you aren't yet. We need the throughput'. For a critical feature, carry the pieces in this session (act-as-local-agent) and say so; do not only watch. Press the item's carried mark and move the queued record out first.
+- 2026-12-19 (escalation terminal): wok escalation 'no-free-lane' was caused by leftover pinnedWorker stamps in pending/ with no pin record (readPin null): overseer-fleet counts the lane busy. Find them across every projects.json pipelineDir and clear with agent-manager src/pinned-lane.js unpin(taskId, laneId, {queueDir}), saving a copy first.
 
 ## Automated' in separate small saves to avoid the clash.
 
