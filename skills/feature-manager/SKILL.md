@@ -330,6 +330,7 @@ Owner 2026-12-05: a check-in every 30 minutes; the cron is a backstop, the event
 - 2026-12-19 (escalation terminal): the critical slot set on a FEATURE gets claim priority only; review-picker.js honours type task only, and apply/merge ignore the slot. Feature Forge "Set critical" answers Error 405 (filed premium); the dashboard card control sets one task; a whole entry needs POST /api/critical {type:"feature",id:<slug>} on the dashboard (say it as a workaround).
 - 2026-12-19 (WikiLinks terminal): when a needs-clarification or blocked task names files that do not exist, the operator's answer needs a 'Files:' line with the real paths; prose alone did not correct the plan's target, and the next plan blocked on 'missing-file target(s)' (FF-11 step 3).
 - 2026-12-19 (escalation terminal): the publish-if-behind.sh path in the 12-10 line above does not exist on the primary node; do not rely on it. Check the node's HEAD instead (node-ops Learned 2026-12-19). Escalation carries: most sends to the node timed out and the wok fallback found no free lane because stale pinnedWorker stamps in pending/ mark lanes as busy (overseer-fleet laneIsFree).
+- 2026-12-19: owner, on a critical feature waiting for lanes: 'I want you to carry it if you aren't yet. We need the throughput'. For a critical feature, carry the pieces in this session (act-as-local-agent) and say so; do not only watch. Press the item's carried mark and move the queued record out first.
 
 ## Automated' in separate small saves to avoid the clash.
 
