@@ -190,6 +190,7 @@ A single concern handed to one profession is not enough for a wide project. For 
 - 2026-12-17 (session cb40d18d): owner on a post-merge test run: 'wouldn't it be better to build it in as part of the merge process so that we catch things before they merge?' Prefer a gate BEFORE the merge to a check after it; a check after can only report. Before building any after-the-fact check, read what the merge path already tests and where it can be stale (the merger re-checked head, listing, textual conflict but not 'main moved since the tests ran'). Owner then said 'Do it, then carry it': a yes to the recommendation includes setting premium and carrying.
 
 - 2026-12-18 (session 94ddf622): G-10 added at the owner's yes (needs-work and needs-clarification to zero); G-9 was already Context management, so this is the next number. It sits last in the order until the owner places it, so GOAL_POINTS in rank_entries.py (and the weights table) need a G-10 entry at the position the owner decides.
+- 2026-12-20 (session feaf1f1e): G-11 (every terminal works as a multi-chat) added at the owner's request, last until the owner places it; rank_entries.py has no points for G-10 or G-11 yet. To list the owner's running terminals: `~/.claude/sessions/*.json` whose pid is alive (skip the gateway temp-folder sessions), and read each transcript's first and last messages to say what it is doing before recommending a profession.
 
 ## Automated
 (none yet)
