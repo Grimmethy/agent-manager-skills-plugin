@@ -36,6 +36,7 @@ Owner, 2026-12-14: "The handler will be Cletus' interface with the backend." and
 - 2026-12-20 (Cletus terminal): an answer that is thin or says notes are missing: load the pools the way the running code does (its pools folder comes from cletus_pools and the settings) before blaming the model; the local notes had not been read since the built-in pools folder appeared. A ticked Feature Forge item is not proof it is wired: the Conversational default was ticked and never read by the reply path.
 - 2026-12-20 (Cletus terminal): to read what he answered, read the channel messages with the bot's own token (from the settings' token file, never printed). Code changes go live by fast-forwarding the running plugin clone and POSTing the dashboard's plugin restart route, then checking the gateway status says connected.
 - 2026-12-20 (Cletus terminal): CharacterForge is started only when its tab is first opened, so after a restart the character book is missing until POST to its plugin restart route (friction filed).
+- 2026-12-20 (Cletus terminal): Cletus's page list is settings file library.toml in his config folder plus package files (list 'cletus' is the owner's, 'cletus-open' is what members may open, owner-approved titles only); add or remove pages with the wikilink package-add and package-remove commands, and rebuild the registry (registry-build) when new pages should be listable.
 
 ## Automated
 (none yet)
