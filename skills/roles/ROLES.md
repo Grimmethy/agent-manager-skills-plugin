@@ -67,6 +67,11 @@ Every entry has these fields:
   role: Image Generation Handler
   parents: [ceo]
   state: draft
+
+- id: accountant
+  role: Accountant
+  parents: [ceo]
+  state: draft
 ```
 
 ## Adding a new skill
