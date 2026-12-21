@@ -94,3 +94,13 @@ Every report that files friction lists each task with `premium: yes/no` and the 
 ## Local model and GPU: never call Ollama directly (owner decision 2026-11-25)
 
 **A session never calls Ollama (`localhost:11434`, `/api/chat` or `/api/generate`), not even to "just test".** All local-model work goes through the arbiter (`agent-manager/src/gpu-arbiter.js`, the single owner of local-model access): queue it as a pipeline task, or use the chat plugin's `local` provider for interactive work; Forge, ComfyUI and vision jobs use the GPU broker (127.0.0.1:7449). If none of those fits, ask the owner. Direct calls bypass the lease, compete with workers and reviewers, and are not recorded. Details and the 2026-11-25 incident: memory note `feedback-gpu-through-the-arbiter-not-ollama`.
+
+## Improve the process while you run it (owner decision 2026-12-21)
+
+Owner, 2026-12-21: "I want this to keep continuing and be something that just happens on other terminals as well." Every terminal, whatever its job, treats a wall as a defect in the process, not as something to wait out or route around:
+1. **Find where the time or the failure goes, with evidence** (timestamps, queue state, the record), before changing anything.
+2. **Fix it at the source**, not with a throttle, a cap or a workaround; the shared resource keeps its one owner (principles P-6, P-8, P-12, P-24). Carry the fix through the normal path (tests and mutants boxed, merge through the merge script).
+3. **Measure again on real load** and say what changed in numbers, and what you could not measure.
+4. **File what you could not fix at once** (friction-report, search first), and save the lesson in the skill the next run will read.
+5. Say in the report which improvements happened during the work, so the owner sees the loop running.
+Limits stay: owner-only decisions (money, outward-facing, deleting, loosening a safety check) still wait for a yes in chat; narrowing a check needs the owner's yes first, as with the media-folder privacy rule.
