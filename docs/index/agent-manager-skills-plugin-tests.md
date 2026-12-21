@@ -16,7 +16,7 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 - `tests/test_move_skills.py` -- The file contains Python unittest cases for a move_skills script, testing copy and link operations with privacy checks.
 - `tests/test_plan_split_scripts.py` -- Tests three plan-split-patterns scripts on a fake Agent Manager checkout using unittest.
 - `tests/test_precompact_skill_update.py` -- It contains Python unit tests for a script that triggers skill updates before context compaction.
-- `tests/test_push_check.py` -- Tests for push_check.py and install_push_check.sh using unittest with temporary git repos.
+- `tests/test_push_check.py` -- A Python unittest file testing push_check.py and install_push_check.sh with rules, scanning, and git integration tests.
 - `tests/test_review_reason.py` -- A Python unit test file for the review_reason module's reason function.
 - `tests/test_roles_validator.py` -- Tests for validate_roles.py covering valid roles, missing files, broken references, missing SKILL.md, and circular dependencies.
 - `tests/test_skill_commit.py` -- A Python unittest file testing scripts/skill_commit.py with a bare remote, two clones, git identity, and a rules file.
