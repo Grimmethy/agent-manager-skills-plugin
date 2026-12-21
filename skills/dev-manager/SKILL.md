@@ -67,3 +67,4 @@ Until answer counting exists, the CEO checks every Dev Manager answer: the Dev M
 
 ## Automated
 (none yet)
+- 2026-12-20 (session feaf1f1e): a question is claimed only by a lane BETWEEN tasks and never interrupts one, so a ranked-first question waited 26 minutes while all lanes were busy. Owner: no dedicated question lane (it would take a local lane off the build pipeline); capacity comes from more lanes later, order from a response queue. Test questions: do not word a rerun as 'same as before' (it tells the model the answer), and a manager answer that cites no P-number is a fault to log.
