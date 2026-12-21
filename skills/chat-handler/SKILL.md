@@ -45,6 +45,10 @@ Owner, 2026-12-14: "The handler will be Cletus' interface with the backend." and
 
 - 2026-12-20 (Cletus terminal): before restarting the chat plugin, check no chat turn is running: GET http://127.0.0.1:7420/api/plugins/agent-manager-chat-plugin/proxy/api/chat/sessions, field busy. A restart killed another session's waiting turn and left a blank reply.
 
+- 2026-12-20 (Cletus terminal): a page that lives outside a repo (the generated feature status pages in the wiki-index state folder) reaches him by adding a root line to library.toml (kind doc, that folder), rebuilding the registry (keep a .bak copy of registry, library.toml and the package file first), then package-add for each page. Owner-only lists get it; the member list never does without the owner's yes, because it names private features. The WikiLinks terminal builds and refreshes such pages; the handler asks it, never edits src/wiki-index.
+- 2026-12-20 (Cletus terminal): carry method for his code (scratch worktree, boxed tests, review, approved record, merge watch) worked in about 15 minutes per change; a monitor keyed on a distinctive word of the change's code, not the commit title, is what detects the merge. Checker 'merge' verdict then merger can take 20+ minutes.
+- 2026-12-21: the handler's reporting line (Cletus handler entry in the multi-chat system): it passes up to the CEO, never straight to the owner; the 'reports to the Developer' rule is for developer-side handlers. A written brief of the role is in the carry-work folder (cletus-handler-brief.md). Open at hand-over: the owner's retest of 'what is WorldForge' after the status pages went live (not yet asked); per-person memory; link following (not built: status page rows are paths, not links).
+
 ## Automated
 (none yet)
 - 2026-12-15 (session 446f4d77): Cletus promised work ('I'll file...') with no PASS line three times; friction ...1797338486581 filed premium (code check for promises). Until merged: when the owner asks for an action in Discord and Cletus replies with a promise, check the request list for it.
