@@ -26,7 +26,7 @@ RULES = f"""
 [rules]
 email = ['[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{{2,}}']
 token = ['ghp_[A-Za-z0-9]{{36}}']
-local_path = ['/home/[A-Za-z0-9._-]+']
+local_path = ['/home/[A-Za-z0-9._-]+', '(?<![A-Za-z0-9._/~-])/media/[A-Za-z0-9._-]+']
 [names]
 clients = ['{CLIENT}']
 people = ['Bob']
@@ -106,6 +106,18 @@ class ScanTextTest(Base):
     def test_each_category_hits_with_its_line(self):
         text = f'ok\nmail {EMAIL}\nkey {TOKEN}\npath {HOME_PATH}\nfor {CLIENT.lower()} and bob'
         self.assertEqual(self.cats(text), [(2, 'email'), (3, 'token'), (4, 'local_path'), (5, 'clients'), (5, 'people')])
+
+    def test_media_path_needs_a_boundary(self):
+        root = '/' + 'media'
+        for pre in ('', ' ', '"', "'", '`', '=', '(', ':'):
+            self.assertEqual(self.cats(f'x{pre}{root}/cache/a' if pre else f'{root}/cache/a'), [(1, 'local_path')], repr(pre))
+        for text in ('docs/media/architecture.html', './media/x', 'a/media/b', '../media/x', 'https://host/media/x', '~/media/x'):
+            self.assertEqual(self.cats(text), [], text)
+
+    def test_example_config_has_the_media_boundary(self):
+        ex = push_check.load_rules(str(Path(__file__).resolve().parent.parent / 'rules.example.toml'))
+        self.assertEqual([c for _, n, c, _ in push_check.scan_text('docs/media/a.html', ex, 'f')], [])
+        self.assertEqual([c for _, n, c, _ in push_check.scan_text(' /' + 'media/x/y', ex, 'f')], ['local_path'])
 
     def test_allow_list_covers_noreply_only(self):
         self.assertEqual(self.cats(f'by {NOREPLY}'), [])

@@ -22,7 +22,7 @@ token = [
 ]
 local_path = [
   '/home/[A-Za-z0-9._-]+',
-  '/media/[A-Za-z0-9._-]+',
+  '(?<![A-Za-z0-9._/~-])/media/[A-Za-z0-9._-]+',
   '/Users/[A-Za-z0-9._-]+',
 ]
 # Private network addresses: tailnet (100.64/10), 10/8, 192.168/16, 172.16/12. Public addresses and version numbers do not match.
