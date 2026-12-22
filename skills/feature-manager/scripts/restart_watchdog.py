@@ -2,7 +2,7 @@
 """Restart the queue watchdog by its exact pid, with its own environment.
 
 For use after a change to scripts/queue-watcher.sh has merged (bash reads a
-running script incrementally). Signals only the pid named in the pid file, after
+running script incrementally), or to change a setting: restart_watchdog.py KEY=VALUE. Signals only the pid named in the pid file, after
 checking its command line. TERM waits for the foreground child; KILL after 2 min.
 """
 import os
@@ -40,6 +40,12 @@ def main():
     with open(f"/proc/{pid}/environ", "rb") as f:
         env = dict(e.decode().split("=", 1) for e in f.read().split(b"\0") if b"=" in e)
     cwd = os.readlink(f"/proc/{pid}/cwd")
+    # KEY=VALUE arguments replace settings: the watchdog keeps the environment it was started with, so an edit to agent-manager.env alone never reaches it.
+    for pair in sys.argv[1:]:
+        key, sep, value = pair.partition("=")
+        if not sep or key not in env:
+            sys.exit(f"refused: {pair!r} is not KEY=VALUE for a setting the watchdog already has")
+        env[key] = value
 
     os.kill(pid, signal.SIGTERM)
     deadline = time.time() + 120
