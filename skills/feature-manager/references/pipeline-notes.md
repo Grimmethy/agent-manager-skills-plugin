@@ -77,3 +77,8 @@ Failure-investigation traps are in the `failure-reading` skill. Full dated origi
 - A chain step whose acceptance criterion names a file outside its file list fails every review. A re-review cannot help; requeue with the file allowed.
 - A branch on hold 'conflicts with 1 other open branch': look up that branch's task; when it was judged needs-work and replaced, record the merge verdict with that reason.
 - The claim-repeat guard counts claims, not results: a task with finished drafts and reviews can be blocked as 'no result'. Read the history before believing it.
+- Before replacing a chat `hold` with a merge verdict, read who set it and why. A hold set because the owner must decide (gate code, money, review dispatch) stays until the owner answers; bring all such holds to the owner in one list, each with what it does, test result and a recommendation, so critical slots do not wait on several rounds.
+- `blockedReason` can say 'the draft is empty' while `rawDiff` holds a full diff: read the last history entries for the real refusal before requeueing.
+- Refused on P-2 with a skipped plan: ask for the tests in an existing test file under tests/ and a closing 'Principles' line with the reason for the language. The review rule does not count `test_*.py` outside a tests folder as a test.
+- `merge_ready.sh` refused with 'the pipeline is mid-apply' leaves its merge verdict recorded: check that an apply really runs, then run it once more later.
+- A trial-merge check stopped by a time limit leaves its worktree in the tmp-tests folder: remove your own by pid and creation time. Under heavy load run the check in the background instead.
