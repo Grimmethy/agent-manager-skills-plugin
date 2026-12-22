@@ -51,3 +51,4 @@ None yet. A query used in two post-ops moves into scripts/.
 - 2026-12-21: not in the records: why a queue record appeared 31 minutes after filing, who ticked an item, the tokens of a hand carry. Say unknown.
 - 2026-12-21: a session that did the work and then writes its post-op judges its own task text; say so at the top.
 - 2026-12-21 (owner, after the first run): prefer a specific trigger per sweep, owned by the role it suits, over a minimum gap between runs; a gap is a number to tune, a trigger removes the need. Ask about triggers and owners in every post-op.
+- 2026-12-21: before saying a mechanism is missing or an item is held, check the merged code and its state files: a page badge and a remembered design were both stale (the solver already learns from closed cases; the held item was merged).
