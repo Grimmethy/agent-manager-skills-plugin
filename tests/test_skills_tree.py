@@ -95,6 +95,27 @@ class SkillsTreeTest(unittest.TestCase):
         self.assertEqual(misnamed_skills(), [])
 
 
+def numbered_steps(skill_md):
+    section = skill_md.split('## Steps\n', 1)[1].split('\n## ', 1)[0]
+    return [line for line in section.splitlines() if re.match(r'\d+\. ', line)]
+
+
+class ChatHandlerStepsTest(unittest.TestCase):
+    """The handler skill keeps its routing, tuning, retest, deploy and hand-over steps, each with one pointer."""
+
+    def setUp(self):
+        self.steps = numbered_steps((SKILLS / 'chat-handler' / 'SKILL.md').read_text())
+
+    def test_the_steps_exist(self):
+        for title in ('Route a discussed idea', 'Tell them where each went', 'Tune what he knows',
+                      'Know how his page lists work', 'Retest', 'Deploy and busy check', 'Hand a finding to another terminal'):
+            self.assertEqual(sum(f'**{title}.**' in s or f'**{title}**' in s for s in self.steps), 1, title)
+
+    def test_each_step_ends_with_one_pointer(self):
+        for step in self.steps:
+            self.assertRegex(step, r'\[(automated by|stays manual): [^\]]+\]$')
+
+
 class SharedClaudeMdTest(unittest.TestCase):
     def test_claude_md_exists_is_private_free_and_uses_defined_placeholders(self):
         self.assertTrue((CLAUDE_MD / 'CLAUDE.md').is_file())
