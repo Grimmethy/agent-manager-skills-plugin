@@ -41,9 +41,10 @@ Plan the whole job before writing code: how it fails, who sees its state, how it
 
 **P-4 Every failure state has a response.** Anything that can fail names who or what responds, and by when.
 For every way the change can fail, say what notices the failure and what happens next: a retry, a task filed, a waiting state on the dashboard, or a person told. Writing a line to a log is not a response, because nobody reads that log until something else has already gone wrong. Done wrong, it looks like the live sweep's first findings on 2026-12-09: PromptForge's GPU-yield call had failed with HTTP 503 about 753 times and several plugin servers had lost their ports, and nothing in the system had reacted to any of it. Done right, the plan lists each failure state with its responder, the same way the sweep's response map does, and review sends back any new error path that has none. This is the principle the missing-trigger sweep enforces after the fact; P-3 asks you to do it before.
+Every response also has a route up a chain of custody (owner 2026-12-21, after failed work sat until the owner asked about it): a failure with no next step that runs by itself goes, on the event that causes it, to the developer of that work (the entry's developer, else a general developer), who acts on it or passes it up with what was found; then the dev manager, then the CEO; it reaches the owner only for money, anything public, deletions or product choices. A role's turn that ends with no fix and no handoff passes the case up by itself, so silence cannot strand it; triggers only, no timers. A retry or upgrade already queued is not a break; a queued step that then does not run is. The plan names, for each failure, the event that catches it and who it goes to.
 - Why: owner 2026-12-08: "We need every failure state to have a response and I'd much rather not have to go through and find them myself."
 - Plan question: list the failure states this change adds and the response to each.
-- Review check: a new error path, refusal or timeout with no response (log line alone is not a response) is needs-work.
+- Review check: a new error path, refusal or timeout with no response (log line alone is not a response), or with no named route up the chain, is needs-work.
 - Source: design-missing-trigger-sweep-2026-12-08.
 
 **P-5 State a person would ask about is visible, phone-first.** Waiting, failed or stuck counts, and "since when", show in the UI at 375 px.
@@ -202,3 +203,4 @@ The full loop is: find the bug, fix it, build an automated sweep that finds earl
 
 ## Automated
 (none yet)
+- 2026-12-21 (session 94ddf622): owner approved adding the chain of custody to P-4 (five answers, all yes), plus a sweep for legacy instances.
