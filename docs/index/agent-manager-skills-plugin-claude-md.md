@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `claude-md/CLAUDE.md` -- Standing instructions for Claude Code sessions to use the phone UI and manage features through Feature Forge.
+- `claude-md/CLAUDE.md` -- It contains standing instructions for Claude Code sessions about UI testing and skill management.
 <!-- wiki-index:end -->
