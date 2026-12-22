@@ -10,7 +10,8 @@
 - [[doc/index/agent-manager-skills-plugin-root|./]] -- 5 files
 - [[doc/index/agent-manager-skills-plugin-claude-md|claude-md/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-docs-agents|docs/agents/]] -- 1 file
-- [[doc/index/agent-manager-skills-plugin-scripts|scripts/]] -- 10 files
+- [[doc/index/agent-manager-skills-plugin-scripts|scripts/]] -- 12 files
+- [[doc/index/agent-manager-skills-plugin-skills-accountant|skills/accountant/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-act-as-local-agent|skills/act-as-local-agent/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-act-as-local-agent-scripts|skills/act-as-local-agent/scripts/]] -- 2 files
 - [[doc/index/agent-manager-skills-plugin-skills-am-loop-builder|skills/am-loop-builder/]] -- 2 files
@@ -91,5 +92,5 @@
 - [[doc/index/agent-manager-skills-plugin-skills-worker-tuning|skills/worker-tuning/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-worker-tuning-logs|skills/worker-tuning/logs/]] -- 6 files
 - [[doc/index/agent-manager-skills-plugin-skills-worker-tuning-scripts|skills/worker-tuning/scripts/]] -- 1 file
-- [[doc/index/agent-manager-skills-plugin-tests|tests/]] -- 19 files
+- [[doc/index/agent-manager-skills-plugin-tests|tests/]] -- 21 files
 <!-- wiki-index:end -->
