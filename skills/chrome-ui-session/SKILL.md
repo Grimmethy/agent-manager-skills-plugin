@@ -213,3 +213,5 @@ Close your tab. Report in this order: what you tested and in which mode, require
 ## Learned (Add item form, 2026-12-21)
 - 2026-12-21 (session 94ddf622): the Feature Forge Add item form shifts about 24 px after each add (status line) and Enter in the Title box submits it: screenshot before every click, never press Enter in Title. A checklist takes 8 to 10 s to open and shows the previous file meanwhile.
 - 2026-12-21: the Work queue default state filter may be Needs Clarification: pick a state chip and All projects before searching for a task.
+
+- 2026-12-21: under load the dashboard can say "Could not start the Feature Forge server (start did not finish in 15 seconds)" while the server is running (its list took 6 s): wait 20-30 s and press Retry start; POST /api/plugins/featureforge/ensure-started answers healthy. Set Critical in Feature Forge answers 405 (known); a task row clicked in the Work queue All projects view 404s for another project task.
