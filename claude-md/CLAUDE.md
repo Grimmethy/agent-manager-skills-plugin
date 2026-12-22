@@ -105,6 +105,14 @@ Owner, 2026-12-21: "I want this to keep continuing and be something that just ha
 5. Say in the report which improvements happened during the work, so the owner sees the loop running.
 Limits stay: owner-only decisions (money, outward-facing, deleting, loosening a safety check) still wait for a yes in chat; narrowing a check needs the owner's yes first, as with the media-folder privacy rule.
 
+## Search the index first, never a whole disk area (owner decision 2026-12-21)
+
+Owner, 2026-12-21: "We need to make sure that we improve the search handling of all terminals so that huge system-wide searches don't happen. We have the wiki links already in play. They should make searching for context much cheaper." In this order:
+1. **The wiki index:** `python3 {REPOS}/agent-manager-skills-plugin/scripts/wiki_find.py <words>` prints matching file paths with their descriptions (`--repo NAME`, `--any`, `--pages`). It is on the primary node.
+2. **Inside one repo:** `git -C <repo> grep -n <pattern>` (add `-- <folder>` where you can).
+3. **For names:** a bounded pattern (`*/features/*/checklist.md`, `*/queue/pending`) or `find <folder> -maxdepth 3`.
+Never a recursive search (`grep -r`, `rg`, `find` without a small `-maxdepth`, `du`, `ls -R`, or the Grep and Glob tools) over /, /home, the home folder, `~/.config`, `~/.local`, the repos folder, `/media` or the model cache. The search guard hook refuses these; do not get round it with a script that walks the same folders. A command that runs past its time limit keeps running in the background: stop it (by its task id) if you no longer need the result.
+
 ## New repos start public (owner decision 2026-12-21)
 
 Owner, 2026-12-21: "Every time we do a closed source repo I have to follow up and make it open source. Let's just start open." and, on making the first one public, "This should be a standard behavior moving forward." Every new repo is created PUBLIC with an MIT licence, written agnostic from the first commit (principle P-22), and the push privacy check (`agent-manager-skills-plugin/scripts/push_check.py --tree HEAD` and `--history`) passes before the first push or visibility change. Client-, customer- or business-private repos are the exception only when the owner says so for that repo. Make an existing private repo public only on the owner's yes for that repo.

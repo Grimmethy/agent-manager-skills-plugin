@@ -16,6 +16,14 @@ Skills name no machine, path, host or business (principle P-22). A step that nee
 
 `python3 scripts/move_skills.py copy [NAME...]` copies skill folders from `~/.claude/skills` into `skills/`, but only skills whose every file passes the privacy rules (a skill with hits is skipped and its hits listed); `.trash`, `synced`, `*.bak*` and `__pycache__` are never taken. After the copy is reviewed and merged, `python3 scripts/move_skills.py link [NAME...]` on each machine replaces `~/.claude/skills/<NAME>` with a link to the repo copy (only when the two are identical; the old folder is kept under `~/.claude/skills-backup/<date>/`). `--dry-run` changes nothing.
 
+## Search guard and wiki lookup
+
+`python3 scripts/wiki_find.py <words>` prints the files (absolute path -- description) whose repo, path or wiki description holds the words, from the generated wiki index, without walking a repo. `scripts/search_guard.py` is a Claude Code PreToolUse hook that refuses a search walking a broad root (/, /home, the home folder, ~/.config, ~/.local, the repos folder, the model cache) and says what to use instead; a command it cannot read is allowed. It goes in each machine's `~/.claude/settings.json`, after the live clone holds the script (the `[ -f ]` guard matters: python exits 2 on a missing file, and exit 2 blocks the tool):
+
+```json
+"PreToolUse": [{"matcher": "Bash|Grep|Glob", "hooks": [{"type": "command", "timeout": 10, "command": "f=\"$(dirname \"$(readlink -f \"$HOME/.local/bin/skill-config\")\")/search_guard.py\"; [ ! -f \"$f\" ] || python3 \"$f\""}]}]
+```
+
 ## Saving a skill edit (every machine)
 
 A session that changes a skill (a Learned line, a step pointer, wording) saves it for every machine with `python3 scripts/skill_commit.py <NAME> -m "<what changed>"`: it commits only `skills/<NAME>/`, refuses on a privacy hit (nothing is committed), rebases onto the remote and pushes. A conflict pushes nothing and leaves the commit local. New skills and reshaping a skill stay pipeline tasks.
