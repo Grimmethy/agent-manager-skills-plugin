@@ -27,5 +27,6 @@ None here. Tools, state files and traps of the yield loop: `references/yield-loo
 - 2026-12-19: check that a merged worker actually runs (beat and state file); read what a cause holds before quoting a rate.
 - 2026-12-21 (session 94ddf622): method moved to failure-reading; full earlier log: `archive/2026-12-21/`.
 
+- 2026-12-22: 'split refused' was the largest Haiku first-build ending (47 of 183), and 44 came from the PRELIMINARY size check, not from the lane: its prompt never said pieces must cover the request and dropped `covers`, so split-covers never fired on model splits. Fixed in agent-manager-hub-tasks 4c9426e (yield-fix split-told-coverage). Replay a prompt change by rebuilding the prompt from stored records, asking the same model old vs new and judging both with buildVerdictPrompt (cloud gateways from lanes.json, ~1 h for 26 records). A lane-population table: filter firstBuilds rows by lane worker-cloud*; loading all queues takes many minutes under IO load, so read wanted ids by filename afterwards.
 ## Automated
 - 2026-12-14: steps 1 and 5 use the first-pass report (yield-loop FF-1) in place of hand queries of the failure files.
