@@ -33,6 +33,11 @@ Every entry has these fields:
   parents: [ceo]
   state: ready
 
+- id: post-op
+  role: Post-op
+  parents: [ceo, dev-manager]
+  state: draft
+
 - id: developer
   role: Developer
   parents: [ceo]
