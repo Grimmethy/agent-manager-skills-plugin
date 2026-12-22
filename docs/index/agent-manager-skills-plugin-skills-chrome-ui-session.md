@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `skills/chrome-ui-session/SKILL.md` -- A guide for driving a Brave browser via Claude Code to verify or walk through web UIs, including setup, navigation, and evidence collection.
+- `skills/chrome-ui-session/SKILL.md` -- A skill document describing how to drive a Brave browser via a Claude extension to verify or walk through web UIs.
 <!-- wiki-index:end -->

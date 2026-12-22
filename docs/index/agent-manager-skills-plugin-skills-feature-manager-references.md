@@ -9,10 +9,11 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 - `skills/feature-manager/references/facts.md` -- The file lists repos, web addresses, queue states, dashboard routes, workers, logs, and disk rules.
 - `skills/feature-manager/references/feature-forge-ui.md` -- The file describes filing feature requests through a Feature Forge UI with search, interview, and lane steps.
 - `skills/feature-manager/references/friction.md` -- A guide for filing friction tasks with rules, a filing script, a task template, and seven known open frictions.
-- `skills/feature-manager/references/hand-carry.md` -- A hand-carry procedure for building a single change in a scratch worktree, writing a spec, and submitting it for review.
+- `skills/feature-manager/references/hand-carry.md` -- A hand-carry procedure for building a change yourself with steps, mutation checks, and review.
 - `skills/feature-manager/references/history.md` -- A dated log of findings about a feature manager role, merge loop, and dashboard issues from November 2026.
 - `skills/feature-manager/references/lanes-and-projects.md` -- The file describes lane assignment, project switching, and task processing for a feature management system.
-- `skills/feature-manager/references/merging.md` -- It describes a merge pipeline, troubleshooting unmerged branches, a merge_ready script, verdicts, and manual git merging.
+- `skills/feature-manager/references/merging.md` -- The file describes how branches get merged, troubleshooting unmerged branches, and running a merge_ready script.
 - `skills/feature-manager/references/peer-standing-queue.md` -- A standing queue and answers for a peer terminal to reduce idle time between manager check-ins.
+- `skills/feature-manager/references/pipeline-notes.md` -- The file contains working notes on merging, records, hubs, archiving, lanes, gateways, and the model for a feature-manager pipeline.
 - `skills/feature-manager/references/unblocking.md` -- A reference document listing procedures for unblocking managed work, handling idle lanes, and lessons from specific incidents.
 <!-- wiki-index:end -->

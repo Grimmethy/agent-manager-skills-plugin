@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `skills/developer/SKILL.md` -- A draft document defining the Developer role's purpose, duties, workflow, decision rights, and evidence rules.
+- `skills/developer/SKILL.md` -- A draft document defining the Developer role's purpose, duties, skills, workflow, decision rights, and failure investigation process.
 <!-- wiki-index:end -->
