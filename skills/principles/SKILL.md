@@ -140,6 +140,7 @@ Anything a person uses on a screen is checked by using it on the screen: click t
 
 **P-18 Tests prove the change and cannot reach real systems.** Tests fail before the change and pass after; mutations of the change are caught; no test or mutant can reach a live model, GPU, queue or service.
 A test has to fail on the old code and pass on the new code, and breaking the new code on purpose (mutation) has to make a test fail. Tests must also be fenced off from anything live: no real model, GPU, queue, service or restart, even when the code under test is broken. Done wrong: during a mutation check in 2026-10, two mutants made tests call the real GPU session code, which paused a worker lane and started a real image server; another time a test of a dashboard route restarted the live pipeline and killed every draft in flight. Done right, every path that could touch a live system is stubbed so that even a mutated version cannot reach it, and the plan names which tests fail today. P-16 checks the live side; this principle keeps the test side safe.
+A long-running test or command reports progress as it goes (owner 2026-12-22: 'we remove the silent part so it has to report in every now and then'). A command is judged stuck by having no output and no disk activity, never by a fixed short time, so a long silent calculation is a defect in the test: print a line per step or case, and do not hide the output behind a pipe that only shows it at the end (for example '| tail').
 - Why: a mutated test run once started real GPU services (memory feedback-sandbox-gpu-code-in-mutation-tests); a test of a live route restarted the pipeline (feedback-isolate-dashboard-route-side-effects).
 - Plan question: which tests fail today and pass after? What stops them touching live systems?
 - Review check: tests that pass on the old code; a test that can reach a live endpoint.
@@ -204,3 +205,4 @@ The full loop is: find the bug, fix it, build an automated sweep that finds earl
 ## Automated
 (none yet)
 - 2026-12-21 (session 94ddf622): owner approved adding the chain of custody to P-4 (five answers, all yes), plus a sweep for legacy instances.
+- 2026-12-22 (session 94ddf622): P-18 gained the progress-output rule for long tests (owner).
