@@ -82,7 +82,7 @@ Private or local-only repos are named without a link (never leak a private URL).
 
 ## Investigate before retrying; the fix goes first (owner decision 2026-12-12)
 
-When something fails, find out WHY (raw logs, the record, the data) and fix the cause before running it again. A re-run, requeue or retry comes after the fix, never instead of it. The fix then takes the number one priority spot, ahead of the task it unblocks, because that task depends on it: premium, on the overseer watch list (`~/.config/feature-manager/watch-tasks.txt`), and the critical slot (`POST /api/critical`) when it blocks the top-ranked work and the slot is free. Details: feature-manager skill step 5 and friction-report step 5a. The overseer will do the ordering itself once the `blocks:` link item (overseer-orders entry FF-6) is merged.
+When something fails, find out WHY (raw logs, the record, the data) and fix the cause before running it again. A re-run, requeue or retry comes after the fix, never instead of it. The fix then takes the number one priority spot, ahead of the task it unblocks, because that task depends on it: premium, on the overseer watch list (`~/.config/feature-manager/watch-tasks.txt`), and, when it blocks the top-ranked work, a SUGGESTION that the owner add it to the critical list (up to five items; only the owner adds one, by the dashboard button or an explicit yes in chat for that item; never send the owner's button label without it; clear one item by id only) (owner approved this wording 2026-12-21). Details: the feature-manager and friction-report skills. The overseer will do the ordering itself once the `blocks:` link item (overseer-orders entry FF-6) is merged.
 
 ## Friction fix tasks: premium at filing (owner decision 2026-11-17)
 
