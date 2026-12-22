@@ -62,3 +62,4 @@ A query used in two post-ops moves into scripts/.
 ## Automated
 (none yet)
 - 2026-12-22 (lessons from the night, check them in every post-op): could the lane actually RUN what it had to prove (command time limit, missing tool, missing second repo)? Did a piece's split drop a requirement? Did priority do what it says (is a critical or blocking item really ahead in the dispatch queue, or only listed)? Did the next item get filed? Did a decision the owner had to make ever reach them (adopt-or-build questions never did)? Is what the feature built called by anything and still running? How many upgrade drafts ran for it, and did an upgrade redo work a hand carry or another lane was already doing?
+- 2026-12-22 (owner: 'Yes, I absolutely make it premium'): when a post-op finds a fault that has now happened before (a second or later case), search for the existing task, add the sighting and make it premium in the same run; do not leave it non-premium and ask.
