@@ -43,6 +43,11 @@ Every entry has these fields:
   parents: [ceo]
   state: draft
 
+- id: feature-request-handler
+  role: Feature Request Handler
+  parents: [developer]
+  state: draft
+
 - id: failure-reading
   role: Failure Reading
   parents: [developer, dev-manager]
