@@ -62,6 +62,9 @@ Until answer counting exists, the CEO checks every Dev Manager answer: the Dev M
 - Check a finished piece against its request: feature-manager, check-merge-ready-task
 - Report to the CEO what finished, what stalled and what waits: no skill yet
 
+## Post-op on every finished feature (owner 2026-12-21)
+When a feature finishes, the dev manager and the CEO each look at the whole process it went through: tries per piece, where it stalled and for how long, who had to step in, what it cost, and whether earlier fixes moved their numbers. The dev manager looks at how the developer work got done (first-try passes, developer cases, bad splits, lanes feeding developers) and improves the developer roles; the CEO looks at whether the whole operation moved (stalls in any stage, priorities, waste, non-developer work) and improves the system and the roles. Each fix is filed for the lanes (no hand carries) and read again once enough new builds exist. Exceptions wake a role at once; a feature that never finishes is one. Owner: "we should have a post-op for every feature where we investigate the entire process holistically from the perspective of both the dev manager and the CEO."
+
 ## Learned
 (none yet)
 
