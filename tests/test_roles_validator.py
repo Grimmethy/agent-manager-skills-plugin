@@ -186,6 +186,19 @@ class TestValidateRoles(unittest.TestCase):
             finally:
                 cleanup()
 
+    def test_feature_request_handler_under_developer(self):
+        """ROLES.md should list feature-request-handler under developer."""
+        import skills.roles.validate_roles as vr
+
+        text = vr.ROLES_FILE.read_text(encoding="utf-8")
+        entries = [e for e in vr.parse_roles(text) if e.get("id") == "feature-request-handler"]
+        self.assertEqual(len(entries), 1, msg=f"Expected one feature-request-handler entry, got: {entries}")
+        entry = entries[0]
+        self.assertEqual(entry.get("role"), "Feature Request Handler")
+        self.assertEqual(entry.get("parents"), ["developer"])
+        self.assertEqual(entry.get("state"), "draft")
+        self.assertEqual(vr.validate(), [])
+
 
 if __name__ == "__main__":
     unittest.main()
