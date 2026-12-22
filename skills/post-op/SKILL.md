@@ -28,6 +28,8 @@ Owner, 2026-12-21: "we should have a post-op for every feature where we investig
 - Overseer: `~/.local/state/pipeline-ops/overseer-drain.log` (no times), `overseer-carry-lanes.json` (pin times), `overseer-reorder.jsonl`.
 - Cost of each sweep run: `~/.local/state/pipeline-ops/*-wakes.jsonl` (`cpuSeconds`, `bytesRead`).
 - Requeue and archive calls: `~/.local/state/agent-manager/logs/dashboard.log`; the critical list: `GET {DASHBOARD}/api/critical`.
+- First-try and stall ledgers: `~/.local/state/pipeline-ops/task-entry-ledger.jsonl` (one row per task entering, `firstTry`, `firstTryAt` = build end) and `stall-ledger.jsonl` (one row per stall, `closedAt` empty = open; source `dead-end register` rows are open dead ends, not live stalls).
+- Project labels and repo paths: `{REPOS}/agent-manager/projects.json` (label to `repoRoot` and `pipelineDir`; the pipeline's queue is `pipelineDir/queue`, see the agent-manager note in Learned).
 - What the owner said and when: the session transcript (large: match lines in Python, print short snippets).
 
 ## Failures inside the feature
@@ -53,6 +55,8 @@ A query used in two post-ops moves into scripts/.
 - 2026-12-22: when one failure reason repeats inside a feature, count it across all queues and split before/after the merge of its fix: the fix may miss a path (P-2 line: skipped plans).
 - 2026-12-22: a history line such as 'cause is fixed, the next attempt runs on <model>' is a plan, not a fact: check which model drafted next.
 - 2026-12-22: agent-manager's queue is `{REPOS}/agent-manager/queue`, not under `*-pipeline`; a count over `*-pipeline` alone misses it.
+- 2026-12-22 (session post-op, first-try measuring run): a feature whose items are all `superseded: Built by hand carry` has numbers that describe the pipeline, not its own build. Flag it first (see step 2), and list which measures do not apply. Friction filed as its own task (agent-manager-skills-plugin).
+- 2026-12-22: the card's first-try rate counts by `firstTryAt` (build end) in `src/investigate/card.js`; the report's counting was not verified in that run, so check the date field of the report module before saying the two match.
 
 - 2026-12-22 (fourth run, trash handling): for every worker or trigger the feature added, check it is in the plugin's watchdogScripts (plugins.json) and has a beat or log; a docs/ schedule entry runs nothing. For every command it added, look for its output (a manifest, a ledger) and for the instruction that tells anyone to use it.
 - 2026-12-22: open the live state files and read their rows: a readiness count can come from a test or mutant run (temp paths, a fixed timestamp, mtime seconds before the checker verdict).
