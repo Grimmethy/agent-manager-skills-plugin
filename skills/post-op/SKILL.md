@@ -30,6 +30,17 @@ Owner, 2026-12-21: "we should have a post-op for every feature where we investig
 - Requeue and archive calls: `~/.local/state/agent-manager/logs/dashboard.log`; the critical list: `GET {DASHBOARD}/api/critical`.
 - What the owner said and when: the session transcript (large: match lines in Python, print short snippets).
 
+## Carried over from the first-failure work (first-pass-success)
+The first-failure solver looks at one failure (or a group with the same stop) once the task is through; the post-op looks at the whole feature. A post-op reads the solver's results for its pieces and does not redo them.
+- Explain a FIRST attempt only from the entries between its first draft start and its first stop; later history belongs to later attempts and misleads.
+- Read the records, not the label: one label has hidden three or four different mechanisms.
+- Before proposing a fix, check it is not already fixed (date the failures against merges) or already filed.
+- Test a proposed rule over the failures AND the pieces that passed; a rule that flags both equally is not a fix.
+- A finding built from a model's own words or labels is a lead, not a cause; confirm it in the record.
+- Register every fix and read its number again later; too few new builds means "not enough to judge".
+- End each cause with a filed fix or a written "no fix found", never with a prompt tweak tuned by eye.
+- Check that anything built actually runs (a merged worker nobody launches does nothing).
+
 ## Scripts
 None yet. A query used in two post-ops moves into scripts/.
 
