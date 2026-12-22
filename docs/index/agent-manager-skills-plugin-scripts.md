@@ -17,5 +17,7 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 - `scripts/move_skills.py` -- A Python script with copy, link, and link-claude-md subcommands that manages skill folders and a CLAUDE.md symlink.
 - `scripts/precompact_skill_update.py` -- A Python script that injects a skill update instruction before context compaction by monitoring transcript usage.
 - `scripts/push_check.py` -- A Python script that scans git repositories for private information using rules from a TOML file.
+- `scripts/search_guard.py` -- A Python script that refuses broad filesystem search commands before they execute.
 - `scripts/unlinked_skills.py` -- It is a Python script that lists local Claude Code skill folders not linked to a repo and outputs an instruction to add them.
+- `scripts/wiki_find.py` -- wiki_find.py searches a generated wiki index for files matching given words, supporting repo filtering and page search.
 <!-- wiki-index:end -->

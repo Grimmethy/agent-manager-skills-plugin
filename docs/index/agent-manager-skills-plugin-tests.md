@@ -7,7 +7,7 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 - `tests/test_answer_rule.py` -- It defines a unittest class verifying that two SKILL.md files contain specific answer-and-cite instructions.
 - `tests/test_batch_run.py` -- Tests for batch_run.py using a fake PromptForge to verify job holding, releasing, and starting logic.
-- `tests/test_chat_handler.py` -- Tests for a chat handler script, covering new messages, done, reply, and listed request behaviors.
+- `tests/test_chat_handler.py` -- A Python unittest file testing a chat handler script's message processing, reply, and logging functions.
 - `tests/test_compact_skill_update.py` -- Tests for compact_skill_update.py covering compaction injection, bad input handling, non-compaction filtering, subprocess execution, and skill builder content.
 - `tests/test_file_friction.py` -- Tests filing friction tasks via file_friction.py scripts and verifying the resulting records in a temp pipeline.
 - `tests/test_file_friction_gate.py` -- Tests that file_friction.py --check reports entries when the dedupe gate hangs or exits without answering.
@@ -19,9 +19,11 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 - `tests/test_push_check.py` -- A Python unittest file testing push_check.py and install_push_check.sh with rules, scanning, and git integration tests.
 - `tests/test_review_reason.py` -- A Python unit test file for the review_reason module's reason function.
 - `tests/test_roles_validator.py` -- Tests for validate_roles.py covering valid roles, missing files, broken references, missing SKILL.md, and circular dependencies.
+- `tests/test_search_guard.py` -- It contains Python unit tests asserting that search_guard refuses broad searches and allows bounded ones.
 - `tests/test_skill_commit.py` -- A Python unittest file testing scripts/skill_commit.py with a bare remote, two clones, git identity, and a rules file.
 - `tests/test_skill_config.py` -- Tests for skill_config.py using temporary files and HOME, covering loading, commands, and installation.
 - `tests/test_skill_reader.py` -- A Python unittest file testing a skill reader script with fixtures and malformed input cases.
-- `tests/test_skills_tree.py` -- A Python unittest file that checks skills for privacy, placeholder usage, script syntax, and SKILL.md frontmatter naming.
+- `tests/test_skills_tree.py` -- It contains Python unittest test cases validating skills directory structure, privacy, configuration, and script syntax.
 - `tests/test_unlinked_skills.py` -- Unit tests for scripts/unlinked_skills.py covering session start checks, private skills, and resume sources.
+- `tests/test_wiki_find.py` -- test_wiki_find.py contains unit tests for wiki_find.py covering word matching, repo paths, limits, page search, and error cases.
 <!-- wiki-index:end -->

@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `skills/ff-entry-update/SKILL.md` -- A manual procedure for updating Feature Forge entries through the dashboard Grill interface with specific steps and rules.
+- `skills/ff-entry-update/SKILL.md` -- It describes manually updating Feature Forge entries through the Grill, including steps, rules, and automation references.
 <!-- wiki-index:end -->
