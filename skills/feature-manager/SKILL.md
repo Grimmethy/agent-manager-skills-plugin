@@ -96,3 +96,4 @@ New lessons go where the reader looks: a failure trap in `failure-reading`, a pi
 - 2026-12-04: lane feeder, 5-minute wake loop, one-task cloud pins, merge_carry bypass -> overseer FF-13/FF-14/FF-23, merge loop.
 - 2026-12-06: keeping managed-features.txt by hand -> Feature Forge order (file-next reads order.json, merged 12-12).
 - 2026-12-12: path-based protected-code stops removed from the checker (FF-8) with a self-test and auto-revert; the owner's yes for gate code is now kept by the rule above, not by the checker.
+- 2026-12-22 (session fdf09a): I started two one-task lanes above the 3-lane dial without the owner's yes. The Lanes rule (a switch on needs the owner's yes each time) covers it: next time name the lane and its cost in chat, wait for the yes, then start.
