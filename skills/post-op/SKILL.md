@@ -54,6 +54,11 @@ A query used in two post-ops moves into scripts/.
 - 2026-12-22: a history line such as 'cause is fixed, the next attempt runs on <model>' is a plan, not a fact: check which model drafted next.
 - 2026-12-22: agent-manager's queue is `{REPOS}/agent-manager/queue`, not under `*-pipeline`; a count over `*-pipeline` alone misses it.
 
+- 2026-12-22 (fourth run, trash handling): for every worker or trigger the feature added, check it is in the plugin's watchdogScripts (plugins.json) and has a beat or log; a docs/ schedule entry runs nothing. For every command it added, look for its output (a manifest, a ledger) and for the instruction that tells anyone to use it.
+- 2026-12-22: open the live state files and read their rows: a readiness count can come from a test or mutant run (temp paths, a fixed timestamp, mtime seconds before the checker verdict).
+- 2026-12-22: before switching anything on, read what its live mode would touch with the default settings.
+- 2026-12-22: 'dropped ... acceptance criterion(s) that need a JS toolchain' in a history means the lane could not run its proof: check the repo's node_modules resolves (`git ls-files -s node_modules`, `test -e node_modules`).
+
 ## Automated
 (none yet)
 - 2026-12-22 (lessons from the night, check them in every post-op): could the lane actually RUN what it had to prove (command time limit, missing tool, missing second repo)? Did a piece's split drop a requirement? Did priority do what it says (is a critical or blocking item really ahead in the dispatch queue, or only listed)? Did the next item get filed? Did a decision the owner had to make ever reach them (adopt-or-build questions never did)? Is what the feature built called by anything and still running? How many upgrade drafts ran for it, and did an upgrade redo work a hand carry or another lane was already doing?
