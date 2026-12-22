@@ -94,6 +94,10 @@ New lessons go where the reader looks: a failure trap in `failure-reading`, a pi
 - 2026-12-21 (owner): stop hand carrying; keep nothing stalled, find why, unblock or file the fix. A pointed "why are you still doing X" about a loop you started means stop it and say so.
 - 2026-12-21 (session 94ddf622): split between dev-manager, ceo and failure-reading; full earlier page with all dated lessons: `archive/2026-12-21/SKILL.md.before-failure-reading`.
 
+- 2026-12-22 (owner, session fdf09a): a watch on pipeline state is a TRIGGER, never a loop that re-reads the queue every N seconds, not even inside a Monitor for one session. Use the event a state change already makes, so the same event can open a case for a manager.
+- 2026-12-22 (session fdf09a): a review blocked by 'HTTP 404' or 'EHOSTUNREACH' never judged the draft. Find the reviewer (logs `review-runner-reviewer-<lane>.log`), stop it on the owner's yes, then `POST /api/task/blocked/<id>/rereview {project, reason}`: it keeps the draft; requeue throws it away. Read `implementResponse` before calling a draft 'written': it may be only a proposed split.
+- 2026-12-22 (session fdf09a): a setting changed in agent-manager.env does not reach the running watchdog, which restarts a silent daemon after 300 s with its own old settings: also run `restart_watchdog.py KEY=VALUE`. Script lanes tuner and uiconf were switched off (owner yes) until task 1797714852161 is live, then switch them back on.
+
 ## Automated
 - 2026-12-04: lane feeder, 5-minute wake loop, one-task cloud pins, merge_carry bypass -> overseer FF-13/FF-14/FF-23, merge loop.
 - 2026-12-06: keeping managed-features.txt by hand -> Feature Forge order (file-next reads order.json, merged 12-12).
