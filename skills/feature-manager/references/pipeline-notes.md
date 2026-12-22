@@ -1,0 +1,59 @@
+# Pipeline working notes (kept lessons from feature-manager, grouped; dates are when learned)
+
+Failure-investigation traps are in the `failure-reading` skill. Full dated originals: `../archive/2026-12-21/`.
+
+## Merging
+- `merge_ready.sh`: flags come FIRST (`--reason "..." <repo> <base> <words> <diff|-> <test words>`); call it as `bash ~/.claude/skills/feature-manager/scripts/merge_ready.sh ...` with no env prefix (that is what the allow rule matches; use `--check-only`). Words match the branch NAME (hyphenated). Test command as separate words, never one quoted string (exit 127). A 500-character reason is cut.
+- Base branch: take it from origin/HEAD, then main, then master; some repos hold a stray main.
+- First run after a new verdict or push is often refused (listing lag): kick `GET /api/git/unmerged-branches?projects=all&kick=1` or `POST /api/git/unmerged-branches/scan-project?project=<repoRoot>`, wait for the row, run once more. The verdict route can answer 200 `succeeded:false` for an older head. A dropped connection or timeout often merged anyway: check the base, do not resend by hand.
+- "0 remote agent branches contain <words>" usually means it is already merged: `git log origin/<base>`.
+- Tests: with known base failures, compare on a clean detached worktree; skip by full test name (`"--test-skip-pattern=<name>"` is a regex over names; a short word skips many) and put the names in `--reason`. Python repos need their own venv interpreter by absolute path. Rust: `cargo test --offline --manifest-path <crate>/Cargo.toml` with absolute cargo and `--tests`. Slow DB tests: TMPDIR under /dev/shm (but a sandbox hides /dev). A temp HOME breaks scripts that need machine values unless they are provided.
+- Never put `spawn(`, `exec(`, `process.exit(` or the words git push / git merge on an added line in checker code: its risky-line detector flags them.
+- Verdicts: the verifier's rows are in verifier-ledger.jsonl; the checker reads only branches the verifier marked merge (checker-ledger.jsonl). A hold stays until a later merge verdict. A verifier needs-work ("touches no test") lets defect-readmit delete the branch and requeue the record about an hour later: record a hold at once, and read the verdict before assuming a branch is mergeable. A checker row is not re-evaluated when rules change. RECORD-MERGE does not prove mutants ran. Repeated RECHECK "no trial-merge facts" rows mean a fix is waiting.
+- The checker answers NOT-READY above 1500 added lines; a whole-hub carry needs the owner's words.
+- A dashboard reload from merging python/dashboard/routes can kill the merge request before the push: check origin and reflog; the merge loop retries.
+- Built is not wired: before merging or ticking, read the branch against the item's ACCEPTANCE (grep "placeholder", "for now"), find an importer outside tests, check toggles are read by the code that acts, and browser-check a UI against live data, not only fixtures.
+- A carry's hand-over that must not merge: do not push it until the answer is in; the loop merges within minutes.
+
+## Records, hubs, archiving
+- Archive route: `POST /api/task/<state-folder>/<id>/archive?project=<repoRoot>` with a reason; refused while a lane or reviewer holds it, or it also sits in done/. Archiving as abandoned releases dependents at once: archive a record others dependOn only AFTER its replacement merges. Feature Forge then shows "lost work" with Refile: never press Refile (duplicate); Mark done with the merge commit.
+- Archiving or ticking can make file-next file the entry's next item at once: read which items lose their last dependency first; hold a not-yet-true one with "Milestone 1: out".
+- Retire a hub: `POST /api/hub/<id>/retire?project=` (child hubs first), then a discard verdict on its branch at once; say which pieces the replacement does not cover. A hub piece applied but pending-merge never releases dependents: `node src/dependency-release.js <pipelineDir> --repo <repo> <depId>`; the one rule is `dependencyReleased`, require it, never copy it.
+- Corrective hub piece: `node src/hub-add-piece.js <hub id> --pipeline-dir <dir> --title ... --prompt-context-file ... --files ... [--before <piece>]` (anchor adhoc or pending; requeue a blocked anchor first), then check the later piece's dependsOn. Trial-merge a whole hub and run the whole suite against a clean base before calling it ready.
+- A stranded draft (lane heartbeat names another task): `reclaim-orphaned-drafts.js --borrowed <lane> <id>` (env from `pool-projects.js --env-args`).
+- Premium: `POST /api/task-anywhere/<id>/premium-priority?project=<repoRoot>` `{"enabled":true|false}`; a body without `enabled` SETS it. Read the record back.
+- `blocks` can only be set when a friction task is filed (plain task ids). Read the SIGHTED line: the dedupe gate can match an unrelated task, and then nothing was filed.
+- A pipeline whose task-domains.json has no `adhoc` key never claims items: `scripts/ensure-task-domains.sh <pipeline dir>`.
+- File can create two records; check every state folder, archive the untracked duplicate.
+- A File item goes into the ENTRY's repo, not its 'Repo:' line: one repo per entry/item. Earlier items file first: an item needing another must say `deps: FF-n`; "run it once after X" with empty deps is filed and drafted blind.
+- A piece split into a stacked hub ticks only when all pieces are in: report pieces done of total. An "open" number of ready/stuck tasks must run every claim gate, not only dependencies.
+
+## Lanes, gateways, the model
+- `POST /api/instances/<lane>/assign-task` on a running lane CANCELS its task; pin-task is for a lane that is off. Restart lanes only when the heartbeat shows idle. `/stop-task` {taskId, archive} stops one task the owner named.
+- After a capacity change MEASURE drafts and calls per hour (gateway spend-ledger); an old cloud-dial count silently holds lanes (`POST /api/cloud-dial {"count":N}`).
+- "waiting on <task> until a lane frees up (park N)" means the act did nothing; read the `overseer: parked {...reason}` line above. Leftover pinnedWorker stamps with no pin record make lanes look busy (`src/pinned-lane.js unpin`, save a copy).
+- A lane can claim a task while something else is replacing it: check drafting/ and review/ right before archiving.
+- A lane-scoped limit (lanes.json `projects`, `raisedFromPrefix`) is bypassed by pins; check the real claim path.
+- Every review refused with ECONNREFUSED 11434 = model server down: skill `gpu-crash-recovery`. Reviews run on the primary node only; an enabled cloud lane takes queued reviews.
+- Model jobs at the lowest class wait long under load: measure wall time per item before estimating. A batch caller passes a lease class and lock key. A hung run whose sockets are all CLOSE-WAIT is yours to stop by exact pid; no sockets means it is waiting its turn.
+
+## Merged to live, restarts, nodes
+- Feature Forge plugin name is `featureforge`; `GET /api/plugins` shows restartNeeded. Plugins and watchdog-spawned jobs keep old env and code until restarted. A systemd unit edit is live only after that unit restarts (compare file mtime with process start; take the pid from `systemctl --user show <unit> -p MainPID`).
+- Watchdog: `scripts/restart_watchdog.py` (standing yes after a queue-watcher.sh merge). `restart_drain.sh` wants the node process pid; "no new drain" can mean the old one is finishing. An old heartbeat can be a long round; triggers do not run meanwhile.
+- A new worker is not live until registered (plugins.json watchdogScripts, gitignored) and it has written a beat or state file. A trigger must log why it did not act.
+- Before restarting the chat plugin check no session is busy (a waiting turn goes blank). Before restarting the primary node or services, list running carries and reviews and say what is lost. After a reboot nothing promises to come back by itself (skill `session-startup`).
+- Node code needs deploying after a merge (registry unit, node publish, unit restarts). A node's finished draft refused 409 'no original record' means its pipeline is missing from the registry's pipeline list. Read a node task on both sides (leases.json, node journal, worklog) before saying unclaimed. Check log mtimes before reading a tail as "now". On a node, `dash.sh health` checks localhost: curl `{DASHBOARD_REMOTE}/` instead.
+
+## Feature Forge page
+- Screenshot before each click: panes scroll inside themselves and buttons move; an item's buttons sit directly above the NEXT item's header. Confirm the header path before Mark done; reason at most 120 characters, no word ending in a colon; verify `- [x]` on disk. Search finds results in the right pane. Item titles at most 120 characters.
+- Items can be added while the page times out: read checklist.md before resending.
+- Without a browser, the owner's 2026-12-17 exception allows the page's own routes for entries and items (still no Grill or File); check `list_connected_browsers` first and report it as a workaround. A long-stream-saturated browser pool can make the tab time out while curl is fast.
+- Check named file paths of an item against `git ls-files` of its repo before a critical item runs.
+
+## Working with other sessions and agents
+- A peer's relayed yes is not the owner's word; quote the owner exactly and label your own recommendations. An idle peer may be behind a locked screen; watch its reply file, do not poll. Standing queue: `peer-standing-queue.md`.
+- Before building something, ask other terminals whether they are on it. A sub-agent may refuse instructions added later: put everything in the first brief (no time limits, foreground runs, one report, no queue edits, no recursive search). Re-verify its claims. A scratch worktree is removed only by the exact name you made; pass absolute paths to `git worktree add`.
+- When the owner splits work to a new terminal, hand over every merge step so two sessions never record verdicts.
+
+## Skills repo
+- skill_commit "Could not apply": fetch, rebase, keep both lines, continue, then commit a real edit so it pushes. Edit and commit in one command (uncommitted edits are stashed by the dirty-clone quarantine).

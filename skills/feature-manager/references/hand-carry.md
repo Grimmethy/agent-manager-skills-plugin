@@ -96,7 +96,7 @@ Not applied after 30 minutes: look at the record (`feature_status.py` does not k
 `ls <pipelineDir>/queue/*/ | grep <words>`). `blocked` after apply usually means the live checkout was dirty: name the dirty files to the owner, never discard them.
 
 ### 9. Make it live and say what is not
-After the merge: bring the checkout up to date (`git merge --ff-only origin/<base>` when clean), restart what runs that code if section 2 of SKILL.md allows it.
+After the merge: bring the checkout up to date (`git merge --ff-only origin/<base>` when clean), restart what runs that code if the permissions table in SKILL.md allows it.
 Report: what merged, what is live, which switch is still off (the owner's step), what you did not measure.
 
 ## If a lane already tried the same piece
@@ -210,3 +210,11 @@ Every carry-agent brief ends with: "Run long commands (tests, mutation runs, car
 - 2026-12-17 (GPU failure carry): the review gates seen: a model unload outside src/local-client.js needs an `io-ok: <reason>` comment on the call line or the line above; an acceptance line that says a shell path was "read, not run" is blocked, so run the real script tick in a test (review-runner.sh reviewer --once with an empty review/ for the control case; a waiting item starts a real review call); a respond test that replaces the arbiter wholesale does not prove "unloads through the arbiter": inject only `post`.
 - 2026-12-20 (session dec188bc): the reviewer twice rejected a correct diff whose test lines were long and packed (one said the test bodies were empty, one reported a syntax error and a missing fixture field that did not exist). Write tests as ordinary short multi-line statements, one value per line, BEFORE the first review; a reformat passed the next round.
 - 2026-12-20 (session dec188bc): merge_ready.sh answered 'verdict is None' twice although the verdict was recorded; once GET /api/git/unmerged-branches?project= showed the verdict on the branch, running it again merged on the first request. Check that listing before running it again.
+
+## Learned (moved from the feature-manager page, 2026-12-21; applies only to a carry the owner asked for)
+- Pipeline folder is the third carry.sh argument (agent-manager: the repo itself). Write spec, record and diff files first; diffFile absolute. One carry at a time (the review uses the local model).
+- Gates: name in the task text every ALL_CAPS or outside identifier the diff adds (grep `[A-Z][A-Z_]{3,}`), one numbered PASS line per criterion, keep the words fail/fails out, answer principles in the spec's `principles` list. A gate flag is fixed or told to the owner, never reworded past.
+- Press Carry by hand first; lanes can still claim: check drafting/ and review/. Archive the lane record (and any hub pieces plus parent) as "replaced by <carry id> (merged <sha>)" only after it merges when others depend on it; that archive also ticks the item.
+- Run every test file that mentions the changed module (src/ and test/). Replay new behaviour on real stored records before writing the carry.
+- Never put backtick-containing text inside a double-quoted ssh command; never start a command with a bare `cat >> file` (it waits on stdin).
+- A carry's real model is the claude child's `--model` (`ps`), not the reply label. Review through a gateway: CARRY_REVIEW_OLLAMA_URL / CARRY_REVIEW_MODEL.

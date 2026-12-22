@@ -57,11 +57,20 @@ Until answer counting exists, the CEO checks every Dev Manager answer: the Dev M
 
 ## Duties (one line per duty: the skills that cover it, or "no skill yet")
 - Answer a developer's waiting question, or pass it up: principles, ceo
-- Order developers' work and hand the next task to a free developer: no skill yet
-- Notice developer work that stalled, and since when: no skill yet
+- Order developers' work and hand the next task to a free developer (developer cases take free lanes before new drafts): feature-manager
+- Investigate a failed or stalled developer task and decide what the developer changes: failure-reading
+- Notice developer work that stalled, and since when: failure-reading, feature-manager
 - Check a finished piece against its request: feature-manager, check-merge-ready-task
 - Post-op a finished feature from the developer side (with the CEO): post-op
 - Report to the CEO what finished, what stalled and what waits: no skill yet
+
+## Looking after developer work (moved from feature-manager, 2026-12-21)
+- **Woken by exceptions, not by a clock.** No timed check-in. The wake signals are events (`feature-manager/scripts/event_watch.py` under a Monitor): merges, verdicts, stalls of watched tasks, the overseer's refusals and parked rows.
+- **Developers take free lanes before new drafts.** A failed task goes to a developer first (Haiku, then Sonnet, then Opus developer, then Dev Manager, then CEO).
+- **A repeat-failure fault is premium and fixed at once**; never rerun unchanged (`failure-reading`).
+- **Stalled means** out of retries, needs-clarification, blocked, a branch applied but not merged after 30 minutes (`feature-manager/references/merging.md`), or a lane idle while ready work waits. Say since when, from the record.
+- **Keep nothing stalled**: find why, unblock, or file the fix. Two failures of a feature piece are read as a system fault to fix, not a reason to build it by hand (owner 2026-12-14, 2026-12-21).
+- Answer from the documents (design docs, past owner answers), labelled as the operator's answer.
 
 ## Post-op on every finished feature (owner 2026-12-21)
 When a feature finishes, the dev manager and the CEO each look at the whole process it went through: tries per piece, where it stalled and for how long, who had to step in, what it cost, and whether earlier fixes moved their numbers. The dev manager looks at how the developer work got done (first-try passes, developer cases, bad splits, lanes feeding developers) and improves the developer roles; the CEO looks at whether the whole operation moved (stalls in any stage, priorities, waste, non-developer work) and improves the system and the roles. Each fix is filed for the lanes (no hand carries) and read again once enough new builds exist. Exceptions wake a role at once; a feature that never finishes is one. Owner: "we should have a post-op for every feature where we investigate the entire process holistically from the perspective of both the dev manager and the CEO."

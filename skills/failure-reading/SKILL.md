@@ -1,0 +1,48 @@
+---
+name: failure-reading
+description: The shared method for investigating a failed, stalled or blocked task before anything is retried or filed - read the record, explain the first attempt only from its own entries, name the cause class, check it is not already fixed or filed, replay a proposed rule over failures and passes, and pick what a developer changes. Use when a task failed, parked, looped or sits blocked, or the owner says "why did it fail", "investigate the failure", "why is it stuck", "developer case". Used by the developer, dev manager, post-op and first-pass-success.
+parents: [developer, dev-manager]
+---
+
+# Failure reading
+
+## Purpose
+Owner, 2026-12-12: "investigate the cause of the block and attempt to fix it before trying it through the pipeline again" (said 12-13 for the unattended run); 2026-12-21: agreed plan that the method lives in one skill. It is the developer role's page for investigating failures. Design owner decision 2026-12-21: failed work goes to a developer first (Haiku, then Sonnet, then Opus developer, then dev manager, then CEO); developer cases take free lanes before new drafts.
+
+## Steps
+1. **Read the record before anything else**: history, `blockedReason` or `needsClarification`, `draftAttempts`, the worklog, the checker and verifier ledger rows for its branch, raw logs. Read records, not labels: one label has hidden three or four mechanisms. [automated by: pipeline-ops src/investigate/ (Feature Forge entry "One failure-investigation module", FF-1..FF-13)]
+2. **Say which attempt you explain.** A FIRST attempt is only the entries from its first draft start to its first stop. Later history belongs to later attempts and misleads. [automated by: same module]
+3. **Name the cause class**: model; task text; bad split; missing access (another repo, a tool, a file); pipeline fault; waiting on other work. Unknown is allowed; say unknown, do not guess. [stays manual: judgement of the record]
+4. **Check it is not already fixed or filed**: date the failures against the merges; search Feature Forge, the open queues and merged or in-flight work (`file_friction.py --check`). A file being touched is not a fix; the merge must name the cause. [automated by: yield entry FF-23 and FF-25 (merged); the Feature Forge search part stays with friction-report]
+5. **Replay a proposed rule** over the stored failures AND the builds that passed, on real records, before it is filed or carried. A rule that flags both about equally is not a fix or a gate. [automated by: pipeline-ops bin/yield-replay.js for first builds; other stops: stays manual]
+6. **A model's explanation, a lane's summary or a label is a lead, not a cause.** Quote the record line that proves it, and say what would show it wrong. [stays manual: judgement]
+7. **Change something, then retry once. Never rerun unchanged.** Pick from the table below. The fix goes first and takes priority over the task it unblocks (premium; `blocks` set at filing; watch list). A fault that repeats is premium and fixed at once. Fix the class, not the stuck item, and ship the step that re-admits what the fault stranded. No hand carrying: lanes build; carry only on the owner's explicit words (feature-manager `references/hand-carry.md`). [automated by: the-overseer-orders-the-dispatch-queue entry FF-6 (a `blocks` link takes dispatch first); the choice stays manual: judgement]
+8. **End with a filed fix or a written "no fix found"**, never a prompt tweak tuned by eye. Register the fix and read its number again later; too few new builds is "not enough to judge yet". [automated by: pipeline-ops bin/yield-fix.js (weekly measure); registering is the role's step]
+
+## What a developer changes
+| What the record shows | Change |
+|---|---|
+| Depends on work that is not built, or the prerequisite exists but the lane could not find it | link to the unbuilt work (dependsOn / item `deps:`); if it is merged, answer with its file and export |
+| Bad split: deliverable in no piece, gates refuse the split, split of an item that said do not decompose | rewrite or re-cut the split (one repo per item; size before filing, skill plan-split-patterns) |
+| Task text wrong or thin (only the item header, wrong `Files:`, false premise) | requeue with corrected facts; give a new `Files:` line with real paths |
+| Missing file, tool or repo access | give the file or tool in the task text, or split the item per repo (a lane sees only its own repo) |
+| Question the code or a recorded owner decision answers | answer through the answer route, labelled as the operator's answer |
+| Pipeline fault (same refusal on every task, worker broken) | file it premium and fix that first |
+| Built another way and merged | archive as replaced, merged id in the reason |
+| Money, deletion, outward-facing, product choice, loosening a check | pass up (dev manager, CEO, owner), with the facts; do nothing |
+| Unknown | read raw logs and data; file what you found (premium if it blocks) BEFORE any retry |
+| Empty draft, truncated plan, infra error, first time | nothing, the pipeline retries; second time is a developer case |
+
+Routes (on the dashboard): needs-clarification goes back through `POST /api/task/needs-clarification/<id>/answer?project=<repoRoot>` `{"answer","project"}` (`/requeue` answers 400 for it); blocked goes through `POST /api/task/blocked/<id>/requeue?project=<repoRoot>` `{"feedback","project","force":true}`. Never edit a queue record.
+
+## Safety while investigating
+Never call the local model. Tests and mutants only through `~/.claude/skills/feature-manager/scripts/boxed.sh`; never a real kill under test or mutation. No recursive search from the repos folder (`git grep` in a named repo). Stop only processes you started, by pid or task id.
+
+## Scripts
+None of its own. Traps and worked lessons: `references/traps.md`.
+
+## Learned
+- 2026-12-21 (session 94ddf622): created from feature-manager (block triage), developer (evidence rules, challenge checklist), post-op (first-failure lessons) and first-pass-success. Archived originals: each skill's `archive/2026-12-21/`.
+
+## Automated
+(none yet)

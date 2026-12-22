@@ -1,6 +1,6 @@
 ---
 name: session-startup
-description: Bring the system back and pick up where the last session stopped - after a reboot, crash or power cut, or at the start of any operations session. Check what is up (dashboard, pipeline daemons, worker lanes, plugin servers, user services), start what is down in the documented order, recreate session-only things (the check-in cron), read the last hand-off and resume its items. Use when the owner says "we're back", "the system restarted", "start up", "bring it back up", "resume from the hand-off", or a session starts and the dashboard does not answer.
+description: Bring the system back and pick up where the last session stopped - after a reboot, crash or power cut, or at the start of any operations session. Check what is up (dashboard, pipeline daemons, worker lanes, plugin servers, user services), start what is down in the documented order, recreate session-only things (the event watch), read the last hand-off and resume its items. Use when the owner says "we're back", "the system restarted", "start up", "bring it back up", "resume from the hand-off", or a session starts and the dashboard does not answer.
 ---
 
 # Session startup
@@ -22,8 +22,8 @@ Owner, 2026-12-07 (after the owner-requested reboot): "It seems to me that we sh
 4. **Plugin servers.** Their tabs start them lazily; the GPU broker has no tab and the tuner lane and Forges wait on it. Start the down ones through the dashboard route the tabs use: `POST /api/plugins/<name>/ensure-started` for gpu-broker, featureforge, grillbot, agent-manager-outreach (the token is in agent-manager.env; never print it). To move a running plugin onto new code use `POST /api/plugins/<name>/restart` (Plugins tab Restart), never a kill. Re-run step 1.
    [automated by: automatic-crash-recovery-... FF-1 (gpu-broker ensure-started); the other plugins: stays manual until a tab opens them]
 
-5. **Session-only things.** Recreate the 30-minute feature-manager check-in (CronCreate `7,37 * * * *`; the prompt points at the feature-manager skill and STATE.md, never pre-approves gated actions). Background agents and Monitors from the last session are gone; their worktrees and branches survive on disk.
-   [stays manual: cron jobs live in the Claude session, not on disk]
+5. **Session-only things.** Start the event watch (`python3 -u ~/.claude/skills/feature-manager/scripts/event_watch.py` under a Monitor). No timed check-in cron (owner 2026-12-21: roles are woken by exceptions). Background agents and Monitors from the last session are gone; their worktrees and branches survive on disk.
+   [stays manual: Monitors live in the Claude session, not on disk]
 
 6. **Read the hand-off** (`sed -n '/HAND-OFF before restart/,$p' {WORK}/loop/STATE.md`) and resume each item from its on-disk state: a carry's worktree (`git status`, last commit), a task record's queue folder (`ls queue/*/*<id>*`), a branch on origin. One heavy job at a time; check /proc/pressure/io first (hold line 80% avg60).
    [stays manual: the hand-off is the last session's judgement]

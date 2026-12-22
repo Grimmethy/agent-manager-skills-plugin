@@ -30,16 +30,8 @@ Owner, 2026-12-21: "we should have a post-op for every feature where we investig
 - Requeue and archive calls: `~/.local/state/agent-manager/logs/dashboard.log`; the critical list: `GET {DASHBOARD}/api/critical`.
 - What the owner said and when: the session transcript (large: match lines in Python, print short snippets).
 
-## Carried over from the first-failure work (first-pass-success)
-The first-failure solver looks at one failure (or a group with the same stop) once the task is through; the post-op looks at the whole feature. A post-op reads the solver's results for its pieces and does not redo them.
-- Explain a FIRST attempt only from the entries between its first draft start and its first stop; later history belongs to later attempts and misleads.
-- Read the records, not the label: one label has hidden three or four different mechanisms.
-- Before proposing a fix, check it is not already fixed (date the failures against merges) or already filed.
-- Test a proposed rule over the failures AND the pieces that passed; a rule that flags both equally is not a fix.
-- A finding built from a model's own words or labels is a lead, not a cause; confirm it in the record.
-- Register every fix and read its number again later; too few new builds means "not enough to judge".
-- End each cause with a filed fix or a written "no fix found", never with a prompt tweak tuned by eye.
-- Check that anything built actually runs (a merged worker nobody launches does nothing).
+## Failures inside the feature
+Read each failed piece with `failure-reading` (first attempt only from its own entries, records not labels, already fixed or filed, replay, what a developer changes). The first-failure solver (first-pass-success) looks at one failure or one group; the post-op looks at the whole feature: read its results for the pieces and do not redo them.
 
 ## Scripts
 None yet. A query used in two post-ops moves into scripts/.
@@ -51,8 +43,10 @@ None yet. A query used in two post-ops moves into scripts/.
 - 2026-12-21: not in the records: why a queue record appeared 31 minutes after filing, who ticked an item, the tokens of a hand carry. Say unknown.
 - 2026-12-21: a session that did the work and then writes its post-op judges its own task text; say so at the top.
 - 2026-12-21 (owner, after the first run): prefer a specific trigger per sweep, owned by the role it suits, over a minimum gap between runs; a gap is a number to tune, a trigger removes the need. Ask about triggers and owners in every post-op.
-- 2026-12-21: before saying a mechanism is missing or an item is held, check the merged code and its state files: a page badge and a remembered design were both stale (the solver already learns from closed cases; the held item was merged).
 - 2026-12-21 (second run, grill hold trigger): "all items ticked" is not "works". First look at what the feature runs today: its log, the newest row it wrote, against the merge time. The last merge had stopped the live worker for 27 hours with exit 0.
-- 2026-12-21: the checker and review look inside one repo. For every command line, route or file format a merge changed, find the callers in other repos and compare the exact form.
 - 2026-12-21: read the worklog's finalMessage for questions a lane asked and where the answer went; an answer written on one piece does not reach its siblings. Look for "supersedes" in item titles.
 - 2026-12-21: in records: stage history in `<repo>-pipeline/queue/done/<id>.json`, the lane's own words in `queue/worklogs/<id>.json`, sweep output in `~/.local/state/pipeline-ops/<name>-drain.log`. Match records by the full trailing number: short globs such as `ff-1-1c*` hit other features.
+- 2026-12-21: the method lessons from earlier runs (check merged code before saying something is missing; find callers in other repos) moved to failure-reading.
+
+## Automated
+(none yet)

@@ -32,7 +32,7 @@ The owner sees the board's red cards (Feature Forge stall colours, entry `stall-
    | already built (the work exists live) | archive through the route with the evidence, then tick the Feature Forge item done in the UI: the route records 'abandoned' |
    | needs the owner (money, deletion, outward posting, credentials, a real design choice nothing settles) | do NOT act; add to `reds-owner-list-<date>.md` |
 
-4. **Carry what failed twice**, one at a time in rank order, AFTER the quick pass: check master first (archive as built with the commit), else `feature-manager/references/hand-carry.md`; merge with `merge_ready.sh` under the standing yes; archive the record it replaces.
+4. **What failed twice** (carry ONLY on the owner's explicit words, owner 2026-12-21; otherwise read it with `failure-reading` and fix the cause), one at a time in rank order, AFTER the quick pass: check master first (archive as built with the commit), else `feature-manager/references/hand-carry.md`; merge with `merge_ready.sh` under the standing yes; archive the record it replaces.
    [automated by: overseer FF-25 carries for managed pieces; carry choice by failure type: pipeline-ops 1796552462831]
 
 5. **Owner list, brought at the end.** One entry per item: what the feature is, why it is stuck, the options, the recommendation and why. Present in rounds of about five in the grilling format (numbered, recommendation, "yes" accepts). Apply each answer the same turn (answer route, re-file, retire + discard verdict, Feature Forge Mark done through the UI).
