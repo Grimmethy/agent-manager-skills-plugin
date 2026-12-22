@@ -53,6 +53,8 @@ A feature is looked after until it is 100% done: every piece merged, the service
 ## Critical list
 Five items; **only the owner adds** (a session's `POST /api/critical` only records a suggestion). Using the owner's button or the label `operator-ui` needs the owner's explicit yes each time. **Clear by id only** (`node src/critical-state.js clear <id>`, check it takes the id); never `POST /api/critical/clear` without an id, it removes everything. Read the whole list first (`instances/critical-state.json` or `critical-state.js status`; `GET /api/critical` shows one). Sessions suggest what should be critical.
 
+**A waiting critical task reserves the next available lane (owner 2026-12-22); never start an extra lane for it.** Until the critical band is merged (pipeline-ops task 1797924492318), do it by hand: pin the first unfinished step of each critical item with `POST /api/work-queue/pin {id, number, note}` (number 1, 2, ...; null removes it). It works on a task already in pending/ and the next lane to free up takes it. Pin again after every split or merge, because the next step starts unpinned.
+
 ## Lanes
 Ten Haiku cloud lanes are on (owner 2026-12-21; pacing comes after the usage reset). Developer cases take free lanes before new drafts. Details: `references/lanes-and-projects.md`.
 
