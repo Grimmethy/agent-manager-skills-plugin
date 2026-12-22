@@ -11,7 +11,7 @@ Owner, 2026-12-21: "we should have a post-op for every feature where we investig
 ## Steps
 1. Pick the subject: the feature (entry) or piece that just finished. Note its items, task ids, carry ids, merge commits. Then read the checklist for what comes after: is the next item filed, and if not since when (a feature that stopped is the finding). [automated by: questions-and-work-go-up-a-chain-role-dev-manager-ceo-owner-with-a-talk-to-me-toggle-per-chat (post-op trigger item)]
 2. Build the timeline from records, not memory: each task record's history (queue folders), worklogs, checker/verifier/merger ledgers, overseer and Feature Forge manager ledgers, gateway spend ledger. For every step: when it started, how long it waited, who or what moved it (sources: Where the records are). [automated by: same entry, post-op record item]
-3. Measure: first, does what it built run today (its log and newest output since the last merge; callers of anything it changed, in any repo)? Then tries per piece; passed first time or not; each failure with its cause class (model, task text, bad split, missing access, pipeline fault, waiting on other work); total elapsed against time actually working; every time a person or a terminal had to step in; tokens by model where known (say unknown, never guess). Check each named deliverable against a commit, and the feature's own promised number against what was recorded since the merge. [automated by: same entry, post-op record item]
+3. Measure: first, does what it built run today (its log and newest output since the last merge; callers of anything it changed, in any repo; an importer for every new module; a count of what it should have produced since the merge: answers, rows, stars)? Then tries per piece; passed first time or not; each failure with its cause class (model, task text, bad split, missing access, pipeline fault, waiting on other work); total elapsed against time actually working; every time a person or a terminal had to step in; tokens by model where known (say unknown, never guess). Check each named deliverable against a commit, and the feature's own promised number against what was recorded since the merge. [automated by: same entry, post-op record item]
 4. Dev manager view: would a developer step have caught it? Was the item sized right for a Haiku lane? Did the task text carry the facts? What should the developer roles, their pages or the split rules do differently? [stays manual: judgement of the role]
 5. CEO view: which waits were longest and why; which stage stalled silently; what waste (repeat work, duplicate builds, retries with nothing changed); was priority right; what should the system do by itself next time. [stays manual: judgement of the role]
 5a. Triggers and owners (owner 2026-12-21): for every step or sweep the feature touched, name the event that woke it and the role that owns it (dev manager for developer work, CEO for the whole operation). Flag a step woken by a broad change (a whole folder) or by a clock instead of the specific event, a step with no owning role, and anything that had to happen and did not with no event to say so. [stays manual: judgement, until each sweep declares its trigger and owner]
@@ -34,7 +34,9 @@ Owner, 2026-12-21: "we should have a post-op for every feature where we investig
 Read each failed piece with `failure-reading` (first attempt only from its own entries, records not labels, already fixed or filed, replay, what a developer changes). The first-failure solver (first-pass-success) looks at one failure or one group; the post-op looks at the whole feature: read its results for the pieces and do not redo them.
 
 ## Scripts
-None yet. A query used in two post-ops moves into scripts/.
+- `python3 -I scripts/task_timeline.py <trailing number> ...` - compact stage history of each task record (step 2).
+
+A query used in two post-ops moves into scripts/.
 
 ## Learned
 - 2026-12-21 (session 94ddf622): written at the owner's request; first run follows.
@@ -47,6 +49,10 @@ None yet. A query used in two post-ops moves into scripts/.
 - 2026-12-21: read the worklog's finalMessage for questions a lane asked and where the answer went; an answer written on one piece does not reach its siblings. Look for "supersedes" in item titles.
 - 2026-12-21: in records: stage history in `<repo>-pipeline/queue/done/<id>.json`, the lane's own words in `queue/worklogs/<id>.json`, sweep output in `~/.local/state/pipeline-ops/<name>-drain.log`. Match records by the full trailing number: short globs such as `ff-1-1c*` hit other features.
 - 2026-12-21: the method lessons from earlier runs (check merged code before saying something is missing; find callers in other repos) moved to failure-reading.
+- 2026-12-22 (third run, prior art in Feature Forge): every item was ticked, yet one module had no importer and the headline output (adopt-or-build answers) was zero after 16 days, because the step that feeds it runs after the step that reads it. Count the output and check the order the two really run in; read later owner decisions on the same subject before calling it a defect.
+- 2026-12-22: when one failure reason repeats inside a feature, count it across all queues and split before/after the merge of its fix: the fix may miss a path (P-2 line: skipped plans).
+- 2026-12-22: a history line such as 'cause is fixed, the next attempt runs on <model>' is a plan, not a fact: check which model drafted next.
+- 2026-12-22: agent-manager's queue is `{REPOS}/agent-manager/queue`, not under `*-pipeline`; a count over `*-pipeline` alone misses it.
 
 ## Automated
 (none yet)
