@@ -57,3 +57,11 @@ Failure-investigation traps are in the `failure-reading` skill. Full dated origi
 
 ## Skills repo
 - skill_commit "Could not apply": fetch, rebase, keep both lines, continue, then commit a real edit so it pushes. Edit and commit in one command (uncommitted edits are stashed by the dirty-clone quarantine).
+
+## Hung merge checker (2026-12-22, session 94ddf622)
+- Sign: merge-verdict branches pile up, the checker and merger ledgers stop, a trial-supervise process is hours old. A test that polls keeps moving I/O, so the output-or-I/O rule never ends it.
+- restart_drain.sh only asks: it waits for the current run, which never ends. Stopping the hung test needs the owner's yes; stop the leaf process by exact pid and the drain carries on.
+- CHECKER_TRIAL_TIMEOUT_MS in the checker.env settings file is a hard limit per trial command, off unless set; the owner set it to one hour on 2026-12-22.
+- src/gpu-arbiter.test.js hung on main (a child waiting on acquire): leave it out of a trial command and say so until its fix merges.
+- A finished, approved step that never merged stalls every piece chained behind it: follow dependsOn to the first unmerged one.
+
