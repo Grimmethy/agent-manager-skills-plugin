@@ -60,6 +60,7 @@ Until answer counting exists, the CEO checks every Dev Manager answer: the Dev M
 - Order developers' work and hand the next task to a free developer: no skill yet
 - Notice developer work that stalled, and since when: no skill yet
 - Check a finished piece against its request: feature-manager, check-merge-ready-task
+- Post-op a finished feature from the developer side (with the CEO): post-op
 - Report to the CEO what finished, what stalled and what waits: no skill yet
 
 ## Post-op on every finished feature (owner 2026-12-21)
