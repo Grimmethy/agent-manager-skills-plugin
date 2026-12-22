@@ -82,3 +82,8 @@ Failure-investigation traps are in the `failure-reading` skill. Full dated origi
 - Refused on P-2 with a skipped plan: ask for the tests in an existing test file under tests/ and a closing 'Principles' line with the reason for the language. The review rule does not count `test_*.py` outside a tests folder as a test.
 - `merge_ready.sh` refused with 'the pipeline is mid-apply' leaves its merge verdict recorded: check that an apply really runs, then run it once more later.
 - A trial-merge check stopped by a time limit leaves its worktree in the tmp-tests folder: remove your own by pid and creation time. Under heavy load run the check in the background instead.
+- Merges refused as 'mid-apply' with no apply-task.sh running: a drafting lane holds the machine-wide apply lock, because every shell command of a draft runs inside it. Look only at the drafting processes' fdinfo for the lock's inode (a scan of all of /proc takes minutes). Fix task 1797982154953; until it is live, run `merge_ready.sh` again rather than waiting for the loop.
+- A chain step whose first piece merges is free but not first: pin the next step the moment the merge event arrives.
+- A 'CHECK FIRST' question in a task must be answerable from the files the lane may read. Look the answer up yourself and put it in the task as a fact; a lane that writes 'not verified' is refused.
+- Requeue answered 409 'same underlying problem': send `causeFixed` (what changed since, under 600 characters) together with `feedback`. The overseer may take the task within a minute of the block, so check it is still in blocked first.
+- Lane assignment for another project's task needs `project` = the label in projects.json.
