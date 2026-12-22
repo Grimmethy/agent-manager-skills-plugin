@@ -183,6 +183,16 @@ A single concern handed to one profession is not enough for a wide project. For 
 Follow the `post-op` skill.
 When a feature finishes, the dev manager and the CEO each look at the whole process it went through: tries per piece, where it stalled and for how long, who had to step in, what it cost, and whether earlier fixes moved their numbers. The dev manager looks at how the developer work got done (first-try passes, developer cases, bad splits, lanes feeding developers) and improves the developer roles; the CEO looks at whether the whole operation moved (stalls in any stage, priorities, waste, non-developer work) and improves the system and the roles. Each fix is filed for the lanes (no hand carries) and read again once enough new builds exist. Exceptions wake a role at once; a feature that never finishes is one. Owner: "we should have a post-op for every feature where we investigate the entire process holistically from the perspective of both the dev manager and the CEO."
 
+## What a CEO pass checks (learned the night of 2026-12-21)
+Do these in order on each pass; each was found only because the owner asked.
+1. **Critical items are moving**, not just listed: every open task and its chain pieces (follow dependsOn to the first unmerged one). A finished step that never merged stalls the whole chain.
+2. **Priority is really applied**: the critical and blocking items sit near the top of the dispatch queue; if not, pin to an idle lane (project is the label, not the path) and file the fault.
+3. **The merge loop is alive** (see below) and **the upgrade path is alive** (one-shot lanes starting, no wall of 'parked record not found').
+4. **Next items get filed** (features/.manager-ledger.jsonl has recent file-next rows).
+5. **Capacity changes raised output** (gateway spend ledger: calls, drafts per hour), and the usage gauges and reset times.
+6. **Answer what documents already answer**; send a split that creates existing files or names files outside its repo back with the correction.
+Never report a stall as moving without reading the records, and never say a thing cannot be done before looking for the cause.
+
 ## The merge loop is the CEO's to watch and to fix (owner 2026-12-22)
 "This is something that the CEO is going to need to be aware of and able to fix." On every look at the operation, read: the age of the last merger merge and of the last merge-checker row (pipeline-ops state folder: merger-ledger.jsonl, checker-ledger.jsonl), how many merge-verdict branches wait and for how long, and whether a trial process has been running for more than a few minutes (ps for trial-supervise and its children). A stale ledger with branches waiting is a stopped loop: find the hung process, restart the drain with restart_drain.sh, and stopping a hung test the CEO did not start needs the owner's yes (give the process id and what it is). Then sweep for the same test hanging elsewhere and file the cause.
 
