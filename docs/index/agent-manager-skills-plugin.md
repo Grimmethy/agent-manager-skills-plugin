@@ -54,7 +54,7 @@
 - [[doc/index/agent-manager-skills-plugin-skills-feature-manager-archive-2026-12-21|skills/feature-manager/archive/2026-12-21/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-feature-manager-archive-2026-12-21-references|skills/feature-manager/archive/2026-12-21/references/]] -- 2 files
 - [[doc/index/agent-manager-skills-plugin-skills-feature-manager-config|skills/feature-manager/config/]] -- 1 file
-- [[doc/index/agent-manager-skills-plugin-skills-feature-manager-references|skills/feature-manager/references/]] -- 11 files
+- [[doc/index/agent-manager-skills-plugin-skills-feature-manager-references|skills/feature-manager/references/]] -- 12 files
 - [[doc/index/agent-manager-skills-plugin-skills-feature-manager-scripts|skills/feature-manager/scripts/]] -- 16 files
 - [[doc/index/agent-manager-skills-plugin-skills-feature-request-handler|skills/feature-request-handler/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-ff-entry-update|skills/ff-entry-update/]] -- 1 file
