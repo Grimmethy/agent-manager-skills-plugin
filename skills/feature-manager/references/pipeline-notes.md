@@ -94,3 +94,6 @@ Failure-investigation traps are in the `failure-reading` skill. Full dated origi
 - 2026-12-23 (session d770a02d): "REFUSED: verdict is None" from a merge means the dashboard branch list is old; wait for the next scan and ask once more, do not resend.
 - 2026-12-23 (session d770a02d): the automatic branch check runs only touched tests: read the whole diff too. One branch passed it (5 of 5) while deleting nine existing tests of the same file.
 - 2026-12-23 (session d770a02d): do not put several fixes in one build: six in one filled the context and ended in needs-clarification; file them as separate tasks and chain with dependsOn.
+- 2026-12-23 (session d770a02d): "REFUSED: verdict is hold from worker" (or "merge from worker") right after recording your own verdict is the same stale list. In GET /api/git/unmerged-branches?projects=all the fields `verdict` and `source` are separate; when `source` is `chat` and `verdict` is `merge`, ask once more.
+- 2026-12-23 (session d770a02d): the overseer re-grounds a parked needs-clarification task by itself and sends it out at its OLD size. When part of a parked task moves into other tasks, amend its text at once, not when the others merge.
+- 2026-12-23 (session d770a02d): a helper script in the scratchpad must not have a Python module's name (a local re.py broke every json import when run from there).
