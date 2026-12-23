@@ -133,6 +133,13 @@ When a feature finishes, the dev manager and the CEO each look at the whole proc
 - **Check a rejection's facts with one search** (does the route live where the reviewer says?) before rebuilding, and run a finished branch's own test files with the repo's own runner before calling it ready.
 - **Reproduce a page fault before splitting its fix.** A throwaway headless browser at 375 px with every write request blocked takes a minute; one "dead tap" piece turned out to work already (2026-12-22).
 - **Time a finished branch's own tests.** A file that does not finish stalls the merge checker. Shrink the test data, then prove it still fails on the old code, and send the branch back with `needs-work` and that proof.
+- 2026-12-22 (session d770a02d), lessons of the evening, cases in the dev manager case record:
+  - A split piece carries its own acceptance list (`promptContext.acceptanceCriteria`). An answer or a requeue does not change it, and the reviewer goes on judging it: a right build is rejected as criterion-not-checked. Look at `acceptanceCriteriaSource` on the record before correcting; when it says promptContext, a correction in words is not enough (fix: agent-manager ...1797995609859).
+  - A decision that narrows a task does not reach the size check: it splits the original request again (beyond-the-item). Say in the requeue "one piece, RESOLUTION implemented, not decompose" and name the files that are out.
+  - "Which format or source?" on a chain step: read the step already merged first, it usually settles the contract. A piece that says "likely file X" is checked against the code before it is answered.
+  - The repeat-failure guard compares old reasons and cannot see that the plan was replaced. Try the normal requeue once with the new plan; on 409 ask the owner, with the new plan's proof, for one forced restart (`force: true`, the owner's words in causeFixed). One yes covers one task, once.
+  - Read the test files of a diff for DELETED tests, and run the deleted ones against the new code; a 2/3 review passed a branch that had dropped 8.
+  - A fault "I cannot reproduce" is tested in the page the person uses (the framed app inside its host), not in the app alone.
 
 ## Automated
 (none yet)
