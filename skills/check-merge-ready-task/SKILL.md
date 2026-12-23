@@ -84,3 +84,4 @@ Then remove your worktrees and temp directories (`git worktree remove --force`, 
 
 - 2026-12-22 (session 73162fd0): before recording a merge verdict (above all from a list the owner approved earlier) re-read the newest verdict for that exact head. A needs-work or hold recorded after the list, naming a defect, stops the merge and goes back to the owner: one approval replaced a 5-minute-old needs-work and the faulty branch merged.
 - 2026-12-22 (session 73162fd0): a boxed test run that points the model-server URL at a dead address makes dispatch and review tests fail once the code pre-flights the server: point it at a small stub server instead, and compare any leftover failures with the same files on clean base.
+- 2026-12-23 (session 73162fd0): a checker needs-work of 'the touched tests ran no test' on a feature-forge branch can be a missing pytest; run it with the repo's .venv pytest before judging.
