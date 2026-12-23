@@ -89,3 +89,8 @@ Failure-investigation traps are in the `failure-reading` skill. Full dated origi
 - Lane assignment for another project's task needs `project` = the label in projects.json.
 - 2026-12-22 (session d770a02d): a restarted watchdog starts a NEW background listener only when its pass reaches the start line, and slow sweeps run one after another before it (more than 11 minutes seen). After a restart check the listener's lock file and log exist before calling it live; put a new listener's start line before the sweeps.
 - 2026-12-22 (session d770a02d): a blocked record can say "requeued as continuation 1/2" and still sit in blocked/. Read the folder, not the message. When the answers to a task changed its scope, the requeue text must say "write a new plan": a retry seeds from the old plan and builds the parts that were ruled out.
+
+- 2026-12-23 (session d770a02d): a critical slot can free itself: read critical-slot-changes.log before asking the owner to clear one.
+- 2026-12-23 (session d770a02d): "REFUSED: verdict is None" from a merge means the dashboard branch list is old; wait for the next scan and ask once more, do not resend.
+- 2026-12-23 (session d770a02d): the automatic branch check runs only touched tests: read the whole diff too. One branch passed it (5 of 5) while deleting nine existing tests of the same file.
+- 2026-12-23 (session d770a02d): do not put several fixes in one build: six in one filled the context and ended in needs-clarification; file them as separate tasks and chain with dependsOn.
