@@ -76,7 +76,12 @@ Until answer counting exists, the CEO checks every Dev Manager answer: the Dev M
 When a feature finishes, the dev manager and the CEO each look at the whole process it went through: tries per piece, where it stalled and for how long, who had to step in, what it cost, and whether earlier fixes moved their numbers. The dev manager looks at how the developer work got done (first-try passes, developer cases, bad splits, lanes feeding developers) and improves the developer roles; the CEO looks at whether the whole operation moved (stalls in any stage, priorities, waste, non-developer work) and improves the system and the roles. Each fix is filed for the lanes (no hand carries) and read again once enough new builds exist. Exceptions wake a role at once; a feature that never finishes is one. Owner: "we should have a post-op for every feature where we investigate the entire process holistically from the perspective of both the dev manager and the CEO."
 
 ## Learned
-(none yet)
+- 2026-12-22 (session d770a02d), owner: "Any that gets stalled I need you to unstick them and keep them moving towards merge. Keep a record and the skills updated so that we can use it to train the Dev manager later." Scope: the critical slots and the top 10 tasks and features. Each case is one JSON line in `{WORK}/dev-manager-cases.jsonl` (task, stage, why it stopped, evidence, cause, action, what was said, result, lesson, good_example); mistakes are kept with good_example false.
+- **How to unstick a stopped task (2026-12-22, ten cases).** Read in this order: (1) the folder the record is in, not its message ("requeued" can sit in blocked); (2) the last paragraph of its own text, which often already holds the fix; (3) whether a dependency merged since, also in another repo; (4) whether a more advanced task has the same goal; (5) the code and the comment above the function in question. Then take one action.
+- **What a good answer holds:** the decision with its file or record, what is left to build, what is NOT in the piece, the tests, and "one piece, no split" when it is one. If the answer changes the scope, say "write a new plan": a retry starts from the old plan.
+- **A lane sees only its own repo.** Give the path and the row format of anything outside it.
+- **Never replace a hold without reading who set it and why**; review, gate and checker code goes up.
+- **A stage that is only slow is not stalled:** check the time of its last result and what it runs now before calling the merge checker stopped.
 
 ## Automated
 (none yet)
