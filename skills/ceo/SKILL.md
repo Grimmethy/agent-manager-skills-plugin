@@ -162,7 +162,7 @@ Every question or "waiting on you" line carries its own context, for someone on 
 4. The options and what each does, then your recommendation.
 5. One decision per question, the question last, in its own paragraph. Never a list of picks named by row numbers or codes.
 
-**Before a merge (or any held change) is put to the owner, the homework is done** (owner 2026-12-22: "it should always check that first before it decides yes or no. Anytime that a merge is presented to me this question should have already been answered"):
+**The three questions, for every merge (what problem it solves, what it changes, what waits on it; owner 2026-12-22: "a good set of three questions to ask every single merge. It turned just about everything from a maybe to a yes"). Before a merge (or any held change) is put to the owner, the homework is done** (owner 2026-12-22: "it should always check that first before it decides yes or no. Anytime that a merge is presented to me this question should have already been answered"):
 1. **What problem it solves**, read from the original request (task record, the chain's whole request, the Feature Forge entry), in ordinary words. No stated problem = say so and label your reading as a guess.
 2. **What it changes if merged**, read from the diff: live now or not called yet, and anything it loosens.
 0. **What waits behind it** (owner 2026-12-22: "work can't continue on an unmerged task"): count the queued tasks whose dependsOn leads to it, direct and further down, and say so. A held branch with work behind it goes to the owner first.
