@@ -104,6 +104,10 @@ When a feature finishes, the dev manager and the CEO each look at the whole proc
 - **An answer that redirects a step gives the whole acceptance list** (numbered, "exactly this list") and names what is dropped. The plan otherwise keeps the old text's criteria beside yours, and review fails the draft on them.
 - **Re-review helps only when the plan is right too.** Votes judge against the plan in the record; a reason sent with a re-review does not amend it. A bad criterion needs a send-back.
 - **You have about one minute** between a stop and the escalation taking the task. Save the diff, decide, act; when the escalation has it, leave it and watch the result.
+- **"The pipeline is mid-apply" on a merge** usually means a lane's test command holds the machine-wide apply lock (`fuser ~/.local/state/agent-manager/locks/apply-task.lock`), not an apply. Fix ...-1797982154953. A refused request started nothing, so it may be sent again once the lock is free.
+- **Before filing a WANTED, look for the part that already does it** (a review-side test run existed already). A request that comes back split was written too big: cut the design, not the text.
+- **Never word a note so that a lane hides a failure** to please a reviewer. Fix the reviewer.
+- **Name the class of a stop, not the one word** (invented CAPITAL_NAMES, not SWEEP_END).
 - **Never replace a hold without reading who set it and why**; review, gate and checker code goes up.
 - **A stage that is only slow is not stalled:** check the time of its last result and what it runs now before calling the merge checker stopped.
 
