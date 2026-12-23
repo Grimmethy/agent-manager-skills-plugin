@@ -47,6 +47,9 @@ None of its own. Traps and worked lessons: `references/traps.md`.
 - 2026-12-23 (session d770a02d): when a check reads a split, read the whole split: a file mentioned as existing in an earlier piece and created in a later one was wrongly let through by a check that looked at one piece at a time.
 - 2026-12-23 (session d770a02d): an example file name inside an operator answer is read as a cited file by the stale-premise check, and a word like the runtime name ending in .js is read as a path by the plan check. Describe such examples without the file name.
 - 2026-12-23 (session d770a02d): before filing or rebuilding a "first attempts fail" fix, sort its quoted records by cause: six of seven plan-gap records were refused splits already owned by two open fixes, and one case is not enough for a new rule.
+- 2026-12-23 (session d770a02d): match a transport error on the start of the reason field, never on the whole result: a server that is up can quote ECONNREFUSED in a 502, and an uncounted release then retries without end. Test with a server that answers the probe and fails the call.
+- 2026-12-23 (session d770a02d): when a gate is suspected dead, count its recorded outcomes per month over the queue records. A return shape changed on 2026-11-26 left the failing-tests check with 0 passed and 610 inconclusive in December, and nobody saw it.
+- 2026-12-23 (session d770a02d): two boxed runs of one test file at the same time can share /tmp file names (same process ids inside each box). Rerun alone before calling such a failure new.
 
 ## Automated
 (none yet)
