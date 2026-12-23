@@ -55,7 +55,7 @@
 - [[doc/index/agent-manager-skills-plugin-skills-feature-manager-archive-2026-12-21-references|skills/feature-manager/archive/2026-12-21/references/]] -- 2 files
 - [[doc/index/agent-manager-skills-plugin-skills-feature-manager-config|skills/feature-manager/config/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-feature-manager-references|skills/feature-manager/references/]] -- 12 files
-- [[doc/index/agent-manager-skills-plugin-skills-feature-manager-scripts|skills/feature-manager/scripts/]] -- 16 files
+- [[doc/index/agent-manager-skills-plugin-skills-feature-manager-scripts|skills/feature-manager/scripts/]] -- 17 files
 - [[doc/index/agent-manager-skills-plugin-skills-feature-request-handler|skills/feature-request-handler/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-ff-entry-update|skills/ff-entry-update/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-ff-entry-update-scripts|skills/ff-entry-update/scripts/]] -- 3 files
@@ -64,7 +64,7 @@
 - [[doc/index/agent-manager-skills-plugin-skills-first-pass-success-archive-2026-12-21|skills/first-pass-success/archive/2026-12-21/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-first-pass-success-archive-2026-12-22|skills/first-pass-success/archive/2026-12-22/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-first-pass-success-references|skills/first-pass-success/references/]] -- 1 file
-- [[doc/index/agent-manager-skills-plugin-skills-first-pass-success-scripts|skills/first-pass-success/scripts/]] -- 2 files
+- [[doc/index/agent-manager-skills-plugin-skills-first-pass-success-scripts|skills/first-pass-success/scripts/]] -- 3 files
 - [[doc/index/agent-manager-skills-plugin-skills-friction-report|skills/friction-report/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-friction-report-scripts|skills/friction-report/scripts/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-friction-run|skills/friction-run/]] -- 1 file

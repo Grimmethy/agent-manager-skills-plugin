@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `skills/first-pass-success/references/yield-loop.md` -- Documents tools, state files, and traps for the yield loop, including running it, reading answers, and writing tests.
+- `skills/first-pass-success/references/yield-loop.md` -- Documents yield loop tools, state files, running procedures, and known issues.
 <!-- wiki-index:end -->
