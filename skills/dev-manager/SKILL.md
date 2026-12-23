@@ -107,6 +107,10 @@ When a feature finishes, the dev manager and the CEO each look at the whole proc
 - **"The pipeline is mid-apply" on a merge** usually means a lane's test command holds the machine-wide apply lock (`fuser ~/.local/state/agent-manager/locks/apply-task.lock`), not an apply. Fix ...-1797982154953. A refused request started nothing, so it may be sent again once the lock is free.
 - **The lock holder can also be a test run** (a test file that takes the real lock, run by the needs-work judge). Follow the parent pids of the holder before naming a cause.
 - **A lane says a file is missing:** look on the host first. The sandbox hides other checkouts; name the tests that need it as "not run in the sandbox" in the note.
+- **Prove the smallest design by hand before filing or sending back**, then name the files and functions in the text. Requests that gave only the wanted result were split into empty pieces three times on 2026-12-22; an exact design is one piece.
+- **Before overruling a reviewer, replay the real cases.** A rejection about where a test lives hid a real hole: the draft matched file names, the real rejections name tests (0 of 4 caught).
+- **"verdict is None" on a merge request** right after recording it: the dashboard's list is not refreshed yet. Send again after the next scan; one script rotates several approved merges, one request at a time.
+- **Measure before and after a change to a shared lock** (free samples, load, processor pressure, number of drafts running) and say when too few lanes ran for a fair reading.
 - **Before filing a WANTED, look for the part that already does it** (a review-side test run existed already). A request that comes back split was written too big: cut the design, not the text.
 - **Never word a note so that a lane hides a failure** to please a reviewer. Fix the reviewer.
 - **Name the class of a stop, not the one word** (invented CAPITAL_NAMES, not SWEEP_END).
