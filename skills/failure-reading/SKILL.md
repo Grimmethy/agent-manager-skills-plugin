@@ -43,6 +43,10 @@ None of its own. Traps and worked lessons: `references/traps.md`.
 
 ## Learned
 - 2026-12-21 (session 94ddf622): created from feature-manager (block triage), developer (evidence rules, challenge checklist), post-op (first-failure lessons) and first-pass-success. Archived originals: each skill's `archive/2026-12-21/`.
+- 2026-12-23 (session d770a02d): a replay must cover ALL records of the kind (about 750 split records), not the sample a script happened to scan (148): the second reader found the two wrong lifts outside the sample. Print scanned and total side by side.
+- 2026-12-23 (session d770a02d): when a check reads a split, read the whole split: a file mentioned as existing in an earlier piece and created in a later one was wrongly let through by a check that looked at one piece at a time.
+- 2026-12-23 (session d770a02d): an example file name inside an operator answer is read as a cited file by the stale-premise check, and a word like the runtime name ending in .js is read as a path by the plan check. Describe such examples without the file name.
+- 2026-12-23 (session d770a02d): before filing or rebuilding a "first attempts fail" fix, sort its quoted records by cause: six of seven plan-gap records were refused splits already owned by two open fixes, and one case is not enough for a new rule.
 
 ## Automated
 (none yet)
