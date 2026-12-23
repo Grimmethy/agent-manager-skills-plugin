@@ -118,6 +118,8 @@ When a feature finishes, the dev manager and the CEO each look at the whole proc
 - **A critical item must come first at every stage**, checker and merger included, not only at the lanes. Look there when a finished piece does not land.
 - **Read how a test cleans up:** pkill or pgrep by text pattern is refused, even when the tests pass.
 - **An action module must wait for its route** (async) before it records success; try it once with a refused async route.
+- **Only a `hold` keeps a branch out, `needs-work` does not** (2026-12-22): the needs-work judge replaced two such verdicts with merge within minutes, without running the failing tests, and both merged. Record `hold` at once, right after the branch is pushed, when it changes a check, a sandbox or a permission; go back to `needs-work` once ...-1797986045705 is merged and live.
+- **Verdicts are slow under load** (about 10 to 45 s each): send several in the background, then read each record's history to confirm.
 - **Before filing a WANTED, look for the part that already does it** (a review-side test run existed already). A request that comes back split was written too big: cut the design, not the text.
 - **Never word a note so that a lane hides a failure** to please a reviewer. Fix the reviewer.
 - **Name the class of a stop, not the one word** (invented CAPITAL_NAMES, not SWEEP_END).
