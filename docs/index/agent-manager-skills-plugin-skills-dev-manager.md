@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `skills/dev-manager/SKILL.md` -- The file defines a Dev Manager role that answers developer questions and manages their work.
+- `skills/dev-manager/SKILL.md` -- The file describes a Dev Manager role that answers developer questions and manages their work.
 <!-- wiki-index:end -->
