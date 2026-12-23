@@ -44,7 +44,7 @@ Install on a node (once per machine): add to `~/.claude/settings.json` under `ho
 ## 3. Trimming as we automate (K5, K7, K10)
 - A step is trimmed only when its pointed item is **merged and verified live** (not on filing, not on draft).
 - The session that verified the merge trims: replace the step's body with `Done by <slug> FF-n (since <date>).`, add a line to **Automated**, and say so in its report.
-- Backstop for missed trims: loading a skill runs its check (`scripts/check_skill.py <skill dir>`, from the claude-skills repo once built [automated by: claude-skills entry]); until it exists, when you load a managed skill read its pointers and check each item's task state (queue folder / merged) before following a step whose item is merged - if merged, trim it first.
+- Backstop for missed trims: loading a skill runs its check (`scripts/check_skill.py <skill dir>`, from the claude-skills repo; roots by `--forge-root`/`--queues-root` or `SKILL_CHECK_FORGE_ROOT`/`SKILL_CHECK_QUEUES_ROOT`, else skill-config `REPOS` [automated by: claude-skills-open-skills-repo-check-script-with-trim-due-backstop-trim-on-merge-push-privacy-check FF-1]); where the script is not installed, when you load a managed skill read its pointers and check each item's task state (queue folder / merged) before following a step whose item is merged - if merged, trim it first.
 - Trimming never deletes history: the old step text goes to `archive/<date>/SKILL.md.before-trim` (feature-manager's habit).
 
 ## 4. Making a new skill
