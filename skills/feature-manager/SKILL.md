@@ -39,6 +39,7 @@ A feature is looked after until it is 100% done: every piece merged, the service
 | Carry by hand | **only on the owner's explicit words** (owner 2026-12-21: "let the pipeline build"). Then `references/hand-carry.md` |
 | Restart the dashboard, a worker, drain, plugin or gateway so merged code goes live | always: Plugins tab Restart (`POST /api/plugins/<name>/restart`); Workers tab (`POST /api/instances/<lane>/restart`); `dash.sh restart`; `restart_drain.sh`; gateways `systemctl --user`. Never ask the owner to run `kill` |
 | Stop an orphaned checker-trial test child (parent is init) | standing yes (owner 2026-12-13): `bash ~/.claude/skills/feature-manager/scripts/kill_orphan.sh <pid>`; report after, file what left it |
+| Stop a hung test run that holds a lane | standing yes (owner 2026-12-23: "Don't ask me if you can unstick a lane by stopping a hung test. That should just be something you handle."). First show it is hung: the same test process for far longer than its usual time, no output, only timer-size reads in /proc/<pid>/io over 30 s. Stop the command's own process by exact pid with SIGTERM (the child of command-supervise.js), never the lane or its worker; check that the lane goes on; report after; file the cause |
 | Merge with `merge_ready.sh` | standing yes, limits below |
 | Turn a switch on (worker mode, act switch, a cloud lane) | the owner's yes each time; give the exact setting |
 | Create a repo, anything outward-facing | the owner's yes |
