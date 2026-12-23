@@ -99,6 +99,8 @@ When a feature finishes, the dev manager and the CEO each look at the whole proc
 - **"A test fails" from review:** run the rejected diff boxed in a scratch copy, on the new and on the old code. The reviewer can take the before-the-change run for the final one. Then read the diff for what the reviewer missed.
 - **A scratch check starts with `set -e`** and stops if the scratch copy was not made (a repo's default branch can be main or master). One check went on in the live checkout after a failed `cd`.
 - **Save a rejected diff to disk first** (`rawDiff` in the record, to `{WORK}/kept-drafts/<id>.diff`): the escalation drops it within about a minute. When the draft proves right, use the re-review route while the record still says it stopped at review; it keeps the draft. Later only a requeue works: name the saved file in the note.
+- **Many tests failing with one system error** (for example uv_os_get_passwd) is the lane's sandbox, not the draft: run the file outside it, boxed. Fix filed for the missing user entry.
+- **A lane cannot read files outside its worktree**: a saved draft helps you, not the lane. Put what it needs in the note, and name exceptions (a "nothing imports X" becomes a strict check that X's own test breaks).
 - **Never replace a hold without reading who set it and why**; review, gate and checker code goes up.
 - **A stage that is only slow is not stalled:** check the time of its last result and what it runs now before calling the merge checker stopped.
 
