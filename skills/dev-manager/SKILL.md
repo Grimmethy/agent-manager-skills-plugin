@@ -111,6 +111,9 @@ When a feature finishes, the dev manager and the CEO each look at the whole proc
 - **Before overruling a reviewer, replay the real cases.** A rejection about where a test lives hid a real hole: the draft matched file names, the real rejections name tests (0 of 4 caught).
 - **"verdict is None" on a merge request** right after recording it: the dashboard's list is not refreshed yet. Send again after the next scan; one script rotates several approved merges, one request at a time.
 - **Measure before and after a change to a shared lock** (free samples, load, processor pressure, number of drafts running) and say when too few lanes ran for a fair reading.
+- **A needs-work verdict does not stop a merge for long:** the needs-work judge can replace it with merge without running the failing tests (it did, twice, on one branch). Until ...-1797986045705 is merged, record `hold` when a branch must not land.
+- **A test that is skipped in the lane sandbox was never run.** Run it outside before a merge; one such test hid a real defect.
+- **A correction note must not contradict the original request on a detail** (file names, where tests live): the reviewer judges by the request. Where it must differ, write DECIDED and why.
 - **Before filing a WANTED, look for the part that already does it** (a review-side test run existed already). A request that comes back split was written too big: cut the design, not the text.
 - **Never word a note so that a lane hides a failure** to please a reviewer. Fix the reviewer.
 - **Name the class of a stop, not the one word** (invented CAPITAL_NAMES, not SWEEP_END).
