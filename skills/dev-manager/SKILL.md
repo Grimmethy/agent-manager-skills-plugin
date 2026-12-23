@@ -82,7 +82,7 @@ When a feature finishes, the dev manager and the CEO each look at the whole proc
 - **A lane sees only its own repo.** Give the path and the row format of anything outside it.
 - **For a stopped chain, find its first stopped step** (follow dependsOn down): answering a later step frees nothing. A review reject parked in needs-clarification is not a question; answer it with the fix.
 - **Check that an earlier answer decided something.** A bot answer that only repeats the question sends the task round again.
-- **An assigned task can sit unstarted:** a lane takes reviews before the task pinned to it, and the pin keeps other lanes away. Look again within minutes; move it to an idle lane.
+- **Do not assign a task to a lane to hurry it.** The assignment takes it out of the shared queue and the lane keeps preferring that queue (a critical piece lost 53 minutes this way, twice). Give it a place in the shared queue; undo an assignment with `POST /api/unpin-task {taskId, project: <label>}`. Fix filed: ...-1797935537033. Confirm a start from the history, never from a folder listing.
 - **Re-read the folder right before acting:** the escalation path often requeues a blocked task within a minute.
 - **Pin the next step of a chain while the step before it waits to merge**, so no time is lost at the merge.
 - **When a step does not fit the code it names, look one caller up.** A split can name the wrong file; the feature's own item says what was meant.
@@ -90,6 +90,10 @@ When a feature finishes, the dev manager and the CEO each look at the whole proc
 - **Walk one normal pass through a new alarm rule before filing it.** "Announce every critical task left waiting" would have fired on each healthy claim while five were waiting.
 - **Judge held code by what will call it, not by its own file.** A trust count per kind of question looked harmless; the caller knows only one kind that is not the owner's, so three clean checks would have trusted everything at once.
 - **A feature with open items and nothing filed: look first at whether it has a repo set.** The list card shows the repo name after "n/m done"; none there means nothing can be filed. "repo: x. More text" on one line counted as no repo (feature 3 stood still for 8 days).
+- **"does not exist in index" on files that exist:** look at which branch the project checkout is on (`git branch --show-current`, reflog). A clean checkout goes back to its default branch; then review again. Fix filed: ...-1797985906943.
+- **Read the partial diff before sending work back.** Examples in a request can become code (FF numbers from four features turned into one fixed priority list). Name examples as examples.
+- **A chain step that fails on a criterion:** check which step owns it, and say so.
+- **A needs-work verdict followed minutes later by merge:** compare which tests each one ran. The judge ran only test files the branch changed; run the failing file yourself, boxed, and record needs-work with the exact repair.
 - **Never replace a hold without reading who set it and why**; review, gate and checker code goes up.
 - **A stage that is only slow is not stalled:** check the time of its last result and what it runs now before calling the merge checker stopped.
 
