@@ -114,6 +114,10 @@ When a feature finishes, the dev manager and the CEO each look at the whole proc
 - **A needs-work verdict does not stop a merge for long:** the needs-work judge can replace it with merge without running the failing tests (it did, twice, on one branch). Until ...-1797986045705 is merged, record `hold` when a branch must not land.
 - **A test that is skipped in the lane sandbox was never run.** Run it outside before a merge; one such test hid a real defect.
 - **A correction note must not contradict the original request on a detail** (file names, where tests live): the reviewer judges by the request. Where it must differ, write DECIDED and why.
+- **When only evidence is missing, supply it and re-review** (`/rereview` keeps the draft); do not rebuild. The overseer rebuilds a blocked draft in about a minute, so save the diff first and act in one call: read, decide, send.
+- **A critical item must come first at every stage**, checker and merger included, not only at the lanes. Look there when a finished piece does not land.
+- **Read how a test cleans up:** pkill or pgrep by text pattern is refused, even when the tests pass.
+- **An action module must wait for its route** (async) before it records success; try it once with a refused async route.
 - **Before filing a WANTED, look for the part that already does it** (a review-side test run existed already). A request that comes back split was written too big: cut the design, not the text.
 - **Never word a note so that a lane hides a failure** to please a reviewer. Fix the reviewer.
 - **Name the class of a stop, not the one word** (invented CAPITAL_NAMES, not SWEEP_END).
