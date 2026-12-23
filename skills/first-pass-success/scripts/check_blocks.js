@@ -25,19 +25,25 @@ for (const d of fs.readdirSync(root, { withFileTypes: true })) if (d.isDirectory
   dirs.push(path.join(root, d.name));
   for (const s of fs.readdirSync(path.join(root, d.name), { withFileTypes: true })) if (s.isDirectory()) dirs.push(path.join(root, d.name, s.name));
 }
-const seen = new Set(); const rows = [];
-for (const dir of dirs) for (const f of fs.readdirSync(dir)) {
-  if (!f.endsWith('.json') || seen.has(f)) continue;
-  const p = path.join(dir, f); let s; let r;
-  try { if (fs.statSync(p).mtimeMs < since) continue; s = fs.readFileSync(p, 'utf8'); if (!re.test(s)) continue; r = JSON.parse(s); } catch { continue; }
+const seen = new Set(); const rows = []; const files = [];
+for (const dir of dirs) for (const f of fs.readdirSync(dir)) if (f.endsWith('.json')) files.push([dir, f]);
+// Waiting on the disk is nearly all of the time, so sixteen files are read at once.
+async function readOne([dir, f]) {
+  const p = path.join(dir, f); let r;
+  try { if ((await fs.promises.stat(p)).mtimeMs < since) return; const s = await fs.promises.readFile(p, 'utf8'); if (!re.test(s)) return; r = JSON.parse(s); } catch { return; }
   const h = Array.isArray(r.history) ? r.history : [];
   const i = h.findIndex((e) => ['blocked', 'needs-clarification'].includes(e.stage) && Date.parse(e.at) >= since && re.test(text(e)));
-  if (i < 0) continue;
+  if (i < 0 || seen.has(f)) return;
   seen.add(f); const rest = h.slice(i + 1);
   rows.push({ id: f.slice(0, -5), at: h[i].at, stop: text(h[i]).replace(/\s+/g, ' '),
     code: rest.some((e) => e.stage === 'draft-done' && /resolution=implemented/.test(text(e))), merged: !!r.mergedAt && r.mergedAt > h[i].at,
     again: rest.some((e) => e.stage === 'blocked' && re.test(text(e))), draft: !!(r.implementResponse || (r.draftAttempts || []).length) });
 }
+async function main() {
+let next = 0;
+await Promise.all(Array.from({ length: 16 }, async () => { while (next < files.length) await readOne(files[next++]); }));
 const n = (k) => rows.filter((r) => r[k]).length;
 console.log(`${rows.length} tasks stopped in ${days} days | wrote code later ${n('code')} | merged later ${n('merged')} | same stop again ${n('again')} | draft text kept ${n('draft')}`);
 if (ids) for (const r of rows.sort((a, b) => (a.at < b.at ? 1 : -1))) console.log([r.at.slice(0, 10), r.id.slice(-40), r.merged ? 'merged' : r.code ? 'code-later' : r.again ? 'again' : '-', r.stop.slice(0, 160)].join(' | '));
+}
+main();
