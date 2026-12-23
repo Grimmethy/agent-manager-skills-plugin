@@ -46,3 +46,4 @@ None of its own. Traps and worked lessons: `references/traps.md`.
 
 ## Automated
 (none yet)
+- 2026-12-23 (session d770a02d): when two or more rejections in one hour quote the same sentence, stop fixing drafts one by one and look for one cause in the reviewer. Compare the record (is the field the sentence is about there at all?), run the same function by hand on a copy of the record, and count the field over the last two days by hour of review: a gap that is old may only have started to do harm when a later merge began to show it.
