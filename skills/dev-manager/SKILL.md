@@ -96,6 +96,8 @@ When a feature finishes, the dev manager and the CEO each look at the whole proc
 - **A needs-work verdict followed minutes later by merge:** compare which tests each one ran. The judge ran only test files the branch changed; run the failing file yourself, boxed, and record needs-work with the exact repair.
 - **Never requeue a "budget-exhausted with partial work landed" stop.** The record holds finished code (`priorPartialDiff`) and the reject-retry pass resumes it by itself with that code; the requeue route deletes it and still answers `requeued: true`. If you must send it back, copy the diff out first and describe both halves again. Fix filed: ...-1797986307255.
 - **After every requeue re-read the record**, not the answer. To correct a note on a waiting task: archive it, then requeue it from `archived` with the new note (a pending one is refused with 409).
+- **"A test fails" from review:** run the rejected diff boxed in a scratch copy, on the new and on the old code. The reviewer can take the before-the-change run for the final one. Then read the diff for what the reviewer missed.
+- **A scratch check starts with `set -e`** and stops if the scratch copy was not made (a repo's default branch can be main or master). One check went on in the live checkout after a failed `cd`.
 - **Never replace a hold without reading who set it and why**; review, gate and checker code goes up.
 - **A stage that is only slow is not stalled:** check the time of its last result and what it runs now before calling the merge checker stopped.
 
