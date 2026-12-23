@@ -87,6 +87,8 @@ When a feature finishes, the dev manager and the CEO each look at the whole proc
 - **Pin the next step of a chain while the step before it waits to merge**, so no time is lost at the merge.
 - **When a step does not fit the code it names, look one caller up.** A split can name the wrong file; the feature's own item says what was meant.
 - **Name the exact test file when sending work back.** "Add tests" cost a round: the draft put them in another file than its plan named.
+- **Walk one normal pass through a new alarm rule before filing it.** "Announce every critical task left waiting" would have fired on each healthy claim while five were waiting.
+- **Judge held code by what will call it, not by its own file.** A trust count per kind of question looked harmless; the caller knows only one kind that is not the owner's, so three clean checks would have trusted everything at once.
 - **Never replace a hold without reading who set it and why**; review, gate and checker code goes up.
 - **A stage that is only slow is not stalled:** check the time of its last result and what it runs now before calling the merge checker stopped.
 
