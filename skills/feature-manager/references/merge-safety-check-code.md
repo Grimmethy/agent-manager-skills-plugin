@@ -1,0 +1,23 @@
+# Merging without asking the owner
+
+Owner, 2026-12-22: "We need a process that allows you to decide to merge things without asking me. We already have the merge loop. You can go ahead and use it as inspiration." Asked whether to put the steps below in force, safety-check code included, the owner answered the same evening: "Go ahead with the merge changes".
+It covers the operator terminal that looks after the critical slots. The dev manager role takes it over only when the owner says so. It ends when the owner withdraws it, or when the steps are checker code.
+
+## Every branch
+1. The version merged is the version tested (compare the head right before the merge).
+2. The whole diff is read. It does what the task asks and nothing else; no secret, no risky line.
+3. The trial merge is clean. Its own tests pass and finish; any other failure also fails on the clean base.
+4. The new tests fail on the old code (put the old source files back in a scratch copy and run them), or the merge checker's mutation test passed.
+5. Read who put any hold on it and why. A hold for a defect is not lifted until the defect is shown fixed.
+6. The merge record says what allowed it: `merge_ready.sh --reason "..."`, never the default wording.
+
+## Also, when the code is itself a safety check
+7. Replay old and new code on recent real cases. One case the old check rightly caught and the new one lets through = no merge; send it back with that case. No real cases to replay = this step is not met.
+8. A second reader who neither wrote nor repaired it agrees (the merge checker's own decision, or another role or session). A disagreement goes to the CEO role.
+9. After the merge: restart what loads it, read its first real decisions, and revert it if it lets through what the old one caught or stops good work.
+
+## Still the owner's yes
+Money; anything public; permanent deletes; product choices; access to secrets or accounts; switching a lane, worker or mode on; what a session, chat or role may run or approve (this page included).
+
+## Record
+One line per decision in the dev manager case record (evidence per step, merged or not, result later), and a daily list to the owner of what was merged and why.

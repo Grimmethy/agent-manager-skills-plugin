@@ -24,7 +24,7 @@ Work down this list and stop at the first line that is true.
 
 ## Merging a ready branch yourself (allowed since 2026-11-30)
 
-The limits are in SKILL.md, Merging: review, merge-gate, checker and permission code, and hard stops, need the owner's yes for that branch.
+The limits are in SKILL.md, Merging: safety-check code follows `merge-safety-check-code.md`; permission code and hard stops need the owner's yes for that branch.
 
 The owner said: "Anything that is ready to merge now and is simply just waiting on a slow loop. Go ahead and merge it."
 Ready means: it has a merge verdict from the verifier, the Needs-Work worker or a person, AND it passes the check below.
