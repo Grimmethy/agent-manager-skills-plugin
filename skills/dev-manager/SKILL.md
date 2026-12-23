@@ -85,6 +85,8 @@ When a feature finishes, the dev manager and the CEO each look at the whole proc
 - **An assigned task can sit unstarted:** a lane takes reviews before the task pinned to it, and the pin keeps other lanes away. Look again within minutes; move it to an idle lane.
 - **Re-read the folder right before acting:** the escalation path often requeues a blocked task within a minute.
 - **Pin the next step of a chain while the step before it waits to merge**, so no time is lost at the merge.
+- **When a step does not fit the code it names, look one caller up.** A split can name the wrong file; the feature's own item says what was meant.
+- **Name the exact test file when sending work back.** "Add tests" cost a round: the draft put them in another file than its plan named.
 - **Never replace a hold without reading who set it and why**; review, gate and checker code goes up.
 - **A stage that is only slow is not stalled:** check the time of its last result and what it runs now before calling the merge checker stopped.
 
