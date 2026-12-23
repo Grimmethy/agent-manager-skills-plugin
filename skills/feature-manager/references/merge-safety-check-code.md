@@ -21,3 +21,8 @@ Money; anything public; permanent deletes; product choices; access to secrets or
 
 ## Record
 One line per decision in the dev manager case record (evidence per step, merged or not, result later), and a daily list to the owner of what was merged and why.
+
+## Learned
+- 2026-12-23 (session d770a02d): replay with the environment of the RUNNING process (`tr '\0' '\n' < /proc/<pid>/environ`), not your shell's. A replay on 522 real branches matched the old list, but every new field was empty: the running checker lacked a setting that another drain has. "Same as before" can also mean "does nothing", so check that the new behaviour appears at least once on real records. The unit tests passed because they injected the data.
+- 2026-12-23: additive code whose setting is missing may merge (nothing reads it yet); file the missing setting as a fix that blocks the step that will read it.
+- 2026-12-23: when a prerequisite merges, compare what it really built (route shape, file it writes) with what the waiting piece expects before sending that piece back. One route stored tags in request.md while the reader looked only in checklist.md.
