@@ -62,7 +62,9 @@
 - [[doc/index/agent-manager-skills-plugin-skills-fill-forge-slots|skills/fill-forge-slots/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-first-pass-success|skills/first-pass-success/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-first-pass-success-archive-2026-12-21|skills/first-pass-success/archive/2026-12-21/]] -- 1 file
+- [[doc/index/agent-manager-skills-plugin-skills-first-pass-success-archive-2026-12-22|skills/first-pass-success/archive/2026-12-22/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-first-pass-success-references|skills/first-pass-success/references/]] -- 1 file
+- [[doc/index/agent-manager-skills-plugin-skills-first-pass-success-scripts|skills/first-pass-success/scripts/]] -- 2 files
 - [[doc/index/agent-manager-skills-plugin-skills-friction-report|skills/friction-report/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-friction-report-scripts|skills/friction-report/scripts/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-friction-run|skills/friction-run/]] -- 1 file
