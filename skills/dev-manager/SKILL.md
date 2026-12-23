@@ -98,6 +98,7 @@ When a feature finishes, the dev manager and the CEO each look at the whole proc
 - **After every requeue re-read the record**, not the answer. To correct a note on a waiting task: archive it, then requeue it from `archived` with the new note (a pending one is refused with 409).
 - **"A test fails" from review:** run the rejected diff boxed in a scratch copy, on the new and on the old code. The reviewer can take the before-the-change run for the final one. Then read the diff for what the reviewer missed.
 - **A scratch check starts with `set -e`** and stops if the scratch copy was not made (a repo's default branch can be main or master). One check went on in the live checkout after a failed `cd`.
+- **Save a rejected diff to disk first** (`rawDiff` in the record, to `{WORK}/kept-drafts/<id>.diff`): the escalation drops it within about a minute. When the draft proves right, use the re-review route while the record still says it stopped at review; it keeps the draft. Later only a requeue works: name the saved file in the note.
 - **Never replace a hold without reading who set it and why**; review, gate and checker code goes up.
 - **A stage that is only slow is not stalled:** check the time of its last result and what it runs now before calling the merge checker stopped.
 
