@@ -131,6 +131,8 @@ When a feature finishes, the dev manager and the CEO each look at the whole proc
 - **Strike a criterion a lane cannot meet in the send-back itself** ("DECIDED, this replaces the criterion about X"). A re-review reason does not outweigh a failing line in the draft (2026-12-22: sent back twice for a test the sandbox cannot run).
 - **Before accepting a split, look for the mechanism that already does the job.** A four-piece split built a second pin module beside the existing one; one record from the old module was enough, proven in the repo's own sandbox test.
 - **Check a rejection's facts with one search** (does the route live where the reviewer says?) before rebuilding, and run a finished branch's own test files with the repo's own runner before calling it ready.
+- **Reproduce a page fault before splitting its fix.** A throwaway headless browser at 375 px with every write request blocked takes a minute; one "dead tap" piece turned out to work already (2026-12-22).
+- **Time a finished branch's own tests.** A file that does not finish stalls the merge checker. Shrink the test data, then prove it still fails on the old code, and send the branch back with `needs-work` and that proof.
 
 ## Automated
 (none yet)
