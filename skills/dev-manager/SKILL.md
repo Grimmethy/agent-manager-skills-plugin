@@ -101,6 +101,9 @@ When a feature finishes, the dev manager and the CEO each look at the whole proc
 - **Save a rejected diff to disk first** (`rawDiff` in the record, to `{WORK}/kept-drafts/<id>.diff`): the escalation drops it within about a minute. When the draft proves right, use the re-review route while the record still says it stopped at review; it keeps the draft. Later only a requeue works: name the saved file in the note.
 - **Many tests failing with one system error** (for example uv_os_get_passwd) is the lane's sandbox, not the draft: run the file outside it, boxed. Fix filed for the missing user entry.
 - **A lane cannot read files outside its worktree**: a saved draft helps you, not the lane. Put what it needs in the note, and name exceptions (a "nothing imports X" becomes a strict check that X's own test breaks).
+- **An answer that redirects a step gives the whole acceptance list** (numbered, "exactly this list") and names what is dropped. The plan otherwise keeps the old text's criteria beside yours, and review fails the draft on them.
+- **Re-review helps only when the plan is right too.** Votes judge against the plan in the record; a reason sent with a re-review does not amend it. A bad criterion needs a send-back.
+- **You have about one minute** between a stop and the escalation taking the task. Save the diff, decide, act; when the escalation has it, leave it and watch the result.
 - **Never replace a hold without reading who set it and why**; review, gate and checker code goes up.
 - **A stage that is only slow is not stalled:** check the time of its last result and what it runs now before calling the merge checker stopped.
 
