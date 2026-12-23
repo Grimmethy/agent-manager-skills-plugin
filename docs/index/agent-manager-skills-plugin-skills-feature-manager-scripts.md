@@ -6,7 +6,7 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 ## restart
 
 - `skills/feature-manager/scripts/restart_drain.sh` -- A bash script that SIGTERMs a pipeline-ops drain process and waits for its replacement.
-- `skills/feature-manager/scripts/restart_watchdog.py` -- A Python script that restarts a queue watchdog process by sending signals to its PID and launching a new instance.
+- `skills/feature-manager/scripts/restart_watchdog.py` -- A Python script that restarts a queue watchdog process by PID, replacing environment variables and logging output.
 
 ## other
 

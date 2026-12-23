@@ -14,6 +14,6 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 - `skills/feature-manager/references/lanes-and-projects.md` -- The file describes lane assignment, project switching, and task processing for a feature management system.
 - `skills/feature-manager/references/merging.md` -- The file describes how branches get merged, troubleshooting unmerged branches, and running a merge_ready script.
 - `skills/feature-manager/references/peer-standing-queue.md` -- A standing queue and answers for a peer terminal to reduce idle time between manager check-ins.
-- `skills/feature-manager/references/pipeline-notes.md` -- The file contains working notes on merging, records, hubs, archiving, lanes, gateways, and the model for a feature-manager pipeline.
+- `skills/feature-manager/references/pipeline-notes.md` -- The file contains working notes on merging, archiving, lanes, and gateways for a feature-manager pipeline.
 - `skills/feature-manager/references/unblocking.md` -- A reference document listing procedures for unblocking managed work, handling idle lanes, and lessons from specific incidents.
 <!-- wiki-index:end -->

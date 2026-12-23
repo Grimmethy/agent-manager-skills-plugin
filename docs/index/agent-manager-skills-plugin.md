@@ -56,6 +56,7 @@
 - [[doc/index/agent-manager-skills-plugin-skills-feature-manager-config|skills/feature-manager/config/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-feature-manager-references|skills/feature-manager/references/]] -- 11 files
 - [[doc/index/agent-manager-skills-plugin-skills-feature-manager-scripts|skills/feature-manager/scripts/]] -- 16 files
+- [[doc/index/agent-manager-skills-plugin-skills-feature-request-handler|skills/feature-request-handler/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-ff-entry-update|skills/ff-entry-update/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-ff-entry-update-scripts|skills/ff-entry-update/scripts/]] -- 3 files
 - [[doc/index/agent-manager-skills-plugin-skills-fill-forge-slots|skills/fill-forge-slots/]] -- 1 file
@@ -107,5 +108,5 @@
 - [[doc/index/agent-manager-skills-plugin-skills-worker-tuning|skills/worker-tuning/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-worker-tuning-logs|skills/worker-tuning/logs/]] -- 6 files
 - [[doc/index/agent-manager-skills-plugin-skills-worker-tuning-scripts|skills/worker-tuning/scripts/]] -- 1 file
-- [[doc/index/agent-manager-skills-plugin-tests|tests/]] -- 21 files
+- [[doc/index/agent-manager-skills-plugin-tests|tests/]] -- 23 files
 <!-- wiki-index:end -->
