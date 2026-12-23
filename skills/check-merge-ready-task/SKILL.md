@@ -51,7 +51,7 @@ From the `rival-branches` NOTE and the hub/prerequisite lines: is there an open 
 
 ## 7. Answer and record
 
-Print exactly this block:
+Every merge, held or not, first answers the owner's three questions (2026-12-22), in ordinary words: **what problem it solves** (from the original request), **what it changes** if merged, **what is waiting on it** (`python3 ~/.claude/skills/feature-manager/scripts/held_blockers.py`). Then print exactly this block:
 
 ```
 CHECK-MERGE-READY <READY | NOT READY>  branch=<branch>  sha=<8 chars>  base=<base>
@@ -61,6 +61,7 @@ CHECK-MERGE-READY <READY | NOT READY>  branch=<branch>  sha=<8 chars>  base=<bas
   ask vs diff: <one or two sentences>
   real-data check: <what, counts> | none in the task
   order/rivals: <...>
+  three questions: problem <...>; changes <...>; waiting on it <n tasks>
   after the merge: <restart needed? what the owner should know>
 ```
 
