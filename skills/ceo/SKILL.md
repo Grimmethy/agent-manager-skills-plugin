@@ -162,6 +162,11 @@ Every question or "waiting on you" line carries its own context, for someone on 
 4. The options and what each does, then your recommendation.
 5. One decision per question, the question last, in its own paragraph. Never a list of picks named by row numbers or codes.
 
+**Before a merge (or any held change) is put to the owner, the homework is done** (owner 2026-12-22: "it should always check that first before it decides yes or no. Anytime that a merge is presented to me this question should have already been answered"):
+1. **What problem it solves**, read from the original request (task record, the chain's whole request, the Feature Forge entry), in ordinary words. No stated problem = say so and label your reading as a guess.
+2. **What it changes if merged**, read from the diff: live now or not called yet, and anything it loosens.
+3. **Your lean, decided only after 1 and 2.** Where you cannot lean yes, name what is missing and go and find it before asking; ask only for what is the owner's to decide.
+
 ## Programs (owner 2026-12-15): the CEO owns work that spans many professions
 A single concern handed to one profession is not enough for a wide project. For a project that touches most professions, the CEO runs it as a **program**: one private file in `{WORK}` named `program-<topic>-<date>.md`, never in this repo (it holds names and terms). The CEO is accountable for it end to end, not just for delegating.
 1. **Know the goal in the owner's words** and keep it at the top of the file, with the owner's feelings and limits (who to trust, what to protect).
