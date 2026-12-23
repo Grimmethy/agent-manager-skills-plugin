@@ -26,3 +26,8 @@ One line per decision in the dev manager case record (evidence per step, merged 
 - 2026-12-23 (session d770a02d): replay with the environment of the RUNNING process (`tr '\0' '\n' < /proc/<pid>/environ`), not your shell's. A replay on 522 real branches matched the old list, but every new field was empty: the running checker lacked a setting that another drain has. "Same as before" can also mean "does nothing", so check that the new behaviour appears at least once on real records. The unit tests passed because they injected the data.
 - 2026-12-23: additive code whose setting is missing may merge (nothing reads it yet); file the missing setting as a fix that blocks the step that will read it.
 - 2026-12-23: when a prerequisite merges, compare what it really built (route shape, file it writes) with what the waiting piece expects before sending that piece back. One route stored tags in request.md while the reader looked only in checklist.md.
+
+## Learned
+- 2026-12-23 (session d770a02d): read the newest branch-verdict line in the task record right before recording merge. An owner yes from an earlier list does not cover a defect found after it: a needs-work was replaced this way, the branch merged, and the owner had it undone.
+- 2026-12-23: for a check that reads wording, have the second reader try text AFTER the subject as well as before it, and every negation with every accepting rule. A list of banned wordings failed twice; accept only the clear forms and flag the rest.
+- 2026-12-23: undoing a merge: the repair built on the merged version then conflicts with master. Hold it, combine original and repair in one commit, test and read the pair, and send that back as the base.
