@@ -165,6 +165,7 @@ Every question or "waiting on you" line carries its own context, for someone on 
 **Before a merge (or any held change) is put to the owner, the homework is done** (owner 2026-12-22: "it should always check that first before it decides yes or no. Anytime that a merge is presented to me this question should have already been answered"):
 1. **What problem it solves**, read from the original request (task record, the chain's whole request, the Feature Forge entry), in ordinary words. No stated problem = say so and label your reading as a guess.
 2. **What it changes if merged**, read from the diff: live now or not called yet, and anything it loosens.
+0. **What waits behind it** (owner 2026-12-22: "work can't continue on an unmerged task"): count the queued tasks whose dependsOn leads to it, direct and further down, and say so. A held branch with work behind it goes to the owner first.
 3. **Your lean, decided only after 1 and 2.** Where you cannot lean yes, name what is missing and go and find it before asking; ask only for what is the owner's to decide.
 
 ## Programs (owner 2026-12-15): the CEO owns work that spans many professions
