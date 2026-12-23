@@ -80,6 +80,11 @@ When a feature finishes, the dev manager and the CEO each look at the whole proc
 - **How to unstick a stopped task (2026-12-22, ten cases).** Read in this order: (1) the folder the record is in, not its message ("requeued" can sit in blocked); (2) the last paragraph of its own text, which often already holds the fix; (3) whether a dependency merged since, also in another repo; (4) whether a more advanced task has the same goal; (5) the code and the comment above the function in question. Then take one action.
 - **What a good answer holds:** the decision with its file or record, what is left to build, what is NOT in the piece, the tests, and "one piece, no split" when it is one. If the answer changes the scope, say "write a new plan": a retry starts from the old plan.
 - **A lane sees only its own repo.** Give the path and the row format of anything outside it.
+- **For a stopped chain, find its first stopped step** (follow dependsOn down): answering a later step frees nothing. A review reject parked in needs-clarification is not a question; answer it with the fix.
+- **Check that an earlier answer decided something.** A bot answer that only repeats the question sends the task round again.
+- **An assigned task can sit unstarted:** a lane takes reviews before the task pinned to it, and the pin keeps other lanes away. Look again within minutes; move it to an idle lane.
+- **Re-read the folder right before acting:** the escalation path often requeues a blocked task within a minute.
+- **Pin the next step of a chain while the step before it waits to merge**, so no time is lost at the merge.
 - **Never replace a hold without reading who set it and why**; review, gate and checker code goes up.
 - **A stage that is only slow is not stalled:** check the time of its last result and what it runs now before calling the merge checker stopped.
 
