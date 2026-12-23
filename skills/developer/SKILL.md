@@ -15,7 +15,7 @@ Owner, 2026-12-17: "I am the CEO, you are the developer." The CEO sets what matt
 ## Duties (one line per duty: the skills that cover it, or "no skill yet")
 - Take a feature request through to merged and live: ff-entry-update, feature-manager, act-as-local-agent, build-loop, check-merge-ready-task, principles, plan-split-patterns
 - Explain a failure before fixing it, then measure the fix: failure-reading, friction-report, investigate-discard, first-pass-success, worker-tuning, am-loop-builder
-- Solve first failures (one unanalysed failed first build at a time: cause, replay, premium fix, case log, next): first-pass-success
+- Solve first failures (one unanalysed failed first build at a time: cause, replay, premium fix, case log, next; a second pass is a stopgap, never the fix): first-pass-success
 - Replay a change that makes a check less strict BEFORE filing it, keep only what the replay supports, and get the owner's yes for the merge (owner 2026-12-22): first-pass-success, section "Before a check is made less strict"
 - Clear a pool of branches, reds or fixes: verify-unmerged-branches, review-holds, clear-reds, friction-run, backlog-processor, backlog-processor-chat-only
 - Look at an outside repo or closed program before using it: repo-examination, modding-investigation
