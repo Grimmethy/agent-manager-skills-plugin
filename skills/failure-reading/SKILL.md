@@ -51,6 +51,8 @@ None of its own. Traps and worked lessons: `references/traps.md`.
 - 2026-12-23 (session d770a02d): match a transport error on the start of the reason field, never on the whole result: a server that is up can quote ECONNREFUSED in a 502, and an uncounted release then retries without end. Test with a server that answers the probe and fails the call.
 - 2026-12-23 (session d770a02d): when a gate is suspected dead, count its recorded outcomes per month over the queue records. A return shape changed on 2026-11-26 left the failing-tests check with 0 passed and 610 inconclusive in December, and nobody saw it.
 - 2026-12-23 (session d770a02d): two boxed runs of one test file at the same time can share /tmp file names (same process ids inside each box). Rerun alone before calling such a failure new.
+- 2026-12-23 (merger terminal): a task in needs-clarification with its retries used up is picked up by nothing: a premium one that was the fix for the largest non-model CPU load had sat since 11-02 (triage said "leave-for-human", the overseer saw it once, only a staleness flag every 3 days since). When a finding says "already filed", read that record's queue folder and last real history entry; already filed does not mean anything is moving.
+- 2026-12-23: a task whose acceptance requires a test file that already fails on the clean base branch loops forever (rejected, requeued, rejected). Run that test on clean main before explaining the draft; file the broken test premium and name the task it blocks.
 
 ## Automated
 (none yet)
