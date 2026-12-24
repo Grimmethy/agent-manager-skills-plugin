@@ -75,3 +75,4 @@ Skill update
 - 2026-12-21: when a web check shows an earlier statement of mine was too strong, correct it in the design record and in the public channel where it was posted before continuing the grill.
 - 2026-12-23 (session 6e8fe338): for a grill about giving another person their own part of the system, the owner wants terms that go both ways (both write them, both must agree to a change, our promises listed too, a log of when we open their data), trusts named members with more than the cautious default (role pings), and leaves what is stored in the person's own context to that person.
 - 2026-12-23: when an answer makes the topic depend on another entry, check that entry's real state (done, stuck, rank) before the next round and bring it as a fact.
+- 2026-12-24: when the owner approves a switch inside a round, look at what it would do to real data before flipping it, and bring a surprise back as the first question of the next round.
