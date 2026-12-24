@@ -240,6 +240,10 @@ Never report a stall as moving without reading the records, and never say a thin
 
 - 2026-12-18 (session 94ddf622): G-10 added at the owner's yes (needs-work and needs-clarification to zero); G-9 was already Context management, so this is the next number. It sits last in the order until the owner places it, so GOAL_POINTS in rank_entries.py (and the weights table) need a G-10 entry at the position the owner decides.
 - 2026-12-20 (session feaf1f1e): G-11 (every terminal works as a multi-chat) added at the owner's request, last until the owner places it; rank_entries.py has no points for G-10 or G-11 yet. To list the owner's running terminals: `the session files in the Claude home folder*.json` whose pid is alive (skip the gateway temp-folder sessions), and read each transcript's first and last messages to say what it is doing before recommending a profession.
+- 2026-12-24 (session 6e8fe338): the automatic ranking is ON (settings file feature-rank.env in the pipeline-ops config folder; undo: FEATURE_RANK_MODE=off there, then post the saved order back). Order that worked: copy order.json, write the pins file FIRST (a missing one is seeded with built-in names), tag every open entry with goals, run the trigger once for its baseline, change the weights (that is the event), run it once by hand and compare with a dry run, and only then add it to the watchdog scripts in plugins.json.
+- 2026-12-24 (session 6e8fe338): a pin keeps an entry at the place it has NOW, so never pin one that stands low (one stood at 233); a critical slot already puts it first.
+- 2026-12-24 (session 6e8fe338): "built and merged" was not "running": the ranking had never been registered, its settings file did not exist, and two notes each left the switch to somebody else. Check for a log line from a real watchdog tick before saying it runs.
+- 2026-12-24 (session 6e8fe338): the owner's silence is not a yes; ask again in one plain sentence that names the action.
 
 ## Automated
 (none yet)
