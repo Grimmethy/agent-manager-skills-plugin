@@ -77,6 +77,7 @@ Hand steps on pipeline state (requeue, answer, archive, hand tick, restart) are 
 | Script | What it does | Changes anything? |
 |---|---|---|
 | `event_watch.py` | wake-up stream (run under a Monitor) | no |
+| `node_watch.py <ids file> <primary>` | wake-up stream for a session on a node: watched tasks, failed claims, idle lanes | no |
 | `feature_status.py <words>` / `--list`, `overview.py` | pieces of a feature; every feature, closest to done first | no |
 | `checkoff_candidates.py` | unticked items whose task was archived or replaced | no |
 | `checkin.sh` | status on request: pressure, health, ports, lanes, checker, friction ids, orphans | no |
