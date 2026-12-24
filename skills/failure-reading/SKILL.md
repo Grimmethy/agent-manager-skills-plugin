@@ -100,3 +100,4 @@ None of its own. Traps and worked lessons: `references/traps.md`.
 =======
 - 2026-12-24 (session d770a02d): a 'no match' grep criterion must be about ADDED lines, or old text in the file fails a right draft. A criterion asking for the whole suite is plan-made: name the test files instead.
 >>>>>>> Stashed changes
+- 2026-12-24 (session d770a02d): a chain step rejected as incomplete may have been built too early: check that the earlier steps are really merged (`mergedAt`, or the code on main) before correcting its text. A false 'abandoned' mark on an applied step releases the later steps (agent-manager task ...1798105222746). Before rating a wrong label as harmless, `git grep` who reads it.
