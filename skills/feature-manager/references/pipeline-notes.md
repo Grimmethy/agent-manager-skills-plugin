@@ -347,3 +347,10 @@ Failure-investigation traps are in the `failure-reading` skill. Full dated origi
 - 2026-12-24: a rule about "no match" greps in a plan must except removal tasks, where a whole-file no-match check is the right one.
 - 2026-12-24: before merging, look for another terminal's newer needs-work verdict or newer build of the same fix; do not override it.
 - 2026-12-24: a document-only task refused as "only touches documentation" needs a `Files: <document>` first line; amend also requeues a blocked record. A task no lane can do (network, dashboard registration) goes on hold: `POST /api/task/<state>/<id>/hold` with `project`, `owner` and `reason`, only while it is in pending or adhoc.
+- 2026-12-24 (critical monitor): the last step of a chain can keep the whole feature's text and checks and then fails on work the earlier steps did: amend it to its own files and its own checks.
+- 2026-12-24: needs-work whose only reason is "N commits behind" is no fault in the code: trial-merge on current main, compare the failures with clean main, then merge.
+- 2026-12-24: needs-work "adds names that nothing references" on step 1 of a chain is expected (the next step uses them). Read the diff, run its tests, make one real call, then merge, or every later step waits.
+- 2026-12-24: when a build stops to ask where some code is, look it up and amend the text with the files and the route. Say which function exports each value the later parts read, and which file draws the page; both gaps came back as refusals.
+- 2026-12-24: a check that runs pytest over all of python/dashboard cannot pass (files there do not load on clean main, and the dashboard's own environment has no pytest): name the one test file and use unittest.
+- 2026-12-24: a task only an operator can do (a download, a dashboard registration) is done by the operator and then amended down to the part left for a lane. Third-party clones go in projects.json with `fork: true`, so nothing writes index pages into them.
+- 2026-12-24: questions stay open on the questions page after their task merges: match them with the task state before telling the owner how many wait.
