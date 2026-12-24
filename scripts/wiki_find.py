@@ -171,10 +171,18 @@ def main(argv=None, out=sys.stdout, err=sys.stderr):
         out.write(f'{os.path.join(root_of(repo, roots), path)} -- {line}\n')
     if len(files) > args.n:
         out.write(f'({len(files) - args.n} more: add a word, --repo NAME, or -n)\n')
-    pages = page_matches(index, words, match, args.n, args.repo) if args.pages or not files else []
+    machines = []
+    if not args.repo:
+        _, machines_found = machine_files(index)
+        if not machines_found:
+            out.write(f'no machine pages under {index}\n')
+        machines = machine_matches(' '.join(words), args.n, index)
+    for _, machine, path, line in machines:
+        out.write(f'machine: {path} -- {line}\n')
+    pages = page_matches(index, words, match, args.n, args.repo) if args.pages or not (files or machines) else []
     for page, line in pages:
         out.write(f'{page}: {line}\n')
-    if files or pages:
+    if files or machines or pages:
         return 0
     err.write('nothing in the index: try fewer words or --any, then git grep inside the one repo it should be in\n')
     return 1
