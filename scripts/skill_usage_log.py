@@ -11,14 +11,22 @@ Usage:
     python3 scripts/skill_usage_log.py pending <skill>
     python3 scripts/skill_usage_log.py summary
 
-The log path is read from the SKILL_USAGE_LOG environment variable. If it is
-unset the script exits non-zero without creating any file.
+The log path is the first of these that is set: the SKILL_USAGE_LOG environment
+variable (non-empty), the key [skill_usage] log in the machine config
+(~/.config/agent-manager-skills/config.toml or $SKILLS_CONFIG), else the default
+~/.local/state/agent-manager-skills/skill-usage.jsonl. The folder is created on append.
+A config file that exists but does not parse, or a log key that is not a non-empty
+text value, exits 1 and names the config file or key.
 """
 import argparse
 import json
 import os
 import sys
+import tomllib
 from datetime import datetime, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+from skill_config import config_path
 
 RECORD_FIELDS = ('grill_id', 'skill', 'event', 'status', 'added_lines',
                  'dedup_of', 'ts')
@@ -28,13 +36,36 @@ VALID_STATUSES = {'updated', 'no-new-lessons', 'duplicate', 'skipped'}
 ENV_VAR = 'SKILL_USAGE_LOG'
 
 
-def check_env_var():
-    """Return the log path from SKILL_USAGE_LOG or exit non-zero if unset."""
-    path = os.environ.get(ENV_VAR)
-    if not path:
-        print(f'Error: {ENV_VAR} is not set', file=sys.stderr)
+CONFIG_TABLE = 'skill_usage'
+CONFIG_KEY = 'log'
+DEFAULT_LOG = os.path.join('~', '.local', 'state', 'agent-manager-skills', 'skill-usage.jsonl')
+
+
+def configured_log_path():
+    """Return [skill_usage] log from the machine config, or None when there is no config file or no such key."""
+    path = config_path()
+    if not os.path.exists(path):
+        return None
+    try:
+        with open(path, 'rb') as fh:
+            data = tomllib.load(fh)
+    except (OSError, tomllib.TOMLDecodeError) as exc:
+        print(f'Error: config {path} is not readable TOML: {exc}', file=sys.stderr)
         sys.exit(1)
-    return path
+    table = data.get(CONFIG_TABLE)
+    if not isinstance(table, dict) or CONFIG_KEY not in table:
+        return None
+    value = table[CONFIG_KEY]
+    if not isinstance(value, str) or not value:
+        print(f'Error: config {path}: [{CONFIG_TABLE}] {CONFIG_KEY} must be a non-empty text path', file=sys.stderr)
+        sys.exit(1)
+    return value
+
+
+def resolve_log_path():
+    """Return the usage-log path: SKILL_USAGE_LOG if non-empty, else the config key, else DEFAULT_LOG. A leading ~ is expanded."""
+    path = os.environ.get(ENV_VAR) or configured_log_path() or DEFAULT_LOG
+    return os.path.expanduser(path)
 
 
 def validate_record(record):
@@ -68,6 +99,8 @@ def append_record(log_path, record):
     """Append one JSONL line to the log. Never rewrites the file."""
     validate_record(record)
     line = json.dumps(record, sort_keys=True) + '\n'
+    folder = os.path.dirname(log_path) or '.'
+    os.makedirs(folder, exist_ok=True)
     with open(log_path, 'a', encoding='utf-8') as f:
         f.write(line)
 
@@ -155,18 +188,22 @@ def main(argv=None):
 
 
 def _cmd_append(args):
-    log_path = check_env_var()
+    log_path = resolve_log_path()
     try:
         record = json.loads(args.record)
     except json.JSONDecodeError as exc:
         print(f'Error: invalid JSON: {exc}', file=sys.stderr)
         return 1
-    append_record(log_path, record)
+    try:
+        append_record(log_path, record)
+    except OSError as exc:
+        print(f'Error: cannot write {log_path}: {exc}', file=sys.stderr)
+        return 1
     return 0
 
 
 def _cmd_pending(args):
-    log_path = check_env_var()
+    log_path = resolve_log_path()
     result = pending_grills(log_path, args.skill)
     for grill_id in sorted(result):
         print(grill_id)
@@ -174,7 +211,7 @@ def _cmd_pending(args):
 
 
 def _cmd_summary(args):
-    log_path = check_env_var()
+    log_path = resolve_log_path()
     result = summary(log_path)
     for skill in sorted(result):
         bucket = result[skill]
