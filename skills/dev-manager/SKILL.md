@@ -142,6 +142,7 @@ When a feature finishes, the dev manager and the CEO each look at the whole proc
   - A fault "I cannot reproduce" is tested in the page the person uses (the framed app inside its host), not in the app alone.
 - 2026-12-24 (critical monitor): questions to the dev manager can stand at the top of the dispatch queue and still not be taken: while a critical task in ANOTHER project is blocked, every lane spends its tick borrowing there (local-worker.sh borrow_critical_from_project does not look whether the task can be worked on). Sign: the lane logs repeat 'the critical task lives in another project -- borrowing a tick' and no question is claimed for ten minutes or more. Unblock that critical task first; the questions follow. Fix filed: ...1798155081374 (trim when merged and live).
 - 2026-12-24 (critical monitor): an approved build whose APPLY failed for an outside reason must not be requeued plainly: the keep-the-diff rule in the dashboard does not recognise a real review text, so the requeue clears the finished build. First save the record's rawDiff as a commit in the repo under refs/kept and test it on main, then amend the task to apply that commit. Fix filed: ...1798155316102 (trim when merged and live).
+- 2026-12-24 (critical monitor): when a build adds a new call to a dashboard route, check that it sends `project`. Without it the route works only for the default project, and tests with a fake request pass all the same (1798154482887-1: approved by review, sent back before the merge).
 
 ## Automated
 (none yet)
