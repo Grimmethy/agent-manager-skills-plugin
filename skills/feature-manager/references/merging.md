@@ -80,3 +80,4 @@ If the owner says yes, do exactly this and nothing more:
 6. Fast-forward the live checkout (`git merge --ff-only`) only when it is clean and on the base branch.
 7. Tell the owner what the route would have done that you did not: the task record has no merge date, the branch is still on origin.
 Then `scripts/dash.sh watch` if the repo was agent-manager.
+- 2026-12-23 (session 73162fd0): merging over a standing needs-work on the owner's yes: REPLACES_TIME=<verifiedAt> SUPERSEDE_REASON=... merge_ready.sh. A repo registered twice (clone projects) has two stores with different times; use the one for the repo path you merge, read from <repo>/queue/branch-verdicts.json. After a merge the branch ref may be gone: check the head sha is on the base, not the ref.
