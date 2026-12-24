@@ -4,9 +4,11 @@ Uses unittest (the repo convention for Python tests). Each test gets a fresh
 temp directory and points SKILL_USAGE_LOG at a file inside it; no test reaches
 a model, a remote, or a real log path.
 """
+import atexit
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -17,6 +19,10 @@ from pathlib import Path
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPT = os.path.join(HERE, '..', 'scripts', 'skill_usage_log.py')
 sys.path.insert(0, os.path.join(HERE, '..', 'scripts'))
+
+# Isolated HOME so no run ever reads or writes the real config or state folder.
+TEST_HOME = tempfile.mkdtemp(prefix='skill-usage-home-')
+atexit.register(shutil.rmtree, TEST_HOME, True)
 
 # Record helpers
 def _make_record(grill_id='g1', skill='grill-topic', event='loaded',
@@ -37,6 +43,8 @@ def _run(*args, env=None, input_text=None):
     """Run the script as a subprocess and return the CompletedProcess."""
     run_env = dict(os.environ)
     run_env.pop('SKILL_USAGE_LOG', None)
+    run_env['HOME'] = TEST_HOME
+    run_env['SKILLS_CONFIG'] = os.path.join(TEST_HOME, 'no-config.toml')
     if env:
         run_env.update(env)
     return subprocess.run(
@@ -53,20 +61,18 @@ class UsageLogTest(unittest.TestCase):
         self.log = os.path.join(self.tmp, 'usage.log')
 
     # --- 1. Unset env var exits non-zero, names the variable, creates no file ---
-    def test_unset_env_var_exits_nonzero(self):
+    def test_unset_env_var_summary_uses_default(self):
         r = _run('summary')
-        self.assertNotEqual(r.returncode, 0, r.stderr)
-        self.assertIn('SKILL_USAGE_LOG', r.stderr)
+        self.assertEqual(r.returncode, 0, r.stderr)
 
-    def test_unset_env_var_names_variable(self):
+    def test_unset_env_var_rejects_invalid_record(self):
         r = _run('append', '{}')
         self.assertNotEqual(r.returncode, 0)
-        self.assertIn('SKILL_USAGE_LOG', r.stderr)
 
     def test_unset_env_var_creates_no_file(self):
         r = _run('summary')
-        self.assertNotEqual(r.returncode, 0)
-        self.assertFalse(os.path.exists(self.log))
+        self.assertEqual(r.returncode, 0)
+        self.assertFalse(os.path.exists(os.path.join(TEST_HOME, '.local', 'state', 'agent-manager-skills', 'skill-usage.jsonl')))
 
     # --- 2. Append writes one line ---
     def test_append_writes_one_line(self):
