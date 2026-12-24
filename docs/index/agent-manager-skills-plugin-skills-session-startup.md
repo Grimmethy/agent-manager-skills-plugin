@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `skills/session-startup/SKILL.md` -- It describes a manual startup procedure for a system after reboot, including steps, scripts, and lessons learned.
+- `skills/session-startup/SKILL.md` -- A skill documenting manual session startup steps for a system after reboot, crash, or power cut.
 <!-- wiki-index:end -->
