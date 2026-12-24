@@ -53,6 +53,7 @@ None of its own. Traps and worked lessons: `references/traps.md`.
 - 2026-12-23 (session d770a02d): two boxed runs of one test file at the same time can share /tmp file names (same process ids inside each box). Rerun alone before calling such a failure new.
 - 2026-12-23 (merger terminal): a task in needs-clarification with its retries used up is picked up by nothing: a premium one that was the fix for the largest non-model CPU load had sat since 11-02 (triage said "leave-for-human", the overseer saw it once, only a staleness flag every 3 days since). When a finding says "already filed", read that record's queue folder and last real history entry; already filed does not mean anything is moving.
 - 2026-12-23: a task whose acceptance requires a test file that already fails on the clean base branch loops forever (rejected, requeued, rejected). Run that test on clean main before explaining the draft; file the broken test premium and name the task it blocks.
+- 2026-12-23 (merger terminal): before splitting or rebuilding an old parked task, check on the base branch whether the code already does it. HUB0295-05 (gate the pool sweep) had been done another way in scripts/pool-sweeps.sh since 11-07; a split would have rebuilt it.
 
 ## Automated
 (none yet)
