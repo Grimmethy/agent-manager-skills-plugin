@@ -61,15 +61,18 @@ echo "READY: $B @ ${SHA:0:10}$([ "$DIFF" != "-" ] && echo ' equals the reviewed 
 [ "${CHECK_ONLY:-}" = 1 ] && exit 0
 
 DEFAULT_REASON="Merge-ready check: the trial merge onto the base is clean and the tests of the change pass on it."
+# A scan the dashboard could not finish in its own 30 s answers {"error": ...} and goes on in the background: the list is still the old one, without the verdict
+# (2026-12-23: a merge was refused with "verdict is None"). Ask again until a scan finishes, at most 4 times; the merge route still decides.
+scan(){ local o i; for i in 1 2 3 4; do o=$(curl -s -m 120 -X POST "localhost:7420/api/git/unmerged-branches/scan-project?project=$R"); case "$o" in ''|*'"error"'*) sleep 15;; *) return 0;; esac; done; echo "no scan finished in 4 tries; the list may be old"; }
 python3 "$HERE/record_verdict.py" "$R" "$B" "$SHA" merge "${REASON:-$DEFAULT_REASON}" || echo "(the verdict call did not answer; it may still be recorded)"
-curl -s -m 120 -X POST "localhost:7420/api/git/unmerged-branches/scan-project?project=$R" -o /dev/null
+scan
 landed(){ git -C "$R" fetch -q origin 2>/dev/null; git -C "$R" merge-base --is-ancestor "$SHA" "origin/$BASE" 2>/dev/null; }
 for attempt in 1 2 3; do
   out=$(timeout 700 python3 "$HOME/.claude/skills/build-loop/scripts/merge_branch.py" "$B" "$SHA" --project "$R" --lock-wait 300 2>&1 | q | head -1 | cut -c1-200)
   if landed; then echo "MERGED into $BASE (request $attempt): $out"; exit 0; fi
   case "$out" in
     *409*|*mid-apply*|*WAITED*) echo "request $attempt: $out -> a short wait, then once more"; sleep 30; continue;;      # the apply loop or another merge held the lock: nothing was sent or done
-    *"need a current chat/manual merge"*) if [ "$attempt" = 1 ]; then echo "request 1 refused before the dashboard saw the new verdict -> fresh scan, then once more (2026-12-06: every first request was refused this way)"; curl -s -m 120 -X POST "localhost:7420/api/git/unmerged-branches/scan-project?project=$R" -o /dev/null; sleep 20; continue; fi
+    *"need a current chat/manual merge"*) if [ "$attempt" = 1 ]; then echo "request 1 refused before the dashboard saw the new verdict -> fresh scan, then once more (2026-12-06: every first request was refused this way)"; scan; sleep 20; continue; fi
                                 echo "request $attempt REFUSED: $out"; exit 1;;
     *REFUSED*)                  echo "request $attempt REFUSED: $out"; echo "   The dashboard does not list the branch as a current, conflict-free merge. Ask for a fresh scan (it was asked once above), check the verdict is recorded, then run this again. Do not force."; exit 1;;
   esac
