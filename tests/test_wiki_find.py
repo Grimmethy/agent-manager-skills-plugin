@@ -21,6 +21,7 @@ class WikiFind(unittest.TestCase):
                            'docs/notes.md': 'Notes about the lane picker.'})
         self.put('beta', {'run.py': 'Starts a worker lane.'})
         self.put('exports', None)
+        (self.index / 'machines').mkdir()
         page = self.index / 'alpha' / 'pages' / 'docs' / 'index'
         page.mkdir(parents=True)
         (page / 'alpha.md').write_text('# alpha: repo map\n\n- [[doc/x|zebrafish]] -- 2 files\n')
@@ -78,6 +79,24 @@ class WikiFind(unittest.TestCase):
     def test_a_broken_descriptions_file_is_skipped(self):
         (self.index / 'beta' / 'descriptions.json').write_text('{')
         self.assertEqual(self.find('lane', 'chooses')[0], 0)
+
+    def test_a_file_outside_the_repos_is_found_on_its_machine_page(self):
+        (self.index / 'machines' / 'laptop.md').write_text('# laptop\n\n- `/opt/tools/thing.py` -- Thing helper\n')
+        code, lines, _ = self.find('thing')
+        self.assertEqual(code, 0)
+        self.assertEqual(lines, ['machine: /opt/tools/thing.py -- Thing helper'])
+
+    def test_without_machine_pages_the_output_is_the_repo_output_plus_the_notice(self):
+        os.rmdir(self.index / 'machines')
+        code, lines, _ = self.find('lane')
+        self.assertEqual(code, 0)
+        self.assertEqual(lines, [
+            f'{self.repos}/alpha/src/lane-picker.js -- Chooses the next lane.',
+            f'{self.repos}/alpha/src/lane-picker.test.js -- Tests lane choice.',
+            f'{self.repos}/alpha/docs/notes.md -- Notes about the lane picker.',
+            '/elsewhere/beta/run.py -- Starts a worker lane.',
+            f'no machine pages under {self.index}',
+        ])
 
 
 if __name__ == '__main__':
