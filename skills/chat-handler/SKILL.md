@@ -67,6 +67,9 @@ Owner, 2026-12-14: "The handler will be Cletus' interface with the backend." and
 - 2026-12-24 (Cletus Handler session): right before posting an approved reply, read the channel once more and post only if nothing newer was said. A request that waits on a build gets its reply but no `done`: it then stays on the open list, which is wanted (but `wait` returns at once while it is open, so watch for a new id, not for the return).
 - 2026-12-24 (Cletus Handler session): the owner's hold on Discord messages (2026-12-23, until the upgrades are live) was lifted for two named replies only; a message to a member still needs the owner's yes on the wording.
 
+- 2026-12-24 (Cletus Handler session): reviewing the whole Cletus plan: list open items per entry in rank order, then check each "built" claim in the code before ticking (one item was merged for only half of what it asked; move the missing half to another item first, then tick). Two plans can hold opposite rules for the same behaviour (when he speaks): the newer owner words win, ask once, then rewrite the older item. Private notes of a member's own bot and our notes about a person may share code, never a store.
+- 2026-12-24 (owner): he answers the owner and the listed people at once, and stays quiet when a message is clearly aimed at someone else. Cletus work ranks below manager and system work; no critical slot for it.
+
 ## Automated
 (none yet)
 - 2026-12-15 (session 446f4d77): Cletus promised work ('I'll file...') with no PASS line three times; friction ...1797338486581 filed premium (code check for promises). Until merged: when the owner asks for an action in Discord and Cletus replies with a promise, check the request list for it.
