@@ -68,6 +68,8 @@ Chat session files: `~/.local/state/agent-manager-chat-plugin/sessions/.agent-ma
 
 - 2026-12-24 (Cletus Handler session): Feature Forge files ONE item per entry at a time: earliest milestone first, then the order in the FILE, premium is ignored. New items added at the end wait behind all older ones: move the blocks in the raw editor when they matter more (ids and task links stay). To tick several items in the exact format, run server.core.checklist.mark_done on a COPY (its root argument is the folder that holds features/) and paste the result; assert that the ids and the task links are the same before saving.
 
+- 2026-12-24 (Cletus Handler session): the clipboard is the OWNER'S too: a link copied meanwhile was pasted into the editor instead of the checklist. Take their copy first, load yours, paste at once, look at the pasted text before Save, and put their copy back (wait a second before deleting the saved file: xclip reads it late). After opening another entry the pane shows the PREVIOUS entry's items for 15 s or more: wait, and check that the editor's first line names the right entry. The toolbar moves with the length of the title.
+
 ## Automated
 (none yet)
 - 2026-12-13 (session 7a7eb23d): every item body names where a person sees its state, as its own line: `P-5: shows in <tab, card or strip line, one column at 375 px>` or `P-5: no person would ask: <reason>`. The planner stops with needs-clarification ("missing P-5 visibility answer") on any item that adds state without one; the ranking entry's FF-2 lost a stall to it. Put the Failure states and the live check on their own lines too: a decomposed item must carry each into some piece.
