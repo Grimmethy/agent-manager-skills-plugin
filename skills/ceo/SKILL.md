@@ -71,7 +71,7 @@ Owner, 2026-12-20: "I'm imagining we start with the worker UI changes. It's the 
 
 **Pain.** Problems people keep hitting come first. Measured from the friction ledger (sightings per fingerprint, distinct sessions and days), the premium flag (blocking friction is filed premium), and stalls (red or yellow feature bars, records parked in needs-clarification or blocked). The sweep's repeat-sightings rule already raises a fix's premium; here repeat sightings also raise its feature's rank.
 
-**Cost and risk.** Between two equally useful entries, the cheaper and safer one goes first, so finished work arrives sooner. Measured from the number of unfinished pieces, the checker ledger (RECORD-NEEDS-WORK and LEAVE-FOR-OWNER rate for that repo), draft attempts per piece in that repo, and whether the work touches protected paths that stop for a person. Cost lowers a score; it never removes an entry from the order (owner 2026-12-04: every request is in scope at filing).
+**Cost and risk.** Between two equally useful entries, the cheaper and safer one goes first, so finished work arrives sooner. Measured from the number of unfinished pieces, the checker ledger (RECORD-NEEDS-WORK and LEAVE-FOR-OWNER rate for that repo), draft attempts per piece in that repo, and whether the work touches protected paths that stop for a person. Cost lowers a score; it never removes an entry from the order (owner 2026-12-04: every request is in scope at filing). **Owner 2026-12-24 (yes to: "Size should only break ties, and work already started goes ahead of new work"): the weight is 0, so size no longer lowers a score. The failure rate shares that weight and is off too, until the scorer has its own size tiebreak and started-first rule.**
 
 **Age (tiebreak only).** When two entries score the same, the older one goes first, so nothing waits forever by accident. Age never lifts an entry over a higher score.
 
@@ -83,7 +83,7 @@ Owner, 2026-12-20: "I'm imagining we start with the worker UI changes. It's the 
 | goal fit (in order G-1, G-2, G-8, G-9, G-3..G-7: 9,8,7,6,5,4,3,2,1 points, times) | 3 |
 | capability gain | 4 |
 | pain (per sighting, premium counts as 3 sightings) | 2 |
-| cost/risk (per unfinished piece, per 10% failure rate) | -1 |
+| cost/risk (per unfinished piece, per 10% failure rate) | 0 |
 | age | tiebreak only |
 
 ## How the owner decides
