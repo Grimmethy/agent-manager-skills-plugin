@@ -15,6 +15,7 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 - `tests/test_forge_character.py` -- Tests for the character fill script using unittest with mocked API calls.
 - `tests/test_grill_topic_update.py` -- It contains Python unittest tests for a skill usage log script, covering append, pending, and summary commands.
 - `tests/test_move_skills.py` -- The file contains Python unittest cases for a move_skills script, testing copy and link operations with privacy checks.
+- `tests/test_peer_status.py` -- A Python test file for peer_status.py that verifies SSH output parsing, lock detection, session selection, and read-only remote script behavior.
 - `tests/test_plan_split_scripts.py` -- Tests three plan-split-patterns scripts on a fake Agent Manager checkout using unittest.
 - `tests/test_precompact_skill_update.py` -- It contains Python unit tests for a script that triggers skill updates before context compaction.
 - `tests/test_principles_headings.py` -- A Python test file that validates SKILL.md has ordered P-1 to P-24 headings with summary lines and Plan and Review check bullets.

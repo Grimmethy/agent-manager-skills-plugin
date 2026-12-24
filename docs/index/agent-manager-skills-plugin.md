@@ -10,7 +10,7 @@
 - [[doc/index/agent-manager-skills-plugin-root|./]] -- 5 files
 - [[doc/index/agent-manager-skills-plugin-claude-md|claude-md/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-docs-agents|docs/agents/]] -- 1 file
-- [[doc/index/agent-manager-skills-plugin-scripts|scripts/]] -- 12 files
+- [[doc/index/agent-manager-skills-plugin-scripts|scripts/]] -- 13 files
 - [[doc/index/agent-manager-skills-plugin-skills-accountant|skills/accountant/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-act-as-local-agent|skills/act-as-local-agent/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-act-as-local-agent-scripts|skills/act-as-local-agent/scripts/]] -- 2 files
@@ -100,7 +100,7 @@
 - [[doc/index/agent-manager-skills-plugin-skills-security|skills/security/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-session-startup|skills/session-startup/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-session-startup-archive-2026-12-21|skills/session-startup/archive/2026-12-21/]] -- 1 file
-- [[doc/index/agent-manager-skills-plugin-skills-session-startup-scripts|skills/session-startup/scripts/]] -- 1 file
+- [[doc/index/agent-manager-skills-plugin-skills-session-startup-scripts|skills/session-startup/scripts/]] -- 2 files
 - [[doc/index/agent-manager-skills-plugin-skills-skill-builder|skills/skill-builder/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-system-optimization|skills/system-optimization/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-system-optimization-scripts|skills/system-optimization/scripts/]] -- 2 files
@@ -110,5 +110,5 @@
 - [[doc/index/agent-manager-skills-plugin-skills-worker-tuning|skills/worker-tuning/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-worker-tuning-logs|skills/worker-tuning/logs/]] -- 6 files
 - [[doc/index/agent-manager-skills-plugin-skills-worker-tuning-scripts|skills/worker-tuning/scripts/]] -- 1 file
-- [[doc/index/agent-manager-skills-plugin-tests|tests/]] -- 23 files
+- [[doc/index/agent-manager-skills-plugin-tests|tests/]] -- 24 files
 <!-- wiki-index:end -->
