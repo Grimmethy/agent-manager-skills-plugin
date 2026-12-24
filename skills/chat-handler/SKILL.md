@@ -64,6 +64,9 @@ Owner, 2026-12-14: "The handler will be Cletus' interface with the backend." and
 - 2026-12-24 (Cletus Handler session): a request can wait on a build ("before you send her anything, make sure you have the capabilities"). Leave it open, write the task ids it waits on in the record of the day, and take it up again when they are merged AND the running copy has them [automated by: cletus-handler-role-in-the-multi-chat-system FF-18].
 - 2026-12-24 (Cletus Handler session): a change to what he is shown can come out in what he says: after the digest of his earlier replies went live, he posted the digest line itself. After each deploy that touches his prompt or history, read his next five real replies before calling it good.
 
+- 2026-12-24 (Cletus Handler session): right before posting an approved reply, read the channel once more and post only if nothing newer was said. A request that waits on a build gets its reply but no `done`: it then stays on the open list, which is wanted (but `wait` returns at once while it is open, so watch for a new id, not for the return).
+- 2026-12-24 (Cletus Handler session): the owner's hold on Discord messages (2026-12-23, until the upgrades are live) was lifted for two named replies only; a message to a member still needs the owner's yes on the wording.
+
 ## Automated
 (none yet)
 - 2026-12-15 (session 446f4d77): Cletus promised work ('I'll file...') with no PASS line three times; friction ...1797338486581 filed premium (code check for promises). Until merged: when the owner asks for an action in Discord and Cletus replies with a promise, check the request list for it.
