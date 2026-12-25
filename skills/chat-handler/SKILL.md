@@ -83,6 +83,9 @@ Owner, 2026-12-14: "The handler will be Cletus' interface with the backend." and
 - 2026-12-25 (owner): "make all Cletus related items premium": every unfinished Feature Forge item and queued task of his is premium, new ones too. This replaces the no-premium part of the 2026-12-24 line; the no-critical-slot part was not changed.
 - 2026-12-25: rebuild his page registry when new entries should be found: copy the registry and both package files, run `registry-build --out <registry>.new` with the roots from library.toml (seconds), compare the slugs (none may be gone), run package-load for both lists against the new file (every page readable), then move it into place. No restart is needed: it is read on every message.
 
+- 2026-12-25: he says pages are "not on your list": that text comes only from cletus_library.py when a READ name is not exactly a listed slug. If the history file shows the list was loaded and nothing opened at that minute, he wrote the long name wrong; the list itself is fine (check with the library's own `_index` and `_open`).
+- 2026-12-25: an approved reply can be overtaken: the owner had moved on in the channel while the wording waited here, so it was held and shown again instead of posted.
+
 ## Automated
 (none yet)
 - 2026-12-15 (session 446f4d77): Cletus promised work ('I'll file...') with no PASS line three times; friction ...1797338486581 filed premium (code check for promises). Until merged: when the owner asks for an action in Discord and Cletus replies with a promise, check the request list for it.
