@@ -53,6 +53,8 @@ A feature is looked after until it is 100% done: every piece merged, the service
 - Never merge by plain git without the owner's yes for that merge.
 
 ## Critical list
+**The session that looks after this list follows `references/critical-slot-manager.md`. Merging finished branches is a standard part of that role** (owner 2026-12-24), until the merge loop is fast enough to rely on.
+
 Five items; **only the owner adds** (a session's `POST /api/critical` only records a suggestion). Using the owner's button or the label `operator-ui` needs the owner's explicit yes each time. **Clear by id only** (`node src/critical-state.js clear <id>`, check it takes the id); never `POST /api/critical/clear` without an id, it removes everything. Read the whole list first (`instances/critical-state.json` or `critical-state.js status`; `GET /api/critical` shows one). Sessions suggest what should be critical.
 
 **Standing yes for the second node (owner 2026-12-24, to the session that manages it):** "You have standing permission to use the critical slots if they are available for the purpose of keeping Grimm running properly and smoothly." That session may add a task with `POST /api/critical {type, id, by: "operator-ui"}` when a place is free and the fix keeps that node working; read the list before and after, and report each one. It does not cover other work, other sessions, or clearing an item to make room.

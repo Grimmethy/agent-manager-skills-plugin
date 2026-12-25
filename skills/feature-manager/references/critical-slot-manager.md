@@ -1,0 +1,20 @@
+# Critical slot manager
+
+One session at a time keeps the items on the critical list moving until they are merged and live. **Merging is a standard duty of this role** (owner 2026-12-24: "We have had too many instances come up where we are blocked by merges more than anything else. It has to be a standard part of the role until we can get it properly, automated it and running quickly."). Retire step 3 only when the owner says the merge loop can be relied on.
+
+## Each round
+1. `python3 scripts/critical_status.py` on the primary node: for each item, the first step that holds it. [stays manual: until the overseer reports it]
+2. Pin the first step that can be built, for each item. Pin again after every split and merge: new steps start without a pin. [automated by: the critical band, pipeline-ops 1797924492318]
+3. **Merge.** `python3 scripts/merge_backlog.py` lists finished branches. Order: critical, then fixes that make merging itself faster, then premium, then the rest. For each: read the whole diff, run its tests on a trial merge through `boxed.sh`, then `merge_ready.sh`. One merge request at a time. Safety-check code: every step of `merge-safety-check-code.md`. [automated by: the merge loop, once its upgrades are live: agent-manager 1798158232984 (scans), 1798164998795 (repeated verdicts), 1798157113457 (slow route)]
+4. After a merge: is it live (restart what runs it)? Pin the next step. [stays manual: judgement]
+5. A step that stopped: read why, supply the fact, send it back (skill `failure-reading`). [stays manual: judgement]
+6. Never end a round with nothing armed: a running merge job or an event watch must wake the session. [stays manual: the session's own duty]
+7. Report: items moved, merges done, backlog count now and at the last report. [stays manual: answering the owner]
+
+## Limits
+- The owner's yes is still needed for code that decides what a session, chat or role may run or approve, and for money, deletion, outward-facing changes and switching a lane or mode on.
+- Only the owner adds, swaps or orders critical items (exception: the standing yes for free places, SKILL.md).
+- Hand-over: when the session that holds the role reaches its usage limit, the owner names another; write who holds it and until when.
+
+## Learned
+- 2026-12-24: at take-over nothing critical was being built. Five finished branches, none with a verdict, held three of the five items. 68 finished branches waited in all, 46 premium; one merge took 10 to 25 minutes, mostly waiting for branch scans.
