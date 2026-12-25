@@ -64,7 +64,9 @@ DEFAULT_REASON="Merge-ready check: the trial merge onto the base is clean and th
 # A scan the dashboard could not finish in its own 30 s answers {"error": ...} and goes on in the background: the list is still the old one, without the verdict
 # (2026-12-23: a merge was refused with "verdict is None"). Ask again until a scan finishes, at most 4 times; the merge route still decides.
 scan(){ local o i; for i in 1 2 3 4; do o=$(curl -s -m 120 -X POST "localhost:7420/api/git/unmerged-branches/scan-project?project=$R"); case "$o" in ''|*'"error"'*) sleep 15;; *) return 0;; esac; done; echo "no scan finished in 4 tries; the list may be old"; }
-python3 "$HERE/record_verdict.py" "$R" "$B" "$SHA" merge "${REASON:-$DEFAULT_REASON}" || echo "(the verdict call did not answer; it may still be recorded)"
+# A branch pushed to just before this run is still listed with its old commit, and the verdict is refused ("verdict is for an older commit"): scan, then record once more (2026-12-25).
+rec(){ python3 "$HERE/record_verdict.py" "$R" "$B" "$SHA" merge "${REASON:-$DEFAULT_REASON}"; }
+rec || { scan; rec; } || echo "(the verdict call did not answer; it may still be recorded)"
 scan
 landed(){ git -C "$R" fetch -q origin 2>/dev/null; git -C "$R" merge-base --is-ancestor "$SHA" "origin/$BASE" 2>/dev/null; }
 dash_pids(){ ps -eo pid,comm,args | awk '$2 ~ /^python/ && $0 ~ /python\/dashboard\/app\.py/ {print $1}' | sort | tr '\n' ' '; }
