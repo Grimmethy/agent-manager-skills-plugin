@@ -60,6 +60,8 @@ Owner rules (CLAUDE.md): "A workaround is a finding" (rule 2), "check for an exi
 ## Automated
 (none yet)
 
+- 2026-12-24 (model capability terminal): before filing a change to a score or a ranking, run the proposed rule over the live data and read the ten biggest movers. A task that counted skill pointers as capability would have lifted two unrelated features by 66 and 78 places; a node had built it before the rule was tested. A task in review cannot be amended: only a `hold` verdict on its branch stops it.
+
 ## Learned (2026-12-12)
 - The dedupe gate can call a new finding a SIGHTING of an unrelated task when `keys` are generic words (LEAVE-FOR-OWNER matched the checker-loop task; a Feature Forge slowness finding matched a narrow-layout hub). Use two specific phrases as `keys` and a specific `where`; re-run `--check` and read the 'closest' it prints before filing. A false sighting files nothing.
 - Never put a number, cap or deadline in a filed task that the owner did not set (rule 9): write 'a setting the owner sets in config' or 'measured from the records'.
