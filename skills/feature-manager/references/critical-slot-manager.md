@@ -52,4 +52,6 @@ One session at a time keeps the items on the critical list moving until they are
 - 2026-12-25: a refusal that says code or a test is missing can be the reviewer misreading a complete draft. Before correcting the task, apply rawDiff to clean base in a scratch worktree and run its tests; send it back with send_back.py and say what was measured. Over ssh put `~/.local/bin` on PATH first (it needs skill-config), and give the project as its bare folder name, not a path.
 - 2026-12-25: test a new power against every part of the owner's limit, not only its tests: the rewrite action protected the acceptance list but let the task text lose the owner's words.
 - 2026-12-25: a wiring step can name a hook that does not exist or fires at the wrong moment (per model turn, also on success, also for its own turns). Answer with the exact place, once per run, failures only, no recursion, and a switch that starts off.
+- 2026-12-25: when a branch sends something to another machine, look for the receiving route on that side (`git grep` the path in the server). Its tests use a fake post and pass although the real one answers 404. Merge if the main part works without it, and file the missing side.
+- 2026-12-25: a trigger on a record must ignore history lines added in the same folder (branch notes, verdicts in done/): wake on a change of folder, or on a refusal.
 
