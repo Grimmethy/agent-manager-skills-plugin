@@ -98,4 +98,5 @@ One session at a time keeps the items on the critical list moving until they are
 - 2026-12-25: leave no unused import behind in finished code: a reviewer read one as proof that the change was never applied. When a refusal quotes errors, compare them with the builder's own test output before believing them.
 - 2026-12-25: approved code is still read for what it stops doing: a puller change passed its idea review and dropped the 10-minute safety timer.
 - 2026-12-25: the pipeline's own merger also merges what waits in your line. Look at origin first; if it is there, do only the restart that was planned after it.
+- 2026-12-25: 0 differences on live data proves only the cases that exist today. A second reader of the merge gate found from the code what 876 live branches could not show: a hub sibling known by a commit trailer and not in pieceBranches, a fetch limit cut from 180 s to 30 s, a "read" step that writes verdicts, and an uncaught fetch error. Ask the reader to prove it wrong, name the side effects of the replaced function, and do it BEFORE sending the final version to a lane.
 
