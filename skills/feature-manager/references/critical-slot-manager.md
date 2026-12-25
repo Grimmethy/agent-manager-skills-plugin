@@ -78,4 +78,7 @@ One session at a time keeps the items on the critical list moving until they are
 - 2026-12-25: check that a named test command exists in the repo before writing it as acceptance: agent-manager has no pytest (use .venv/bin/python -B -m unittest python.dashboard.<module>), and a finished test file was refused only for that.
 - 2026-12-25: file_friction.py refuses half of a hand split as a sighting of the original while the original still reads like it. Keep it as one task with one short text instead of searching for keys that pass.
 - 2026-12-25: a break that no test catches in code nothing calls yet: merge, but first write the missing test into the text of the step that starts to use it, and read that text back.
+- 2026-12-25: a branch that changes how the dashboard starts gets a real start before it merges, never on the live ports or home: `unshare --user --map-root-user --net --pid --fork --mount-proc --kill-child`, `ip link set lo up`, `env -i` with a temporary HOME and its own port, then curl. For a behaviour (a request surviving a reload) use a ten-line server with the real module and show both cases, with and without the change.
+- 2026-12-25: put a merge that restarts the dashboard last in the line, and start it only when the ones before it are on origin (`git merge-base --is-ancestor <sha> origin/<base>`).
+- 2026-12-25: several approved branches merge from one background script that calls merge_ready.sh once per branch, one after another; each has its own reason and its own origin check.
 
