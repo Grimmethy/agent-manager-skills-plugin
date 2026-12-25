@@ -94,6 +94,8 @@ Chat session files: `~/.local/state/agent-manager-chat-plugin/sessions/.agent-ma
 
 - 2026-12-25 (Cletus handler terminal): an item that says "show X in the panel" must name the PAGE file (web/*.js) as well as the server file: a lane sent the new field from the server, tests were green, and nothing on the page used it. Before a merged step makes real changes for the first time (decisions, stars), rehearse it on copies of the real data with the outward action stubbed: it showed 9 public stars instead of the 38 told to the owner, and many little-known npm packages among the "adopt" results. A licence check is not a safety check: a package new to a repo needs a person's yes.
 
+- 2026-12-25 (session 25fb4dcf): a Grill on "Cloud lane" dies in seconds when the cloud account is at its weekly limit (the panel shows a long `claude -p failed ... usage_limit_reached` text, wider than the phone). End, End again, pick Local in the model list, Start: the first round came in about 3 minutes with both cards building. At 375 px everything worked in the scaled wrapper without widening: filter, card, Grill, model list (click, Down or Up, Return, zoom to check), Start, End.
+
 ## Automated
 (none yet)
 - 2026-12-13 (session 7a7eb23d): every item body names where a person sees its state, as its own line: `P-5: shows in <tab, card or strip line, one column at 375 px>` or `P-5: no person would ask: <reason>`. The planner stops with needs-clarification ("missing P-5 visibility answer") on any item that adds state without one; the ranking entry's FF-2 lost a stall to it. Put the Failure states and the live check on their own lines too: a decomposed item must carry each into some piece.
