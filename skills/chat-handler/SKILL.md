@@ -80,6 +80,9 @@ Owner, 2026-12-14: "The handler will be Cletus' interface with the backend." and
 - 2026-12-25 (Cletus handler terminal, grimm): "he says he cannot look it up": his list's history file shows whether the list was loaded (`listed`) and whether he opened anything (`opened`) at the time of the message; loaded and nothing opened means no title fitted, and he has no search until context pools FF-15 and FF-16 are live. The owner may call a feature by another name: score the words of the question against the page registry's slugs (most words held first). The registry is only as new as its last `registry-build`.
 - 2026-12-25: the "couldn't open our character book" line: the start code was live but its setting was empty. `start_url` under `[characters]` in his config.toml is the dashboard's ensure-started route for characterforge (not restart); settings are read only when the plugin starts. A merged fix that needs a setting is not live until the setting is there.
 
+- 2026-12-25 (owner): "make all Cletus related items premium": every unfinished Feature Forge item and queued task of his is premium, new ones too. This replaces the no-premium part of the 2026-12-24 line; the no-critical-slot part was not changed.
+- 2026-12-25: rebuild his page registry when new entries should be found: copy the registry and both package files, run `registry-build --out <registry>.new` with the roots from library.toml (seconds), compare the slugs (none may be gone), run package-load for both lists against the new file (every page readable), then move it into place. No restart is needed: it is read on every message.
+
 ## Automated
 (none yet)
 - 2026-12-15 (session 446f4d77): Cletus promised work ('I'll file...') with no PASS line three times; friction ...1797338486581 filed premium (code check for promises). Until merged: when the owner asks for an action in Discord and Cletus replies with a promise, check the request list for it.
