@@ -79,6 +79,9 @@ Chat session files: `~/.local/state/agent-manager-chat-plugin/sessions/.agent-ma
 
 - 2026-12-25 (Cletus handler terminal): whole route at 375 px in a 500 px wide tab: click the Body, type it, shift+Tab, type the title, then scroll with the pointer on the "Add item" heading (over the Body it scrolls the text only) to reach Deps and the button. "Added FF-n" shows under the button; the form is empty again and takes the next item at once. For Create, scroll with the pointer on the dashboard header first, then in the pane.
 
+- 2026-12-25 (Cletus handler terminal): Rust is on wok and grimm as /usr/lib/rust-1.91 (`cargo-1.91`, `rustc-1.91`; the lane sandbox finds it); `which cargo` finding nothing does not mean it is missing. The web target exists only on grimm in ~/.cargo/bin (rustup 1.91.1, wasm32-unknown-unknown).
+- 2026-12-25: seven first items of new Rust repos all stopped the same ways: the text says to wait for another ENTRY (a lane cannot confirm it), the repo does not exist yet, or a design question is open. For a new repo: create it first, write every decision and number into the text, name no gate in prose, one source file per item. filing.size_warnings needs a real slug: use an existing entry's.
+
 ## Automated
 (none yet)
 - 2026-12-13 (session 7a7eb23d): every item body names where a person sees its state, as its own line: `P-5: shows in <tab, card or strip line, one column at 375 px>` or `P-5: no person would ask: <reason>`. The planner stops with needs-clarification ("missing P-5 visibility answer") on any item that adds state without one; the ranking entry's FF-2 lost a stall to it. Put the Failure states and the live check on their own lines too: a decomposed item must carry each into some piece.
