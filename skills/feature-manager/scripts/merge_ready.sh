@@ -67,12 +67,15 @@ scan(){ local o i; for i in 1 2 3 4; do o=$(curl -s -m 120 -X POST "localhost:74
 python3 "$HERE/record_verdict.py" "$R" "$B" "$SHA" merge "${REASON:-$DEFAULT_REASON}" || echo "(the verdict call did not answer; it may still be recorded)"
 scan
 landed(){ git -C "$R" fetch -q origin 2>/dev/null; git -C "$R" merge-base --is-ancestor "$SHA" "origin/$BASE" 2>/dev/null; }
+dash_pids(){ ps -eo pid,comm,args | awk '$2 ~ /^python/ && $0 ~ /python\/dashboard\/app\.py/ {print $1}' | sort | tr '\n' ' '; }
 for attempt in 1 2 3; do
+  before=$(dash_pids)
   out=$(timeout 700 python3 "$HOME/.claude/skills/build-loop/scripts/merge_branch.py" "$B" "$SHA" --project "$R" --lock-wait 300 2>&1 | q | head -1 | cut -c1-200)
   if landed; then echo "MERGED into $BASE (request $attempt): $out"; exit 0; fi
   case "$out" in
     *409*|*mid-apply*|*WAITED*) echo "request $attempt: $out -> a short wait, then once more"; sleep 30; continue;;      # the apply loop or another merge held the lock: nothing was sent or done
     *"route answered 500"*"git fetch"*"failed"*|*"route answered 503"*'"network"'*) echo "request $attempt: $out -> the server's fetch failed before the merge and nothing landed; a short wait, then once more"; sleep 30; continue;;      # answered, so no request is still running (2026-12-25: a ref lock held by another fetch cost a 25-minute wait)
+    *"Remote end closed connection"*) now=$(dash_pids); if [ -n "$now" ] && [ "$now" != "$before" ]; then echo "request $attempt: the dashboard restarted during the merge (its own .py files changed) and nothing landed; that request died with it -> once more"; sleep 45; if landed; then echo "MERGED into $BASE (request $attempt, seen after the restart)"; exit 0; fi; continue; fi;;      # 2026-12-25; not needed once both merge routes hold the reload (task 1797350206001)
     *"need a current chat/manual merge"*) if [ "$attempt" = 1 ]; then echo "request 1 refused before the dashboard saw the new verdict -> fresh scan, then once more (2026-12-06: every first request was refused this way)"; scan; sleep 20; continue; fi
                                 echo "request $attempt REFUSED: $out"; exit 1;;
     *REFUSED*)                  echo "request $attempt REFUSED: $out"; echo "   The dashboard does not list the branch as a current, conflict-free merge. Ask for a fresh scan (it was asked once above), check the verdict is recorded, then run this again. Do not force."; exit 1;;
