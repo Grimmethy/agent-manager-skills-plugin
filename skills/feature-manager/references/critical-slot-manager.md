@@ -59,4 +59,6 @@ One session at a time keeps the items on the critical list moving until they are
 - 2026-12-25: tasks of a critical feature can live in the pipeline-ops or feature-forge queue: search all three before saying a record is gone. Pins are kept in work-queue-pins.json, not in the GET answer.
 - 2026-12-25: send_back.py works only while the task is in blocked/; the overseer requeues a refusal within a minute. After that take the diff from the record's copy in queue/node-packages/ (search it for rawDiff) and amend the queued task with it.
 - 2026-12-25: for a path that is switched off, check with the real validator that the real caller supplies every field it needs. The developer-turn `on` path passed 12 tests, but enqueue would have refused every real case (no feature id, no module).
+- 2026-12-25: something added to a task by an operator must be written as a numbered REQUIREMENT at the top of the text; a note further down is judged "not asked for" and the draft is refused for doing it.
+- 2026-12-25: a pinned task at the front that a node with free lanes does not take: count its history entries 'node-blocked <node>'. Two and the registry never offers it again (MAX_NODE_BLOCKS, src/node-claim.js), also after an answer or amend; fix filed premium 2026-12-25. Until then only the primary's lanes take it.
 
