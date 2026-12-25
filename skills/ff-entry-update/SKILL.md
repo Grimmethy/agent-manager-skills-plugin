@@ -77,6 +77,8 @@ Chat session files: `~/.local/state/agent-manager-chat-plugin/sessions/.agent-ma
 
 - 2026-12-25 (Cletus handler terminal): cutting a filed item that is too big: narrow THAT item to its first piece (keep its header comment with the task link), add the other pieces right after it with deps, Save, then send its stuck task the narrower scope through the needs-clarification answer route ("this task is now only ...; do not decompose"). No refile and no lost link. grimm has no xclip: select from the item's heading to the next one (click, Home, scroll, shift+click) and type the block in two chunks; compare the saved file with the planned text.
 
+- 2026-12-25 (Cletus handler terminal): whole route at 375 px in a 500 px wide tab: click the Body, type it, shift+Tab, type the title, then scroll with the pointer on the "Add item" heading (over the Body it scrolls the text only) to reach Deps and the button. "Added FF-n" shows under the button; the form is empty again and takes the next item at once. For Create, scroll with the pointer on the dashboard header first, then in the pane.
+
 ## Automated
 (none yet)
 - 2026-12-13 (session 7a7eb23d): every item body names where a person sees its state, as its own line: `P-5: shows in <tab, card or strip line, one column at 375 px>` or `P-5: no person would ask: <reason>`. The planner stops with needs-clarification ("missing P-5 visibility answer") on any item that adds state without one; the ranking entry's FF-2 lost a stall to it. Put the Failure states and the live check on their own lines too: a decomposed item must carry each into some piece.
