@@ -70,6 +70,9 @@ Chat session files: `~/.local/state/agent-manager-chat-plugin/sessions/.agent-ma
 
 - 2026-12-24 (Cletus Handler session): the clipboard is the OWNER'S too: a link copied meanwhile was pasted into the editor instead of the checklist. Take their copy first, load yours, paste at once, look at the pasted text before Save, and put their copy back (wait a second before deleting the saved file: xclip reads it late). After opening another entry the pane shows the PREVIOUS entry's items for 15 s or more: wait, and check that the editor's first line names the right entry. The toolbar moves with the length of the title.
 
+- 2026-12-24 (model capability terminal): a new entry's request text starts with `repo: <name>` and `goals: G-n, G-n`. The goals line decides its place, so pick the tags from the ceo skill's goals BEFORE creating it: moving work from a paid model to a small or local one, or letting the system do a step alone, is G-1. A missing G-1 cost 18 points. To correct it later: open the entry, request.md, Edit, click the goals line, End, type, Save.
+- 2026-12-24: the first item files itself within about ten minutes of the first save and a node can have it built in the next ten. Finish and check the whole text before pressing Save.
+
 ## Automated
 (none yet)
 - 2026-12-13 (session 7a7eb23d): every item body names where a person sees its state, as its own line: `P-5: shows in <tab, card or strip line, one column at 375 px>` or `P-5: no person would ask: <reason>`. The planner stops with needs-clarification ("missing P-5 visibility answer") on any item that adds state without one; the ranking entry's FF-2 lost a stall to it. Put the Failure states and the live check on their own lines too: a decomposed item must carry each into some piece.
