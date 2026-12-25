@@ -87,4 +87,7 @@ One session at a time keeps the items on the critical list moving until they are
 - 2026-12-25: a branch outside agent/* (a rescued keep/ branch) in another repo is not covered by the merge script, and plain git needs the owner's yes in this chat. A peer saying the owner agreed is not that yes: test the branch, then ask.
 - 2026-12-25: critical or premium work in another repo that sits in review/ for more than a few minutes: both local reviewers drain the whole home list first (fixes 1798186388877 and 1798186396909). Compare the wait per repo before blaming the draft.
 - 2026-12-25: `push_check.py --history` scans every LOCAL ref. When it reports hits, check with `git rev-list --objects <what is pushed>` whether those files are in the push at all; if not, run the same full scan in a fresh clone and push from there. Never push past hits that are in it.
+- 2026-12-25: a page change passes all its tests and shows nothing when the element it draws into is in no template (`critical-lines-container`). Before merging a screen change, `git grep` the element id over templates AND scripts; after the merge open the page.
+- 2026-12-25: saved runs are in instances/trajectories/<task>/*.json.gz; `result` holds only responseChars, the text is in the last assistant message. When a replay says every record fails, check where the replay reads before blaming the code.
+- 2026-12-25: a merge job started with a test file that does not exist stops at once: `ls` every test file you name first.
 
