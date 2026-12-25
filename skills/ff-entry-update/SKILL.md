@@ -96,6 +96,8 @@ Chat session files: `~/.local/state/agent-manager-chat-plugin/sessions/.agent-ma
 
 - 2026-12-25 (session 25fb4dcf): a Grill on "Cloud lane" dies in seconds when the cloud account is at its weekly limit (the panel shows a long `claude -p failed ... usage_limit_reached` text, wider than the phone). End, End again, pick Local in the model list, Start: the first round came in about 3 minutes with both cards building. At 375 px everything worked in the scaled wrapper without widening: filter, card, Grill, model list (click, Down or Up, Return, zoom to check), Start, End.
 
+- 2026-12-25 (session 25fb4dcf): the local model as interviewer proposes caps, timers and default-on switches against recorded owner decisions, and its checklist-diff came back twice without real `pieces` (written as text in the body, deps lost). Do not send a third round: Save to interview, End, write the items yourself from the interview, the owner's decisions and the code (one task per item, no pieces), run failure_states.problems and filing.lint on them, and type them in the raw editor (Edit, click the text, ctrl+End; about 5,000 characters per `type` action went in without a timeout at 375 px). Say in the report who wrote the items.
+
 ## Automated
 (none yet)
 - 2026-12-13 (session 7a7eb23d): every item body names where a person sees its state, as its own line: `P-5: shows in <tab, card or strip line, one column at 375 px>` or `P-5: no person would ask: <reason>`. The planner stops with needs-clarification ("missing P-5 visibility answer") on any item that adds state without one; the ranking entry's FF-2 lost a stall to it. Put the Failure states and the live check on their own lines too: a decomposed item must carry each into some piece.
