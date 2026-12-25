@@ -114,5 +114,48 @@ class HubParent(unittest.TestCase):
                 ts.projects = orig
 
 
+class ProjectsConfig(unittest.TestCase):
+    """A missing or unreadable config is a loud error, never an empty project list (the 'no projects' masking bug)."""
+
+    def setUp(self):
+        self.saved = ts.CORE
+        self.dir = tempfile.mkdtemp(prefix='task-status-cfg-')
+
+    def tearDown(self):
+        ts.CORE = self.saved
+
+    def test_the_placeholder_is_a_config_error_not_an_empty_list(self):
+        ts.CORE = '{AM_REPO}'
+        with self.assertRaises(ts.ConfigError) as cm:
+            ts.projects()
+        self.assertIn('AM_REPO', str(cm.exception))
+
+    def test_a_directory_without_projects_json_is_a_config_error(self):
+        ts.CORE = self.dir
+        with self.assertRaises(ts.ConfigError) as cm:
+            ts.projects()
+        self.assertIn('projects.json', str(cm.exception))
+
+    def test_a_malformed_projects_json_is_a_config_error(self):
+        open(os.path.join(self.dir, 'projects.json'), 'w').write('{not json')
+        ts.CORE = self.dir
+        with self.assertRaises(ts.ConfigError):
+            ts.projects()
+
+    def test_an_empty_project_list_is_valid_and_returns_empty(self):
+        open(os.path.join(self.dir, 'projects.json'), 'w').write('[]')
+        ts.CORE = self.dir
+        self.assertEqual(ts.projects(), [])
+
+    def test_the_script_exits_2_with_a_config_message_when_AM_REPO_is_unset(self):
+        env = {k: v for k, v in os.environ.items() if k != 'AM_REPO'}
+        env['HOME'] = self.dir
+        r = subprocess.run([sys.executable, '-B', os.path.join(HERE, 'task_status.py'), 'x'], capture_output=True, text=True, env=env)
+        self.assertEqual(r.returncode, 2, r.stderr)
+        self.assertIn('CONFIG ERROR', r.stderr)
+        self.assertIn('AM_REPO', r.stderr)
+        self.assertNotIn('PHASE not-found', r.stdout)
+
+
 if __name__ == '__main__':
     unittest.main()

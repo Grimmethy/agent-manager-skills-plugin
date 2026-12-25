@@ -32,11 +32,19 @@ CORE = value('AM_REPO', missing='{AM_REPO}')
 STATES = ['adhoc', 'pending', 'drafting', 'approved', 'review', 'blocked', 'needs-clarification', 'awaiting-confirm', 'coordinating', 'done']
 
 
+class ConfigError(RuntimeError):
+    """A machine value (AM_REPO or projects.json) is missing or unreadable: a config error, never an empty project list."""
+
+
 def projects():
+    if CORE == '{AM_REPO}':
+        raise ConfigError('AM_REPO is not set (the placeholder {AM_REPO} came back): set AM_REPO in skill-config')
+    path = f'{CORE}/projects.json'
     try:
-        return json.load(open(f'{CORE}/projects.json'))
-    except (OSError, ValueError):
-        return []
+        with open(path) as f:
+            return json.load(f)
+    except (OSError, ValueError) as e:
+        raise ConfigError(f'cannot read {path}: {e}') from e
 
 
 def find_records(fragment, label=None):
@@ -190,7 +198,10 @@ def main():
         print(__doc__); return 2
     fragment = args[0]
     label = args[args.index('--project') + 1] if '--project' in args else None
-    phase, info = compute(fragment, label)
+    try:
+        phase, info = compute(fragment, label)
+    except ConfigError as e:
+        print(f'CONFIG ERROR: {e}', file=sys.stderr); return 2
     if info is None:
         print('PHASE not-found'); print(f'no record with "{fragment}" in any live queue (a record still in a scratch pipeline dir is not live)'); return 0
     shown = {k: v for k, v in info.items() if k != 'history'}
