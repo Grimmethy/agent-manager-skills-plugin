@@ -72,6 +72,7 @@ for attempt in 1 2 3; do
   if landed; then echo "MERGED into $BASE (request $attempt): $out"; exit 0; fi
   case "$out" in
     *409*|*mid-apply*|*WAITED*) echo "request $attempt: $out -> a short wait, then once more"; sleep 30; continue;;      # the apply loop or another merge held the lock: nothing was sent or done
+    *"route answered 500"*"git fetch"*"failed"*|*"route answered 503"*'"network"'*) echo "request $attempt: $out -> the server's fetch failed before the merge and nothing landed; a short wait, then once more"; sleep 30; continue;;      # answered, so no request is still running (2026-12-25: a ref lock held by another fetch cost a 25-minute wait)
     *"need a current chat/manual merge"*) if [ "$attempt" = 1 ]; then echo "request 1 refused before the dashboard saw the new verdict -> fresh scan, then once more (2026-12-06: every first request was refused this way)"; scan; sleep 20; continue; fi
                                 echo "request $attempt REFUSED: $out"; exit 1;;
     *REFUSED*)                  echo "request $attempt REFUSED: $out"; echo "   The dashboard does not list the branch as a current, conflict-free merge. Ask for a fresh scan (it was asked once above), check the verdict is recorded, then run this again. Do not force."; exit 1;;
