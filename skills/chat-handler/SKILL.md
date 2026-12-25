@@ -86,6 +86,9 @@ Owner, 2026-12-14: "The handler will be Cletus' interface with the backend." and
 - 2026-12-25: he says pages are "not on your list": that text comes only from cletus_library.py when a READ name is not exactly a listed slug. If the history file shows the list was loaded and nothing opened at that minute, he wrote the long name wrong; the list itself is fine (check with the library's own `_index` and `_open`).
 - 2026-12-25: an approved reply can be overtaken: the owner had moved on in the channel while the wording waited here, so it was held and shown again instead of posted.
 
+- 2026-12-25 (owner): merge finished Cletus fixes yourself ("the merge loop is slow and needs all the help it can get"), with merge_ready.sh. Check the stage first: "waiting for a merge" can be waiting for a REVIEW (no agent/ branch yet). Read the diff for the path where he ends with no text: an empty reply raises and the owner gets silence.
+- 2026-12-25: a session never runs his reply code by hand to test an answer: ollama_client goes to the local model address by default. After a deploy the owner asks again; no route re-answers an old message.
+
 ## Automated
 (none yet)
 - 2026-12-15 (session 446f4d77): Cletus promised work ('I'll file...') with no PASS line three times; friction ...1797338486581 filed premium (code check for promises). Until merged: when the owner asks for an action in Discord and Cletus replies with a promise, check the request list for it.
