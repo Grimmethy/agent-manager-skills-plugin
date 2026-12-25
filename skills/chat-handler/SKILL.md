@@ -89,6 +89,9 @@ Owner, 2026-12-14: "The handler will be Cletus' interface with the backend." and
 - 2026-12-25 (owner): merge finished Cletus fixes yourself ("the merge loop is slow and needs all the help it can get"), with merge_ready.sh. Check the stage first: "waiting for a merge" can be waiting for a REVIEW (no agent/ branch yet). Read the diff for the path where he ends with no text: an empty reply raises and the owner gets silence.
 - 2026-12-25: a session never runs his reply code by hand to test an answer: ollama_client goes to the local model address by default. After a deploy the owner asks again; no route re-answers an old message.
 
+- 2026-12-25: merging a fix whose task is still in review/: end the commit with `Task: <id> (adhoc/manual)`. Without the bracket part, and with no mergedAt on the record, every task that depends on it waits for ever (check with dependencyState in agent-manager src/dependency-release.js). After the merge: Mark done in Feature Forge first, then archive the review copy with the merge commit as the reason.
+- 2026-12-25: a page list check of your own writes `listed` and `opened` rows to the history file too: compare times with your own commands before reading them as his.
+
 ## Automated
 (none yet)
 - 2026-12-15 (session 446f4d77): Cletus promised work ('I'll file...') with no PASS line three times; friction ...1797338486581 filed premium (code check for promises). Until merged: when the owner asks for an action in Discord and Cletus replies with a promise, check the request list for it.
