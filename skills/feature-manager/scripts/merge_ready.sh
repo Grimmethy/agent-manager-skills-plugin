@@ -67,12 +67,12 @@ scan(){ local o i; for i in 1 2 3 4; do o=$(curl -s -m 120 -X POST "localhost:74
 # A branch pushed to just before this run is still listed with its old commit, and the verdict is refused ("verdict is for an older commit"): scan, then record once more (2026-12-25).
 rec(){ python3 "$HERE/record_verdict.py" "$R" "$B" "$SHA" merge "${REASON:-$DEFAULT_REASON}"; }
 rec || { scan; rec; } || echo "(the verdict call did not answer; it may still be recorded)"
-scan
+# No scan here (2026-12-25): merge_branch.py --direct reads the saved verdict and git for this one branch. A scan runs only when the verdict is not saved yet.
 landed(){ git -C "$R" fetch -q origin 2>/dev/null; git -C "$R" merge-base --is-ancestor "$SHA" "origin/$BASE" 2>/dev/null; }
 dash_pids(){ ps -eo pid,comm,args | awk '$2 ~ /^python/ && $0 ~ /python\/dashboard\/app\.py/ {print $1}' | sort | tr '\n' ' '; }
 for attempt in 1 2 3; do
   before=$(dash_pids)
-  out=$(timeout 700 python3 "$HOME/.claude/skills/build-loop/scripts/merge_branch.py" "$B" "$SHA" --project "$R" --lock-wait 300 2>&1 | q | head -1 | cut -c1-200)
+  out=$(timeout 700 python3 "$HOME/.claude/skills/build-loop/scripts/merge_branch.py" "$B" "$SHA" --project "$R" --lock-wait 300 --direct --base "$BASE" 2>&1 | q | head -1 | cut -c1-200)
   if landed; then echo "MERGED into $BASE (request $attempt): $out"; exit 0; fi
   case "$out" in
     *409*|*mid-apply*|*WAITED*) echo "request $attempt: $out -> a short wait, then once more"; sleep 30; continue;;      # the apply loop or another merge held the lock: nothing was sent or done
