@@ -73,6 +73,8 @@ Recurring lessons: the HDD is the shared bottleneck (repos, queues, models, /tmp
 - 2026-12-14: a cleaner that is merged and registered may still never run: check something executes the schedule and there is a run ledger. The scratch cleaner sat unrun for 12 days. Since 7f4dcd046 agent-manager src/scheduler.js runs schedule.json and the cleaner covers /dev/shm, /tmp and the _work/tmp-tests folder.
 - 2026-12-14: before deleting temp folders by age, keep every directory any repo lists as a worktree (.git/worktrees/*/gitdir; 332 of them lived among the test folders) and anything open in /proc. A first pass over ~100k entries takes over 30 minutes on the hard disk: run it in the background.
 - 2026-12-14: git 'gc.log: too many unreachable loose objects' keeps auto gc off (trial merges leave unreachable trees younger than the prune age). agent-manager src/repo-upkeep.js runs a plain git gc on such repos, switched on by ~/.local/state/agent-manager/repo-upkeep/enabled.
+- 2026-12-24 (node session): a processor that is full while the per-program list adds up to much less means short-lived programs. `scripts/process_starts.py` (30 s, reads only) names who starts them: the watchdog's loop over all pending tasks was behind 58% of all starts. Fix the loop, not the priority.
+- 2026-12-24 (node session): before starting the second GPU machine look at the memory guard's state file, not only at free memory: with 12 GB available the guard still paused lanes because of disk stalls. Moving the drains that write a lot to the idle disk class (all threads, by exact pid) is the reversible relief; it is lost when the drain restarts.
 
 ## Automated
 (none yet)
