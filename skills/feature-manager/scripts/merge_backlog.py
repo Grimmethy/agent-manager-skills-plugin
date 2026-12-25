@@ -3,11 +3,16 @@
 import json,glob,subprocess,collections,os,re
 import subprocess as _s
 G=_s.run(["skill-config","get","REPOS"],capture_output=True,text=True).stdout.strip().rstrip("/")+"/"
-pass;V={};rows=[]
-for f in glob.glob(G+"*/queue/branch-verdicts.json"):
-  d=json.load(open(f));V.update(d.get("verdicts",d))
+rows=[]
+def verdicts(r):
+  """The verdicts of this repo only: trial-pool and apply copies hold old ones for the same branches. The file written last wins."""
+  V={}
+  for f in sorted((x for x in(q+"/queue/branch-verdicts.json" for q in(r,r+"-pipeline",r+"-am-pipeline")) if os.path.exists(x)),key=os.path.getmtime):
+    d=json.load(open(f))
+    for b,v in d.get("verdicts",d).items(): V.setdefault(b,{}).update(v)
+  return V
 for repo in("agent-manager","agent-manager-pipeline-ops","agent-manager-chat-plugin","feature-forge","grillbot","books"):
-  r=G+repo;b0="origin/master" if subprocess.run(["git","-C",r,"rev-parse","-q","--verify","origin/master"],capture_output=True).returncode==0 else "origin/main"
+  r=G+repo;V=verdicts(r);b0="origin/master" if subprocess.run(["git","-C",r,"rev-parse","-q","--verify","origin/master"],capture_output=True).returncode==0 else "origin/main"
   o=subprocess.run(["git","-C",r,"for-each-ref","--no-merged",b0,"--format=%(refname:lstrip=3) %(objectname) %(committerdate:unix)","refs/remotes/origin/agent"],capture_output=True,text=True).stdout
   for l in o.splitlines():
     b,s,t=l.split();v=(V.get(b) or {}).get(s) or {};m=re.search(r"(\d{13}(?:-\d+)?)$",b);p=False;st="no record"
