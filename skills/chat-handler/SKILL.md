@@ -103,6 +103,8 @@ Owner, 2026-12-14: "The handler will be Cletus' interface with the backend." and
 - 2026-12-25: owner says a project is on hold: hold each waiting build task with POST /api/task/<state>/<id>/hold?project=<repo root> {reason, owner} (adhoc and pending only; workers skip it; undo: /release), check `hold.active` on disk, and add the owner's words to the entry. Pin a rank: POST /api/pins {slug, position: rank minus 1, note}, then POST the full order (the page's pin button opens a native prompt).
 - 2026-12-25: before a merge run, grep tests/ too for the old value a fix changes (an older test under tests/ held the 500 token limit and cost one full run).
 
+- 2026-12-25 (Discord terminal): letting him talk in a new room, in this order: (1) an outside server's owner can only add him while Public Bot is on (check `bot_public` at the public route /applications/<id>/rpc); (2) add the channel id to `extra_channel_ids` in his config.toml (backup, then the plugin's own `cletus_discord_config.load()` as the check) and restart the plugin when nothing is busy, or he ignores the room; (3) work out his real permissions there from GET /channels/<id> plus his member roles. In a listed room he answers EVERY message of the owner, also ones meant for someone else, and other people only when they name, mention or reply to him. Other bots get silence until bot-rooms FF-7 is live.
+
 ## Automated
 (none yet)
 - 2026-12-15 (session 446f4d77): Cletus promised work ('I'll file...') with no PASS line three times; friction ...1797338486581 filed premium (code check for promises). Until merged: when the owner asks for an action in Discord and Cletus replies with a promise, check the request list for it.
