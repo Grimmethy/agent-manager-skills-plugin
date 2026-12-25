@@ -77,6 +77,9 @@ Owner, 2026-12-14: "The handler will be Cletus' interface with the backend." and
 - 2026-12-24: answering a stranger: check each claim about our system in the code before offering it (wake on demand was not built, and the reply said so), say what was never tested, link one or two public pages, keep it to their own words and problem.
 - 2026-12-24 (filing): `size_check.py` wants `body`, `file_friction.py` wants `text`: write both keys. A finding can already be in the queue under wider words (the privacy hits): also grep the queue file names for the general word.
 
+- 2026-12-25 (Cletus handler terminal, grimm): "he says he cannot look it up": his list's history file shows whether the list was loaded (`listed`) and whether he opened anything (`opened`) at the time of the message; loaded and nothing opened means no title fitted, and he has no search until context pools FF-15 and FF-16 are live. The owner may call a feature by another name: score the words of the question against the page registry's slugs (most words held first). The registry is only as new as its last `registry-build`.
+- 2026-12-25: the "couldn't open our character book" line: the start code was live but its setting was empty. `start_url` under `[characters]` in his config.toml is the dashboard's ensure-started route for characterforge (not restart); settings are read only when the plugin starts. A merged fix that needs a setting is not live until the setting is there.
+
 ## Automated
 (none yet)
 - 2026-12-15 (session 446f4d77): Cletus promised work ('I'll file...') with no PASS line three times; friction ...1797338486581 filed premium (code check for promises). Until merged: when the owner asks for an action in Discord and Cletus replies with a promise, check the request list for it.
