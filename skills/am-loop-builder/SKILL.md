@@ -46,6 +46,19 @@ Do not design the outcomes in the abstract. Extract them from the hand-run loop'
 
 Because stage 3's input and output are closed, a smaller model can take it over by changing one URL. That is the point; design every stage so it stays true.
 
+### 2a. Moving a paid-model job to small and local models
+Owner, 2026-12-24: "If we can break its processes down to haiku the chances are good that they'll run fully locally", and "Increasing capability, especially towards local autonomy is the most important work we can do right now." First use: the dev manager (Feature Forge entry "The dev manager runs on small models", copy its cut).
+1. **Find the call.** Search the repo for a fixed model name or a direct model call that does not go through the lane's own provider. Often it is one step of many: only one call of the dev manager was on Sonnet. [stays manual: judgement]
+2. **Measure it on real records:** tokens in and out per call, what is sent each time (role pages, open file reading), and a count of what it decided. Read ten answers. [stays manual: no per-call report yet]
+3. **Take out what needs no model.** Count the decisions a plain rule settles; in the first case 46 of 101 questions were a task nobody had claimed. Rules come first and return null when unsure. [stays manual: judgement]
+4. **Let scripts gather the facts.** Open reading with search tools is what a small model does worst and what fills the context. A script builds one short sheet; what is cut is named. [stays manual: judgement]
+5. **Cut the rest into one question each,** with a closed list of answers and "cannot tell" on it, a few lines of rules in place of whole pages, and a prompt well under 100,000 tokens (Haiku 5.5 costs five times more above that; a local lane holds less). [stays manual: judgement]
+6. **Code checks each reply:** a quote is looked up in the text that was sent, an action must be on the list, a named file must exist. A failed check goes to the present bigger model with what was found so far. [stays manual: judgement]
+7. **Use the lane's own provider and name no model,** so the same step runs on Haiku or locally by itself. [stays manual: judgement]
+8. **Keep each miss as a case;** the second miss for the same reason files a task to make the step easier. No comparison run first (owner 2026-12-13). [stays manual: judgement]
+9. **Show the share** settled by rule, small step, local, and bigger model. That share is the measure of local autonomy. [stays manual: judgement]
+Size the pieces by plan-split-patterns, tag the entry G-1, file it without asking (ceo skill).
+
 ## 3. How it runs: a watchdog trigger and ONE perpetual drain (owner rules 2026-11-02, 2026-11-03)
 
 The worker has **no timer and no run-time limit.** The stalled-task worker, the branch verifier and the Needs-Work worker all run as `bin/<name>-trigger.js` (a `watchdogScripts` entry the agent-manager watchdog calls about once a minute: one cheap edge check, ONE printed line, always exit 0) plus `bin/<name>-tick.js --drain`, a long-lived process that works one item per tick until nothing is left and then STAYS UP, waking within seconds when a watched path changes. Build it from `src/trigger.js` in agent-manager-pipeline-ops; do not write a second mechanism. The pieces are all keyed by the worker name:
