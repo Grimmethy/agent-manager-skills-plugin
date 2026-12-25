@@ -60,7 +60,7 @@ Owner rules (CLAUDE.md): "A workaround is a finding" (rule 2), "check for an exi
 ## Automated
 (none yet)
 
-- 2026-12-24 (model capability terminal): before filing a change to a score or a ranking, run the proposed rule over the live data and read the ten biggest movers. A task that counted skill pointers as capability would have lifted two unrelated features by 66 and 78 places; a node had built it before the rule was tested. A task in review cannot be amended: only a `hold` verdict on its branch stops it.
+- 2026-12-24 (model capability terminal): before filing a change to a score or a ranking, run the proposed rule over the live data and read the ten biggest movers. A task that counted skill pointers as capability would have lifted two unrelated features by 66 and 78 places; a node had built it before the rule was tested. A task in review cannot be amended: only a `hold` verdict on its branch stops it. The order that worked: wait in the background until the record leaves review, post the hold as soon as the branch is on the remote (scan-project first, with its sha), then file the correction with `queue-adhoc-task.js --stacked-branch <branch> --premium` and pin it. A hold is tied to the commit, so it lapses when the correction lands; the merge check must then look again (not yet seen end to end).
 
 ## Learned (2026-12-12)
 - The dedupe gate can call a new finding a SIGHTING of an unrelated task when `keys` are generic words (LEAVE-FOR-OWNER matched the checker-loop task; a Feature Forge slowness finding matched a narrow-layout hub). Use two specific phrases as `keys` and a specific `where`; re-run `--check` and read the 'closest' it prints before filing. A false sighting files nothing.
