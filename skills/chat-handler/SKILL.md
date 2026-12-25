@@ -96,6 +96,9 @@ Owner, 2026-12-14: "The handler will be Cletus' interface with the backend." and
 
 - 2026-12-25 (Cletus handler terminal): when a merge check fails after you widen its test pattern, run the failing test alone three times on clean master and three times with the change before touching anything. If clean master fails too, say so in the merge reason, leave that file out and file the stale test. A half-built chain for his code (hub steps waiting in pending) is quicker refiled as one-file tasks than waited for; archive the old steps with the new ids in the reason.
 
+- 2026-12-25 (Cletus handler terminal): "file everything from that conversation": read the whole exchange from the channel, then sort each owner sentence into a new entry, an item on an existing entry, or a dated owner line at the end of an existing request.md (for a decision that changes when an entry is worked on). Check Cletus's "the pieces are all there" against the repos (`git ls-files`) and the ticks before repeating it: planned is not built. Questions he left open go into the new entry as OPEN, never answered for the owner.
+- 2026-12-25 (Cletus handler terminal): his fixes in three scripts in the day's carry-work folder: built.py (print a finished draft and save its diff), carry.sh (branch, test, merge, archive), deploy.sh (busy check, fast-forward, restart, status). Correct the saved diff in a scratch worktree before carry.sh. An old test can hold the rule the change replaces: change what it asks for, keep what it checks.
+
 ## Automated
 (none yet)
 - 2026-12-15 (session 446f4d77): Cletus promised work ('I'll file...') with no PASS line three times; friction ...1797338486581 filed premium (code check for promises). Until merged: when the owner asks for an action in Discord and Cletus replies with a promise, check the request list for it.
