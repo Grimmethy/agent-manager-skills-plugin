@@ -89,6 +89,7 @@ Hand steps on pipeline state (requeue, answer, archive, hand tick, restart) are 
 | `file_friction.py [--check] tasks.json` | runs the friction-report script | yes |
 | `CHECK_ONLY=1 merge_ready.sh <repo> <base> <words> <diff or -> <test cmd words>` | is a branch ready? | no |
 | `merge_ready.sh ...` | the same, then one verdict and one merge request | yes |
+| `shard_node_test.sh <test file>` | one slow node test file in 4 parallel shards; run it inside boxed.sh | no |
 | `boxed.sh <command>` | run tests and mutants in their own PID namespace | no |
 | `carry.sh` (with `fill_record.py`) | a hand carry the owner asked for | yes |
 | `kill_orphan.sh <pid>`, `restart_drain.sh <pid>`, `restart_watchdog.py` | stop one orphan; restart one drain; restart the watchdog | yes |
