@@ -18,3 +18,7 @@ One session at a time keeps the items on the critical list moving until they are
 
 ## Learned
 - 2026-12-24: at take-over nothing critical was being built. Five finished branches, none with a verdict, held three of the five items. 68 finished branches waited in all, 46 premium; one merge took 10 to 25 minutes, mostly waiting for branch scans.
+- 2026-12-24: before merging the last piece of a checklist item, check that something outside tests calls the new code. The merge ticks the item, so an unconnected module makes the Done count wrong. Send it back in one task that starts from its commit, with `REPLACES <full old task id>` in the text so the check-off follows it, and a needs-work verdict on the old branch.
+- 2026-12-24: tests that all pass can still miss the rule that matters most. Remove the guard for the owner's rule (here: pins always win) and run the tests: if they stay green, the branch goes back.
+- 2026-12-24: read several waiting branches at once, test them together on one trial merge, break each on purpose, then line up the merges in one background job that runs them one after the other. Reading and testing six took a few minutes; each merge took 7 to 10.
+- 2026-12-24: ask what a merged change does to the running system, not only whether it is correct: publishing node code on every watchdog round is correct code, but every merge would make a node empty its lanes. Record a hold that names what must be live first.
