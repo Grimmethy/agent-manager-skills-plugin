@@ -20,14 +20,18 @@ a = ap.parse_args()
 ENV = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
 BOX = os.path.expanduser('~/.claude/skills/feature-manager/scripts/boxed.sh')   # tests and mutants run in their own PID namespace
 path = os.path.join(a.dir, a.file)
-orig = open(path).read()
-muts = json.load(open(a.muts))
+with open(path) as fh:
+    orig = fh.read()
+with open(a.muts) as fh:
+    muts = json.load(fh)
 survivors = missing = applied = 0
 try:
     for old, new in muts:
         if old not in orig:
             print("MISSING  ", repr(old[:80])); missing += 1; continue
-        open(path, "w").write(orig.replace(old, new, 1)); applied += 1
+        with open(path, "w") as fh:
+            fh.write(orig.replace(old, new, 1))
+        applied += 1
         # Own process group, and on a timeout kill the WHOLE group: subprocess.run(timeout=) kills only the shell, and a mutant that loops forever left its test runner and
         # the child it spawned running for hours (2026-11-02: five stuck runners, one at 2.2 GB, pushed the machine into swap and slowed every build).
         p = subprocess.Popen([BOX, "sh", "-c", a.cmd], cwd=a.dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=ENV, start_new_session=True)
@@ -46,6 +50,7 @@ try:
         else:
             print("caught   ", repr(old[:80]))
 finally:
-    open(path, "w").write(orig)
+    with open(path, "w") as fh:
+        fh.write(orig)
 print(f"mutations applied={applied} survivors={survivors} missing={missing}")
 sys.exit(2 if missing and not applied else (1 if survivors else 0))
