@@ -92,6 +92,8 @@ Owner, 2026-12-14: "The handler will be Cletus' interface with the backend." and
 - 2026-12-25: merging a fix whose task is still in review/: end the commit with `Task: <id> (adhoc/manual)`. Without the bracket part, and with no mergedAt on the record, every task that depends on it waits for ever (check with dependencyState in agent-manager src/dependency-release.js). After the merge: Mark done in Feature Forge first, then archive the review copy with the merge commit as the reason.
 - 2026-12-25: a page list check of your own writes `listed` and `opened` rows to the history file too: compare times with your own commands before reading them as his.
 
+- 2026-12-25: judging an answer: read every page he opened and check the claims of what is MISSING first; he said the plan had no local-or-cloud rule while the page he had opened states it. Then look for praise of a page he never opened, a last sentence that breaks off (his replies stop at a token limit), and whether he said what is built.
+
 ## Automated
 (none yet)
 - 2026-12-15 (session 446f4d77): Cletus promised work ('I'll file...') with no PASS line three times; friction ...1797338486581 filed premium (code check for promises). Until merged: when the owner asks for an action in Discord and Cletus replies with a promise, check the request list for it.
