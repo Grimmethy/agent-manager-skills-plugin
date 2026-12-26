@@ -90,6 +90,8 @@ Owner, 2026-12-22: replay the change first, merge only if it still holds, and th
 - 2026-12-26: a node's work log is replaced by the next attempt: compare its `at` with the first build's end before using it as proof (5 of 8 were from a later attempt).
 - 2026-12-26: test a wording theory on passes: follow-ups whose criteria name the whole suite failed 66 of 163, the others 114 of 305: not a cause, not filed. A pattern such as `duration` also matches every node test line (duration_ms): read three hits before quoting a count.
 - 2026-12-26 (state): cases 17 and 18 logged. Next groups: executed verification failed (60 since 12-24; 18 fail in a test file the draft did not write, 11 with an import error), criterion-not-checked (139), then names the diff itself defines or mentions in a comment (13 of 49 names at the made-up-value gate).
+- 2026-12-26 (the background role): the cause finder (yield-loop FF-38..46) is merged but was never wired into src/yield-worker.js (deps.findCause is set only in tests) and YIELD_FIND_CAUSE is not set. Filed: ...1798309363202 (wire it) and ...1798309373028 (show it the split per machine and model). Order: both merged, then dry-run on the owner's yes, compare its causes with cases.jsonl, then on. A ticked item is not a running one: grep who passes it in.
+- 2026-12-26: before filing, `ls` every existing file named in `Files:`; a named test file that does not exist stops the build.
 
 ## Automated
 - 2026-12-14: steps 1 and 5 use the first-pass report (yield-loop FF-1) in place of hand queries of the failure files.
