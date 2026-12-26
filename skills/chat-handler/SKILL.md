@@ -111,6 +111,8 @@ Owner, 2026-12-14: "The handler will be Cletus' interface with the backend." and
 
 - 2026-12-26 (Cletus handler terminal): the owner can call the handler in the channel ("ask your handler to reply") without a request being listed: read the channel, not only the list (fix filed). When a fault is already fixed in the code, compare the running clone with origin first: it was 52 commits behind, the wiring of the pass rule among them. A server review is read-only through the bot token: channels, roles, member counts per role, onboarding, and visibility worked out per role from the overwrites.
 
+- 2026-12-26 (Cletus handler terminal): the bot token's channel list leaves out every channel the bot cannot see, without saying so. A server review made from it called general chat missing when it was locked, and the owner approved a wrong plan. Before proposing a layout, compare with the owner's own view of the server (or give the bot view access first), and say which of the two the list came from.
+
 ## Automated
 (none yet)
 - 2026-12-15 (session 446f4d77): Cletus promised work ('I'll file...') with no PASS line three times; friction ...1797338486581 filed premium (code check for promises). Until merged: when the owner asks for an action in Discord and Cletus replies with a promise, check the request list for it.
