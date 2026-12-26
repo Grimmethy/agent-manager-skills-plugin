@@ -3,10 +3,15 @@
 <!-- wiki-index:start -->
 Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
+## merge
+
+- `skills/feature-manager/scripts/merge_backlog.py` -- A Python script that lists unmerged git branches across several repositories and their merge verdicts.
+- `skills/feature-manager/scripts/merge_ready.sh` -- A bash script that checks if a branch is ready to merge by verifying its diff, trial merging, and running tests.
+
 ## restart
 
-- `skills/feature-manager/scripts/restart_drain.sh` -- A bash script that SIGTERMs a pipeline-ops drain process and waits for its replacement.
-- `skills/feature-manager/scripts/restart_watchdog.py` -- A Python script that restarts a queue watchdog process by PID, replacing environment variables and logging output.
+- `skills/feature-manager/scripts/restart_drain.sh` -- A Bash script that safely restarts a specific pipeline-ops drain process by sending SIGTERM and waiting for a new PID.
+- `skills/feature-manager/scripts/restart_watchdog.py` -- A Python script that restarts a queue watchdog process by PID, validating its command line and environment.
 
 ## other
 
@@ -14,6 +19,7 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 - `skills/feature-manager/scripts/carry.sh` -- It is a bash script that runs a single hand-carried change through the real review pipeline and places it in the approved queue if approved.
 - `skills/feature-manager/scripts/checkin.sh` -- A bash script that prints system pressure, health, port status, watchdog status, checker ledger, friction IDs, and top processes.
 - `skills/feature-manager/scripts/checkoff_candidates.py` -- Reads Feature Forge checklist items and categorizes them by task archive status into tick, lost work, or cannot tell piles.
+- `skills/feature-manager/scripts/critical_status.py` -- A Python script that reports the status of critical items and identifies the first step blocking each one.
 - `skills/feature-manager/scripts/dash.sh` -- A bash script managing an Agent Manager dashboard with health, stop, start, restart, and watch commands.
 - `skills/feature-manager/scripts/event_watch.py` -- It tails queue-event journals and an overseer log, filtering by watched IDs and emitting matching events every five seconds.
 - `skills/feature-manager/scripts/feature_status.py` -- Prints one line per feature showing its queue state, dependencies, branch status, and items needing attention.
@@ -21,9 +27,10 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 - `skills/feature-manager/scripts/fill_record.py` -- A Python script that validates a spec and writes a task record with orient, plan, criteria, diff, and summary.
 - `skills/feature-manager/scripts/held_blockers.py` -- Lists unmerged agent branches with queued work behind them, sorted by count.
 - `skills/feature-manager/scripts/kill_orphan.sh` -- A bash script that stops one orphaned test child process owned by the current user.
-- `skills/feature-manager/scripts/merge_ready.sh` -- A bash script that validates a branch against a reviewed diff, trial-merges it, runs tests, and submits a merge request.
 - `skills/feature-manager/scripts/node_watch.py` -- A Python script that monitors SSH events, journal logs, and idle worker states, emitting notifications when thresholds are exceeded.
 - `skills/feature-manager/scripts/overview.py` -- It prints a table of Feature Forge features showing merged counts, repositories, and stalled or unclaimed items.
 - `skills/feature-manager/scripts/record_verdict.py` -- Sends a branch verdict to a local dashboard API endpoint with reasons.
 - `skills/feature-manager/scripts/review_reason.py` -- Prints why a review did not approve using a record and review log.
+- `skills/feature-manager/scripts/send_back.py` -- A Python script that sends a refused build back with its finished code and exact changes via an API.
+- `skills/feature-manager/scripts/shard_node_test.sh` -- A Bash script that runs a Node.js test file in four parallel name shards and verifies all tests pass.
 <!-- wiki-index:end -->

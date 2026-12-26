@@ -13,12 +13,13 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 - `tests/test_file_friction.py` -- Tests filing friction tasks via file_friction.py scripts and verifying the resulting records in a temp pipeline.
 - `tests/test_file_friction_gate.py` -- Tests that file_friction.py --check reports entries when the dedupe gate hangs or exits without answering.
 - `tests/test_forge_character.py` -- Tests for the character fill script using unittest with mocked API calls.
-- `tests/test_grill_topic_update.py` -- It contains Python unittest tests for a skill usage log script, covering append, pending, and summary commands.
+- `tests/test_grill_topic_update.py` -- The file contains Python unittest tests for a skill usage log script with helper functions and test cases.
 - `tests/test_move_skills.py` -- The file contains Python unittest cases for a move_skills script, testing copy and link operations with privacy checks.
 - `tests/test_peer_status.py` -- A Python test file for peer_status.py that verifies SSH output parsing, lock detection, session selection, and read-only remote script behavior.
 - `tests/test_plan_split_scripts.py` -- Tests three plan-split-patterns scripts on a fake Agent Manager checkout using unittest.
 - `tests/test_precompact_skill_update.py` -- It contains Python unit tests for a script that triggers skill updates before context compaction.
 - `tests/test_principles_headings.py` -- A Python test file that validates SKILL.md has ordered P-1 to P-24 headings with summary lines and Plan and Review check bullets.
+- `tests/test_prior_art_facts.py` -- A Python unittest file testing the facts script with mocked fetches and assertions on output fields.
 - `tests/test_push_check.py` -- A Python unittest file testing push_check.py and install_push_check.sh with rules, scanning, and git integration tests.
 - `tests/test_review_reason.py` -- A Python unit test file for the review_reason module's reason function.
 - `tests/test_roles_validator.py` -- It contains six test methods and one incomplete test method for a roles validator.
@@ -26,7 +27,8 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 - `tests/test_skill_commit.py` -- A Python unittest file testing scripts/skill_commit.py with a bare remote, two clones, git identity, and a rules file.
 - `tests/test_skill_config.py` -- Tests for skill_config.py using temporary files and HOME, covering loading, commands, and installation.
 - `tests/test_skill_reader.py` -- A Python unittest file testing a skill reader script with fixtures and malformed input cases.
+- `tests/test_skill_usage_log.py` -- Tests for log path resolution in scripts/skill_usage_log.py using subprocess and temp directories.
 - `tests/test_skills_tree.py` -- It contains Python unittest test cases validating skills directory structure, privacy, configuration, and script syntax.
 - `tests/test_unlinked_skills.py` -- Unit tests for scripts/unlinked_skills.py covering session start checks, private skills, and resume sources.
-- `tests/test_wiki_find.py` -- test_wiki_find.py contains unit tests for wiki_find.py covering word matching, repo paths, limits, page search, and error cases.
+- `tests/test_wiki_find.py` -- A Python unittest file testing the wiki_find script with mock wiki index data.
 <!-- wiki-index:end -->

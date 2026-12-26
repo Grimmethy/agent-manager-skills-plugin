@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `skills/repo-examination/SKILL.md` -- It describes a nine-step process for examining GitHub repos to decide feature usage levels.
+- `skills/repo-examination/SKILL.md` -- The file describes a nine-step process for examining GitHub repos to decide feature usage levels.
 <!-- wiki-index:end -->

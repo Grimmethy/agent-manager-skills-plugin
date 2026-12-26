@@ -5,7 +5,7 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## skill
 
-- `skills/ceo/SKILL.md` -- A CEO skill file defining seven binding goals and weighing rules for automated feature prioritization.
+- `skills/ceo/SKILL.md` -- The file defines CEO goals G-1 through G-9, weighing rules, and steps for automated feature prioritization.
 - `skills/ceo/SKILL.md.bak-2026-12-18-before-g9` -- A markdown file containing CEO goals and weighing rules for automated feature prioritization.
 
 ## other

@@ -8,7 +8,7 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 - `scripts/skill_commit.py` -- It defines a Python script that commits and pushes small skill edits with privacy checks and registry recording.
 - `scripts/skill_config.py` -- It defines a CLI tool and Python module for managing TOML-based placeholder configurations with install, render, and check commands.
 - `scripts/skill_reader.py` -- A Python module parsing SKILL.md frontmatter and numbered steps with automated-by or stays-manual pointers.
-- `scripts/skill_usage_log.py` -- An append-only JSONL log of skill update events with fields grill_id, skill, event, status, added_lines, dedup_of, and ts.
+- `scripts/skill_usage_log.py` -- It defines a Python CLI that appends JSONL records and queries a skill usage log.
 
 ## other
 
@@ -20,5 +20,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 - `scripts/push_check.py` -- A Python script that scans git repositories for private information using rules from a TOML file.
 - `scripts/search_guard.py` -- A Python script that refuses broad filesystem search commands before they execute.
 - `scripts/unlinked_skills.py` -- It is a Python script that lists local Claude Code skill folders not linked to a repo and outputs an instruction to add them.
-- `scripts/wiki_find.py` -- wiki_find.py searches a generated wiki index for files matching given words, supporting repo filtering and page search.
+- `scripts/wiki_find.py` -- A Python script that searches a wiki index for files matching given words with various filtering options.
 <!-- wiki-index:end -->
