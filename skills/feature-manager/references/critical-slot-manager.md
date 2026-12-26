@@ -287,4 +287,8 @@ One session at a time keeps the items on the critical list moving until they are
 - 2026-12-26: questions rank behind every pin. When critical steps are stuck, pin the question about each one and sort out the stale ones first (dev-manager page).
 - 2026-12-26: a branch with the worker's merge verdict still needs its diff read when it changes how a lane starts. One refused to start on a half-written state file, and its own tests did not cover that. Hold it, correct it on top of the branch, keep the result as one commit on master (`git commit-tree <tree> -p <merge base>`), then record needs-work with the one command to apply.
 - 2026-12-26: 'nothing in the UI can do it' is part of a step: a rule that waits for the owner needs a Confirm button, so file the page part with the step.
+- 2026-12-26 (session 25fb4dcf): several tested changes to one file (src/question-handler.js) can wait in line together when none touches the same lines. Prove it with `git apply --check` of each on top of the others before handing over; put new tests in separate files, because two changes that both add to the end of one test file do collide.
+- 2026-12-26: before a change adds text to a prompt, measure the REAL prompt (real role pages, real chat) against the limit. The tests use tiny pages and cannot show that every question would be over it.
+- 2026-12-26: a draft whose command-line entry passes `routes = {}` or a made-up record is not wired, however many tests it has. Read the entry point first (FF-48).
+- 2026-12-26: after storing a tested ref on the primary, fetch refs/keep/tested-* on the node at once: its lanes run the same one command.
 
