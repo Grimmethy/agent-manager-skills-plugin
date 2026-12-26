@@ -57,5 +57,8 @@ Move both into this skill's scripts/ when the claude-skills repo takes skills in
 - 2026-12-26 (Cletus handler terminal, Hermes compare): the Feature Forge `features/` folder is git-ignored, so `git grep` there always finds nothing and reads as "never filed". Search the files: `grep -liE "<words>" features/*/checklist.md features/*/request.md`. An empty answer for something you know is filed means the search is broken.
 - 2026-12-26: a first comparison of a large agent project needs no install: shallow clone, print each module's docstring for the parts that match ours, read its docs pages, and read the config defaults for data reporting (docs and code can use different words). Say in the report that nothing was run.
 
+- 2026-12-26 (Hermes trial): before filing "ideas to take" from another project, open our own code for each one: of four, one already existed under another name (machine pause) and one only looked covered (loop-detector.js watches queue items, not tool calls inside a turn). Read the file header, not the file name.
+- 2026-12-26: hermes-agent refuses a plain wheel build (`pip install <folder>`); its supported source route is `setup-hermes.sh --runtime-only`, run here inside a bwrap box with its own HOME. Trial folder: {REPOS}/_work/repo-exam/hermes. A trial that needs a local model still goes through the arbiter: settle that route before the first run.
+
 ## Automated
 (none yet)
