@@ -302,4 +302,8 @@ One session at a time keeps the items on the critical list moving until they are
 - 2026-12-26: merge handed-over steps with `scripts/merge_if_tested.sh`; a background loop over `git ls-remote` can wait for the branches and call it for each. Leave safety-check code out of such a loop.
 - 2026-12-26: when the last step of a critical FEATURE merges, nothing takes it off the list: the checklist is ticked when its page syncs, then restart the drain that uses the code, then `node src/critical-state.js clear <feature id>` by id (owner: only when complete and merged). A critical TASK clears itself.
 - 2026-12-26: `ls a/{review,done}/` prints both folders' names without saying which: print the path before calling a task done.
+- 2026-12-26 (session 25fb4dcf): archiving a task whose work is already on master: send `"dependents":"release"` in the archive body, else the tasks that wait on it wait for ever. Already archived: `POST /api/task-anywhere/<waiting id>/depends-on?project=<repo> {"taskId":"<archived id>","remove":true}`.
+- 2026-12-26: before writing a step, `git grep` its function name on master: FF-2 of the per-entry developer had been merged by another feature and sat blocked for 'no caller'.
+- 2026-12-26: `node src/critical-state.js clear` by hand needs AGENT_MANAGER_PIPELINE_DIR set: without it the item is removed and the command then stops with ERR_INVALID_ARG_TYPE.
+- 2026-12-26: tests that file a question must pass `enqueue` and `dequeue` stand-ins (not `queue`), or they reach the real dispatch queue.
 
