@@ -103,6 +103,8 @@ Owner, 2026-12-22: replay the change first, merge only if it still holds, and th
 - 2026-12-26: read a draft against REAL records even when review rejects it for something else: ...1798311166859 read attempt.rawDiff, the record keeps it on the tier; 0 of 473 real builds would have shown a diff, while its five tests passed on made-up records of the wrong shape. Reviewers did not see it.
 - 2026-12-26: a criterion 'case (a) fails on the code before the change' moves into the wrong step when a task is cut into a chain: step 1 had merged the change that makes it pass. Look for this in every step 2 that carries tests; it can never be met.
 - 2026-12-26: at load 50 to 60, 31 test files need about 4 minutes: split them in parts and give 280 s. A run without the '# tests' line is no result.
+- 2026-12-26 (case 20): read `executedVerification` on the record, not only the stop text: `passed: null` with `failures: []` under status failed means nothing ran. Seven of nine such stops were pytest-style files run by unittest (exit 5). Filed ...1798326094073 (merge needs the owner's yes). The other two (tokenfold 20261028, 20261030) are unittest files, cause not found; tokenfold has no .venv on the primary node.
+- 2026-12-26: the 'Output tail' of a test stop is the end of the output, mostly passing tests; the failing assertion is often lost (9 of 27 looked at). Not filed yet: it slows the second attempt and the reader, not the first answer.
 
 ## Automated
 - 2026-12-14: steps 1 and 5 use the first-pass report (yield-loop FF-1) in place of hand queries of the failure files.
