@@ -6,6 +6,7 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 ## merge
 
 - `skills/feature-manager/scripts/merge_backlog.py` -- A Python script that lists unmerged git branches across several repositories and their merge verdicts.
+- `skills/feature-manager/scripts/merge_if_tested.sh` -- A bash script merging a git branch only when its diff matches a previously tested reference version.
 - `skills/feature-manager/scripts/merge_ready.sh` -- A bash script that checks if a branch is ready to merge by verifying its diff, trial merging, and running tests.
 
 ## restart

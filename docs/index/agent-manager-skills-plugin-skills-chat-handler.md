@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `skills/chat-handler/SKILL.md` -- A chat handler skill that reads requests, decides actions, routes ideas, and answers through a bot named Cletus.
+- `skills/chat-handler/SKILL.md` -- The file describes a chat handler process with eleven steps for processing bot requests.
 <!-- wiki-index:end -->

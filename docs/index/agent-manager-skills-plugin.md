@@ -21,7 +21,7 @@
 - [[doc/index/agent-manager-skills-plugin-skills-backlog-processor-chat-only-scripts|skills/backlog-processor-chat-only/scripts/]] -- 3 files
 - [[doc/index/agent-manager-skills-plugin-skills-backlog-processor-scripts|skills/backlog-processor/scripts/]] -- 3 files
 - [[doc/index/agent-manager-skills-plugin-skills-build-loop|skills/build-loop/]] -- 2 files
-- [[doc/index/agent-manager-skills-plugin-skills-build-loop-scripts|skills/build-loop/scripts/]] -- 9 files
+- [[doc/index/agent-manager-skills-plugin-skills-build-loop-scripts|skills/build-loop/scripts/]] -- 10 files
 - [[doc/index/agent-manager-skills-plugin-skills-ceo|skills/ceo/]] -- 3 files
 - [[doc/index/agent-manager-skills-plugin-skills-ceo-archive-2026-12-21|skills/ceo/archive/2026-12-21/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-ceo-scripts|skills/ceo/scripts/]] -- 1 file
@@ -55,7 +55,7 @@
 - [[doc/index/agent-manager-skills-plugin-skills-feature-manager-archive-2026-12-21-references|skills/feature-manager/archive/2026-12-21/references/]] -- 2 files
 - [[doc/index/agent-manager-skills-plugin-skills-feature-manager-config|skills/feature-manager/config/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-feature-manager-references|skills/feature-manager/references/]] -- 13 files
-- [[doc/index/agent-manager-skills-plugin-skills-feature-manager-scripts|skills/feature-manager/scripts/]] -- 22 files
+- [[doc/index/agent-manager-skills-plugin-skills-feature-manager-scripts|skills/feature-manager/scripts/]] -- 23 files
 - [[doc/index/agent-manager-skills-plugin-skills-feature-request-handler|skills/feature-request-handler/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-ff-entry-update|skills/ff-entry-update/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-ff-entry-update-scripts|skills/ff-entry-update/scripts/]] -- 3 files
