@@ -68,7 +68,7 @@ Until answer counting exists, the CEO checks every Dev Manager answer: the Dev M
 - **Woken by exceptions, not by a clock.** No timed check-in. The wake signals are events (`feature-manager/scripts/event_watch.py` under a Monitor): merges, verdicts, stalls of watched tasks, the overseer's refusals and parked rows.
 - **Developers take free lanes before new drafts.** A failed task goes to a developer first (Haiku, then Sonnet, then Opus developer, then Dev Manager, then CEO).
 - **A repeat-failure fault is premium and fixed at once**; never rerun unchanged (`failure-reading`).
-- **Stalled means** out of retries, needs-clarification, blocked, a branch applied but not merged after 30 minutes (`feature-manager/references/merging.md`), or a lane idle while ready work waits. Say since when, from the record.
+- **Stalled means** out of retries, needs-clarification, blocked, a branch applied but not merged after 30 minutes (`feature-manager/references/merging.md`), a critical draft waiting in review while ordinary drafts are reviewed, or a lane idle while ready work waits. Say since when, from the record.
 - **Keep nothing stalled**: find why, unblock, or file the fix. Two failures of a feature piece are read as a system fault to fix, not a reason to build it by hand (owner 2026-12-14, 2026-12-21).
 - Answer from the documents (design docs, past owner answers), labelled as the operator's answer.
 
@@ -210,3 +210,13 @@ When a feature finishes, the dev manager and the CEO each look at the whole proc
 - 2026-12-24 (owner): "You don't need to ask me if you can file premium fixes/additions to the dev manager. You can just do this." Search, file premium, report after.
 - 2026-12-24: a later chain step can be overtaken: another merge had already fixed its part while it waited (1798027161885). When a lane stops with 'the premise does not match', check main first; if fixed with a test, archive naming the commits instead of answering 'build it anyway'.
 - 2026-12-24: when filing, a line like 'may never drop a safety check' is refused by the plan review (FF-54): nothing marks such a line. Write how plain code decides it (compare lists, required proof field, word list) or say it goes up the chain.
+- 2026-12-26 (critical slot manager), what one run of the critical slots taught the Dev Manager:
+  - **Sort the waiting questions before answering any.** 50 of 56 were about tasks that had already moved on (44 done); only four named a step that was really stuck. Look up each question's task, archive the ones that moved on with that reason, and start with a stuck critical step.
+  - **No answers for a day is itself a stall.** Compare the time of the last answered question with the oldest waiting one, then look at the place of the questions in the dispatch order: they stand behind every pin, and every pin added pushes them back. Pin a question about a stuck critical step yourself; take your pins off when they no longer matter.
+  - **"Plan pass degenerate: truncated"** means the plan did not fit in one answer: too many files, wants and acceptance lines for one pass. An answer in words does not help, and the same text will not pass. Cut the task to one module and one behaviour, or hand over a written and tested change with one command.
+  - **The same task failing on its own test helper more than once** (batch step 3: four builds): stop sending it back. Look for a tested version first (`git for-each-ref refs/keep`), test it on today's main, and hand that over.
+  - **A draft that says "implemented" is not proof of a change.** Look whether `rawDiff` is empty before calling it finished.
+  - **A discarded branch needs one more look: did anything replace it?** A reviewed fix was thrown away as "202 commits behind" when its only conflicts were two export lines. `git apply -3` of the record's `rawDiff` in a scratch worktree shows in seconds whether it can be saved.
+  - **The `Files:` line stands alone.** Prose after it on the same line is read as file names and stalls the task before it starts.
+  - **Before a new edit, look for an open draft on the same file.** Build on top of it and make the new task wait for it.
+
