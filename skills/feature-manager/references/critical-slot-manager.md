@@ -2,6 +2,21 @@
 
 One session at a time keeps the items on the critical list moving until they are merged and live. **Merging is a standard duty of this role** (owner 2026-12-24: "We have had too many instances come up where we are blocked by merges more than anything else. It has to be a standard part of the role until we can get it properly, automated it and running quickly."). Retire step 3 only when the owner says the merge loop can be relied on.
 
+## Focus (owner 2026-12-26)
+Owner: "You're focus is going to be on reporting and filing pipeline friction reports as you make sure that the critical slots are moving through the process. As you work, I want you to look for ways to improve the dev manager role so that it can do this job automatically and reliably. Look for pipeline bottlenecks and file repairs for them. All of this should be in the skill you use."
+So every round has three products, in this order:
+1. **Critical slots move**: the round below.
+2. **Bottlenecks get a filed repair.** Measure where the waiting is (table), name one cause with a count, search, file it premium (skill `friction-report`), report it. A step you do by hand twice is a repair to file, not a habit.
+3. **The dev manager takes over one more thing.** For every hand step ask: which event, which plain rule or small local step, and which action would have let the dev manager do it? File that as a dev manager item (no asking needed, owner 2026-12-24), local model first. Record the case in the dev manager case record.
+
+| Measure each round | How | Trouble when |
+|---|---|---|
+| Is the next step of each critical item pinned, in setAt order? | `critical_status.py`, work queue page | a critical step stands behind ordinary work |
+| Does the dev manager settle questions? | question-* records in pending/ against those closed in done/, and the age of the oldest | closed per day is lower than opened, or a waiting one names a merged task |
+| Are the lanes and nodes working? | lane instance files; on a node also the plan-limit marker | idle lanes with free work and no limit marker |
+| Do finished branches merge? | `merge_backlog.py`; last rows of the checker and merger ledgers | a `merge` verdict older than an hour |
+| Why are drafts refused? | last `blocked` history lines of the critical steps | two refusals for the same words |
+
 ## Each round
 1. `python3 scripts/critical_status.py` on the primary node: for each item, the first step that holds it. [stays manual: until the overseer reports it]
 2. Pin the first step that can be built, for each item. Pin again after every split and merge: new steps start without a pin. [automated by: the critical band, pipeline-ops 1797924492318]
@@ -332,4 +347,8 @@ One session at a time keeps the items on the critical list moving until they are
 - 2026-12-26: per-entry developer FF-3 is merged but no live caller passes `entry` to fileQuestion (only the overseer and developers ask today): check a real question carries it before clearing that item.
 - 2026-12-26 (session 25fb4dcf): a rejected draft can be right and the filed text wrong (parked verdicts, ...1798302060575: my acceptance line allowed what the live rule forbids; the draft said so). Read the draft's own 'requirement not met' note first; if it is right, test its diff, keep it as refs/keep/tested-<id>, correct the acceptance lines and hand it back as one command.
 - 2026-12-26: file_friction.py's duplicate search takes 60-70 s at load 35: give it 100 s or more, and check the queue folder when it prints nothing.
-
+- 2026-12-26 (critical monitor, take-over): no critical step was pinned; they stood at places 27, 33 and behind 50 of 8,723 in the work queue, some free for nine hours. Pin first, then investigate.
+- 2026-12-26 (critical monitor): the dev manager had settled 2 stalled-task questions in 36 hours (both by plain rules, no model) with 15 open, 7 of them about tasks that had merged. The plain rules only run when a lane claims the question, so a question no lane takes is never closed, also when a script could close it.
+- 2026-12-26 (critical monitor): a branch with a `merge` verdict that nobody merges: read who gave it. The merger acts only on the checker's own verdict text; one from the verifier ('Automated check (touched tests and conflict check only') is not enough, and the checker answers NOT-READY reviewed-diff for a repaired branch whose head is a merge plus a repair commit. Such a branch waits for ever: compare it with the tested ref and merge it by hand.
+- 2026-12-26 (critical monitor): Feature Forge adds one standard line to every filed task ('Prefer a trigger over a poll or timer ...', server/core/filing.py STANDARD_CLAUSE). For a step that waits for nothing the planner invents a wake-up piece, and review refuses the plan for it (FF-13 and FF-34, both critical). When amending such a task write: this step waits for nothing, add no trigger, watcher or wake-up piece.
+- 2026-12-26 (critical monitor): an item marked 'Milestone 2: out' is never filed by itself, so a critical feature can hold its slot with nothing left to build. Say so to the owner: release the items or free the slot.
