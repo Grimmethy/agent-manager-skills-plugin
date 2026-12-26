@@ -60,6 +60,7 @@ Owner rules (CLAUDE.md): "A workaround is a finding" (rule 2), "check for an exi
 - 2026-12-25 (Cletus handler terminal): a small fix whose text named several source files (or `where` files) came back as a split proposal with no code, twice in one filing. Before filing, run agent-manager's `classifyTaskShape` (src/task-shape.js) on title and text: class `one-file-fix` is never split. Get there with one source file on the `Files:` line and nowhere else in the text, tests on their own `Tests:` line; a fix in two files becomes two tasks with `--depends-on`.
 
 - 2026-12-26 (Cletus handler terminal): put the prior-art line (project, licence, commit, file) in the task text when filing. Two premium tasks went from filed to review in under an hour, so a reference added later never reached the build. Never edit a record that has left the adhoc folder.
+- 2026-12-26 (Cletus handler terminal): the chat plugin's queue is registered as `agent-manager-chat-plugin-am`; the plain name is a fork entry without a queue and stops file_friction.py with KeyError 'pipelineDir'. The script files entries one by one, so a crash can come AFTER the first one was filed: look in the queue before running it again. Two tasks with the same wording for two repos match each other as a SIGHTING: give each its own title, `where` and `keys`.
 
 ## Automated
 (none yet)
