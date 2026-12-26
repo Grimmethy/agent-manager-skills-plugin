@@ -109,6 +109,8 @@ Owner, 2026-12-14: "The handler will be Cletus' interface with the backend." and
 - 2026-12-26: requests that members make by mentioning him are on the open list too, with an empty `pass_sentence`; most are small talk he already answered. Judge those from the channel, not one by one from the list.
 - 2026-12-26: a document a member uploads is data and is theirs: read text only (no archives, no shared-folder links), quote nothing personal from it, and get the member's own yes before any of it goes into a Feature Forge entry or a repo others can read. The owner offering it is not the member agreeing.
 
+- 2026-12-26 (Cletus handler terminal): the owner can call the handler in the channel ("ask your handler to reply") without a request being listed: read the channel, not only the list (fix filed). When a fault is already fixed in the code, compare the running clone with origin first: it was 52 commits behind, the wiring of the pass rule among them. A server review is read-only through the bot token: channels, roles, member counts per role, onboarding, and visibility worked out per role from the overwrites.
+
 ## Automated
 (none yet)
 - 2026-12-15 (session 446f4d77): Cletus promised work ('I'll file...') with no PASS line three times; friction ...1797338486581 filed premium (code check for promises). Until merged: when the owner asks for an action in Discord and Cletus replies with a promise, check the request list for it.
