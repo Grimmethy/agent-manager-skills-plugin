@@ -85,6 +85,57 @@ def page_files(index, only=None):
             yield from (os.path.join(here, f) for f in sorted(files) if f.endswith('.md'))
 
 
+def machine_files(index=None):
+    """-> (files, found): the machine-page .md files directly under <index>/machines/, sorted. A missing folder gives ([], False)."""
+    folder = os.path.join(index or index_dir(), 'machines')
+    try:
+        with os.scandir(folder) as entries:
+            files = sorted(e.path for e in entries if e.is_file() and e.name.endswith('.md'))
+    except OSError:
+        return [], False
+    return files, True
+
+
+def machine_rows(page):
+    """Yield (path, description) from a machine page; the machine is the file name without .md.
+
+    ASSUMED row format (FF-29's writer output could not be read here): a list line `- <path> -- <description>`,
+    the path optionally in backticks. Any other line is skipped.
+    """
+    try:
+        with open(page, encoding='utf-8', errors='replace') as fh:
+            lines = fh.read().splitlines()
+    except OSError:
+        return
+    for raw in lines:
+        row = raw.strip()
+        if not row.startswith(('- ', '* ')):
+            continue
+        path, sep, line = row[2:].partition(' -- ')
+        path = path.strip().strip('`').strip()
+        if not sep or not path:
+            continue
+        yield path, re.sub(r'\s+', ' ', line).strip()
+
+
+def machine_matches(term, limit, index=None):
+    """-> [(score, machine, path, line)], best first, at most limit; every word of term must be in the row."""
+    words = [w for w in str(term).lower().split() if w]
+    if not words:
+        return []
+    found = []
+    for page in machine_files(index)[0]:
+        machine = os.path.basename(page)[:-3]
+        for path, line in machine_rows(page):
+            text = f'{machine} {path} {line}'.lower()
+            if all(w in text for w in words):
+                name, low = os.path.basename(path).lower(), path.lower()
+                score = sum(4 * (w in name) + 2 * (w in low) + (w in text) for w in words) - ('.test.' in name)
+                found.append((score, machine, path, line))
+    found.sort(key=lambda f: (-f[0], f[1], f[2]))
+    return found[:max(limit, 0)]
+
+
 def page_matches(index, words, match, limit, only=None):
     found = []
     for page in page_files(index, only):
@@ -120,10 +171,18 @@ def main(argv=None, out=sys.stdout, err=sys.stderr):
         out.write(f'{os.path.join(root_of(repo, roots), path)} -- {line}\n')
     if len(files) > args.n:
         out.write(f'({len(files) - args.n} more: add a word, --repo NAME, or -n)\n')
-    pages = page_matches(index, words, match, args.n, args.repo) if args.pages or not files else []
+    machines = []
+    if not args.repo:
+        _, machines_found = machine_files(index)
+        if not machines_found:
+            out.write(f'no machine pages under {index}\n')
+        machines = machine_matches(' '.join(words), args.n, index)
+    for _, machine, path, line in machines:
+        out.write(f'machine: {path} -- {line}\n')
+    pages = page_matches(index, words, match, args.n, args.repo) if args.pages or not (files or machines) else []
     for page, line in pages:
         out.write(f'{page}: {line}\n')
-    if files or pages:
+    if files or machines or pages:
         return 0
     err.write('nothing in the index: try fewer words or --any, then git grep inside the one repo it should be in\n')
     return 1

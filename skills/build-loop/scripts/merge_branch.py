@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Merge ONE branch through the dashboard's own merge route, after /check-merge-ready-task said READY.  The only script in these skills that changes anything.
 
-usage: merge_branch.py <branch> <sha> [--project <repoRoot>] [--lock-wait <seconds>]
+usage: merge_branch.py <branch> <sha> [--project <repoRoot>] [--lock-wait <seconds>] [--direct --base <base>]
 
 - <sha> is the head the check approved. If the branch head or the listing's head differs, it refuses (the branch moved after the check).
 - It re-reads the listing right before the request and refuses unless the branch is listed with a CURRENT chat/manual verdict `merge` for that exact head.
+- --direct (needs --project and --base) asks the same questions of the sources instead of the listing, so it needs no branch scan (2026-12-25: a scan of 918
+  branches took minutes per merge, and the merge route itself no longer reads the list). The saved verdict must be a chat/manual `merge` for the FULL sha, the
+  remote branch head must be that sha, and git merge-tree against the remote base must be clean. An unreadable source refuses.
 - STAGGER: only one merge at a time across every build session on this machine (a flock on $BUILD_LOOP_DIR/merge.lock). It waits up to
   --lock-wait seconds (default 300) for the other session; if the lock is still held it prints WAITED and exits 3: nothing was sent, run it again next tick.
 - It POSTs {} to /api/git/branches/<branch>/merge?project=<repoRoot>. It NEVER sends `force`.
@@ -104,7 +107,45 @@ def post_merge(url):
     return json.load(urllib.request.urlopen(req, timeout=600))
 
 
-def main(argv, env=None, get=get_json, post=post_merge, remote=remote_has, snapshot=host_snapshot, sleep=time.sleep, now=time.time, out=print):
+def saved_verdict(project, branch, sha):
+    """The verdict record saved for this exact head, or None. The queue is inside the repo or in the `<repo>-pipeline` folder beside it."""
+    root = project.rstrip('/')
+    for path in (os.path.join(root, 'queue', 'branch-verdicts.json'), os.path.join(root + '-pipeline', 'queue', 'branch-verdicts.json')):
+        try:
+            with open(path, encoding='utf-8') as fh:
+                rec = (json.load(fh).get(branch) or {}).get(sha)
+        except (OSError, ValueError, AttributeError):
+            continue
+        if isinstance(rec, dict):
+            return rec
+    return None
+
+
+def direct_row(project, branch, sha, base, run=None):
+    """The listing row of ONE branch, read from git and the verdict file. None when the remote has no such branch or git cannot answer."""
+    run = run or (lambda cmd, t=120: subprocess.run(cmd, capture_output=True, text=True, timeout=t))
+    git = ['git', '-C', project]
+    try:
+        heads = run(git + ['ls-remote', 'origin', f'refs/heads/{branch}'])
+        head = heads.stdout.split()[0] if heads.returncode == 0 and heads.stdout.split() else ''
+        if not head:
+            return None
+        full = run(git + ['rev-parse', '--verify', '--quiet', f'{sha}^{{commit}}']).stdout.strip()
+        if full != head:   # the branch moved after the check
+            return {'branch': branch, 'headSha': head, 'stale': True, 'mainBranch': base, 'project': {'repoRoot': project}}
+        if run(git + ['fetch', '-q', 'origin', f'+refs/heads/{base}:refs/remotes/origin/{base}']).returncode != 0:
+            return None
+        tree = run(git + ['merge-tree', '--write-tree', '--name-only', f'origin/{base}', full]).returncode   # 0 clean, 1 conflict, anything else: git failed
+        if tree not in (0, 1):
+            return None
+    except (OSError, subprocess.SubprocessError):
+        return None
+    rec = saved_verdict(project, branch, full) or {}
+    return {'branch': branch, 'headSha': head, 'stale': False, 'verdict': rec.get('verdict'), 'source': rec.get('source'), 'willConflict': tree == 1,
+            'mainBranch': base, 'project': {'repoRoot': project}}
+
+
+def main(argv, env=None, get=get_json, post=post_merge, remote=remote_has, snapshot=host_snapshot, sleep=time.sleep, now=time.time, out=print, direct=direct_row):
     env = os.environ if env is None else env
     if len(argv) < 2:
         out(__doc__); return 2
@@ -114,9 +155,21 @@ def main(argv, env=None, get=get_json, post=post_merge, remote=remote_has, snaps
     d = state_dir(env)
     entry = {'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'branch': branch, 'sha': sha[:8], 'project': project, 'status': None, 'requestS': None, 'result': None}
 
-    rows = get('/api/git/unmerged-branches?projects=all')
-    rows = rows.get('branches', []) if isinstance(rows, dict) else rows   # the route now answers {branches, scan}
-    row = next((r for r in rows if r.get('branch') == branch and (not project or r['project']['repoRoot'] == project)), None)
+    use_direct = '--direct' in argv
+    base_arg = argv[argv.index('--base') + 1] if '--base' in argv else None
+    if use_direct and not (project and base_arg):
+        out('--direct needs --project and --base'); return 2
+
+    def find_row():
+        if use_direct:
+            return direct(project, branch, sha, base_arg)
+        rows = get('/api/git/unmerged-branches?projects=all')
+        rows = rows.get('branches', []) if isinstance(rows, dict) else rows   # the route now answers {branches, scan}
+        return next((r for r in rows if r.get('branch') == branch and (not project or r['project']['repoRoot'] == project)), None)
+
+    row = find_row()
+    if not row and use_direct:
+        out('REFUSED: the branch is not on the remote, or git could not check it'); return 1
     if not row:
         out('REFUSED: the branch is not on the Unmerged Branches list'); return 1
     project = project or row['project']['repoRoot']
@@ -137,10 +190,8 @@ def main(argv, env=None, get=get_json, post=post_merge, remote=remote_has, snaps
     try:
         # the lock holder may have just changed the base: re-read the listing so we never merge on a stale view
         if waited > 0:
-            rows = get('/api/git/unmerged-branches?projects=all')
-            rows = rows.get('branches', []) if isinstance(rows, dict) else rows   # the route now answers {branches, scan}
-            row2 = next((r for r in rows if r.get('branch') == branch and r['project']['repoRoot'] == project), None)
-            if not row2 or not (row2.get('headSha') or '').startswith(sha[:8]) or row2.get('stale') or row2.get('verdict') != 'merge' or row2.get('willConflict'):
+            row2 = find_row()
+            if not row2 or not (row2.get('headSha') or '').startswith(sha[:8]) or row2.get('stale') or row2.get('verdict') != 'merge' or row2.get('source') not in ('chat', 'manual') or row2.get('willConflict'):
                 entry['result'] = 'refused-after-wait'; log_line(d, entry)
                 out('REFUSED: after waiting for the merge lock the listing no longer shows this branch as a current, conflict-free merge'); return 1
             row = row2

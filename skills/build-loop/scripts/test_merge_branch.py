@@ -1,4 +1,4 @@
-import io, json, os, tempfile, unittest, urllib.error
+import io, json, os, subprocess, tempfile, unittest, urllib.error
 from types import SimpleNamespace
 from unittest import mock
 import merge_branch as mb
@@ -70,6 +70,102 @@ class Refusals(unittest.TestCase):
     def test_usage(self):
         out = []
         self.assertEqual(mb.main([], out=lambda *a: out.append(a)), 2)
+
+
+class Direct(unittest.TestCase):
+    """--direct: one branch checked from git and the verdict file, never from the branch list. Real git repos with a bare origin."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        root = self.tmp.name
+        self.repo = os.path.join(root, 'app')
+        self.env = {**os.environ, 'GIT_AUTHOR_NAME': 't', 'GIT_AUTHOR_EMAIL': 't', 'GIT_COMMITTER_NAME': 't', 'GIT_COMMITTER_EMAIL': 't'}
+        subprocess.run(['git', 'init', '-q', '--bare', '-b', 'main', os.path.join(root, 'origin.git')], check=True)
+        subprocess.run(['git', 'init', '-q', '-b', 'main', self.repo], check=True)
+        self.git('remote', 'add', 'origin', os.path.join(root, 'origin.git'))
+        self.commit('a.txt', 'one\n')
+        self.git('push', '-q', 'origin', 'main')
+        self.git('checkout', '-q', '-b', 'agent/x')
+        self.sha = self.commit('a.txt', 'two\n')
+        self.git('push', '-q', 'origin', 'agent/x')
+        self.git('checkout', '-q', 'main')
+        self.queue = os.path.join(self.repo, 'queue')
+
+    def git(self, *a):
+        return subprocess.run(['git', '-C', self.repo, *a], check=True, capture_output=True, text=True, env=self.env).stdout.strip()
+
+    def commit(self, name, text):
+        with open(os.path.join(self.repo, name), 'w') as fh:
+            fh.write(text)
+        self.git('add', name)
+        self.git('commit', '-q', '-m', name)
+        return self.git('rev-parse', 'HEAD')
+
+    def save(self, verdict='merge', source='chat', sha=None, queue=None):
+        queue = queue or self.queue
+        os.makedirs(queue, exist_ok=True)
+        with open(os.path.join(queue, 'branch-verdicts.json'), 'w') as fh:
+            json.dump({'agent/x': {sha or self.sha: {'verdict': verdict, 'source': source, 'reasons': ['r']}}}, fh)
+
+    def merge(self, *extra, **kw):
+        self.posts, self.out = [], []
+        def no_list(path):
+            raise AssertionError('the branch list was read')
+        def post(url):
+            self.posts.append(url)
+            return {'succeeded': True, 'mainBranch': 'main'}
+        argv = ['agent/x', self.sha, '--project', self.repo, '--lock-wait', '0', '--direct', '--base', 'main', *extra]
+        return mb.main(argv, env={'BUILD_LOOP_DIR': os.path.join(self.tmp.name, 'state')}, get=no_list, post=post, remote=lambda *a: True, snapshot=SNAP, sleep=lambda s: None, out=lambda *a: self.out.append(' '.join(map(str, a))), **kw)
+
+    def refused(self, words):
+        self.assertEqual(self.merge(), 1, self.out)
+        self.assertEqual(self.posts, [])
+        self.assertIn(words, '\n'.join(self.out))
+
+    def test_a_saved_person_verdict_for_this_head_merges_without_the_list(self):
+        for source in ('chat', 'manual'):
+            self.save(source=source)
+            self.assertEqual(self.merge(), 0, self.out)
+            self.assertEqual(len(self.posts), 1)
+
+    def test_the_verdict_file_of_a_pipeline_folder_beside_the_repo_is_read(self):
+        self.save(queue=os.path.join(self.repo + '-pipeline', 'queue'))
+        self.assertEqual(self.merge(), 0, self.out)
+
+    def test_no_verdict_another_verdict_or_a_machine_verdict_is_refused(self):
+        self.refused('need a current chat/manual merge')      # no file at all
+        self.save(sha='f' * 40)
+        self.refused('need a current chat/manual merge')      # only for another commit
+        self.save(verdict='hold')
+        self.refused('need a current chat/manual merge')
+        self.save(source='worker')
+        self.refused('need a current chat/manual merge')
+
+    def test_a_branch_pushed_to_after_the_check_is_refused(self):
+        self.save()
+        self.git('checkout', '-q', 'agent/x')
+        self.commit('b.txt', 'later\n')
+        self.git('push', '-q', 'origin', 'agent/x')
+        self.refused('the listing head is')
+
+    def test_a_conflict_with_the_remote_base_is_refused(self):
+        self.save()
+        self.commit('a.txt', 'three\n')
+        self.git('push', '-q', 'origin', 'main')
+        self.git('update-ref', '-d', 'refs/remotes/origin/main')     # the check must fetch the base itself
+        self.refused('conflicts with the base')
+
+    def test_a_branch_that_is_gone_or_an_unreachable_remote_is_refused(self):
+        self.save()
+        self.git('push', '-q', 'origin', ':agent/x')
+        self.refused('not on the remote')
+        self.git('remote', 'set-url', 'origin', os.path.join(self.tmp.name, 'nowhere'))
+        self.refused('not on the remote')
+
+    def test_direct_needs_the_project_and_the_base(self):
+        out = []
+        self.assertEqual(mb.main(['agent/x', self.sha, '--direct'], env={'BUILD_LOOP_DIR': self.tmp.name}, out=lambda *a: out.append(a)), 2)
 
 
 class Merge(unittest.TestCase):

@@ -1,8 +1,10 @@
 # agent-manager-skills-plugin
 
-Managed Claude Code skills: each one is the hand-run version of a process the system will own. Steps name the feature that will automate them and are trimmed once it is merged and live (see `skill-builder/SKILL.md`).
+Managed Claude Code skills: each one is the hand-run version of a process the system will own. Steps name the feature that will automate them and are trimmed once it is merged and live (see `skills/skill-builder/SKILL.md`).
 
-Status: being set up. Skills move in here after the privacy pass (placeholders for machine paths, private skills kept out, a push check). Nothing is pushed until the owner reviews it.
+Status: in daily use, and edited as we learn. The skills are in `skills/`, one folder each; `skills/roles/ROLES.md` shows which role each one belongs to. They were written for running [Agent Manager](https://github.com/Grimmethy/agent-manager) and the projects around it, so many steps name its screens and scripts. The general ones, such as `principles`, `skill-builder` and `failure-reading`, are the easiest to reuse.
+
+Every skill passes a privacy check before it is pushed: machine paths are placeholders, and private skills stay out of this repo.
 
 ## Push check
 
@@ -31,3 +33,9 @@ A session that changes a skill (a Learned line, a step pointer, wording) saves i
 ## Shared CLAUDE.md
 
 `claude-md/CLAUDE.md` holds the standing instructions every session on every owned node reads: `python3 scripts/move_skills.py link-claude-md` makes `~/.claude/CLAUDE.md` a link to it (the old file is kept in `~/.claude/skills-backup/<date>/`), and `python3 scripts/skill_commit.py claude-md -m "<what changed>"` saves an edit.
+
+`python3 scripts/peer_status.py <NAME>` reads, over one read-only ssh, the state of another Claude session (a peer terminal on another machine): running or idle and since when, the last line of its reply file, and whether its screen is locked; an unreachable peer is said so with the last time a read worked. The peer is described in a `[peers.<NAME>]` table of the machine config (`config.example.toml`), never in the repo.
+
+## License
+
+MIT, see `LICENSE`.

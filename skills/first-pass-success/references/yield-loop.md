@@ -20,3 +20,12 @@
 
 ## Writing tests for it
 - agent-manager tests need AGENT_MANAGER_REPO_ROOT (`boxed.sh env AGENT_MANAGER_REPO_ROOT=$PWD node --test ...`). Worker files must contain no model name. Put new tests in new files. Assert the reason, not only the outcome. Settings tests: read the setting back. Mutant patterns must match real indentation; remove old mutant files before a new set. A test never reaches the real model.
+
+## Why it had produced no result by 2026-12-22 (measured)
+- It runs (2,100 wakes, 17 of 27 causes with a verdict) but none of the 11 fixes it filed was merged: 2 archived, 9 open and unbuilt. The rate stood at 17%.
+- Its causes are labels. One label holds several mechanisms: 'design question' held 8 of the 16 hand-read cases, 'review REJECT' 7. The answers are a closed list, and 8 of 17 verdicts are 'the draft did not do what the task asked', which names no fault to repair.
+- The model reads one record at a time. It never sees the code that stopped the build, the builds that passed, or open requests, so it cannot name a file.
+- The fix text asks the lane to find the cause again, in pipeline-ops (YIELD_FIX_REPO), while 8 of the 10 fixes found by hand belong in agent-manager. A lane sees only its own repo.
+- Fixes carry no `blocks`, so they stood at places 166 to 278 of the dispatch queue.
+- 43 of 59 holds are 'score under the line'. The score measures agreement between answers, not truth; the replay check did not run in 52 of 59.
+- What the hand run did that worked: follow one stop to the line of code or template that made it, count that mechanism over failures AND passes, search for an open fix, then file in the owning repo with file names and a test.

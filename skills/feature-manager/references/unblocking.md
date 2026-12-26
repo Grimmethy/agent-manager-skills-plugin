@@ -65,3 +65,4 @@ what holds it (a dry run plus the records' last history events), then:
 - **Reordering many features** (owner: "all builds one piece from done get finished next"): the Sort view moves one per drag; the page's own
   `POST /api/features/order {order: [...]}` takes the whole list and pushes the ranks to Agent Manager. It is a workaround: say so (the
   multi-select task is open).
+- 2026-12-23 (session 73162fd0): correction: an adhoc task parked in needs-clarification CAN go through POST /api/task/needs-clarification/<id>/requeue with a causeFixed body (returns 200, lands in queue/adhoc). Before requeuing a batch, confirm each record's final rejection: a text match also catches the note that says the missing line was added.

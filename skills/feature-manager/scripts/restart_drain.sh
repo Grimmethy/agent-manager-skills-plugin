@@ -15,6 +15,12 @@ OPS=$(sc REPOS)/agent-manager-pipeline-ops
 if [[ "$CMD" =~ ^(/usr/bin/)?node\ $OPS/bin/([a-z0-9-]+)-drain\.js( |$) ]]; then NAME=${BASH_REMATCH[2]}; PAT="$OPS/bin/$NAME-drain.js"
 elif [[ "$CMD" =~ ^(/usr/bin/)?node\ $OPS/bin/([a-z0-9-]+)-tick\.js\ --drain( |$) ]]; then NAME=${BASH_REMATCH[2]}; PAT="$OPS/bin/$NAME-tick.js --drain"
 else echo "refused: $PID is not a pipeline-ops drain: $CMD"; exit 2; fi
+# The checker starts every check as its own fresh process (--entry), which loads today's code: a merge into the check code needs no restart. Only its list and pool code
+# (src/checker-tick.js openEntries/runDrainOnce, src/checker-pool.js, src/trigger.js, src/worker-kit.js) run in the drain. A stopping drain takes no new branch until its last check ends.
+if [ "$NAME" = checker ] && [ "${WITH_CHECKS_RUNNING:-}" != yes ]; then
+  RUN=$(ps -o pid=,etimes=,args= --ppid "$PID" | grep -- '--entry' | cut -c1-160)
+  [ -n "$RUN" ] && { echo "refused: checks are running (pid, age in seconds):"; echo "$RUN"; echo "No restart is needed unless the drain's own list or pool code changed; then run again with WITH_CHECKS_RUNNING=yes."; exit 3; }
+fi
 echo "stopping $NAME drain pid $PID (SIGTERM)"; kill -TERM "$PID" || exit 1
 for i in $(seq 1 $(( ${WAIT_MIN:-10} * 12 ))); do
   sleep 5

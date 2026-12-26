@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `skills/first-pass-success/SKILL.md` -- Describes a skill to improve first-pass success rates by reading reports, grouping failures, finding mechanisms, replaying changes, and registering fixes.
+- `skills/first-pass-success/SKILL.md` -- A skill defining steps to analyze first-build failures, file fixes, and measure improvement.
 <!-- wiki-index:end -->

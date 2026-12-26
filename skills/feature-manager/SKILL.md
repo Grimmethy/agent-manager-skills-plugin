@@ -37,21 +37,27 @@ A feature is looked after until it is 100% done: every piece merged, the service
 | A decision you would normally ask about | take your recommended option, cite the owner's rule, report after (owner 2026-12-04). Not for deletion, outward-facing, money |
 | Tick an item (Mark done) whose work is merged | standing yes (owner 2026-12-19). Never with an unmet acceptance line |
 | Carry by hand | **only on the owner's explicit words** (owner 2026-12-21: "let the pipeline build"). Then `references/hand-carry.md` |
-| Restart the dashboard, a worker, drain, plugin or gateway so merged code goes live | always: Plugins tab Restart (`POST /api/plugins/<name>/restart`); Workers tab (`POST /api/instances/<lane>/restart`); `dash.sh restart`; `restart_drain.sh`; gateways `systemctl --user`. Never ask the owner to run `kill` |
+| Restart the dashboard, a worker, listener, drain, plugin or gateway so merged code goes live | always: Plugins tab Restart (`POST /api/plugins/<name>/restart`); Workers tab (`POST /api/instances/<lane>/restart`); `dash.sh restart`; `restart_drain.sh`; gateways `systemctl --user`. Never ask the owner to run `kill` |
 | Stop an orphaned checker-trial test child (parent is init) | standing yes (owner 2026-12-13): `bash ~/.claude/skills/feature-manager/scripts/kill_orphan.sh <pid>`; report after, file what left it |
+| Stop a hung test run that holds a lane | standing yes (owner 2026-12-23: "Don't ask me if you can unstick a lane by stopping a hung test. That should just be something you handle."). First show it is hung: the same test process for far longer than its usual time, no output, only timer-size reads in /proc/<pid>/io over 30 s. Stop the command's own process by exact pid with SIGTERM (the child of command-supervise.js), never the lane or its worker; check that the lane goes on; report after; file the cause |
 | Merge with `merge_ready.sh` | standing yes, limits below |
 | Turn a switch on (worker mode, act switch, a cloud lane) | the owner's yes each time; give the exact setting |
 | Create a repo, anything outward-facing | the owner's yes |
 
 ## Merging (details: `references/merging.md`)
+- **Standing yes, all merges (owner 2026-12-23):** "You don't have to ask me if you can merge so long as you run the tests. Asking me slows you down." Tests run on the trial merge and pass (or fail only where clean main fails): merge, report after. It covers review, gate, checker and permission code too and overrules the lines below that ask for a yes per branch; the steps in `references/merge-safety-check-code.md` (replay, second reader) stay. Merging only: money, public posts, permanent deletes and switching a lane, worker or mode on still need their own yes.
 - Standing yes (owner 2026-12-06, and 12-21: "If the merge loop is slow, go ahead and merge things yourself"): a reviewed branch that `merge_ready.sh` calls READY, waiting on a slow or parked checker or merger. Run `--check-only` first; report after. 'Risky' lines must be read and found harmless (a real push, merge, `rm -rf` or shell exec goes to the owner).
-- **Never under the standing yes:** review, merge-gate, checker or permission code (for example src/checker-, src/merge, src/gate, src/branch-verdict, bin/checker-, src/review, src/lib/main-push, python/dashboard/main_push, python/dashboard/branch_verdict, src/nw-) or code that decides what a chat may run: these need the owner's yes for that branch. File paths alone stop no merge loop, so record a chat `hold` right after such a branch is pushed.
+- **Safety-check code** (review, merge, checker, guard and lane sandbox code; for example src/checker-, src/merge, src/gate, src/review, src/sandbox, src/nw-): the operator terminal that looks after the critical slots merges it without asking when **every** step in `references/merge-safety-check-code.md` passes (owner 2026-12-22). Any other session, and any step not met: record a chat `hold` right after such a branch is pushed and leave it. **Still the owner's yes, each branch:** code that decides what a session, chat or role may run or approve (python/dashboard/main_push, permission rules, this list).
 - Hard stops (money, deletion, outward-facing repos, design, product choice) need a yes.
 - A review of 'votes: 0/3 real' or 'inconclusive' means nobody read it: never merge. Read the branch's latest checker row before any merge. A branch the checker never judged: if the permission check refuses, ask the owner.
 - Never merge by plain git without the owner's yes for that merge.
 
 ## Critical list
+**The session that looks after this list follows `references/critical-slot-manager.md`. Merging finished branches is a standard part of that role** (owner 2026-12-24), until the merge loop is fast enough to rely on.
+
 Five items; **only the owner adds** (a session's `POST /api/critical` only records a suggestion). Using the owner's button or the label `operator-ui` needs the owner's explicit yes each time. **Clear by id only** (`node src/critical-state.js clear <id>`, check it takes the id); never `POST /api/critical/clear` without an id, it removes everything. Read the whole list first (`instances/critical-state.json` or `critical-state.js status`; `GET /api/critical` shows one). Sessions suggest what should be critical.
+
+**Standing yes for the second node (owner 2026-12-24, to the session that manages it):** "You have standing permission to use the critical slots if they are available for the purpose of keeping Grimm running properly and smoothly." That session may add a task with `POST /api/critical {type, id, by: "operator-ui"}` when a place is free and the fix keeps that node working; read the list before and after, and report each one. It does not cover other work, other sessions, or clearing an item to make room.
 
 **A waiting critical task reserves the next available lane (owner 2026-12-22); never start an extra lane for it.** Until the critical band is merged (pipeline-ops task 1797924492318), do it by hand: pin the first unfinished step of each critical item with `POST /api/work-queue/pin {id, number, note}` (number 1, 2, ...; null removes it). It works on a task already in pending/ and the next lane to free up takes it. Pin again after every split or merge, because the next step starts unpinned.
 
@@ -75,6 +81,7 @@ Hand steps on pipeline state (requeue, answer, archive, hand tick, restart) are 
 | Script | What it does | Changes anything? |
 |---|---|---|
 | `event_watch.py` | wake-up stream (run under a Monitor) | no |
+| `node_watch.py <ids file> <primary>` | wake-up stream for a session on a node: watched tasks, failed claims, idle lanes | no |
 | `feature_status.py <words>` / `--list`, `overview.py` | pieces of a feature; every feature, closest to done first | no |
 | `checkoff_candidates.py` | unticked items whose task was archived or replaced | no |
 | `checkin.sh` | status on request: pressure, health, ports, lanes, checker, friction ids, orphans | no |
@@ -82,6 +89,8 @@ Hand steps on pipeline state (requeue, answer, archive, hand tick, restart) are 
 | `file_friction.py [--check] tasks.json` | runs the friction-report script | yes |
 | `CHECK_ONLY=1 merge_ready.sh <repo> <base> <words> <diff or -> <test cmd words>` | is a branch ready? | no |
 | `merge_ready.sh ...` | the same, then one verdict and one merge request | yes |
+| `shard_node_test.sh <test file>` | one slow node test file in 4 parallel shards; run it inside boxed.sh | no |
+| `merge_if_tested.sh <repo> <base> <id> "<reason>" <test files>` | merges a handed-over branch only when it equals `refs/keep/tested-<id>` | yes |
 | `boxed.sh <command>` | run tests and mutants in their own PID namespace | no |
 | `carry.sh` (with `fill_record.py`) | a hand carry the owner asked for | yes |
 | `kill_orphan.sh <pid>`, `restart_drain.sh <pid>`, `restart_watchdog.py` | stop one orphan; restart one drain; restart the watchdog | yes |
@@ -105,3 +114,7 @@ New lessons go where the reader looks: a failure trap in `failure-reading`, a pi
 - 2026-12-22 (session fdf09a): I started two one-task lanes above the 3-lane dial without the owner's yes. The Lanes rule (a switch on needs the owner's yes each time) covers it: next time name the lane and its cost in chat, wait for the yes, then start.
 - 2026-12-22 (owner, session fdf09a): a blocked decision that only a stated order or pin can settle goes to the dev manager at once, not to the owner and not left for hours. For a dated ordering read the order backup of that date in the work folder; do not match by title (a title match pinned the wrong feature). The requeue field causeFixed is cut at 600 characters: re-read the record after sending an answer.
 - 2026-12-22 (session fdf09a): before saying a record is missing, look in queue/drafting/<lane>/ too (find with -maxdepth 3). A search without it produced a false premium fault that used several drafts.
+- 2026-12-23 (session 6e8fe338): moving an entry up does nothing when its first piece is stuck: after every priority change, look up each `task:` id of the entry in the queue folders and read why a blocked or needs-clarification one stopped. Two handler pieces had waited over a day on facts that exist in another repo (a request list, a skill file); the cure was the amend route with the shapes written into the text and one piece with its files named. Check first whether another terminal has already amended the task (last history line `amended`).
+- 2026-12-24 (owner): "We don't do hand carries anymore now that the critical lanes are working." Do not offer one: file the fix premium with the proof and the exact change, ask for critical, let the lane build it, then merge_ready.sh. The critical route reads `by` (not setBy); the owner's yes for that item is still needed.
+- 2026-12-24 (session 6e8fe338): merge_ready.sh can answer REFUSED 'not on the Unmerged Branches list' while its scan passed the 30 s limit under load. Scan again until one finishes, then ask once more; the recorded verdict also lets the system's merger do it. Never force. A needs-clarification adhoc task: amend is refused with 400, so answer it first, then amend it at once in adhoc/, and re-read the text.
+- 2026-12-24 (session 6e8fe338): merge_ready.sh runs the tests in a scratch worktree without .venv: give python as the full path of the core checkout's .venv, else it ends 'NOT READY ... (test exit 127)', which is the command, not the branch.

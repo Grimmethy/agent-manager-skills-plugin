@@ -51,7 +51,7 @@ From the `rival-branches` NOTE and the hub/prerequisite lines: is there an open 
 
 ## 7. Answer and record
 
-Print exactly this block:
+Every merge, held or not, first answers the owner's three questions (2026-12-22), in ordinary words: **what problem it solves** (from the original request), **what it changes** if merged, **what is waiting on it** (`python3 ~/.claude/skills/feature-manager/scripts/held_blockers.py`). Then print exactly this block:
 
 ```
 CHECK-MERGE-READY <READY | NOT READY>  branch=<branch>  sha=<8 chars>  base=<base>
@@ -61,6 +61,7 @@ CHECK-MERGE-READY <READY | NOT READY>  branch=<branch>  sha=<8 chars>  base=<bas
   ask vs diff: <one or two sentences>
   real-data check: <what, counts> | none in the task
   order/rivals: <...>
+  three questions: problem <...>; changes <...>; waiting on it <n tasks>
   after the merge: <restart needed? what the owner should know>
 ```
 
@@ -79,3 +80,17 @@ Then remove your worktrees and temp directories (`git worktree remove --force`, 
 - 2026-12-14 (session cb40d18d): when the verifier recorded no verdict (tests timed out), this check plus a chat `merge` verdict is enough: the checker picked it up and the merger merged it within a minute. For a branch of the ACTIVE project leave `project` out of the verdicts POST ('agent-manager' is refused as 'not a registered project').
 - 2026-12-16 (session 94ddf622): a repo whose dashboard branch scan times out (`scan.errors` 'Scan timed out after 30s', PF-Client-Portal with 112 remote branches) never lists its branches: gather.py FAILs 'listing' and a chat verdict POST answers `recorded:false, pending:true` (parked, never attaches). That FAIL is about the list, not the branch: say so, run sections 2 and 3 anyway (trial merge, boxed checks, 3 mutants), and still record the verdict. The pipeline's own checker/merger see the branch without the dashboard list: the branch merged by itself about 3 h after the verdict (checker RECORD-MERGE, merger MERGE, a class-other branch with a test follow-up note), before the owner's merge click was needed. Friction filed premium: agent-manager ...1797382422578. Check origin/main before clicking merge.
 - 2026-12-22 (pool drain): a test wrapper that fails only on "not ok" names PASSES a run that was killed by timeout or crashed (no names printed). Require the node summary line "# fail"/"ℹ fail" (or unittest "Ran N") before calling a run green; put timeout -s KILL inside the boxed run.
+- 2026-12-22 (session 73162fd0): a test that also fails on clean base is left out by a small unittest loader that skips that one id and requires a minimum number of tests run; name it in the merge reason. merge_ready.sh may print 'Remote end closed connection' and then 'MERGED (landed after the client stopped waiting)': check origin, do not resend.
+
+- 2026-12-22 (session 73162fd0): before recording a merge verdict (above all from a list the owner approved earlier) re-read the newest verdict for that exact head. A needs-work or hold recorded after the list, naming a defect, stops the merge and goes back to the owner: one approval replaced a 5-minute-old needs-work and the faulty branch merged.
+- 2026-12-22 (session 73162fd0): a boxed test run that points the model-server URL at a dead address makes dispatch and review tests fail once the code pre-flights the server: point it at a small stub server instead, and compare any leftover failures with the same files on clean base.
+- 2026-12-23 (session 73162fd0): a checker needs-work of 'the touched tests ran no test' on a feature-forge branch can be a missing pytest; run it with the repo's .venv pytest before judging.
+- 2026-12-24 (merger terminal): a hold note does not say whether the OWNER held it back. A drain replaced a hold on a branch the owner had been shown and not approved (manager link routes), and it merged. Before replacing any hold, look for an owner non-approval in the drain log and task history; when the owner declines a branch, write "OWNER HELD, <date>" in the hold reason on every copy of the repo, and never replace such a hold without the owner's words.
+- 2026-12-24: merging a piece can be followed by the merge loop merging its "turn it on" piece with no further check. Before merging a piece something is waiting on, read what the waiting piece switches on.
+- 2026-12-24: leans from titles or diff excerpts are guesses (7 of 21 approved changes then failed their tests); say "untested" or test first.
+- 2026-12-24: before merging in a session, ask the other running terminals whether one is already merging (ListAgents, SendMessage); two merge requests at once starve the dashboard. A held branch that turns up merged may have been merged on the owner's yes in another terminal: ask that terminal before calling it a mistake.
+- 2026-12-24: when the pool grows while the merger is alive, read the last checker row of each old merge-verdict branch. Most were NOT-READY 'the task record was not found' (wiki-index page branches made outside a task record), which no amount of waiting clears.
+- 2026-12-24: a critical item can show 'blocked' only because a finished piece's branch has no verdict at all. For each critical item take its open task refs (or dependsOn) and look for their branches in the unmerged list, verdict None included. Run critical-state.js from the agent-manager folder; elsewhere it prints an empty list.
+- 2026-12-24 (merge monitor): when the owner asks how the merge pool is going, the dashboard count alone misleads: new approvals keep arriving, the same branch is listed once per clone (a repo and its -apply clone), and many cannot pass for one shared reason. Report merges landed per hour, then split the waiting ones by their latest checker row (not checked, record not found, approved and waiting, refused), and name any single trial that is holding a checking slot.
+- 2026-12-24 (merge monitor): "wait until no merge_ready.sh is running" does not stop two terminals starting at the same moment (both waited, both started). Agree a branch split with the other terminal; a slow request is still never resent.
+- 2026-12-25 (second reader of a merge gate change): when a check is moved from a full list to a smaller one, look for: a time limit that got shorter, members that the old way grouped by another key (own branch, sub-task id, commit trailer), a helper that writes while it reads and now sees a partial list, and an error the old helper swallowed. A live replay with no difference proves nothing for a case that has no live example: say so.

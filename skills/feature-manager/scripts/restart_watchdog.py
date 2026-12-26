@@ -29,6 +29,21 @@ def alive(pid):
         return False
 
 
+def in_settings_file(script, key, value):
+    """True when agent-manager.env, beside the watchdog's own scripts folder, sets key to exactly this value (owner's yes 2026-12-24: a new setting may be added this way)."""
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(script))), "agent-manager.env")
+    found = None
+    try:
+        with open(path) as f:
+            for line in f:
+                name, sep, val = line.strip().partition("=")
+                if sep and name.removeprefix("export ").strip() == key:
+                    found = val.strip().strip("\"'")
+    except OSError:
+        return False
+    return found == value
+
+
 def main():
     with open(PIDFILE) as f:
         pid = int(f.read().strip())
@@ -43,8 +58,8 @@ def main():
     # KEY=VALUE arguments replace settings: the watchdog keeps the environment it was started with, so an edit to agent-manager.env alone never reaches it.
     for pair in sys.argv[1:]:
         key, sep, value = pair.partition("=")
-        if not sep or key not in env:
-            sys.exit(f"refused: {pair!r} is not KEY=VALUE for a setting the watchdog already has")
+        if not sep or (key not in env and not in_settings_file(args[1], key, value)):
+            sys.exit(f"refused: {pair!r} is not KEY=VALUE for a setting the watchdog has or that agent-manager.env holds with that value")
         env[key] = value
 
     os.kill(pid, signal.SIGTERM)
