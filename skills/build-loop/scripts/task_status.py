@@ -26,17 +26,30 @@ import json, os, subprocess, sys, urllib.request
 _SC = [os.path.join(os.path.dirname(os.path.realpath(__file__)), '..', '..', '..', 'scripts'),
        os.path.dirname(os.path.realpath(os.path.expanduser('~/.local/bin/skill-config')))]
 sys.path[:0] = [p for p in _SC if os.path.isfile(os.path.join(p, 'skill_config.py'))][:1]
-from skill_config import value  # noqa: E402
+from skill_config import ConfigError, value  # noqa: E402
 
-CORE = value('AM_REPO', missing='{AM_REPO}')
+try:
+    CORE, CORE_ERROR = value('AM_REPO'), None
+except (ConfigError, KeyError) as e:  # no config, or no AM_REPO in it: projects() reports this as an error, never as a relative path
+    CORE, CORE_ERROR = None, str(e)
 STATES = ['adhoc', 'pending', 'drafting', 'approved', 'review', 'blocked', 'needs-clarification', 'awaiting-confirm', 'coordinating', 'done']
 
 
+class TaskStatusError(Exception):
+    """A machine-config or projects.json problem. Reported as `PHASE error`, never as `not-found`."""
+
+
 def projects():
+    if CORE is None:
+        raise TaskStatusError(f'AM_REPO is not configured ({CORE_ERROR or "no value"}); cannot locate projects.json')
+    path = f'{CORE}/projects.json'
     try:
-        return json.load(open(f'{CORE}/projects.json'))
-    except (OSError, ValueError):
-        return []
+        with open(path) as f:
+            return json.load(f)
+    except OSError as e:
+        raise TaskStatusError(f'cannot read {path}: {e}')
+    except ValueError as e:
+        raise TaskStatusError(f'{path} is not valid JSON: {e}')
 
 
 def find_records(fragment, label=None):
@@ -190,7 +203,12 @@ def main():
         print(__doc__); return 2
     fragment = args[0]
     label = args[args.index('--project') + 1] if '--project' in args else None
-    phase, info = compute(fragment, label)
+    try:
+        phase, info = compute(fragment, label)
+    except TaskStatusError as e:
+        print(f'task_status: {e}', file=sys.stderr)
+        print('PHASE error')
+        return 1
     if info is None:
         print('PHASE not-found'); print(f'no record with "{fragment}" in any live queue (a record still in a scratch pipeline dir is not live)'); return 0
     shown = {k: v for k, v in info.items() if k != 'history'}
