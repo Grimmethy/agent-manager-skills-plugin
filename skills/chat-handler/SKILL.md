@@ -113,6 +113,8 @@ Owner, 2026-12-14: "The handler will be Cletus' interface with the backend." and
 
 - 2026-12-26 (Cletus handler terminal): the bot token's channel list leaves out every channel the bot cannot see, without saying so. A server review made from it called general chat missing when it was locked, and the owner approved a wrong plan. Before proposing a layout, compare with the owner's own view of the server (or give the bot view access first), and say which of the two the list came from.
 
+- 2026-12-26 (Cletus handler terminal): changing Discord channel settings in the owner's browser (their yes for that job, risk told): coordinate clicks get lost after a view changes, so an unsaved change looked done. What worked: one page function per channel that presses the page's own controls (Edit Channel gear, Permissions tab, Private switch, Save Changes), checks the channel name in the dialog, and waits until Save Changes is no longer on top. Then check with the bot token per role. Private off does not clear a role's own denied view: a channel copied from a category that denies New Member stays hidden for them.
+
 ## Automated
 (none yet)
 - 2026-12-15 (session 446f4d77): Cletus promised work ('I'll file...') with no PASS line three times; friction ...1797338486581 filed premium (code check for promises). Until merged: when the owner asks for an action in Discord and Cletus replies with a promise, check the request list for it.
