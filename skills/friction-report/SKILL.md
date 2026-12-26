@@ -59,6 +59,8 @@ Owner rules (CLAUDE.md): "A workaround is a finding" (rule 2), "check for an exi
 - 2026-12-18 (session 94ddf622): when `--check` answers SIGHTING on an unrelated task (generic keys) or says the dedupe gate did not answer in time, read the match, search the queues by the symptom words yourself, rewrite `keys` as two phrases only this problem uses, name the closest related task and why it differs in the text, and file with the plain run (no --check) in the background; it filed premium with `blocks` set. Then add the id to ~/.config/feature-manager/watch-tasks.txt and friction-ids.txt (step 5a).
 - 2026-12-25 (Cletus handler terminal): a small fix whose text named several source files (or `where` files) came back as a split proposal with no code, twice in one filing. Before filing, run agent-manager's `classifyTaskShape` (src/task-shape.js) on title and text: class `one-file-fix` is never split. Get there with one source file on the `Files:` line and nowhere else in the text, tests on their own `Tests:` line; a fix in two files becomes two tasks with `--depends-on`.
 
+- 2026-12-26 (Cletus handler terminal): put the prior-art line (project, licence, commit, file) in the task text when filing. Two premium tasks went from filed to review in under an hour, so a reference added later never reached the build. Never edit a record that has left the adhoc folder.
+
 ## Automated
 (none yet)
 
