@@ -291,4 +291,8 @@ One session at a time keeps the items on the critical list moving until they are
 - 2026-12-26: before a change adds text to a prompt, measure the REAL prompt (real role pages, real chat) against the limit. The tests use tiny pages and cannot show that every question would be over it.
 - 2026-12-26: a draft whose command-line entry passes `routes = {}` or a made-up record is not wired, however many tests it has. Read the entry point first (FF-48).
 - 2026-12-26: after storing a tested ref on the primary, fetch refs/keep/tested-* on the node at once: its lanes run the same one command.
+- 2026-12-26 (session 25fb4dcf): the automatic branch check does not know `*.test.sh`: a branch with shell tests gets needs-work 'touches no test'. Compare it with the tested ref, then merge_ready.sh with the test command `bash -c "bash a.test.sh && bash b.test.sh"` (no extra quotes inside: they end in 'test exit 127') and REPLACES_TIME plus SUPERSEDE_REASON. Fix filed the same day, title 'counts shell test files'.
+- 2026-12-26: in a task that hands over a tested change, name each new file as `Create src/x.js (new file).` near the top. `Files: src/x.js (new)` alone was read as a missing file and blocked the plan.
+- 2026-12-26: when one merge replaces another task's finished branch, hold that branch at once: its older version would merge by itself later and undo the new one.
+- 2026-12-26: a critical task that waits on a dependsOn: pin the dependency, not only the task.
 
