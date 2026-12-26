@@ -18,6 +18,7 @@ Owner, 2026-12-17: "I am the CEO, you are the developer." The CEO sets what matt
 - Solve first failures (one unanalysed failed first build at a time: cause, replay, premium fix, case log, next; a second pass is a stopgap, never the fix): first-pass-success
 - Replay a change that makes a check less strict BEFORE filing it, keep only what the replay supports, and get the owner's yes for the merge (owner 2026-12-22): first-pass-success, section "Before a check is made less strict"
 - Clear a pool of branches, reds or fixes: verify-unmerged-branches, review-holds, clear-reds, friction-run, backlog-processor, backlog-processor-chat-only
+- Use what the prior-art search found (at most three picks for each item, checked afterwards): prior-art-use
 - Look at an outside repo or closed program before using it: repo-examination, modding-investigation
 - Check it in the real UI at phone width: chrome-ui-session, uxforge-walkthrough
 - Grow the skill set: skill-builder
