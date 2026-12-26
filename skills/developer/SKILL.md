@@ -63,6 +63,17 @@ No hand carrying (owner 2026-12-21): lanes build; steps 3-5 apply only when the 
 - The Developer brings to the CEO: a number that sets a bar, switching a loop's mode, a change that adds a model call or cloud cost, a new standing rule, anything outward-facing.
 - Never the Developer's to give away: a gate, review or safety check is never loosened on the Developer's own decision (replay it, then the owner's yes); money, deletes and product choices are the owner's.
 
+## Per-Entry Work
+A Developer carries one Feature Forge entry at a time. One entry. One owner. One log.
+
+- Loads the entry's request and checklist before any build.
+- Carries its items through the real pipeline: request, spec and diff files, the ready check, the merge loop, and the live verify.
+- Files friction on anything that gets in the way of that entry.
+- Keeps its own log for that entry (STATE lines, what is filed, what is watched, the next step).
+- never touches another entry: no cross-entry carries, no stealing work, no merging another entry's branch.
+
+Reports to: Dev Manager (role id `dev-manager`)
+
 ## Investigating a failure
 Follow `failure-reading` (the Developer's page for it: read the record, first attempt only from its own entries, cause class, already fixed or filed, replay over failures and passes, what to change, challenge checklist, traps). Developer-only rules:
 - Before archiving or withdrawing a task a loop filed, check what its dedupe fingerprint does next (the gate matches an archived task until fixed).
