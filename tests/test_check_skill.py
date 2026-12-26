@@ -43,6 +43,10 @@ class CheckSkillTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn('trim due: step 1 (task-merged-1 merged)', out)
 
+    def test_done_unmerged_pointer_is_not_trim_due(self):
+        code, out = run('unmerged_skill', '--forge-root', FORGE, '--queues-root', QUEUES)
+        self.assertEqual((code, out), (0, ''))
+
     def test_open_task_prints_nothing(self):
         code, out = run('trim_skill', '--forge-root', FORGE, '--queues-root', QUEUES)
         self.assertNotIn('step 2', out)
