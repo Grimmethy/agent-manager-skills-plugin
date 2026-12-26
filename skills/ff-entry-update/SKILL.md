@@ -105,6 +105,8 @@ Chat session files: `~/.local/state/agent-manager-chat-plugin/sessions/.agent-ma
 
 - 2026-12-26 (Cletus handler terminal): changing one line of a filed item: Edit, triple-click the line (it selects the whole line WITH its line break), type the new line, press Enter to put the break back, zoom to check, Save, then diff against a copy made before. Page scripts cannot reach the editor: its frame is another origin.
 
+- 2026-12-26 (shop gaps): grimm has no xclip, but long texts can still be pasted: serve a scratch folder with `python3 -m http.server <port> --bind 127.0.0.1` in the background, open the .txt in the same browser tab, click it, ctrl+a ctrl+c, go back to Feature Forge, Edit, ctrl+End, Return, ctrl+v, look, Save, then diff the file on disk. 14 items in three entries took three pastes. Stop the server afterwards. Pick the Feature Forge frame by its src, not the first visible frame: another panel can still be showing while the tab loads.
+
 ## Automated
 (none yet)
 - 2026-12-13 (session 7a7eb23d): every item body names where a person sees its state, as its own line: `P-5: shows in <tab, card or strip line, one column at 375 px>` or `P-5: no person would ask: <reason>`. The planner stops with needs-clarification ("missing P-5 visibility answer") on any item that adds state without one; the ranking entry's FF-2 lost a stall to it. Put the Failure states and the live check on their own lines too: a decomposed item must carry each into some piece.
