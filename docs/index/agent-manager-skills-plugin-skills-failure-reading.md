@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `skills/failure-reading/SKILL.md` -- A developer method for investigating failures, identifying causes, and applying fixes before retrying tasks.
+- `skills/failure-reading/SKILL.md` -- A method for investigating failures, naming causes, checking fixes, replaying rules, and picking changes.
 <!-- wiki-index:end -->

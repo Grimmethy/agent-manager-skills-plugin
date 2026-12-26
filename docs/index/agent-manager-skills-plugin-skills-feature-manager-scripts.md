@@ -21,7 +21,8 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 - `skills/feature-manager/scripts/fill_record.py` -- A Python script that validates a spec and writes a task record with orient, plan, criteria, diff, and summary.
 - `skills/feature-manager/scripts/held_blockers.py` -- Lists unmerged agent branches with queued work behind them, sorted by count.
 - `skills/feature-manager/scripts/kill_orphan.sh` -- A bash script that stops one orphaned test child process owned by the current user.
-- `skills/feature-manager/scripts/merge_ready.sh` -- A bash script that checks if a branch is ready to merge by verifying its diff, testing a trial merge, and submitting a merge request.
+- `skills/feature-manager/scripts/merge_ready.sh` -- A bash script that validates a branch against a reviewed diff, trial-merges it, runs tests, and submits a merge request.
+- `skills/feature-manager/scripts/node_watch.py` -- A Python script that monitors SSH events, journal logs, and idle worker states, emitting notifications when thresholds are exceeded.
 - `skills/feature-manager/scripts/overview.py` -- It prints a table of Feature Forge features showing merged counts, repositories, and stalled or unclaimed items.
 - `skills/feature-manager/scripts/record_verdict.py` -- Sends a branch verdict to a local dashboard API endpoint with reasons.
 - `skills/feature-manager/scripts/review_reason.py` -- Prints why a review did not approve using a record and review log.
