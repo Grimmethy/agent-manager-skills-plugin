@@ -5,7 +5,7 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `skills/feature-manager/references/critical-slot-manager.md` -- It describes a critical slot manager role with rounds, limits, and learned lessons from 2026-12-24.
+- `skills/feature-manager/references/critical-slot-manager.md` -- It describes a role that runs critical branches one at a time, merging them after safety checks and reporting progress.
 - `skills/feature-manager/references/dashboard-health.md` -- It describes dashboard health checks, high-load incident fixes, restart procedures, and profiling guidance.
 - `skills/feature-manager/references/facts.md` -- The file lists repos, web addresses, queue states, dashboard routes, workers, logs, and disk rules.
 - `skills/feature-manager/references/feature-forge-ui.md` -- The file describes filing feature requests through a Feature Forge UI with search, interview, and lane steps.
