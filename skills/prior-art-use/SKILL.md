@@ -35,6 +35,7 @@ As was done for the dev manager: (a) code drops and facts; (b) one question per 
 - 2026-12-25: adopt means only "the licence allows it and the label said use or adapt". One feature had 42 of them, another adopted our own repo.
 - 2026-12-25: a feature about "lanes" matched twelve packages with the word lane in the name and none for the job. A shared word is not fit.
 - 2026-12-25: first use proven: session host FF-5 had waited four days on a design question; answered with the pick, it was planned and drafted by the small cloud model within the hour, its plan naming HQC. Record picks also in the feature's `adopt-picks.jsonl` (fields: prior-art-in-feature-forge FF-7).
+- 2026-12-25: owner, after the first pick: look at the whole project, both ways (what it has that we lack, what we could offer it). Read its scope section, backlog, risks and open issues first: they name its own gaps. Check each claimed gap in the code of both sides before reporting it; a ticked or unticked checklist item is not proof. Offering anything upstream is the owner's yes for each post.
 
 ## Automated
 (none yet)
