@@ -105,6 +105,7 @@ Owner, 2026-12-22: replay the change first, merge only if it still holds, and th
 - 2026-12-26: at load 50 to 60, 31 test files need about 4 minutes: split them in parts and give 280 s. A run without the '# tests' line is no result.
 - 2026-12-26 (case 20): read `executedVerification` on the record, not only the stop text: `passed: null` with `failures: []` under status failed means nothing ran. Seven of nine such stops were pytest-style files run by unittest (exit 5). Filed ...1798326094073 (merge needs the owner's yes). The other two (tokenfold 20261028, 20261030) are unittest files, cause not found; tokenfold has no .venv on the primary node.
 - 2026-12-26: the 'Output tail' of a test stop is the end of the output, mostly passing tests; the failing assertion is often lost (9 of 27 looked at). Not filed yet: it slows the second attempt and the reader, not the first answer.
+- 2026-12-26: the owner said yes in chat to the pytest fix (...1798326094073), part 2 included: it may merge when its tests pass. Cutting a task into steps rewrites its text: the owner's yes, the P-4 line and the right `Files:` were lost in step 2. After a cut, read every step's text and correct it before it is built.
 
 ## Automated
 - 2026-12-14: steps 1 and 5 use the first-pass report (yield-loop FF-1) in place of hand queries of the failure files.
