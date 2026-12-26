@@ -295,4 +295,6 @@ One session at a time keeps the items on the critical list moving until they are
 - 2026-12-26: in a task that hands over a tested change, name each new file as `Create src/x.js (new file).` near the top. `Files: src/x.js (new)` alone was read as a missing file and blocked the plan.
 - 2026-12-26: when one merge replaces another task's finished branch, hold that branch at once: its older version would merge by itself later and undo the new one.
 - 2026-12-26: a critical task that waits on a dependsOn: pin the dependency, not only the task.
+- 2026-12-26 (session 25fb4dcf): a one-command task still goes through the orient and plan passes (10+ minutes) and can stop there with 'Plan pass degenerate: truncated', however short its text is. The lane skips both when the ACCEPTANCE LIST has the right shape: at least 3 lines, each naming a file AND holding a command in backticks (`node --test src/x.test.js`), plus a line in the text starting `P-2: ` that answers the principle when the change adds a new file. Check before handing over: `isDeterministicChecklist(task)` of src/local-draft.js must answer true. An empty acceptance list never skips.
+- 2026-12-26: a task the node blocked for a missing tested ref stays blocked there after the ref arrives: fetch the refs in the repo that owns the task, then archive the node's old copy (archiveTerminalCopies).
 
