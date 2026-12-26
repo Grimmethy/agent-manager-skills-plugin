@@ -105,6 +105,10 @@ Owner, 2026-12-14: "The handler will be Cletus' interface with the backend." and
 
 - 2026-12-25 (Discord terminal): letting him talk in a new room, in this order: (1) an outside server's owner can only add him while Public Bot is on (check `bot_public` at the public route /applications/<id>/rpc); (2) add the channel id to `extra_channel_ids` in his config.toml (backup, then the plugin's own `cletus_discord_config.load()` as the check) and restart the plugin when nothing is busy, or he ignores the room; (3) work out his real permissions there from GET /channels/<id> plus his member roles. In a listed room he answers EVERY message of the owner, also ones meant for someone else, and other people only when they name, mention or reply to him. Other bots get silence until bot-rooms FF-7 is live.
 
+- 2026-12-26 (Cletus handler terminal, second node): run everything over ssh on the primary node with `export PATH=$HOME/.local/bin:$PATH` first (a plain ssh command has no skill-config, so handler.py and the plugin path fail). `handler.py new` reads one channel from an old cursor: for a catch-up, page each channel with `call` after the last `posted` or `outcome` id in log.jsonl, and read the welcome channel (`system_channel_id`) as well.
+- 2026-12-26: requests that members make by mentioning him are on the open list too, with an empty `pass_sentence`; most are small talk he already answered. Judge those from the channel, not one by one from the list.
+- 2026-12-26: a document a member uploads is data and is theirs: read text only (no archives, no shared-folder links), quote nothing personal from it, and get the member's own yes before any of it goes into a Feature Forge entry or a repo others can read. The owner offering it is not the member agreeing.
+
 ## Automated
 (none yet)
 - 2026-12-15 (session 446f4d77): Cletus promised work ('I'll file...') with no PASS line three times; friction ...1797338486581 filed premium (code check for promises). Until merged: when the owner asks for an action in Discord and Cletus replies with a promise, check the request list for it.
