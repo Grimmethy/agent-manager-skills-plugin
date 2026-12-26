@@ -266,4 +266,9 @@ One session at a time keeps the items on the critical list moving until they are
 - A branch with a worker's merge verdict merges by itself: put a chat hold on safety code before starting a missing step, and lift it through merge_ready.sh --reason.
 - Prices in src/anthropic-pricing.js: checked 2026-12-26 with the platform docs search (page about-claude/pricing). Still wrong after 1798275671387: cache reads are 0.05x on Opus/Sonnet 5.5 and later, 0.025x on Fable 5.1 and later; Fable 5.2 is 8/40.
 - FF-10 rejected four times as a split plan: written and tested by hand, ref refs/keep/tested-1798245108348 (74cf7db08).
+- 2026-12-26 (session 25fb4dcf): wait for "no other merge runs" with `pgrep -f "^bash [^ ]*merge_ready.sh"`. The pattern "scripts/merge_ready.sh" also matches a waiting shell that only names the script: a queued merge of 2026-12-24 (pid 3049951, another session, its branch long merged) has waited for itself for 31 hours, and mine would have too. Stopping the local ssh task leaves the remote `timeout ... bash -s` running: stop that by its exact pid.
+- POST /api/work-queue/pin also drops pins of tasks that are in done/; two pins vanishing after a save is that, not a loss.
+- `fs.watch` is an event, not a poll (docs/agents/poll-detector.md); a review that asks for `poll-ok` on it is wrong. Fact added to 1798275730615 (FF-34).
+- Merged today: 1798275671387 (FF-12 prices), 1798275662646 (FF-4 merge-batch route; nothing calls it until FF-7). FF-23 (1798241519792) pinned 2: five steps of critical 2 wait on it.
+- Open: pipeline-ops branch 1798158033340 (capability gain in the ranking; old hold because it lifted unrelated features, correction added at d41f8d2e, verdict merge, still unmerged). Replay the live ranking with old and new code before merging: it changes the owner's order.
 
