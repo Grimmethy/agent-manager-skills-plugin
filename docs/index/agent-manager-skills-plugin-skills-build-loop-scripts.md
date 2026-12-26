@@ -9,6 +9,7 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 - `skills/build-loop/scripts/test_merge_branch.py` -- The file contains Python unit tests for a merge branch script, including test cases for refusals and direct merges.
 - `skills/build-loop/scripts/test_pidrun.py` -- Tests pidrun start, stop, and stop with reused or missing pid files.
 - `skills/build-loop/scripts/test_task_status.py` -- A Python test file that checks how the task status script reports missing configuration or project files.
+- `skills/build-loop/scripts/test_wiki_index_pages.py` -- A Python unittest file checking wiki-index blocks in markdown files for correct markers and links.
 
 ## other
 
