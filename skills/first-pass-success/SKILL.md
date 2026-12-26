@@ -100,6 +100,9 @@ Owner, 2026-12-22: replay the change first, merge only if it still holds, and th
 - 2026-12-26 (failed test runs, case 19): run_bash previews on the record are cut at 120 characters. A count of 'the builder did not run X' must leave out builds with a preview of 120 or more; my first count (22 of 410 against 1 of 108) was wrong for that reason. Clean: 7 of 7 failures skipped a covering test, 79 of 103 passes too. Filed ...1798322555146: the edit result names the tests review will run.
 - 2026-12-26: before filing a change to a module, `git grep -l <module> -- '*test*'` and name every hit under `Files:`. ...1798309363202 lost three attempts partly because its text named one test file and the behaviour was covered in another.
 - 2026-12-26 (state): a script (carry-work/first-failures/slot_handover.py) gives the critical slot of ...1798309164657 to ...1798309237085 when the first is merged (owner yes in chat, this one item). Next groups: 27 test stops that name no file, then criterion-not-checked.
+- 2026-12-26: read a draft against REAL records even when review rejects it for something else: ...1798311166859 read attempt.rawDiff, the record keeps it on the tier; 0 of 473 real builds would have shown a diff, while its five tests passed on made-up records of the wrong shape. Reviewers did not see it.
+- 2026-12-26: a criterion 'case (a) fails on the code before the change' moves into the wrong step when a task is cut into a chain: step 1 had merged the change that makes it pass. Look for this in every step 2 that carries tests; it can never be met.
+- 2026-12-26: at load 50 to 60, 31 test files need about 4 minutes: split them in parts and give 280 s. A run without the '# tests' line is no result.
 
 ## Automated
 - 2026-12-14: steps 1 and 5 use the first-pass report (yield-loop FF-1) in place of hand queries of the failure files.
