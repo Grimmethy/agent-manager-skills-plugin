@@ -94,6 +94,7 @@ The check-in shape for the CEO: what ran since last time (numbers, not adjective
 
 ## Learned
 - 2026-12-17 (session cb40d18d): merged in the evidence rules, challenge checklist, traps, open duties and check-in shape from the hub-split / failure-investigation session; the checklist came from the owner's own questions in that session.
+- 2026-12-27 (session 269144034009): a route test with a stand-in function accepts any argument, so a caller merged before its callee broke every render session for two days. Bind the call to the real signature (inspect.signature(real).bind) or use autospec, and in a chain merge the callee's new argument before the caller that passes it.
 
 ## Automated
 (none yet)
