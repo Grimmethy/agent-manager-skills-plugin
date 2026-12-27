@@ -27,6 +27,16 @@ def add(repo,title,premium,why,keys,text): T.append(dict(repo=repo,title=title,p
 CHECK='--check' in sys.argv; args=[a for a in sys.argv[1:] if a!='--check']
 if not args: sys.exit("usage: file_friction.py [--check] <tasks.json>")
 for t in json.load(open(args[0])): add(t["repo"], t["title"], bool(t.get("premium")), t.get("why", ""), t.get("keys") or [t["title"][:30]], t["text"])
+# A warning, never a refusal: the plan check parks a task whose plan has no P-4 line in this form, and it uses the task's own line when the text has one.
+P4_FORM="P-4: <failure> -> caught by <event>, goes to <role>"
+def p4_ok(text):
+    line=next((l.strip() for l in (text or '').split('\n') if l.strip().startswith('P-4:')),None)
+    if line is None: return False
+    if re.match(r'P-4:\s*no new failure state\s*:\s*\S',line,re.I): return True
+    parts=[c for c in line[4:].split(';') if c.strip()]
+    return bool(parts) and all(re.search(r'caught by\s*[^,\s].*goes to\s*\S',c,re.I) for c in parts)
+for t in T:
+    if not p4_ok(t['text']): print(f"WARNING: no usable P-4 line in '{t['title'][:60]}': its plan can be parked. Add one line: {P4_FORM}; ... or 'P-4: no new failure state: <reason>'",file=sys.stderr)
 for t,src in zip(T,json.load(open(args[0]))): t.update({k:src[k] for k in ("kind","where","dependsOn","blocks","severity") if src.get(k)})   # optional gate fields
 # The dedupe gate (missing-trigger sweep FF-1, owner grill 2026-12-08 Q10): one fingerprint ledger shared with the sweep. A known failure (same kind + where)
 # or a strong match (every key in one open record) is a SIGHTING on that task, not a new filing; repeat sightings raise its priority (FF-2).
