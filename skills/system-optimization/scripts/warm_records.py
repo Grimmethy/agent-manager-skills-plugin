@@ -3,13 +3,16 @@
 
 Why: after a restart many drains re-read the same record folders at once with a cold cache and slow each other to a standstill on a hard disk.
 One reader that goes in disk order fills the cache once for all of them.
-usage: warm_records.py [--seconds N] <queue folder> [<queue folder> ...]   (only the flat folders named in SUBS are listed, nothing is walked)
+usage: warm_records.py --release <big file>   (drops only that file's cached copy, for a model that already sits on the graphics card; the file is not changed)
+       warm_records.py [--seconds N] <queue folder> [<queue folder> ...]   (only the flat folders named in SUBS are listed, nothing is walked)
 """
 import os, sys, time
 from concurrent.futures import ThreadPoolExecutor
 SUBS = ['done', 'pending', 'adhoc', 'review', 'approved', 'blocked', 'needs-clarification', 'coordinating', 'done/_archived_no_action', 'derived', 'node-packages']
 def main():
     a = sys.argv[1:]; limit = 60.0
+    if a[:1] == ['--release']:
+        fd = os.open(a[1], os.O_RDONLY); os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED); os.close(fd); return
     if a[:1] == ['--seconds']: limit = float(a[1]); a = a[2:]
     end = time.time() + limit; total = files = 0
     for q in a:
