@@ -52,7 +52,9 @@ if [ $rc -ne 0 ] || [ -n "$(git -C "$WT" diff --name-only --diff-filter=U)" ]; t
   echo "NOT READY: the trial merge onto $BASE conflicts in: $(git -C "$WT" diff --name-only --diff-filter=U | tr '\n' ' ')"
   git -C "$R" worktree remove --force "$WT" >/dev/null 2>&1; exit 1
 fi
-( cd "$WT" && "$HOME/.claude/skills/feature-manager/scripts/boxed.sh" "$@" ) > "$WT.testlog" 2>&1; trc=$?
+# The tests get a scratch home folder: with the real one some write live files, or refuse to run (3 false failures on 2026-12-27).
+BOXED="$HOME/.claude/skills/feature-manager/scripts/boxed.sh"; TESTHOME=$(mktemp -d "$TMPDIR/merge-ready-home-XXXXXX") || { echo "NOT READY: no scratch home for the tests"; exit 1; }
+( cd "$WT" && HOME="$TESTHOME" "$BOXED" "$@" ) > "$WT.testlog" 2>&1; trc=$?
 tail -c 800 "$WT.testlog" | grep -E "^# (pass|fail) |^Ran |^OK|^FAILED|^=+ .*(passed|failed)" | tr '\n' ' '; echo "(test exit $trc)"
 git -C "$R" worktree remove --force "$WT" >/dev/null 2>&1
 if [ $trc -ne 0 ]; then echo "NOT READY: the tests do not pass on the trial merge (log: $WT.testlog). If the same tests fail on a clean checkout of $BASE, say so and use a test command that leaves them out."; exit 1; fi
