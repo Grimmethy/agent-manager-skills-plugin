@@ -37,7 +37,7 @@ Owner, 2026-12-14: "The goal here is to fully populate [the] character forge ent
 - 2026-12-27 (session 269144034009): ask for the member's own drawing BEFORE the first batch: 80 pictures missed the throat pouch and the crown shape that one reference showed. `gdk-pixbuf-thumbnailer -s 800 in.svg out.png` draws an SVG for viewing.
 - 2026-12-27 (session 269144034009): before a "bottom N" prune, show the owner a sheet of what STAYS. File order puts the oldest test pictures first, so a prune by page order kept the first tests (no crown, two with a royal crown) and dropped the better later ones.
 - 2026-12-27 (session 269144034009): grey crowned crane crown: "crowned" draws a royal crown, "fan" and "mohawk" a flat comb, "spiky hair" hair. "big round yellow dandelion puff on top of head" gave the right shape in a portrait; keep hats off it, and put "dandelion field, flower field" in the negative or it plants a meadow. The card's negative words apply to every shot: leave out the clothing words for outfit shots.
-- 2026-12-27 (owner): do not clear old pictures between runs. At least two per category stay as references and for an evolution chart, old style included; a prune never goes below that. New runs fill the free slots beside them.
+- 2026-12-27 (owner): by default leave a couple of old pictures per category between runs as references; for the owner this is a preference, not a rule. For members on the website it is a rule: at least 2 of the 10 in a category always stay filled, so nobody wipes a character again and again.
 
 ## Automated
 (none yet)
