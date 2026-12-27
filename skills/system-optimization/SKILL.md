@@ -54,6 +54,7 @@ Recurring lessons: the HDD is the shared bottleneck (repos, queues, models, /tmp
 ## Scripts
 - `scripts/io_snap.py [seconds]` - read-only, stdlib only: PSI, per-disk busy/MB/s/ops/scheduler/mounts, VERDICT, TOP IO (bytes), TOP SCAN (syscalls), TOP CPU. Runs remotely over ssh with `python3 - <secs> < io_snap.py`.
 - `scripts/mem_replay.py` - read-only: hours the lanes were held in the last 1 and 7 days by state, cause and free memory, the lowest moments, and the biggest programs.
+- `scripts/disk_who.py` - read-only, 45 s: MB read and written per program, who is seen waiting on the disk, and which folders are open at that moment.
 - `scripts/idle_drains.sh [--dry]` - every process with `--drain` in its command line to ionice idle + nice 10; prints what changed. Reversible (`ionice -c2 -n4 -p <pid>; renice 0 -p <pid>`); lasts until the process exits.
 
 - `scripts/warm_records.py [--seconds N] <queue folder>...` - read-only: loads the flat record folders into memory with 64 requests at once in inode order; use after a restart when many drains read the same records from a cold disk.
@@ -82,6 +83,8 @@ Recurring lessons: the HDD is the shared bottleneck (repos, queues, models, /tmp
 - 2026-12-27 (session 269144034009): after a full pipeline start the hard disk stays 95% busy for more than 25 minutes: at least 13 background programs start together and each reads its records (4 MB/s, 300 operations a second). idle_drains.sh changed 0 (they already run idle), so no reversible relief is left; the guard on `io stall full` holds every lane, cloud lanes too, which need little disk. Fixes filed the same day; a start should bring the lanes up first.
 - 2026-12-27 (session 269144034009): "memory stall" with plenty of free memory is the DISK. The kernel counts a wait for a file page that was dropped earlier as memory stall, so on a seek-bound disk the memory number climbs with nothing short. Tell them apart in /proc/vmstat over 20 s: pgscan_* and pswpout at 0 with workingset_refault_file high means disk, not memory. Seven days replayed with mem_replay.py: lanes held 27 h, about 22 h of it with 8 GB or more available, about 0.6 h really low. The disk-probe change (gpu-broker be365e0) leaves memory reasons alone and is off until its path and limit are set.
 - 2026-12-27: count swap as well as RSS when ranking programs (RssAnon + VmSwap): the grill worker showed 0.8 GB RSS but held 2 GB, and the login keyring held 1 GB, all in swap.
+- 2026-12-27 (session 269144034009): name the disk's victim folder, not only the busy program: disk_who.py looks at what a waiting program has open. That day about 9 in 10 of the waits with an open file were on queue/done folders (agent-manager alone 22,506 finished records, 1 GB), read by several programs one small file at a time. The cure is one shared index fed by the queue's change journal, not a faster scheduler. Look at what exists first: agent-manager src/done-record-index.js and pipeline-ops src/record-index.js are two separate indexes for the same records.
+- 2026-12-27: before filing a fix for one sweep, look for a chain that already covers it (`ls queue/*/ | grep <sweep name>`): the dedupe check said new while step 2 of a critical chain named the same file.
 
 ## Automated
 (none yet)
