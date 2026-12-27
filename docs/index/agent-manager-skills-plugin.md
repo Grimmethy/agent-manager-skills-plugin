@@ -10,7 +10,7 @@
 - [[doc/index/agent-manager-skills-plugin-root|./]] -- 5 files
 - [[doc/index/agent-manager-skills-plugin-claude-md|claude-md/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-docs-agents|docs/agents/]] -- 1 file
-- [[doc/index/agent-manager-skills-plugin-scripts|scripts/]] -- 13 files
+- [[doc/index/agent-manager-skills-plugin-scripts|scripts/]] -- 14 files
 - [[doc/index/agent-manager-skills-plugin-skills-accountant|skills/accountant/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-act-as-local-agent|skills/act-as-local-agent/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-act-as-local-agent-scripts|skills/act-as-local-agent/scripts/]] -- 2 files
@@ -55,7 +55,7 @@
 - [[doc/index/agent-manager-skills-plugin-skills-feature-manager-archive-2026-12-21-references|skills/feature-manager/archive/2026-12-21/references/]] -- 2 files
 - [[doc/index/agent-manager-skills-plugin-skills-feature-manager-config|skills/feature-manager/config/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-feature-manager-references|skills/feature-manager/references/]] -- 13 files
-- [[doc/index/agent-manager-skills-plugin-skills-feature-manager-scripts|skills/feature-manager/scripts/]] -- 23 files
+- [[doc/index/agent-manager-skills-plugin-skills-feature-manager-scripts|skills/feature-manager/scripts/]] -- 24 files
 - [[doc/index/agent-manager-skills-plugin-skills-feature-request-handler|skills/feature-request-handler/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-ff-entry-update|skills/ff-entry-update/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-ff-entry-update-scripts|skills/ff-entry-update/scripts/]] -- 3 files
@@ -106,12 +106,12 @@
 - [[doc/index/agent-manager-skills-plugin-skills-session-startup-scripts|skills/session-startup/scripts/]] -- 2 files
 - [[doc/index/agent-manager-skills-plugin-skills-skill-builder|skills/skill-builder/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-system-optimization|skills/system-optimization/]] -- 1 file
-- [[doc/index/agent-manager-skills-plugin-skills-system-optimization-scripts|skills/system-optimization/scripts/]] -- 3 files
+- [[doc/index/agent-manager-skills-plugin-skills-system-optimization-scripts|skills/system-optimization/scripts/]] -- 6 files
 - [[doc/index/agent-manager-skills-plugin-skills-uxforge-walkthrough|skills/uxforge-walkthrough/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-verify-unmerged-branches|skills/verify-unmerged-branches/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-verify-unmerged-branches-scripts|skills/verify-unmerged-branches/scripts/]] -- 4 files
 - [[doc/index/agent-manager-skills-plugin-skills-worker-tuning|skills/worker-tuning/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-worker-tuning-logs|skills/worker-tuning/logs/]] -- 6 files
 - [[doc/index/agent-manager-skills-plugin-skills-worker-tuning-scripts|skills/worker-tuning/scripts/]] -- 1 file
-- [[doc/index/agent-manager-skills-plugin-tests|tests/]] -- 26 files
+- [[doc/index/agent-manager-skills-plugin-tests|tests/]] -- 28 files
 <!-- wiki-index:end -->

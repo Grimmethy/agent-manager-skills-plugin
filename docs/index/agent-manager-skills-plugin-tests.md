@@ -9,6 +9,7 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 - `tests/test_batch_run.py` -- Tests for batch_run.py using a fake PromptForge to verify job holding, releasing, and starting logic.
 - `tests/test_chat_handler.py` -- A Python unittest file testing a chat handler script's message processing, reply, and logging functions.
 - `tests/test_compact_skill_update.py` -- Tests for compact_skill_update.py covering compaction injection, bad input handling, non-compaction filtering, subprocess execution, and skill builder content.
+- `tests/test_developer_skill_section.py` -- A Python unittest file verifying that skills/developer/SKILL.md contains a Per-Entry Work section with specific content.
 - `tests/test_feature_request_handler.py` -- A Python unittest file verifying the Feature Request Handler skill document contains required content and references.
 - `tests/test_file_friction.py` -- Tests filing friction tasks via file_friction.py scripts and verifying the resulting records in a temp pipeline.
 - `tests/test_file_friction_gate.py` -- Tests that file_friction.py --check reports entries when the dedupe gate hangs or exits without answering.
@@ -16,6 +17,7 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 - `tests/test_grill_topic_update.py` -- The file contains Python unittest tests for a skill usage log script with helper functions and test cases.
 - `tests/test_move_skills.py` -- The file contains Python unittest cases for a move_skills script, testing copy and link operations with privacy checks.
 - `tests/test_peer_status.py` -- A Python test file for peer_status.py that verifies SSH output parsing, lock detection, session selection, and read-only remote script behavior.
+- `tests/test_pipeline_pause_hook.py` -- Python unittest file that tests the pipeline pause hook script's behavior with markers and state.
 - `tests/test_plan_split_scripts.py` -- Tests three plan-split-patterns scripts on a fake Agent Manager checkout using unittest.
 - `tests/test_precompact_skill_update.py` -- It contains Python unit tests for a script that triggers skill updates before context compaction.
 - `tests/test_principles_headings.py` -- A Python test file that validates SKILL.md has ordered P-1 to P-24 headings with summary lines and Plan and Review check bullets.
