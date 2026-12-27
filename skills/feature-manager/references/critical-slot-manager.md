@@ -440,3 +440,4 @@ So every round has three products, in this order:
 - 2026-12-27: `am-node-send.service` "failed" on grimm with "sent 1, failed 16" is not an outage: old leftovers keep answering 409.
 - 2026-12-27: the local reviewer writes to reviewer.log or review-runner.log depending on who started it: `ls -l /proc/<pid>/fd/1` before calling it silent.
 - 2026-12-27: read a built branch for what its DEFAULT path does, not what its tests inject: the tick-on-merge build passed review, yet its empty listener would have marked every finished feature as announced and lost the post-op.
+- 2026-12-27: "Plan pass degenerate: truncated" = the request is too wide for one plan. Answer with "split into exactly these steps, keep the plan short", never a plain requeue. A question that asks for a threshold nobody set: answer "a setting without a default, no limit set = recorded, wakes nobody", never a number.
