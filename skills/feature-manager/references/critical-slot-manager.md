@@ -481,3 +481,5 @@ So every round has three products, in this order:
 - 2026-12-27: the plan check accepts a file that does not exist yet only when the word create stands directly before its path ('create src/x.js'); '(new)' behind it is not enough. Run plan_guard_check.js on the text.
 - 2026-12-27: before wiring a wake or a question to an event, count that event per day (task_stalled: 758 on 2026-12-26). One open question per key, the rest to a log.
 - 2026-12-27: splitter texts carry 'From the request, word for word' with the files of the SIBLING steps; review then expects them all. Take that list out of every step.
+- 2026-12-27: 'apply-failed: git fetch ... ETIMEDOUT' after an approved review is disk load, not a bad build: it requeued and applied by itself 6 minutes later. Do not amend it (an amend drops the approved diff); calm the disk and look again.
+- 2026-12-27: a lane pinned by hand to another project's task skips a critical task it visits ('pin gate: skipping'). Fix filed 1798368813217; until merged, read the lane log for that line when a critical task sits unclaimed beside an idle lane.
