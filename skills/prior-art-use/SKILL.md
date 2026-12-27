@@ -40,6 +40,7 @@ As was done for the dev manager: (a) code drops and facts; (b) one question per 
 - 2026-12-25: owner: no more practice runs by a cloud terminal, they cost too many tokens. Give the cost before starting one.
 - 2026-12-25: a "none fits" judged from descriptions was refused twice by the owner: open the code before saying none. For a library that would replace our own maths, port our formulas into a small sandboxed program and compare the answers: it showed the basics equal and the movement range and sight different, which reading the feature list did not.
 - 2026-12-26: hexx: the grid maths passed, path, sight and movement range had no real tests, so it became check only. Owner: improve such a project on our copy first, then offer the change; tests are the easiest first offer. A test for a crate with optional features must also build with those features: hexx returns another set type with bevy_platform.
+- 2026-12-27 (session 269144034009): the scouted index also serves people outside: for a member's wish list the best fits were scouted for other features (voice practice, video), so search by the wish, not by the feature name. The index lists one project many times (one was there 15 times): make the list unique first.
 
 ## Automated
 (none yet)
