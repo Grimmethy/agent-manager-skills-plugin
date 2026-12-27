@@ -1,0 +1,20 @@
+#!/usr/bin/env node
+// plan_guard_check.js <repo root> <tasks.json | record.json> [new text file] -- read-only.
+// Runs agent-manager's own plan check (src/plan-target-guard.js) on a task's title and text BEFORE it is filed or amended, with a plan that names nothing.
+// A stop here means: the text names a file that is not in the repo (a fixture, a pattern, a typo), and no plan of any builder can get past it.
+// AM_REPO comes from the environment or is found beside the given repo root.
+const fs = require('fs');
+const path = require('path');
+const [root, file, textFile] = process.argv.slice(2);
+if (!root || !file) { console.error('usage: plan_guard_check.js <repo root> <tasks.json | record.json> [new text file]'); process.exit(2); }
+const am = process.env.AM_REPO || path.join(path.dirname(path.resolve(root)), 'agent-manager');
+const { planTargetGuard } = require(path.join(am, 'src', 'plan-target-guard.js'));
+const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
+let bad = 0;
+for (const t of Array.isArray(doc) ? doc : [doc]) {
+  const text = textFile ? fs.readFileSync(textFile, 'utf8') : (t.text || (t.promptContext || {}).rawText || '');
+  const v = planTargetGuard({ title: t.title, revisionCount: 1, promptContext: { ...(t.promptContext || {}), rawText: text } }, '1. Make the change.', path.resolve(root));
+  if (v.blocked) bad += 1;
+  console.log(`${v.blocked ? 'STOPPED: ' + (v.missing || []).join(', ') : 'ok'} | ${String(t.title).slice(0, 90)}`);
+}
+process.exit(bad ? 1 : 0);
