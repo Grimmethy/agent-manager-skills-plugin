@@ -513,3 +513,4 @@ So every round has three products, in this order:
 - 2026-12-27: a worker's hold that says only 'conflicts with 1 other open branch' is no fault in the build. Read the rival's date, size and verdict; a critical piece goes first and the rival gets the conflict repair.
 - 2026-12-27: a replay script is wrong before the code is: when it reports hundreds of differences of one kind, check where the field really lives in the record, and check that the replayed records contain the case at all (0 superseded records proves nothing about that path).
 - 2026-12-27: after removing the double scan the branch scan still passed 30 s: measure after each merge; the remaining cost is the git processes per branch.
+- 2026-12-27: plan_guard_check.js now also tests the P-4 line a text tells the builder to copy (it cost one round when the line had no 'goes to'). Run it on every new or amended text.
