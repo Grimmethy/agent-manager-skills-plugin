@@ -67,6 +67,19 @@ scan(){ local o i; for i in 1 2 3 4; do o=$(curl -s -m 120 -X POST "localhost:74
 # A branch pushed to just before this run is still listed with its old commit, and the verdict is refused ("verdict is for an older commit"): scan, then record once more (2026-12-25).
 rec(){ python3 "$HERE/record_verdict.py" "$R" "$B" "$SHA" merge "${REASON:-$DEFAULT_REASON}"; }
 rec || { scan; rec; } || echo "(the verdict call did not answer; it may still be recorded)"
+# 2026-12-27: for a branch pushed minutes ago the dashboard answers "pending": the verdict is PARKED until a branch scan lists the branch, and the merge is then refused
+# ("verdict is merge from worker"). Look in the store itself; while it is not there: scan, record once more, look again.
+saved(){ python3 - "$R" "$B" "$SHA" <<'PY'
+import json,os,sys
+r,b,sha=sys.argv[1:4]
+for q in (r+'/queue', r+'-pipeline/queue'):
+    try: v=json.load(open(os.path.join(q,'branch-verdicts.json'))).get(b,{}).get(sha,{})
+    except Exception: continue
+    if v.get('verdict')=='merge' and v.get('source') in ('chat','manual'): sys.exit(0)
+sys.exit(1)
+PY
+}
+for i in 1 2 3 4 5; do saved && break; echo "the verdict is parked, not saved yet (look $i) -> scan and record again"; scan; saved && break; sleep 15; rec >/dev/null; done
 # No scan here (2026-12-25): merge_branch.py --direct reads the saved verdict and git for this one branch. A scan runs only when the verdict is not saved yet.
 landed(){ git -C "$R" fetch -q origin 2>/dev/null; git -C "$R" merge-base --is-ancestor "$SHA" "origin/$BASE" 2>/dev/null; }
 dash_pids(){ ps -eo pid,comm,args | awk '$2 ~ /^python/ && $0 ~ /python\/dashboard\/app\.py/ {print $1}' | sort | tr '\n' ' '; }
