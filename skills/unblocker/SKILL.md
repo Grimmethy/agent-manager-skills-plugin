@@ -52,6 +52,7 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-28: before comparing a draft's failures with clean main, run the same test file on clean main several times: merge tests failed there at random under load. One long boxed run can pass the tool's time limit: run in batches.
 - 2026-12-28: a repair task filed by a needs-work verdict was claimed by a lane within four minutes. Write the correction into it first, then test further, or be ready to add it when the draft returns.
 - 2026-12-28: when replies are cut off (20 minutes that day), plan to end at about 14 and say what is left. Before cutting a task into steps, write the node/primary wire shape into each text from the merged code, not from the old request.
+- 2026-12-28 (chat manager's unblocker): a claude-* lane runs with no turn cap (record field implementTurns.cap is null), so its own 'BLOCKER-TYPE: budget-exhausted' or 'turn budget exhausted' wording is not evidence that anything ran out. Read turnsUsed and cap before believing it. After editing a helper script with a regex, read the changed line back.
 
 ## Automated
 (none yet)
