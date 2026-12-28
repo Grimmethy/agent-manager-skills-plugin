@@ -83,6 +83,11 @@ Every entry has these fields:
   parents: [ceo]
   state: draft
 
+- id: goal-checker
+  role: Goal Checker
+  parents: []
+  state: draft
+
 - id: student
   role: Student
   parents: []
