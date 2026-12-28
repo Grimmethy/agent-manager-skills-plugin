@@ -74,6 +74,7 @@ Steps 3 and 4 are plain scripts. Steps 5 and 6 are small questions for a local m
 - 2026-12-28 (session 43e4a2b7): before writing a rule over 'conflicting branches', read what they are: 18 of 26 in one repo were successive runs of one generator job, not rival features. Fixture file names inside a pasted test count as source files in the shape check.
 - 2026-12-28 (session 43e4a2b7): when a command hangs, read /proc/pressure/io first; above 80 avoid git fetch (repo tools share a fetch lock) and work from the refs on disk, saying so. Stop your own stuck process by its exact pid.
 - 2026-12-28 (session 43e4a2b7): a second reader proved a claimed cause wrong (a generator compared with the base, not with its last run): read the line that assigns the old value before claiming what it compares with, and replay through the real generator before building on it. A tool that writes verdicts labels only an allow-list of mechanical reasons. Under heavy disk load run tests from /dev/shm with a scratch HOME and TMPDIR.
+- 2026-12-28 (session 43e4a2b7): before filing a repair, look for one the Needs-Work worker already filed for that branch (and its split pieces): update it, hold pieces that would undo it. A count script that was stopped by a timeout printed a partial list: check it finished before quoting a total.
 
 ## Automated
 (none yet)
