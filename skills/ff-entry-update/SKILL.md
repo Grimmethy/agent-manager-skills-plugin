@@ -106,6 +106,7 @@ Chat session files: `~/.local/state/agent-manager-chat-plugin/sessions/.agent-ma
 - 2026-12-26 (Cletus handler terminal): changing one line of a filed item: Edit, triple-click the line (it selects the whole line WITH its line break), type the new line, press Enter to put the break back, zoom to check, Save, then diff against a copy made before. Page scripts cannot reach the editor: its frame is another origin.
 
 - 2026-12-26 (shop gaps): grimm has no xclip, but long texts can still be pasted: serve a scratch folder with `python3 -m http.server <port> --bind 127.0.0.1` in the background, open the .txt in the same browser tab, click it, ctrl+a ctrl+c, go back to Feature Forge, Edit, ctrl+End, Return, ctrl+v, look, Save, then diff the file on disk. 14 items in three entries took three pastes. Stop the server afterwards. Pick the Feature Forge frame by its src, not the first visible frame: another panel can still be showing while the tab loads.
+- 2026-12-28 (session 6f634cc8): an entry can stand still because its one moving task is a minor item nobody claims (here a by-hand fallback, unclaimed for 30 hours) while ready items wait. The list card shows it ('FF-6 not claimed, 30h'). On the owner's yes, File the ready items by hand and offer the free critical slots.
 
 ## Automated
 (none yet)
