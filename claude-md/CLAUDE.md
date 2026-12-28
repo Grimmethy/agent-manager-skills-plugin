@@ -67,6 +67,7 @@ step, ask two questions and act on them:
    A placeholder means the value on the machine where the command runs: on a node, a step a skill runs on the primary node over ssh
    is filled in there (`ssh {PRIMARY_NODE} skill-config show`).
    A skill under `~/.claude/skills` that is a link into the skills repo (`ls -la ~/.claude/skills`) is saved for every machine with `python3 {REPOS}/agent-manager-skills-plugin/scripts/skill_commit.py <name> -m "<what changed>"` right after the edit (Learned lines, pointers, wording; owner 2026-12-09). New skills and reshaping a skill stay pipeline tasks.
+4. **Every skill lives in the skills repo (owner decision 2026-12-27, standard operation).** Owner: "I don't want to keep looking for skills and finding that they're not where they're supposed to be." A session that makes a skill, or finds one that is only a folder on one machine (the start-up check names them), moves it into the repo in that same session, without asking: clean out private details, pass the checks, merge, link it on every machine (skill-builder section 4). A build lane cannot do this, it does not see the local folder. A skill stays out only when the owner says so for that skill.
 
 ## Courtesy stars for repos we use (owner decision 2026-12-05)
 

@@ -76,6 +76,8 @@ Target: skills live in the open repo Grimmethy/claude-skills (MIT, noreply ident
 
 - 2026-12-19 (WikiLinks terminal, session dec188bc): the owner saw auto compact 1% away with the context at about 363044 tokens (model claude-sonnet-5-5): treat that as the auto-compact benchmark for this model. The hook had said '70% of about 357575' at 250k and then '170% of about 160000' at 271k, so its learned point was wrong both times (the synthetic-model bug above); do not trust the hook's percentage over this.
 - 2026-12-19 (session dec188bc): the compaction that followed the '1% away' note came at 368290 tokens (trigger auto, compact_boundary record): the measured point for claude-sonnet-5-5.
+- 2026-12-27 (Student terminal, owner): "This is going to be a standard operating procedure moving forward. I don't want to keep looking for skills and finding that they're not where they're supposed to be." Nine skills were found on one machine only. The session that finds one moves it the same session, no asking; only the owner keeps a skill out. Why they had stayed out: the move was filed as a lane task, and a lane cannot read a folder outside the repo, so it failed five times (four-shop-skills task 1798296059188). Never file the move as a lane task: do it from a session on the machine that has the folder.
+- 2026-12-27 (Student terminal): the skills repo is PUBLIC and a clean privacy check is not enough. It passed a teacher's first name, a client product's address with details of its open faults, and a consignor's initials in lower case inside a slug. Read every file before copying, `archive/` and scripts too; keep the method, drop who, where and how much.
 
 ## Automated
 (none yet)
