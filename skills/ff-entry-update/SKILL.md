@@ -107,6 +107,7 @@ Chat session files: `~/.local/state/agent-manager-chat-plugin/sessions/.agent-ma
 
 - 2026-12-26 (shop gaps): grimm has no xclip, but long texts can still be pasted: serve a scratch folder with `python3 -m http.server <port> --bind 127.0.0.1` in the background, open the .txt in the same browser tab, click it, ctrl+a ctrl+c, go back to Feature Forge, Edit, ctrl+End, Return, ctrl+v, look, Save, then diff the file on disk. 14 items in three entries took three pastes. Stop the server afterwards. Pick the Feature Forge frame by its src, not the first visible frame: another panel can still be showing while the tab loads.
 - 2026-12-28 (session 6f634cc8): an entry can stand still because its one moving task is a minor item nobody claims (here a by-hand fallback, unclaimed for 30 hours) while ready items wait. The list card shows it ('FF-6 not claimed, 30h'). On the owner's yes, File the ready items by hand and offer the free critical slots.
+- 2026-12-28 (session 6f634cc8): placing new entries among pinned ones: a pin position must be free, so move the pinned entries below first, from the last to the first, keeping their notes, then pin the new ones, then POST the full order. Keep a copy of pins.json and order.json. Before building on an entry, read what its next piece waits on: a stall can be only a missing form line (P-4), which a session answers with the full line; an answer without the line stalls it again. Check too that merged work reaches the RUNNING copy of the repo.
 
 ## Automated
 (none yet)
