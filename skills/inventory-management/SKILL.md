@@ -112,6 +112,9 @@ In {REPOS}/inventory-plugin, `PYTHONPATH=src`. Back up `data/inventory.db` befor
 - 2026-12-27 (Custodes batch): jetbikes on flight stands, three across: left [910-1000,1250,1800], middle [2010-2150,1080,2160], right [2760,1080,2160]; focus steps 515/530/545. Three Allarus: group [1850,1080,2160] plus the middle one [1850,1445,1430].
 - 2026-12-27 (Custodes batch): a box count changes over the years: an older five-model kit is complete, priced per model at today's box rate. A model upgrade kit adds its own amount per model.
 - 2026-12-27 (Custodes batch): run finish.py only AFTER the last side's photos have been looked at, not in the same step.
+- 2026-12-28 (session 6f634cc8): eBay weekly deals (owner: 20% off about 50 listings at a time, themed weeks, Monday to Sunday). Use a Seller Hub sale event (Marketing > Create discount > Sale event) with a markdown, never a price edit: eBay strikes the old price through and puts it back. It takes up to 10,000 listings, start and end can be scheduled; Best Offer may stay on. The developer page says the US has no waiting period; other guides say 14 days: check on the first run. The Trading API sale calls are switched off; the Marketing API (item_price_markdown) needs its own owner sign-in.
+- 2026-12-28 (session 6f634cc8): before a sale, check each listing against inventory: item status `listed` with quantity 1 and listing state `live` is the normal in-stock state (not `in_stock`). Listings with no inventory link are not ended when the piece sells elsewhere: confirm stock by hand first.
+- 2026-12-28 (session 6f634cc8): owner: on a consignment piece the consignor gets their share of what it ACTUALLY sold for, sale price or accepted offer alike, with no separate discount line in the client report. Coupon and order-card discounts are different: those come out of the shop's own share.
 
 ## Automated
 (none yet)
