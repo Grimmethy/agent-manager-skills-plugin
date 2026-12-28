@@ -697,3 +697,7 @@ So every round has three products, in this order:
 - 2026-12-28 (session d770a02d): never put a step in a task text that the builder's sandbox cannot do (runs on clean master, a live check). The draft says it is open and the review rejects it. Run that step yourself, write the result into the text (amend), then requeue.
 - 2026-12-28: a piece that the review rejected goes back to adhoc by itself, and its text can be amended again until a lane claims it.
 - 2026-12-28: a STALLED (unclaimed) notice can be false while the record sits in queue/drafting/<lane>/: look there first.
+- 2026-12-28: a builder copies an exact patch as it is, so a WANTED sentence that no test in the patch checks is rejected every time (one task went back twice for "no limit on the number"). At filing, match each WANTED sentence to a test in the patch; at the FIRST rejection add the missing test yourself, run it, and amend.
+- 2026-12-28: prove a "no limit" or "all of them" sentence on a large case before writing it: here the reviewer's own selection stopped at 8, so the sentence was wrong, not only untested.
+- 2026-12-28: write in every second-reader and helper brief: do not list the environment (`env`, `printenv`, `set`), read one named setting instead. A reader printed the service tokens into its log this way.
+- 2026-12-28: a dry-run mode must be replayed on a copy of real events before it is called done: one passed its own tests (they stubbed the lookup) and answered "not managed" or "no base" for every real event.
