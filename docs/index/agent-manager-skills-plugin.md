@@ -113,5 +113,5 @@
 - [[doc/index/agent-manager-skills-plugin-skills-worker-tuning|skills/worker-tuning/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-worker-tuning-logs|skills/worker-tuning/logs/]] -- 6 files
 - [[doc/index/agent-manager-skills-plugin-skills-worker-tuning-scripts|skills/worker-tuning/scripts/]] -- 1 file
-- [[doc/index/agent-manager-skills-plugin-tests|tests/]] -- 26 files
+- [[doc/index/agent-manager-skills-plugin-tests|tests/]] -- 27 files
 <!-- wiki-index:end -->
