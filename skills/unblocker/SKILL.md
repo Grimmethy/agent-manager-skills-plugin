@@ -55,3 +55,4 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 
 ## Automated
 (none yet)
+- 2026-12-28 (Unblocker, tasks 8-9): a parked record refuses the amend route (400, 'send it back with /answer'): answer it, then amend in adhoc while it is unclaimed, so the acceptance lines match the new text. A repair of a held branch is filed with agent-manager `src/queue-adhoc-task.js --stacked-branch <branch> --premium --blocks <waiting task>`, with AGENT_MANAGER_REPO_ROOT, _PIPELINE_DIR and _DOMAINS_PATH of the owning project, the proven patch in the text; then move the waiting task's dependsOn to the repair (task-anywhere depends-on, `remove: true` for the old one). Do not add clean-up such as `rm -rf` to a command that does the real work: in don't-ask mode it gets the whole call refused; make a fresh folder instead.
