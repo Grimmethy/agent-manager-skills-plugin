@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `skills/skill-builder/SKILL.md` -- The file defines rules for creating, maintaining, and trimming managed skills with a standard document structure.
+- `skills/skill-builder/SKILL.md` -- The file defines rules for creating, maintaining, and trimming managed skills with a standard structure.
 <!-- wiki-index:end -->
