@@ -29,6 +29,7 @@ Owner, 2026-12-07: a repeat eBay buyer (several purchases) should get "an insert
 
 ## Learned
 - 2026-12-07 (session 4fb6dd9b): first run for a repeat buyer, code <SURNAME>30. Do not claim "painted by hand" in the letter: not every item is {BUSINESS_SHORT}-painted ({CLIENT_SHORT} consignment); the letter says "picked out and packed with care".
+- 2026-12-27: first-time buyer: pass `--first-order` (the default letter thanks a repeat buyer); check with a Gmail search for earlier sales first.
 - 2026-12-07: sign as {SIGNER}, never the owner's first name (owner). The first draft used the first name and had to be redone.
 - 2026-12-07: Square Online's own Coupons button now points to Square Marketing; /dashboard/marketing/coupons is a 404 - use the dashboard search.
 - 2026-12-07: the Square dashboard shows a sign-in page in the automation browser; the owner has to sign in before step 4.

@@ -15,6 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--name", required=True); ap.add_argument("--code", required=True); ap.add_argument("--percent", type=int, default=30)
+ap.add_argument("--first-order", action="store_true", help="first-time buyer wording")
 ap.add_argument("--items", default=""); ap.add_argument("--signer", default=value("SIGNER", missing="{SIGNER}")); ap.add_argument("--out", required=True)
 a = ap.parse_args()
 CODE, OUT = a.code, a.out
@@ -53,9 +54,13 @@ y = center(f"Thank You, {a.name}!", font("C059-Bold.otf", 96), y, NAVY)
 y += 20; rule(y); y += 60
 
 body = font("C059-Roman.otf", 44)
-para = ("It means a great deal to have you come back to us again and again. "
-        "Every piece is picked out and packed with care, and knowing it is "
-        "going to a collector who keeps choosing us makes it all worth it."
+REPEAT = ("It means a great deal to have you come back to us again and again. "
+          "Every piece is picked out and packed with care, and knowing it is "
+          "going to a collector who keeps choosing us makes it all worth it.")
+FIRST = ("Thank you for your first order with us. Every piece is picked out and "
+         "packed with care, and we are glad this one is going to you. We would "
+         "love to see you again.")
+para = ((FIRST if a.first_order else REPEAT)
         + (f" We hope {a.items} find a proud place on your table." if a.items else " We hope it finds a proud place on your table."))
 def wrap(text, f, maxw):
     lines, cur = [], ""
