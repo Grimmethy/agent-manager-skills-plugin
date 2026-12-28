@@ -165,6 +165,7 @@ Owner, 2026-12-22: replay the change first, merge only if it still holds, and th
 - 2026-12-28: a wait loop on `ls a b c` never ends when one of the patterns has no match (ls exits 2): a blocked task sat unseen for 3.6 hours. Test each folder on its own, or count the lines.
 - 2026-12-28: the answer route keeps the old acceptance lines; when the answer changes what is to be built, send amend with new acceptanceCriteria as well, or the lane follows the old lines (task ...1798157980098).
 - 2026-12-28: a node trial that falls back with 'the node reports failed' is often clean main itself being red: run the named tests on clean main here first. Five were red on both machines.
+- 2026-12-28 11:35 (state, checker work finished): a restarted merge checker no longer waits for its running checks (...1798157980098, merged 10:55). Seen live: restart at 11:35 with two checks running, both survived under the new drain and one wrote its result at 11:37. Running checks are listed in the pipeline-ops state folder, checker-registry/ (one file per check), their output in checker-registry/output/. Repos without a copy on the second node are refused at once, which costs nothing; more copies are not worth it while agent-manager and pipeline-ops are most of the time spent.
 
 ## Automated
 - 2026-12-14: steps 1 and 5 use the first-pass report (yield-loop FF-1) in place of hand queries of the failure files.
