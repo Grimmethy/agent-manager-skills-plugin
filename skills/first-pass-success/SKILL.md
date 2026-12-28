@@ -126,6 +126,10 @@ Owner, 2026-12-22: replay the change first, merge only if it still holds, and th
 - 2026-12-27: a check made louder can switch a worker off: gate() began to throw for unregistered kinds (12-26 15:04) and the first-build worker's filings were refused. When two tests fail on clean main, read their error: it named this live fault. Fix filed: ...1798407788209.
 - 2026-12-27: a parked fix step that asked a factual question was built and approved within minutes of the answer. Look at blocked steps of your own fixes first, before starting new cases.
 - 2026-12-27: before filing a diff in a task text, run every test file of the changed module on it: my first draft passed my own test and broke five existing ones.
+- 2026-12-27: a new gate that is applied to work made before it looks like a drop in quality. Split the pass rate by 'made before / after the rule': the P-4 plan rule gave 74 of 445 for older drafts and 199 of 345 for newer ones. A new gate must say what happens to work already waiting.
+- 2026-12-27: the planner can write an acceptance line that contradicts the task text; send your own criteria with the task. Before calling a test failure new, repeat it in equal numbers on clean main and on the change (one test failed 3 of 8 and 4 of 8: unreliable, not caused by the change).
+- 2026-12-27: a test that 'hangs' may only be slow: run each test of the file alone, then `node --prof` in the box names the function. Here tests read and wrote the LIVE friction ledger because one call left out `env`, and the duplicate check re-read the project list for every row (29 s against 0.2 s). Test ids such as p1 in a live ledger are the sign; they had also made five fake tasks.
+- 2026-12-27: when many branches wait to merge, look first at the checker's two places (`ps` for `checker-tick.js --entry`, with their age): one slow branch keeps the other place empty until the pass ends.
 
 ## Automated
 - 2026-12-14: steps 1 and 5 use the first-pass report (yield-loop FF-1) in place of hand queries of the failure files.
