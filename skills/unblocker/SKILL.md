@@ -45,6 +45,11 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-28 (session d770a02d): a chat-screen repair failed two builds because the builder spent its steps finding the place. The exact tested change in the text is the cure; sending the same text again is not.
 - 2026-12-28: right after a corrected text went in, the repeat guard stopped the task ("3 claims in 15 min"): two of the claims were older than the correction. Wait out the 15 minutes, then return it the ordinary way.
 - 2026-12-28: after a third failed attempt a task goes to needs-clarification, not to blocked. Look in both.
+- 2026-12-28 (first Unblocker session): a brief's label is not the cause. 'Ran out of steps' was a model that stopped on its own at 5 and 6 of 35 turns and tagged budget-exhausted; read turnsUsed before repeating the label.
+- 2026-12-28: 'unreferenced addition with no caller' on a first Feature Forge item: the gate passes a task text that says 'foundation only' or 'no caller yet'. Answer it that way ONLY after reading a later item that uses the code, and quote that line; 'depends on it' is not proof. If nothing calls it, say what it is for (run by hand) and propose that text first.
+- 2026-12-28: keep names of files that do not exist yet out of an answer (read as missing targets), and run extractForbiddenPaths and deferredWorkLines (agent-manager src) over the text before sending. Read the record back after.
+- 2026-12-28: a needs-work verdict files a repair task by itself within seconds: search the open queues before filing one, and amend that record instead.
+- 2026-12-28: before comparing a draft's failures with clean main, run the same test file on clean main several times: merge tests failed there at random under load. One long boxed run can pass the tool's time limit: run in batches.
 
 ## Automated
 (none yet)
