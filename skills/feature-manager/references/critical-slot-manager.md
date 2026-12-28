@@ -707,3 +707,7 @@ So every round has three products, in this order:
 - 2026-12-28: a write-failure test must show the other half too (the next item is saved, the status code), or the review sends the piece back; read each acceptance line against an assert before filing.
 - 2026-12-28: "context filled up" on the local lane for a piece with an exact patch and "do not split": assign it to a free cloud lane at once, or the next step may be a split.
 - 2026-12-28: before giving out several pieces that run tests, read /proc/pressure/io: three chats, two readers and a merge at once took the disk to 97% and the dashboard stopped answering.
+- 2026-12-28: a new validation rule breaks older tests in the OTHER test folder: run `test/` as well as the `src/*.test.js` files next to the change (a claims check left one test in `test/` red and only the second reader saw it).
+- 2026-12-28: a mode switch (dry-run, paper, live) is proven only through the real entry point with the setting in the environment. A drain that took `mode` as an argument passed 15 tests while its trigger never read the setting, so "dry-run" would have run live. Test: setting on, missing, made-up, live.
+- 2026-12-28: `assign-task` that answers `preempted: true` HAS pinned the task and pushed the lane's draft back. Stop at the first 200 answer; trying the next lane pins the same task twice and displaces a second draft. Look at what the lane is drafting before assigning.
+- 2026-12-28: a hold watcher compares full commit ids: give it `git rev-parse <head>`, a short id makes it hold the OLD head and end at once.
