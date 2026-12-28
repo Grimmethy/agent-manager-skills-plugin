@@ -64,6 +64,9 @@ Steps 3 and 4 are plain scripts. Steps 5 and 6 are small questions for a local m
 - 2026-12-28: a review or small-model answer that is short or empty: the model server's log gives the output token count; a count equal to the call's default limit proves it was cut off.
 - 2026-12-28: before filing, run the task shape classifier on each text. Words like 'every' read as several files; a test-only task reads as 'no source file named'.
 - 2026-12-28 (Goal Checker chat): a feature that is silent can have several faults in a row. After 'who starts it', call its own gate with a case that must pass (the post-merge check skipped every piece), and replay its pure checks into a scratch folder to say what it would have reported.
+- 2026-12-28 (Goal Checker chat): to amend one of your own filed tasks use the dashboard route POST /api/task/<state>/<id>/amend (reason, rawText, acceptanceCriteria, acceptanceReason) after checking nobody has claimed it; a glob over queue/*/<id>.json also matches the worklog file, leave that folder out.
+- 2026-12-28: do not load every queue record with Python on the slow disk; grep -l over the open queue folders, with a time limit, then read only the hits.
+- 2026-12-28: a waiting wiring task can name an event or export that does not exist. Search the repo for each name it calls existing before saying 'wait for it'.
 
 ## Automated
 (none yet)
