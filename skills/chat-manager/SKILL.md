@@ -68,6 +68,9 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-28 (session d770a02d): a typed message can vanish when another chat's reply ends while you type (the page redraws and empties the box). Type, read the length of the box, then press Send, then check `chats.py list` shows the chat BUSY; only then start the waiter. Read a chat's filing for rules that go further than you asked: "never file twice" had become "never file again, not even after the fix merged and the fault came back".
 
 - 2026-12-28 (session d770a02d): while a chat is replying, do not press another chat's name or reload the page: a closed connection ends the running turn (chat_sessions.py, GeneratorExit), and a finished answer can then carry "the turn was stopped". Move between open chats with their tabs; open a further chat only when none is BUSY.
+- 2026-12-28 (session d770a02d): send to the chats one after another WHILE NONE IS NEAR ITS END, or send to all of them right after the last one stops: every reply that ends redraws the page and empties the box you are typing in (lost two messages today). When the page turns blank grey, reload the frame; nothing was sent.
+- 2026-12-28 (session d770a02d): a good piece for a chat asks for the count first and the fix second ("in how many of the others", "what does the code say today, quote the line"). First Failure went from 34 unexplained failures to a measured cause (drafts are shown the review's tests but not told to run them: 0 of 92 stopped when all were run, 8 of 135 when not) in two such pieces.
+- 2026-12-28 (session d770a02d): Goal Checker cannot see your list of known faults. Before you pass its "ready, ask the owner" on, check your own list for something that blocks it.
 
 ## Automated
 (none yet)
