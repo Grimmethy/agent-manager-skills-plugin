@@ -45,8 +45,8 @@ def unlinked(root):
 
 def instruction(names):
     return ('These skills exist only on this machine (a folder under the Claude skills folder, not a link into the skills repo): %s. '
-            'Tell the owner, and add each to the repo (skill-builder section 4), or mark it `private: true` in its SKILL.md front matter if it '
-            'must stay private.' % ', '.join(names))
+            'Move each into the repo in this session, without asking (owner 2026-12-27; skill-builder section 4): read every file for private details '
+            'first, then report it. Mark one `private: true` in its SKILL.md front matter only when the owner says it stays out.' % ', '.join(names))
 
 
 def main(stdin=sys.stdin, stdout=sys.stdout):

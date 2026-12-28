@@ -97,6 +97,36 @@ Every entry has these fields:
   role: Accountant
   parents: [ceo]
   state: draft
+
+- id: ui-cleanup
+  role: UI Cleanup
+  parents: [developer]
+  state: draft
+
+- id: pf-user-simulation
+  role: User Simulation
+  parents: [developer, ceo]
+  state: draft
+
+- id: shopkeeper
+  role: Shopkeeper
+  parents: [ceo]
+  state: draft
+
+- id: offer-handling
+  role: Offer Handling
+  parents: [shopkeeper]
+  state: draft
+
+- id: after-sale
+  role: After the Sale
+  parents: [shopkeeper]
+  state: draft
+
+- id: inventory-management
+  role: Inventory Management
+  parents: [shopkeeper, marketing]
+  state: draft
 ```
 
 ## Adding a new skill
