@@ -62,6 +62,7 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-28: a message typed while the page still shows the last reply as running is dropped without a word ("nothing arrived for 2 minutes"). Before typing, see that the button says Send; afterwards, find the message in the stored chat before waiting for a reply.
 - 2026-12-28 (session d770a02d): after a page reload the highlighted chat name and the chat on screen can differ, and pressing a name may only move the highlight. Before typing, read a sentence of the conversation itself; switch with the tab above the conversation. Reloading the chat frame clears a stuck "Replying..." (typed text is lost).
 - 2026-12-28: the Unblocker's first case took two messages: investigate only, then (after the manager checked the cause) send. It proved each point, sent a sized text by the amend route and named what it had not tested. Keep that split for a chat's first cases.
+- 2026-12-28 (session d770a02d): a merged chat plugin fix is NOT live after a restart: the service runs from the folder without the `-am` ending, which nothing updates (it was 42 commits behind, and two fixes were reported live that were not). Read what the waiting commits switch on, `git merge --ff-only origin/master` there, restart, then prove it: ask the service for the changed file and look for a word of the fix, and press the control. The busy flag to trust is the one of `api/chat/sessions`; `chats.py list` also calls an old chat BUSY when its last message was never answered.
 
 ## Automated
 (none yet)
