@@ -58,6 +58,8 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-28: the first reply was cut at 20 steps although the chat said 30, and the message blamed a token limit. The result was safe because it was written to the ledger first.
 - 2026-12-28: the tab can show the id of an old, ended chat while the message goes to a new one. A wait on the id from the tab waits for ever.
 - 2026-12-28: `scrollIntoView` inside the chat frame can push the whole dashboard frame out of view. Scroll the pane's own box instead.
+- 2026-12-28 (session d770a02d): the + button starts nothing while a chat is open (repair ...1798460686277). Until it is live: from the chat page's own frame `fetch('api/chat/new', {method:'POST', headers, body: {"provider":"claude"}})`, then open "New chat" from All chats. A new chat starts with Edits OFF on the screen although its stored record says readOnly false: read the red mark on the screen, not the list.
+- 2026-12-28: a message typed while the page still shows the last reply as running is dropped without a word ("nothing arrived for 2 minutes"). Before typing, see that the button says Send; afterwards, find the message in the stored chat before waiting for a reply.
 
 ## Automated
 (none yet)
