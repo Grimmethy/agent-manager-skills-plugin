@@ -107,10 +107,24 @@ def post_merge(url):
     return json.load(urllib.request.urlopen(req, timeout=600))
 
 
+def queue_dirs(root, registry=None):
+    """The queue folders of a project: the pipelineDir its projects.json entry names first (2026-12-28: a queue folder is not always `<repo>-pipeline`), then the two usual places."""
+    dirs = [os.path.join(root, 'queue'), os.path.join(root + '-pipeline', 'queue')]
+    registry = registry or os.path.join(os.path.dirname(root), 'agent-manager', 'projects.json')
+    try:
+        with open(registry) as f:
+            rows = json.load(f)
+        rows = rows if isinstance(rows, list) else rows.get('projects', [])
+        named = [os.path.join(p['pipelineDir'], 'queue') for p in rows if str(p.get('repoRoot') or '').rstrip('/') == root and p.get('pipelineDir')]
+    except (OSError, ValueError, AttributeError, TypeError):
+        named = []
+    return named + [d for d in dirs if d not in named]
+
+
 def saved_verdict(project, branch, sha):
     """The verdict record saved for this exact head, or None. The queue is inside the repo or in the `<repo>-pipeline` folder beside it."""
     root = project.rstrip('/')
-    for path in (os.path.join(root, 'queue', 'branch-verdicts.json'), os.path.join(root + '-pipeline', 'queue', 'branch-verdicts.json')):
+    for path in [os.path.join(q, 'branch-verdicts.json') for q in queue_dirs(root)]:
         try:
             with open(path, encoding='utf-8') as fh:
                 rec = (json.load(fh).get(branch) or {}).get(sha)
