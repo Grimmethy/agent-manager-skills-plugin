@@ -98,6 +98,11 @@ Every entry has these fields:
   parents: [ceo]
   state: draft
 
+- id: course-replay-pull
+  role: Course Replay Pull
+  parents: [student]
+  state: draft
+
 - id: ui-cleanup
   role: UI Cleanup
   parents: [developer]

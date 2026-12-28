@@ -31,6 +31,11 @@ In {REPOS}/inventory-plugin, set `PYTHONPATH=src:{REPOS}/crosslister/src`. Back 
 ## Learned
 - 2026-12-14 (session 94ddf622): no eBay sale had reached Books since 10-10 and nothing said so. Three causes: the listener reads only plain-text mail; the sale event reads a JSON file as an order id; the earnings match is never called (task adhoc-apply-ebay-costs-is-never-called-so-no-ebay-sale-is-ever-matched-to-books-earnings-1797304511738).
 - 2026-12-14 (session 94ddf622): pick cards stay open after orders ship; seven were stale. When the owner confirms what shipped, close them with `inventory.pick.mark_picked(db, card_id)` (back up the database first).
+- 2026-12-27 (Custodes batch terminal): the sale event works on its own now: the mail was recorded, matched to earnings and the zeroing approved within about two minutes; only `actions run` was left. Check the watcher's log before saying nothing is automatic.
+- 2026-12-27: shipping label by browser: open https://www.ebay.com/lbr/go?t=<order id>, set ounces and dimensions (owner's usual: 8 oz, 6x4x4 box), read service, ship date, print format (PDF 4x6) and total, then STOP: buying needs the owner's yes with the total, and pressing Buy also accepts the USPS mailing terms. Included coverage is $100: say so when the item sold for more.
+- 2026-12-27: the 4x6 label printer is a raw queue: it reads ZPL, not PDF. Not seen by `lsusb` means unplugged or off, not broken. After plugging in: `GAPDETECT`, then one ZPL test label. Turn a PDF into ZPL with pdftoppm at 203 dpi (812 x 1218) and ^GF hex.
+- 2026-12-27: Square orders are NOT caught by themselves: run `python3 -m inventory sales square` (fix filed: inventory-plugin ...-it-must-ship-1798433143264). Square label: Orders > the order > Ship items > Create label (6x4x4, 0.5 lb and 4x6 are remembered) > Save shows the total; stop there for the owner's yes. The owner signs in.
+- 2026-12-27: label PDFs are kept in the owner's ShippingLabels folder, one folder per shipping day named M-D-YY; move both files there after buying. Draw the PDF at exactly 812 x 1218 (pdftoppm -scale-to-x/-scale-to-y), never resize the picture: resizing blurs the barcode.
 
 ## Automated
 (none yet)
