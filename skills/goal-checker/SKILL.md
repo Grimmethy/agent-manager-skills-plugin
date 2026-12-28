@@ -68,6 +68,7 @@ Steps 3 and 4 are plain scripts. Steps 5 and 6 are small questions for a local m
 - 2026-12-28: do not load every queue record with Python on the slow disk; grep -l over the open queue folders, with a time limit, then read only the hits.
 - 2026-12-28: a waiting wiring task can name an event or export that does not exist. Search the repo for each name it calls existing before saying 'wait for it'.
 - 2026-12-28 (session 43e4a2b7): before a chain step is built, check every name in its SHARED CONTRACT against today's master (file, export, event, record field). A step held in needs-clarification leaves the later steps' texts naming things that were never built, and the text still reads as ready.
+- 2026-12-28 (session 43e4a2b7): 'used by a plugin' is proved by an import, not by the name appearing there (a plugin's worker had the same name as an unused module). Code put inside a task text counts its file names in the shape check: write require paths without the extension, then retest that exact code.
 
 ## Automated
 (none yet)
