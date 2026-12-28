@@ -7,7 +7,7 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 - `skills/feature-manager/scripts/merge_backlog.py` -- A Python script that lists unmerged git branches across several repositories and their merge verdicts.
 - `skills/feature-manager/scripts/merge_if_tested.sh` -- A bash script merging a git branch only when its diff matches a previously tested reference version.
-- `skills/feature-manager/scripts/merge_ready.sh` -- A bash script that checks if a branch is ready to merge by verifying its diff, trial merging, and running tests.
+- `skills/feature-manager/scripts/merge_ready.sh` -- A bash script that checks if a branch is ready to merge by verifying its diff, testing a trial merge, and recording the verdict.
 
 ## restart
 
@@ -30,8 +30,12 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 - `skills/feature-manager/scripts/kill_orphan.sh` -- A bash script that stops one orphaned test child process owned by the current user.
 - `skills/feature-manager/scripts/node_watch.py` -- A Python script that monitors SSH events, journal logs, and idle worker states, emitting notifications when thresholds are exceeded.
 - `skills/feature-manager/scripts/overview.py` -- It prints a table of Feature Forge features showing merged counts, repositories, and stalled or unclaimed items.
+- `skills/feature-manager/scripts/plan_guard_check.js` -- Node script that runs a plan guard check on a task file and reports blocked items or refused P-4 lines.
 - `skills/feature-manager/scripts/record_verdict.py` -- Sends a branch verdict to a local dashboard API endpoint with reasons.
+- `skills/feature-manager/scripts/repair_watch.py` -- A Python script that waits for a repair task, confirms it stuck, holds the next push and compares files.
 - `skills/feature-manager/scripts/review_reason.py` -- Prints why a review did not approve using a record and review log.
+- `skills/feature-manager/scripts/rival_holds.py` -- A Python script checking held branches for conflicts with rival branches across repos.
 - `skills/feature-manager/scripts/send_back.py` -- A Python script that sends a refused build back with its finished code and exact changes via an API.
 - `skills/feature-manager/scripts/shard_node_test.sh` -- A Bash script that runs a Node.js test file in four parallel name shards and verifies all tests pass.
+- `skills/feature-manager/scripts/test_record_verdict.py` -- A Python unittest file testing record_verdict.py by replacing urllib with a fake response and checking the sent payload.
 <!-- wiki-index:end -->
