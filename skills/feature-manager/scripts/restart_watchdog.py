@@ -39,7 +39,7 @@ def in_settings_file(script, key, value):
                 name, sep, val = line.strip().partition("=")
                 if sep and name.removeprefix("export ").strip() == key:
                     found = val.strip().strip("\"'")
-    except OSError:
+    except (OSError, ValueError):
         return False
     return found == value
 
