@@ -161,6 +161,10 @@ Owner, 2026-12-22: replay the change first, merge only if it still holds, and th
 - 2026-12-28: open cases, numbers and next steps were handed over in {WORK}/handoff-2026-12-28-first-failure.md; the second-node merge trials stay with session 73162fd0.
 - 2026-12-28 06:05 (second-node trials): added copies of grillbot, cloud-providers, the chat plugin and the skills plugin; node.sh now refuses a repo it lacks before taking the lock. inventory-plugin was taken off again (repos-off/): its tests hang, and ending the ssh client does NOT end the trial there, so it keeps the lock and every other check waits. Compare a new repo by hand first, and look for a held lock after any client timeout.
 - 2026-12-28 06:50 (second-node trials): node.sh now ends its trial when the ssh server process of the asking connection is gone (also while queued), and sends a check back after 120 s in line. Tested on a separate lock (MERGE_CHECK_LOCK), so live checks were not touched. Watching the parent pid is not enough: a shell can sit between.
+- 2026-12-28: a check fix that turned both red tests green would have refused 16 real documentation tasks (replay over 3317 stored diffs). Replay a TIGHTENED check too, not only a loosened one.
+- 2026-12-28: a wait loop on `ls a b c` never ends when one of the patterns has no match (ls exits 2): a blocked task sat unseen for 3.6 hours. Test each folder on its own, or count the lines.
+- 2026-12-28: the answer route keeps the old acceptance lines; when the answer changes what is to be built, send amend with new acceptanceCriteria as well, or the lane follows the old lines (task ...1798157980098).
+- 2026-12-28: a node trial that falls back with 'the node reports failed' is often clean main itself being red: run the named tests on clean main here first. Five were red on both machines.
 
 ## Automated
 - 2026-12-14: steps 1 and 5 use the first-pass report (yield-loop FF-1) in place of hand queries of the failure files.
