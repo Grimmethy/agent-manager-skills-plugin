@@ -31,3 +31,12 @@ Owner, 2026-12-15: "If we can't train the system on paid training materials then
 
 ## Neighbours
 Teacher makes lessons from what the Student learned. Security answers questions about terms and live sessions. The CEO reads the check-ins and helps when a study stalls. The profession that receives a skill says whether it worked.
+
+## Learned
+- 2026-12-28 (Student terminal, first study session): before studying how to train, check that there is something we may train on. Reading the terms and counting our own records on day one changed the plan: work written by a commercial model may not be used as training data under its maker's terms, and the task records did not prove who wrote what. Re-read the terms at their source each time; they change.
+- 2026-12-28: a field that names an author is a claim, not proof. The model on a finished task was only the last one, commit signatures were wrong, and requests and plans had no author at all. Join it with a second record (the attempt ledger), report the count that survives, and call the rest unknown, never clean.
+- 2026-12-28: check every course claim against our own code and records before proposing anything. The check found the replay tool and two open Feature Forge items that already covered the idea, so the proposal became sharper wording for them, not a new project.
+- 2026-12-28: score a tuned model by running each task's own tests, not by asking a reviewer model. Our reviewer is a close relative of the model it would be judging. Lock the test tasks before choosing any training data, and take the saved plan out of each case, because the harness hands it over.
+- 2026-12-28: work out how many cases are needed before asking for graphics card time. A small simulation showed that 150 tasks would often miss a 10 point gain and 300 would usually show it.
+- 2026-12-28: one source, one note: what it teaches with the section cited, what that means here after checking, what we could try, open questions. End a step with one page the owner can answer with yes or no.
+- 2026-12-28: say so in the check-in when other work replaced the study that day, and add the study's lessons here at the end of each step. The first session put them only in its private notes until the owner asked.
