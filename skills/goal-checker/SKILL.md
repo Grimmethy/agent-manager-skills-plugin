@@ -71,6 +71,7 @@ Steps 3 and 4 are plain scripts. Steps 5 and 6 are small questions for a local m
 - 2026-12-28 (session 43e4a2b7): 'used by a plugin' is proved by an import, not by the name appearing there (a plugin's worker had the same name as an unused module). Code put inside a task text counts its file names in the shape check: write require paths without the extension, then retest that exact code.
 - 2026-12-28 (session 43e4a2b7): in a replay, pass fetch:false to the branch evidence's gitFacts (it runs git fetch --prune by default). A boxed test run ignored a plain `timeout` and ran past nine minutes: use `timeout -s KILL` and name the tests.
 - 2026-12-28 (session 43e4a2b7): amending a needs-clarification task requeues it at once, so add its depends-on link first. Code pasted into a task text can trip the shape check (a number in parentheses, the word every, another file name): check the shape and rewrite equivalently, then retest. In a verifier replay the ledger mode is 'on', not 'live', or the ledger rule is silently skipped.
+- 2026-12-28 (session 43e4a2b7): before writing a rule over 'conflicting branches', read what they are: 18 of 26 in one repo were successive runs of one generator job, not rival features. Fixture file names inside a pasted test count as source files in the shape check.
 
 ## Automated
 (none yet)
