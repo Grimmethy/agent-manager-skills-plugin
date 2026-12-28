@@ -60,6 +60,8 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-28: `scrollIntoView` inside the chat frame can push the whole dashboard frame out of view. Scroll the pane's own box instead.
 - 2026-12-28 (session d770a02d): the + button starts nothing while a chat is open (repair ...1798460686277). Until it is live: from the chat page's own frame `fetch('api/chat/new', {method:'POST', headers, body: {"provider":"claude"}})`, then open "New chat" from All chats. A new chat starts with Edits OFF on the screen although its stored record says readOnly false: read the red mark on the screen, not the list.
 - 2026-12-28: a message typed while the page still shows the last reply as running is dropped without a word ("nothing arrived for 2 minutes"). Before typing, see that the button says Send; afterwards, find the message in the stored chat before waiting for a reply.
+- 2026-12-28 (session d770a02d): after a page reload the highlighted chat name and the chat on screen can differ, and pressing a name may only move the highlight. Before typing, read a sentence of the conversation itself; switch with the tab above the conversation. Reloading the chat frame clears a stuck "Replying..." (typed text is lost).
+- 2026-12-28: the Unblocker's first case took two messages: investigate only, then (after the manager checked the cause) send. It proved each point, sent a sized text by the amend route and named what it had not tested. Keep that split for a chat's first cases.
 
 ## Automated
 (none yet)
