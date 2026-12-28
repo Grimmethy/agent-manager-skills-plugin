@@ -73,6 +73,7 @@ Cite only what is true (the answer is read by the owner): name the failure state
 - Say what you did NOT measure ("the live effect is not measured here; the check is ...").
 - The fact-check gate rejects values in the diff that the task text does not ground (a URL, a field name, a setting name).
   Name such values in the task text when they are real. **Never reword, split or hide a value to get past the gate** (this was tried once and was rightly refused).
+- Before the FIRST review list every address and every CAPITAL_NAME setting on the added lines of the patch, confirm each is real, and name them all in the task text: the gate reports one missing value per round (2026-12-27: three rounds lost on a move of nine skills). A moved script with a wait loop needs a true P-1 answer in `principles` too, even when the script is unchanged.
 - File names in the orient notes must exist. Line numbers must be right.
 
 ### 7. Review and placement
