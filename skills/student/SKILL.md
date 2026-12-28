@@ -32,6 +32,14 @@ Owner, 2026-12-15: "If we can't train the system on paid training materials then
 ## Neighbours
 Teacher makes lessons from what the Student learned. Security answers questions about terms and live sessions. The CEO reads the check-ins and helps when a study stalls. The profession that receives a skill says whether it worked.
 
+## On trial
+Study habits that look useful but are not proven. Use them, and after each study unit update the tag: add one to `tried`, add one to `held` only when the check beside it was met, and name the note that shows it. Three units in a row that held: move the line to Learned with its evidence. A miss: write why beside it, then change the habit or drop it. A unit where the habit was not used counts for nothing.
+- Read to answer one decision, written down before opening the source. Check: the unit's note answers it, or says why the source could not. [trial: since 2026-12-28, tried 1, held 1, evidence: step 1 proposal]
+- Check each idea against our own code or records in the same sitting. Check: at least one idea was confirmed, changed or thrown out by what was found. [trial: since 2026-12-28, tried 1, held 1, evidence: step 1 notes]
+- Before a unit, write the answer you expect; afterwards write what surprised you. Check: the surprises are in the note and at least one changed what we would do. [trial: since 2026-12-28, tried 0, held 0]
+- After a unit, give a fresh session only the note and one practical question. Check: it answers correctly without the source. The question and the right answer are written before it is asked. [trial: since 2026-12-28, tried 0, held 0]
+- Put each lesson where it will be used: a habit in a skill, a fact in the notes, a fix in a task. Check: a later session used it without being told. [trial: since 2026-12-28, tried 0, held 0]
+
 ## Learned
 - 2026-12-28 (Student terminal, first study session): before studying how to train, check that there is something we may train on. Reading the terms and counting our own records on day one changed the plan: work written by a commercial model may not be used as training data under its maker's terms, and the task records did not prove who wrote what. Re-read the terms at their source each time; they change.
 - 2026-12-28: a field that names an author is a claim, not proof. The model on a finished task was only the last one, commit signatures were wrong, and requests and plans had no author at all. Join it with a second record (the attempt ledger), report the count that survives, and call the rest unknown, never clean.
