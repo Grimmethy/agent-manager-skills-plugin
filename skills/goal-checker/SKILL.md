@@ -83,3 +83,4 @@ Steps 3 and 4 are plain scripts. Steps 5 and 6 are small questions for a local m
 
 ## Automated
 (none yet)
+- 2026-12-28 (switch-on list): test-fixture values in a LIVE state file: change the line that picks the folder (|| to &&) in a scratch copy whose default folder is a stand-in, run that one test file, and compare the rows. When patching a guard for it, test the guard function alone: a test that runs the job with the live folder writes there if the guard is broken. A "ready" count must also be checked for runs that had nothing to look at.
