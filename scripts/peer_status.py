@@ -53,7 +53,7 @@ case $d in "~/"*) d="$HOME/${d#"~/"}";; esac
 case $r in "~/"*) r="$HOME/${r#"~/"}";; esac
 echo @@LOCK
 lock=unknown
-for s in $(loginctl list-sessions --no-legend 2>/dev/null | awk '{print $1}'); do
+for s in $(loginctl list-sessions --no-legend 2>/dev/null | cut -d' ' -f1); do
   out=$(loginctl show-session "$s" -p Active -p LockedHint -p Type 2>/dev/null)
   case $out in *Active=yes*) case $out in *Type=x11*|*Type=wayland*)
     case $out in *LockedHint=yes*) lock=yes;; *) [ "$lock" = yes ] || lock=no;; esac;; esac;; esac
