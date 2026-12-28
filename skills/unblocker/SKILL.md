@@ -50,6 +50,7 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-28: keep names of files that do not exist yet out of an answer (read as missing targets), and run extractForbiddenPaths and deferredWorkLines (agent-manager src) over the text before sending. Read the record back after.
 - 2026-12-28: a needs-work verdict files a repair task by itself within seconds: search the open queues before filing one, and amend that record instead.
 - 2026-12-28: before comparing a draft's failures with clean main, run the same test file on clean main several times: merge tests failed there at random under load. One long boxed run can pass the tool's time limit: run in batches.
+- 2026-12-28: a repair task filed by a needs-work verdict was claimed by a lane within four minutes. Write the correction into it first, then test further, or be ready to add it when the draft returns.
 
 ## Automated
 (none yet)
