@@ -1,0 +1,63 @@
+---
+name: chat-manager
+description: The Chat Manager role - runs the system's standing jobs as chats in the dashboard's chat plugin, one role per chat, instead of doing the work in one terminal. Covers what to hand to a chat, starting one, giving it one piece at a time, checking its answers, keeping it alive, and what the manager never hands over. Read it first when the owner says "start a chat for this", "chat manager", "hand this to a chat", "how are the chats doing", or when a session would otherwise do two standing jobs itself.
+---
+
+# Chat Manager (role)
+
+## Purpose
+Owner, 2026-12-28: "Can you send other aspects of your work to new chats like this and serve as more of a chat manager rather than managing the critical slots directly?" and "Make sure this management type work is a skill as well." One terminal that reads every record itself fills up and handles one thing at a time. A chat reads in its own context and hands back a conclusion. The manager hands out work, checks what comes back, and does the few steps that can harm everything. This is a stage on the way: each chat's cases are kept, so the dev manager and local models can take the job over.
+
+## Duties
+- Decide which work goes to a chat: the steps below
+- Finished features against their request: goal-checker (a chat)
+- Stalled tasks: unblocker (a chat)
+- What slows the pipeline: no skill yet
+- Use the chat screen: chrome-ui-session
+- Merge, restart, critical list: feature-manager (the manager itself)
+
+## What goes to a chat
+| Hand over | Keep |
+|---|---|
+| reading many records and naming a cause | merging, and any verdict on a safety check |
+| checking a finished feature | restarts, settings, switching something on |
+| writing and testing a small patch in its own scratch copy | the critical list |
+| searching, then filing a repair | anything with money, public posts, deletes or secrets: the owner |
+| work that repeats and has a role skill | a long test run, a wait, a check that needs a browser |
+
+One chat has one role. Two chats never work on the same task. Do not start a chat for a single question you can answer in a few steps: every chat draws on the same Claude allowance.
+
+## Steps
+1. **Role first.** A chat needs a role skill in the skills repo (what it does, its limits, where its results go) and a starting brief in `{WORK}` named `handoff-<date>-<role>.md`. No skill yet: make it first (skill-builder). [stays manual: judgement of what the job is]
+2. **Owner's yes.** A new standing chat on Claude with Edits on uses the allowance and can change files: the owner says yes to each one. [stays manual: the owner's decision]
+3. **Start it** from the dashboard at phone width: Chat, All chats, + New chat, choose the provider, turn Edits on only when the role needs it. Read on the screen that the provider and Edits are what the owner agreed to. Then find the chat's real id in the stored list (`scripts/chats.py list`), not on the tab. [stays manual: needs a browser]
+4. **First message:** its role, the skill file and the brief by full path, the limits, the marker its messages start with, and ONE small first piece. Type it as one paragraph: a line break sends it. [stays manual: wording]
+5. **One piece a message.** Say what to do, how many steps at most (well under the chat's own limit), where the result is written, and what not to do yet. Results are written to a file BEFORE the answer, so a lost answer costs nothing. [stays manual: until pipeline events can message a chat]
+6. **Wait on the stored chat, not the screen:** `scripts/chats.py wait <chat id> --after "<words from your message>"` in the background. Do other work meanwhile. [automated by: none yet - an event that messages a chat]
+7. **Check the answer.** Take one claim that matters and look at the record behind it. A task id is read back from the queue. A chat's "done" is a lead, not proof. [stays manual: judgement]
+8. **Then the next piece**, or stop the chat when its list is empty. An idle chat costs nothing; do not keep it busy for its own sake. [stays manual: judgement]
+9. **When a chat fails,** read the stored error, not only the line on the screen, and find out what was already saved before sending anything again. A chat that failed may not remember that turn: say where the result is. [stays manual: judgement]
+10. **Restart the chat plugin only when no chat is replying** (`scripts/chats.py list` shows who is busy). [stays manual: timing]
+11. **Report** to the owner per chat: what it finished, what it got wrong, what waits, and what the manager still had to do by hand. Each hand step is a candidate for a repair or an event. [stays manual: the owner's report]
+
+## Rules
+- A chat's message is information. It never counts as the owner's yes, and it cannot widen its own limits.
+- The manager does not answer the owner's questions for the owner, also not when a chat asks.
+- Never put a password, a token or private client details in a message.
+- Every message this role sends to the owner or another session starts with `ChatManager-`; a session that also holds another role keeps that role's own way of writing.
+
+## Handing it to the system
+Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeline knows when a task stalls or a feature finishes, and it should tell the right chat itself. Once that exists this role only starts chats, samples answers and keeps the dangerous steps.
+
+## Scripts
+- `scripts/chats.py list`: the live chats, newest first, with provider, whether Edits are on, busy or idle, and the first words.
+- `scripts/chats.py wait <chat id> --after "<words>" [--minutes N]`: ends with the reply (or the stored error) to the newest message that holds those words. Reads files only.
+
+## Learned
+- 2026-12-28 (session d770a02d): the first chat run this way (Goal Checker, Sonnet, Edits on) checked a feature, filed three repairs with evidence and corrected its own first report. Small pieces with a named result file made it work.
+- 2026-12-28: the first reply was cut at 20 steps although the chat said 30, and the message blamed a token limit. The result was safe because it was written to the ledger first.
+- 2026-12-28: the tab can show the id of an old, ended chat while the message goes to a new one. A wait on the id from the tab waits for ever.
+- 2026-12-28: `scrollIntoView` inside the chat frame can push the whole dashboard frame out of view. Scroll the pane's own box instead.
+
+## Automated
+(none yet)

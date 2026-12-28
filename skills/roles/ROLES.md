@@ -88,6 +88,16 @@ Every entry has these fields:
   parents: []
   state: draft
 
+- id: chat-manager
+  role: Chat Manager
+  parents: []
+  state: draft
+
+- id: unblocker
+  role: Unblocker
+  parents: []
+  state: draft
+
 - id: student
   role: Student
   parents: []
