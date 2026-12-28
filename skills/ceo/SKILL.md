@@ -20,6 +20,8 @@ Owner, 2026-12-09: "What do we have in place for automated feature prioritizatio
 
 7. **Move waiting concerns forward, once a day while the concerns system is new** (owner, 2026-12-14: "The ordinary concerns will end up being moved forward in priority by the priority decider. It's likely something we'll need to run every day for a while."). Say which moved and why. By hand until the decider handles concerns. [automated by: ceo-concerns-a-queue-task-type-the-ceo-worker-breaks-down-or-hands-to-a-role-with-a-dashboard-page-for-each-role, later item: concerns in the priority decider]
 
+8. **Check on the Student's study once a day** (owner, 2026-12-27: "the ceo should know to check in on it daily"). Read the open concern "Student: work through the local AI curriculum" (Profession Concerns, Student) and the newest `program-student-*.md` in `{WORK}`: is there a check-in line since the last look, what was learned, what is it blocked on, and is the next step the right one for G-1? No line for a day, or the same block twice, is a stall: find out why and help (Programs, rule 9). Pass the owner any download or GPU question with the size and the reason, and put one line on it in the daily report. Stop when the concern is closed. [automated by: none yet - nothing starts a daily CEO pass by itself, so a CEO session does it by hand]
+
 ## Goals (order confirmed by the owner 2026-12-09)
 
 **G-1 Local-only capable.** The system should do its whole job on our own machines, with cloud models as extra speed, not as a crutch.
