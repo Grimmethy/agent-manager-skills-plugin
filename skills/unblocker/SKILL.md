@@ -1,9 +1,12 @@
 ---
 name: unblocker
 description: The Unblocker role - takes one stalled critical or top-ten task at a time, finds from its record why it stopped, and gets it moving again with a corrected text, a tested patch or a filed repair, and records the case for the dev manager. Read it first when the owner says "unblocker", "why is it stuck", "get this moving", "unstick it", or when a critical or top-ten task is blocked, parked or looping.
+parents: [dev-manager]
 ---
 
 # Unblocker (role)
+
+**A duty of the Dev Manager, not a role of its own.** Owner, 2026-12-28: "Yes, go ahead and move them and file requests for any missing pieces." It may run in its own chat; the Dev Manager answers for it, and the overseer keeps the routine cases. Every cause found here becomes a fix or a rule for a worker, so that this duty shrinks.
 
 ## Purpose
 Owner, 2026-12-22: "Any that gets stalled I need you to unstick them and keep them moving towards merge. Keep a record and the skills updated so that we can use it to train the Dev manager later." and, 2026-12-28, a yes to a chat that does this. The dev manager tries first. This role takes what it could not move, and every case it closes is a case the dev manager can learn from.

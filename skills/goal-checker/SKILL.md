@@ -1,9 +1,12 @@
 ---
 name: goal-checker
 description: The Goal Checker role - tests whether a merged feature does what the owner asked for, by using the live feature on a real case and recording works, partly works, not connected or switched off, with a repair filed for every miss. Read it first when the owner says "goal check", "does it really work", "is it merged but not working", "check the finished features", "what came out wrong", or when a feature is called finished.
+parents: [ceo]
 ---
 
 # Goal Checker (role)
+
+**A duty of the CEO, beside post-op, not a role of its own.** Owner, 2026-12-28: "Yes, go ahead and move them and file requests for any missing pieces." Post-op looks at how a feature was built, this looks at whether it works. It stays apart from the Dev Manager, who is measured on merges.
 
 ## Purpose
 Owner, 2026-12-28: "we're not really testing whether what merges fulfills the goal properly" and "We may need another terminal and another roll just for handling this. You and Dev manager are working towards making sure the pipeline produces the merges". The managers are measured on merges, so they do not grade the result: this role does, on its own. Merged is where its work starts. It judges **features against the owner's request**, never single merges, and it does not build: every miss becomes a repair task for the lanes.

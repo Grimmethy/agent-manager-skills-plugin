@@ -150,6 +150,7 @@ Owner, 2026-12-17: "I am the CEO, you are the developer. Once multi-chat upgrade
 - Check that critical items are moving, and report it: feature-manager
 - Decide or carry to the owner what a developer or manager passes up: principles
 - Post-op every finished feature (with the dev manager): post-op
+- Check that every finished feature does what was asked, on a real case (apart from the dev manager; may run in its own chat): goal-checker
 
 ## Watching the operation (moved from feature-manager, 2026-12-21)
 - **Event-driven.** Roles are woken by exceptions; no timed check-in cron. A switch built but off, or a mode left in dry-run or shadow, is filed as a concern (`POST /api/concerns`).

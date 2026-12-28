@@ -10,8 +10,9 @@ Owner, 2026-12-28: "Can you send other aspects of your work to new chats like th
 
 ## Duties
 - Decide which work goes to a chat: the steps below
-- Finished features against their request: goal-checker (a chat)
-- Stalled tasks: unblocker (a chat)
+- Finished features against their request: goal-checker (a CEO duty, run as a chat)
+- Stalled tasks: unblocker (a Dev Manager duty, run as a chat)
+- First failures: first-pass-success (a Developer duty, run as a chat)
 - What slows the pipeline: no skill yet
 - Use the chat screen: chrome-ui-session
 - Merge, restart, critical list: feature-manager (the manager itself)
@@ -90,3 +91,4 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-28: when the owner asks how the chats are doing, answer from the records: count each chat's ledger rows for the day and look up every task id it names (merged, waiting to merge, still open), then name the gaps in order. Say that a task named by a chat may have existed before; do not call them all new.
 - 2026-12-28 (keep chats and workers off the same work): while a chat or a terminal writes the repair of a branch, record its verdict as `hold`, not `needs-work`: the needs-work worker files its own repair within minutes of a needs-work verdict (twice in one day), and leaves a hold alone. When the repair goes in as a new task, name the old branch as replaced. Duplicates that still slip through are the job of the filed chain 1798311225021 (absorb into the open task for the branch) and 1798297810237. The overseer already leaves a task alone when a manager holds its question (src/overseer-held-by-manager.js). Do not file a second marker.
 - 2026-12-28: a chat and the manager saving a skill in the same minute collide: both commits stay local ("ahead 2") and `.git/rebase-merge` holds only `autostash`. Compare the stash with the files, check no git process runs, move that folder aside, then save again with a real change; "nothing to commit" does not push the waiting commits. Check `git status -sb` after each save.
+- 2026-12-28 (owner's yes): a chat is a place where a duty runs, not a role. Before starting a chat for a new kind of work, find the role that already owns it and add the duty line there; make a new role only when nobody owns it.

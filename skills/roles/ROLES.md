@@ -85,7 +85,7 @@ Every entry has these fields:
 
 - id: goal-checker
   role: Goal Checker
-  parents: []
+  parents: [ceo]
   state: draft
 
 - id: chat-manager
@@ -95,7 +95,7 @@ Every entry has these fields:
 
 - id: unblocker
   role: Unblocker
-  parents: []
+  parents: [dev-manager]
   state: draft
 
 - id: student
