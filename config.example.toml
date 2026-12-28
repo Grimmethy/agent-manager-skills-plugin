@@ -38,6 +38,8 @@ BUSINESS_SITE = "example-collectibles.example"
 BUSINESS_REPO = "example-collectibles"
 BUSINESS_KEYWORD = "example collectibles"
 BUSINESS_CREST = "/srv/repos/branding/crest.jpg"
+# The logo picture printed on inventory labels.
+BUSINESS_LOGO = "/srv/repos/branding/logo.png"
 SIGNER = "example-signer"
 COMMUNITY_SERVER = "Example Community"
 COMMUNITY_FEATURE = "example-community-bot-feature"
