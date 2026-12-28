@@ -73,6 +73,7 @@ Steps 3 and 4 are plain scripts. Steps 5 and 6 are small questions for a local m
 - 2026-12-28 (session 43e4a2b7): amending a needs-clarification task requeues it at once, so add its depends-on link first. Code pasted into a task text can trip the shape check (a number in parentheses, the word every, another file name): check the shape and rewrite equivalently, then retest. In a verifier replay the ledger mode is 'on', not 'live', or the ledger rule is silently skipped.
 - 2026-12-28 (session 43e4a2b7): before writing a rule over 'conflicting branches', read what they are: 18 of 26 in one repo were successive runs of one generator job, not rival features. Fixture file names inside a pasted test count as source files in the shape check.
 - 2026-12-28 (session 43e4a2b7): when a command hangs, read /proc/pressure/io first; above 80 avoid git fetch (repo tools share a fetch lock) and work from the refs on disk, saying so. Stop your own stuck process by its exact pid.
+- 2026-12-28 (session 43e4a2b7): a second reader proved a claimed cause wrong (a generator compared with the base, not with its last run): read the line that assigns the old value before claiming what it compares with, and replay through the real generator before building on it. A tool that writes verdicts labels only an allow-list of mechanical reasons. Under heavy disk load run tests from /dev/shm with a scratch HOME and TMPDIR.
 
 ## Automated
 (none yet)
