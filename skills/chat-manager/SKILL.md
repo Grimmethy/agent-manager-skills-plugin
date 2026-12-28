@@ -74,3 +74,7 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 
 ## Automated
 (none yet)
+- 2026-12-28 (session d770a02d): since the chat plugin's 0de159e a reply keeps running when the page closes (proved: a 12-minute reply finished whole with the page shut after 40 s). The page may be closed or another chat opened while one works.
+- 2026-12-28: after a reload the chat page fills in twice and moves: wait until the transcript shows, read the box's position by script, take a screenshot, then click. A click too early opened the role menu; close it with the same button, choose nothing.
+- 2026-12-28: read a chat's conclusion about the goal, not only the task: the Unblocker reported that the unblocked piece would not shrink the pile it was filed for. Pass that on and correct the earlier promise.
+- 2026-12-28: before handing out a piece read /proc/pressure and the load; with memory or disk stalls send record-reading pieces only and hold the ones that run tests.
