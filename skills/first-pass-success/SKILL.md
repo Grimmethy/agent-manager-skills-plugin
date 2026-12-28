@@ -140,6 +140,8 @@ Owner, 2026-12-22: replay the change first, merge only if it still holds, and th
 - 2026-12-28: a merger DROP 'the verdict does not start with the checker worker text' means the quick check (src/verify-tick.js) tested the branch again after the checker's approval and replaced the verdict; the checker never looked again (18 of 1602 approvals in a week, 17 stuck). A 'carried forward' row of the verifier writes only its ledger, never a verdict: do not count it as an overwrite (it gave 2,440 instead of 18).
 - 2026-12-28: before putting an old merge-pool task on the critical list, read main: two of five candidates were already built another way or did not reproduce. A chain can also wait for ever on a step that was discarded in favour of an unrelated branch: compare the two diffs.
 - 2026-12-28: a new pick rule is tried on the real list read-only first (buildEntries needs deps.headSha from makeDeps, else every branch is skipped and it reads 0).
+- 2026-12-28: a chain can pass review at every step and still not work: step 4 returned `alreadyMerged` beside `trial`, step 1 read `trial.alreadyMerged`, each side tested with its own made-up value. Before merging the last step, follow each contract name from the writer to the reader (`git grep <name>`) and ask for one test that joins the real two. In a shared contract write the full path (`result.trial.alreadyMerged`), not 'a marker on the trial result'.
+- 2026-12-28: when two tests that normally take seconds are cut off together, read /proc/pressure/io before looking for a hang (here 95%); wait until it is under 80% and run them again.
 
 ## Automated
 - 2026-12-14: steps 1 and 5 use the first-pass report (yield-loop FF-1) in place of hand queries of the failure files.
