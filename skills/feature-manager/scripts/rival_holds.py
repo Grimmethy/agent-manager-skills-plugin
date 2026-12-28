@@ -1,7 +1,7 @@
 import json,subprocess,re,collections
 from concurrent.futures import ThreadPoolExecutor
 import subprocess as _s
-R=_s.run(['skill-config','get','repos'],capture_output=True,text=True).stdout.strip().rstrip('/')+'/'
+R=_s.run(['skill-config','get','REPOS'],capture_output=True,text=True).stdout.strip().rstrip('/')+'/'
 rp=[('agent-manager',R+'agent-manager',R+'agent-manager/queue','master'),('pipeline-ops',R+'agent-manager-pipeline-ops',R+'agent-manager-pipeline-ops-pipeline/queue','main'),('chat-plugin',R+'agent-manager-chat-plugin-am',R+'agent-manager-chat-plugin-pipeline/queue','master')]
 def g(p,*a): return subprocess.run(['git','-C',p,*a],capture_output=True,text=True,timeout=60)
 for n,p,q,base in rp:
