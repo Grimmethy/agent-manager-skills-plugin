@@ -40,6 +40,7 @@ Owner, 2026-12-12: "We use it way too often to be unable to make edits as we lea
    d. **Log** one outcome record with `python3 scripts/skill_usage_log.py append '<json>'`, holding `grill_id` (this grill's id), `skill` `grill-topic`, `event` `outcome`, `status`, `added_lines`, `dedup_of` (or null) and `ts` (ISO 8601 UTC). The script writes one line and never rewrites the file. If it exits non-zero, do not create the file and do not retry.
    e. **Final message**: end with exactly one of these lines, using this precedence: a refused commit gives `Skill update: refused (<reason>)`; a failed log write gives `Skill update: log not written (<reason>)`; no new lessons (or only duplicates) gives `Skill update: no new lessons`; otherwise `Skill update: <what was added>`.
    [automated by: grill-topic-a-managed-skill-for-grilling-the-owner-edited-as-we-learn-and-distilled-from-the-past-grills FF-3]
+- 2026-12-28 (session 73162fd0): scope grill with a member who says they are lost or burnt out: open with one clear suggestion, then at most a handful of short questions that "yes to all" answers; the first is which single job comes first, the second what waits on a list. If they are about to start something (a long test tonight), put the question that shapes it in round 1. Ask for their consent before a lasting note about them is kept.
 
 ## Automated
 - Skill update (step 16): runs as the last action of every grill. The pending reminder in ## Start is the automated check that catches a grill whose update was skipped.
