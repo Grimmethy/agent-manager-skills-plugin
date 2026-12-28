@@ -74,7 +74,9 @@ rec || { scan; rec; } || echo "(the verdict call did not answer; it may still be
 saved(){ python3 - "$R" "$B" "$SHA" <<'PY'
 import json,os,sys
 r,b,sha=sys.argv[1:4]
-for q in (r+'/queue', r+'-pipeline/queue'):
+sys.path.insert(0, os.path.expanduser('~/.claude/skills/build-loop/scripts'))
+from merge_branch import queue_dirs
+for q in queue_dirs(r.rstrip('/')):
     try: v=json.load(open(os.path.join(q,'branch-verdicts.json'))).get(b,{}).get(sha,{})
     except Exception: continue
     if v.get('verdict')=='merge' and v.get('source') in ('chat','manual'): sys.exit(0)
