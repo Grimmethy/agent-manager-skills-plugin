@@ -11,6 +11,8 @@ for p in $(pgrep -f -- "--drain"); do
   name=$(tr '\0' ' ' </proc/$p/cmdline 2>/dev/null | grep -o '[A-Za-z0-9_-]*\(-tick\.js\|notifier\.js\|manager\)' | head -1)
   cls=$(ionice -p "$p" 2>/dev/null)
   case "$cls" in idle*) continue;; esac
+  # the merge checker and the merger stay as they are: an idle job on a disk that is never free gets nothing, and merges stop (2026-12-28)
+  case "$(tr '\0' ' ' < "/proc/$p/cmdline" 2>/dev/null)" in *checker-tick.js*|*merger-tick.js*) continue;; esac
   if [ $dry = 0 ]; then ionice -c3 -p "$p" 2>/dev/null; renice -n 10 -p "$p" >/dev/null 2>&1; fi
   echo "$p ${name:-?} (was: $cls)"; n=$((n+1))
 done
