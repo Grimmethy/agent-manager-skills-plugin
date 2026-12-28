@@ -657,3 +657,10 @@ So every round has three products, in this order:
 - 2026-12-28: `restart_drain.sh` on the merge checker: the old drain ends only after its running check, which can take over 30 minutes. "No new checker drain after 1 min" is then not a fault: look at the check's children (new process ids mean it is working) before calling it hung.
 - 2026-12-28: when a new critical item carries another session's patch, ask that session who merges it before preparing a merge. Two sessions merging one branch, or asking the owner twice, is avoidable.
 - 2026-12-28: remove scratch worktrees by literal full path. `rm` on a path built from shell variables is refused by the permission check.
+- 2026-12-28 (session d770a02d): before suggesting an item for a free critical slot, `git grep` its main function on the current main branch: a three-step ordering request was suggested and set while all its callers were already live (only a card line was left).
+- 2026-12-28: a task that depends on a branch later marked discard waits for ever. Refile the finished work and the repair as ONE patch without the dependency, and archive the waiting task with that reason.
+- 2026-12-28: a deliberate breakage under which EVERY test fails is usually a syntax error and proves nothing: run `node --check` on the broken file first, then count the failing tests.
+- 2026-12-28: dashboard Python tests run with `python -m unittest <module>` from python/dashboard with the repo's own .venv; pytest is not installed.
+- 2026-12-28: replay a new alert over past data twice: with its question left open, and with every question closed at once (one alert would have asked 205 times instead of once).
+- 2026-12-28: plan_guard_check.js reads the live checkout: it says STOPPED for a file that merged but is not checked out there yet. Wait for the checkout, do not reword the task.
+- 2026-12-28: a chain step can sit for a day because its one try was refused by a node ('node-blocked'): when an item becomes critical, look at its FIRST unmerged step and assign that one, not the item itself.
