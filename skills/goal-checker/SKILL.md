@@ -58,6 +58,11 @@ Steps 3 and 4 are plain scripts. Steps 5 and 6 are small questions for a local m
 - 2026-12-28: a feature can be merged, connected, switched on, and still fail: 12 of 40 of the dev manager's real answers were complete and refused because one reader looked for fields in the wrong place. Only the raw answers showed it.
 - 2026-12-28: a review report can say "clean execution" while its own data lists two stalls. Compare the words with the data.
 - 2026-12-28 (session d770a02d): first run, in a chat plugin chat on Sonnet with Edits on: it read the live question records and graded a feature "partly works" with a promise-by-promise list no merge check had shown. What made it work: one feature a message, at most 14 steps (a chat reply is cut at 20 until repaired), the ledger line written BEFORE the answer (the answer was lost once, the line was not), then the written answer, then one repair a message. A chat has no browser: list screens under not_checked.
+- 2026-12-28 (Goal Checker chat): group or count records with the code's own function before saying they never group. A count of raw reason strings gave a wrong claim (62 misses did group) that had to be corrected in the ledger.
+- 2026-12-28: read every row of a feature's own record file, not only the last one: a live ledger began with 8 rows a test had written, and they raised the clean-run count the owner's switch waits for.
+- 2026-12-28: before calling a paper or dry run meaningless (it ran after the real action), read which base it uses: the batch trials run on main as it was before the group's first merge.
+- 2026-12-28: a review or small-model answer that is short or empty: the model server's log gives the output token count; a count equal to the call's default limit proves it was cut off.
+- 2026-12-28: before filing, run the task shape classifier on each text. Words like 'every' read as several files; a test-only task reads as 'no source file named'.
 
 ## Automated
 (none yet)
