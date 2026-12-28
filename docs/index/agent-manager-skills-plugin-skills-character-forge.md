@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `skills/character-forge/SKILL.md` -- It describes an eight-step process for populating a character entry with images using CharacterForge and PromptForge.
+- `skills/character-forge/SKILL.md` -- The file describes a skill for populating character forge entries with images through a multi-step process.
 <!-- wiki-index:end -->

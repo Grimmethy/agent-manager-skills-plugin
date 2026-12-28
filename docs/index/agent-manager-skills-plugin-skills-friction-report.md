@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `skills/friction-report/SKILL.md` -- A skill defining steps to file friction reports as Agent Manager tasks after searching for existing requests.
+- `skills/friction-report/SKILL.md` -- A markdown document defining a friction-report skill with steps for noticing, searching, writing, and prioritizing friction tasks.
 <!-- wiki-index:end -->
