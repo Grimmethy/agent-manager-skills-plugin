@@ -159,6 +159,7 @@ Owner, 2026-12-22: replay the change first, merge only if it still holds, and th
 - 2026-12-28: a repo with no clone on the node still waits for the node's lock before it is refused (tokenfold, 40 s): check the clone before taking the lock.
 - 2026-12-28: an old failure on clean master can come from the checker's own surroundings. Two 'replay:' tests failed only with TMPDIR under /dev/shm, on both machines, because the sandbox set up /dev after its binds and hid the work folder. Run such a test by hand with the checker's temp folder before calling it a fault of the machine or of the test. Fixed: agent-manager ...1798459819146.
 - 2026-12-28: open cases, numbers and next steps were handed over in {WORK}/handoff-2026-12-28-first-failure.md; the second-node merge trials stay with session 73162fd0.
+- 2026-12-28 06:05 (second-node trials): added copies of grillbot, cloud-providers, the chat plugin and the skills plugin; node.sh now refuses a repo it lacks before taking the lock. inventory-plugin was taken off again (repos-off/): its tests hang, and ending the ssh client does NOT end the trial there, so it keeps the lock and every other check waits. Compare a new repo by hand first, and look for a held lock after any client timeout.
 
 ## Automated
 - 2026-12-14: steps 1 and 5 use the first-pass report (yield-loop FF-1) in place of hand queries of the failure files.
