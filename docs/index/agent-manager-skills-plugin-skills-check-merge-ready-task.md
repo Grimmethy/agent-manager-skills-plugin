@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `skills/check-merge-ready-task/SKILL.md` -- A skill that checks a task branch before merge by verifying tests, mutations, and diff correctness.
+- `skills/check-merge-ready-task/SKILL.md` -- It describes a skill that checks if a task branch is ready to merge.
 <!-- wiki-index:end -->
