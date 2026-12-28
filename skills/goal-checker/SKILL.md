@@ -67,6 +67,7 @@ Steps 3 and 4 are plain scripts. Steps 5 and 6 are small questions for a local m
 - 2026-12-28 (Goal Checker chat): to amend one of your own filed tasks use the dashboard route POST /api/task/<state>/<id>/amend (reason, rawText, acceptanceCriteria, acceptanceReason) after checking nobody has claimed it; a glob over queue/*/<id>.json also matches the worklog file, leave that folder out.
 - 2026-12-28: do not load every queue record with Python on the slow disk; grep -l over the open queue folders, with a time limit, then read only the hits.
 - 2026-12-28: a waiting wiring task can name an event or export that does not exist. Search the repo for each name it calls existing before saying 'wait for it'.
+- 2026-12-28 (session 43e4a2b7): before a chain step is built, check every name in its SHARED CONTRACT against today's master (file, export, event, record field). A step held in needs-clarification leaves the later steps' texts naming things that were never built, and the text still reads as ready.
 
 ## Automated
 (none yet)
