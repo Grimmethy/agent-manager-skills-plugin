@@ -57,6 +57,7 @@ Steps 3 and 4 are plain scripts. Steps 5 and 6 are small questions for a local m
 - 2026-12-28 (session d770a02d): the check built in early December for this very fault (the after-merge check in the pipeline-ops repo) had one line in its findings, from 12-07, and no sign of running since. Check the checkers first.
 - 2026-12-28: a feature can be merged, connected, switched on, and still fail: 12 of 40 of the dev manager's real answers were complete and refused because one reader looked for fields in the wrong place. Only the raw answers showed it.
 - 2026-12-28: a review report can say "clean execution" while its own data lists two stalls. Compare the words with the data.
+- 2026-12-28 (session d770a02d): first run, in a chat plugin chat on Sonnet with Edits on: it read the live question records and graded a feature "partly works" with a promise-by-promise list no merge check had shown. What made it work: one feature a message, at most 14 steps (a chat reply is cut at 20 until repaired), the ledger line written BEFORE the answer (the answer was lost once, the line was not), then the written answer, then one repair a message. A chat has no browser: list screens under not_checked.
 
 ## Automated
 (none yet)
