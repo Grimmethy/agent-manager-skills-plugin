@@ -67,5 +67,7 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-28 (session d770a02d): pressing a chat's name highlights it but the page shows the pane added LAST, on every redraw, so a message can go to the wrong chat. Until the fix is live, open a chat with the small list at the right end of the tab row (the number with the arrow), pick its id, then zoom and read a sentence of its conversation before typing. A script that looks for the chat's name in the page is no proof: the names of all chats are on the page.
 - 2026-12-28 (session d770a02d): a typed message can vanish when another chat's reply ends while you type (the page redraws and empties the box). Type, read the length of the box, then press Send, then check `chats.py list` shows the chat BUSY; only then start the waiter. Read a chat's filing for rules that go further than you asked: "never file twice" had become "never file again, not even after the fix merged and the fault came back".
 
+- 2026-12-28 (session d770a02d): while a chat is replying, do not press another chat's name or reload the page: a closed connection ends the running turn (chat_sessions.py, GeneratorExit), and a finished answer can then carry "the turn was stopped". Move between open chats with their tabs; open a further chat only when none is BUSY.
+
 ## Automated
 (none yet)
