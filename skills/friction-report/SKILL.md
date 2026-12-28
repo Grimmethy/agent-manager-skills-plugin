@@ -62,6 +62,7 @@ Owner rules (CLAUDE.md): "A workaround is a finding" (rule 2), "check for an exi
 - 2026-12-26 (Cletus handler terminal): put the prior-art line (project, licence, commit, file) in the task text when filing. Two premium tasks went from filed to review in under an hour, so a reference added later never reached the build. Never edit a record that has left the adhoc folder.
 - 2026-12-26 (Cletus handler terminal): the chat plugin's queue is registered as `agent-manager-chat-plugin-am`; the plain name is a fork entry without a queue and stops file_friction.py with KeyError 'pipelineDir'. The script files entries one by one, so a crash can come AFTER the first one was filed: look in the queue before running it again. Two tasks with the same wording for two repos match each other as a SIGHTING: give each its own title, `where` and `keys`.
 - 2026-12-28 (Goal Checker chat): name every setting and field in a filed task, or write that no new setting is allowed. 'A setting's age' and 'not switched on' without names made a builder invent two settings and the build was rejected. A source path mentioned anywhere in the text counts as a source file for the task shape, a helper or settings file included.
+- 2026-12-28 (session 73162fd0): filing takes about 15 to 30 s per entry: six entries in one foreground run were cut off at 2 minutes with four filed. Run many entries in the background, and after a cut-off look in the queue folders for what was filed before sending only the missing ones.
 
 ## Automated
 (none yet)
