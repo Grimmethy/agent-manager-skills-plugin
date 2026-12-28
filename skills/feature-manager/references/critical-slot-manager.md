@@ -701,3 +701,4 @@ So every round has three products, in this order:
 - 2026-12-28: prove a "no limit" or "all of them" sentence on a large case before writing it: here the reviewer's own selection stopped at 8, so the sentence was wrong, not only untested.
 - 2026-12-28: write in every second-reader and helper brief: do not list the environment (`env`, `printenv`, `set`), read one named setting instead. A reader printed the service tokens into its log this way.
 - 2026-12-28: a dry-run mode must be replayed on a copy of real events before it is called done: one passed its own tests (they stubbed the lookup) and answered "not managed" or "no base" for every real event.
+- 2026-12-28: a repair or stacked piece is pushed to the branch it repairs, not to a branch with its own number. A hold watcher must watch the repaired branch (with its old head as the starting point); one that watched the repair's own number never fired.
