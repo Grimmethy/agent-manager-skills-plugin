@@ -6,6 +6,6 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 ## files
 
 - `skills/roles/README.md` -- A markdown file documenting role definitions, validation scripts, and procedures for adding or modifying skills.
-- `skills/roles/ROLES.md` -- It defines a YAML schema and entries for skill roles with id, role, parents, and state fields.
+- `skills/roles/ROLES.md` -- A markdown file defining role schema, entries, and validation rules for a skills hierarchy.
 - `skills/roles/validate_roles.py` -- A Python script that validates a skills/roles/ROLES.md file for missing directories, missing SKILL.md files, unknown parent references, and circular dependencies.
 <!-- wiki-index:end -->
