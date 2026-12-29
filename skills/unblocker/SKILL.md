@@ -72,3 +72,4 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-28 (chat manager's unblocker): make an exact patch with git diff from the merge base, never 'git diff origin/master HEAD' (master moves and the patch then undoes newer commits). Code added to a shell script goes above its early exits, and is tested by running the script.
 
 - 2026-12-28 (chat manager's unblocker): run long test-and-fault scripts in the background with unbuffered output and name the few test files that matter; a timeout kill skips the restore step and can leave a planted fault in the worktree (check it out again).
+- 2026-12-29 (unblocker): never propose sending a group of parked tasks back on the strength of a shared record sentence ('requeued for a clean retry' is written also when no retry follows). Open several records and sort by the cause in their own openQuestions first: a group of 126 that looked like one case held several.
