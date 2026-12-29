@@ -764,3 +764,5 @@ So every round has three products, in this order:
 - 2026-12-29: another terminal may be working the same area: ask who holds which part before touching the node's folder.
 - 2026-12-29 (session d770a02d): "the tests hang" can be a slow disk: run the file again with its temp folder in memory before filing a hang (one file went from over 5 minutes to 6 seconds). Ask who said it hung for the test's name; here nobody had one.
 - 2026-12-29: a test with a fixed date as "newer than now" starts failing when that date passes; look for fixed dates first when a test that was green for weeks goes red with no change.
+- 2026-12-29 (session d770a02d): a rule that trusts a test NAME must also tie it to its file: two files can hold a test with the same name, so "old failure" from another machine can hide a new one. The second reader found it with two real trials; my own planted faults had not. Ask the reader for a full run of the claim, not only a read of the patch.
+- 2026-12-29: a lane can rebuild a stopped item before an amended text lands. Compare its build with the tested patch before merging, and follow the value it is meant to pass from end to end.
