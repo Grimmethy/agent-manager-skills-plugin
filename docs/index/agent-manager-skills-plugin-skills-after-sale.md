@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `skills/after-sale/SKILL.md` -- Markdown file describing the after-sale workflow, scripts, learned notes, and automation status.
+- `skills/after-sale/SKILL.md` -- A skill documenting post-sale steps including recording, shipping, cancellations, fee checks, and learned fixes.
 <!-- wiki-index:end -->
