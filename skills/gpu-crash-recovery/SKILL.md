@@ -25,6 +25,8 @@ Owner, 2026-12-17: when a GPU fails, "the whole process gets cleared": every lan
 ## Learned
 - 2026-12-17 (session 94ddf622): first run. Root cause was found by reading the model server's journal and the kernel log, not by blaming load; the cheapest early sign was reviews failing with connection refused and the model server's restart count rising.
 - 2026-12-17: a worker that needs a model only for wording (the invisible-information sweep) can run with a closed-port local URL, so it takes no lease and loads nothing; check which workers can run template-only before switching them on during an outage.
+- 2026-12-29 (session d770a02d): the card fell off the bus twice in one hour while headless browser tests ran on the same machine; one kernel line named the browser process. A match in time, not proof, but do not start a headless browser on a machine whose card runs the local model unless the card's device files are hidden from it. Look at the kernel log for Xid lines FIRST when the disk is suddenly 90%+ busy: a dead card makes the model server read the whole model into main memory again and again, which looks like a disk fault.
+- 2026-12-29: compare the card's link width with what it can do (`current_link_width` against `max_link_width` under `/sys/bus/pci/devices/<address>/`): 1 lane of 16 points at the slot, riser or adapter, and is the owner's to look at.
 
 ## Automated
 (none yet)
