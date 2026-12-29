@@ -20,7 +20,7 @@ json.dump([{'title':d['title'],'text':text}],open(S+'/fp_g.json','w')); json.dum
 o=subprocess.run(['node',H+'/plan_guard_check.js',d['repo'],S+'/fp_g.json'],capture_output=True,text=True); print((o.stdout+o.stderr)[-600:])
 if 'REFUSED' in o.stdout+o.stderr or o.returncode: sys.exit('stopped')
 env=dict(os.environ,AGENT_MANAGER_REPO_ROOT=d['repo'],AGENT_MANAGER_PIPELINE_DIR=PD,AGENT_MANAGER_DOMAINS_PATH=PD+'/task-domains.json')
-p=subprocess.run(['node','src/queue-adhoc-task.js','--title',d['title'],'--prompt-context-file',S+'/fp.json','--domain','adhoc','--premium']+sum([['--depends-on',x] for x in d.get('depends',[])],[]),env=env,cwd=AM,capture_output=True,text=True,timeout=60)
+p=subprocess.run(['node','src/queue-adhoc-task.js','--title',d['title'],'--prompt-context-file',S+'/fp.json','--domain','adhoc','--premium']+(['--depends-on',','.join(d['depends'])] if d.get('depends') else []),env=env,cwd=AM,capture_output=True,text=True,timeout=60)
 n=os.path.basename(p.stdout.strip().split()[-1])[:-5] if p.stdout.strip() else ''; assert n and glob.glob(PD+'/queue/adhoc/'+n+'.json'),p.stdout+p.stderr
 d2=json.load(open(glob.glob(PD+'/queue/adhoc/'+n+'.json')[0])).get('dependsOn') or []; print('waits on',d2, '' if len(d2)>=len(d.get('depends',[])) else 'ONLY THE LAST --depends-on WAS KEPT: add the others with the depends-on route')
 print('NEW',n[-13:])
