@@ -56,6 +56,8 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-28: a repair task filed by a needs-work verdict was claimed by a lane within four minutes. Write the correction into it first, then test further, or be ready to add it when the draft returns.
 - 2026-12-28: when replies are cut off (20 minutes that day), plan to end at about 14 and say what is left. Before cutting a task into steps, write the node/primary wire shape into each text from the merged code, not from the old request.
 - 2026-12-28 (chat manager's unblocker): a claude-* lane runs with no turn cap (record field implementTurns.cap is null), so its own 'BLOCKER-TYPE: budget-exhausted' or 'turn budget exhausted' wording is not evidence that anything ran out. Read turnsUsed and cap before believing it. After editing a helper script with a regex, read the changed line back.
+- 2026-12-29: a fix that stops new parking does not free tasks already parked (their counters stay). Re-admission is one entry in agent-manager's src/known-fixed-failures.js: fix-signature-sweep.js requeues each match once, clears the counters and drops partial work; it skips a task that already has an applied branch. Say this in the same report as the fix.
+- 2026-12-29: before proposing a threshold, check that the runs record what it needs. If they do not, file the measurement first and pick the rule from its rows.
 
 ## Automated
 (none yet)
