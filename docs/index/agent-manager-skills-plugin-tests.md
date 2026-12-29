@@ -8,14 +8,17 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 - `tests/test_answer_rule.py` -- It defines a unittest class verifying that two SKILL.md files contain specific answer-and-cite instructions.
 - `tests/test_batch_run.py` -- Tests for batch_run.py using a fake PromptForge to verify job holding, releasing, and starting logic.
 - `tests/test_chat_handler.py` -- A Python unittest file testing a chat handler script's message processing, reply, and logging functions.
+- `tests/test_chat_manager_chats.py` -- A Python unittest file testing the chats module's reply_after, wait, and list_chats functions with mock session data.
+- `tests/test_collect_send_compact.py` -- A Python unittest file verifying the collect_send_compact.js script behavior and placeholders.
 - `tests/test_compact_skill_update.py` -- Tests for compact_skill_update.py covering compaction injection, bad input handling, non-compaction filtering, subprocess execution, and skill builder content.
-- `tests/test_developer_skill_section.py` -- A Python unittest file verifying that skills/developer/SKILL.md contains a Per-Entry Work section with specific content.
+- `tests/test_developer_skill_section.py` -- A Python unittest file that asserts a markdown page contains a Per-Entry Work section with specific phrases.
 - `tests/test_feature_request_handler.py` -- A Python unittest file verifying the Feature Request Handler skill document contains required content and references.
 - `tests/test_file_friction.py` -- Tests filing friction tasks via file_friction.py scripts and verifying the resulting records in a temp pipeline.
 - `tests/test_file_friction_gate.py` -- Tests that file_friction.py --check reports entries when the dedupe gate hangs or exits without answering.
 - `tests/test_forge_character.py` -- Tests for the character fill script using unittest with mocked API calls.
 - `tests/test_goal_checker_unused_files.py` -- Python unittest file testing the unused_files script by creating temporary git repos and verifying its output.
 - `tests/test_grill_topic_update.py` -- The file contains Python unittest tests for a skill usage log script with helper functions and test cases.
+- `tests/test_hand_built_flag.py` -- A Python unittest file testing hand_built_flag.py by creating temp directories with checklists, ledgers, and archive files.
 - `tests/test_move_skills.py` -- The file contains Python unittest cases for a move_skills script, testing copy and link operations with privacy checks.
 - `tests/test_peer_status.py` -- A Python test file for peer_status.py that verifies SSH output parsing, lock detection, session selection, and read-only remote script behavior.
 - `tests/test_pipeline_pause_hook.py` -- Python unittest file that tests the pipeline pause hook script's behavior with markers and state.
