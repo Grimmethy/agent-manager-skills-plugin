@@ -5,7 +5,8 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## first
 
-- `skills/first-pass-success/scripts/first_answers.js` -- Outputs recent first code build details including model, lane, result, and extra passes.
+- `skills/first-pass-success/scripts/first_answers.js` -- A Node.js script that reads pipeline records and writes first code build answers to a JSON file.
+- `skills/first-pass-success/scripts/first_answers.test.js` -- A Node.js test file verifying the countFirstAnswers function counts first answers and extra-pass builds separately.
 - `skills/first-pass-success/scripts/first_failures.js` -- A Node.js CLI managing first-build failure records with scan, groups, list, show, log, tasks, and stats commands.
 
 ## other
