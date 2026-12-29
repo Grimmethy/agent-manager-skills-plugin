@@ -28,3 +28,4 @@ Owner, 2026-12-17: when a GPU fails, "the whole process gets cleared": every lan
 
 ## Automated
 (none yet)
+- 2026-12-29 (session 73162fd0): "low memory, slow disk, please restart" can BE a lost card: read `journalctl -k -b -1` for Xid 79 before the start-up loads the model again (launch.sh pre-warms the 35B). It had failed 15 minutes before the first restart and nobody looked, so it failed again 38 minutes after it.
