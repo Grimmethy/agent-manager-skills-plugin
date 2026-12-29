@@ -17,6 +17,9 @@ Owner, 2026-12-15: "If we can't train the system on paid training materials then
 - Look for training worth learning from and propose it with its terms card, its full price and what it includes: no skill yet
 - Check in: one line per working day (finished, learned, blocked on, next) on the study's concern and in its program file: no skill yet
 
+## References
+- Study order, sources and reuse classes for the first curriculum: [curriculum-local-ai](references/curriculum-local-ai.md)
+
 ## Rules
 - A note says what the source teaches in our own words, cites the page or section, and says what it means for our system only after checking that against the real code or records.
 - Terms first. Unclear terms go to the owner as a doubt. When terms forbid copying or derivative works, do not copy or adapt the material; whether notes for our own use are allowed is Security's call for that source.
