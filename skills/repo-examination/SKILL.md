@@ -59,6 +59,7 @@ Move both into this skill's scripts/ when the claude-skills repo takes skills in
 
 - 2026-12-26 (Hermes trial): before filing "ideas to take" from another project, open our own code for each one: of four, one already existed under another name (machine pause) and one only looked covered (loop-detector.js watches queue items, not tool calls inside a turn). Read the file header, not the file name.
 - 2026-12-26: hermes-agent refuses a plain wheel build (`pip install <folder>`); its supported source route is `setup-hermes.sh --runtime-only`, run here inside a bwrap box with its own HOME. Trial folder: {REPOS}/_work/repo-exam/hermes. A trial that needs a local model still goes through the arbiter: settle that route before the first run.
+- 2026-12-29 (session 6f634cc8): before saying a tool is missing, look in {REPOS}/_work/repo-exam/<tool>: PartCAD from the 12-06 trial still works there. build123d lives in its state folder's sandbox Python, not in the venv. The first load after a reboot took 8 minutes on a busy disk (run it once in the background), then a room of 11 parts exported in 30 s. Run `pc export -t gltf -a :<assembly>` inside the package folder; the export is in metres with Z up, so swap no axes. Check it against the source sizes piece by piece, and have a checker count mismatches instead of printing each one.
 
 ## Automated
 (none yet)
