@@ -13,7 +13,7 @@ pc={'rawText':t,'raisedFrom':''+os.environ.get('FRICTION_RAISED_FROM','critical 
 ac=r['promptContext'].get('acceptanceCriteria') or r.get('acceptanceCriteria')
 if ac: pc['acceptanceCriteria']=ac
 json.dump(pc,open(S+'/rt.json','w')); env=dict(os.environ,AGENT_MANAGER_REPO_ROOT=R,AGENT_MANAGER_PIPELINE_DIR=PD,AGENT_MANAGER_DOMAINS_PATH=PD+'/task-domains.json')
-p=subprocess.run(['node','src/queue-adhoc-task.js','--title',r['title'][:110],'--prompt-context-file',S+'/rt.json','--domain','adhoc','--premium']+sum([['--depends-on',x] for x in r.get('dependsOn') or []],[]),env=env,cwd=os.environ['RT_AM'],capture_output=True,text=True,timeout=60)
+p=subprocess.run(['node','src/queue-adhoc-task.js','--title',r['title'][:110],'--prompt-context-file',S+'/rt.json','--domain','adhoc','--premium']+(['--depends-on',','.join(r['dependsOn'])] if r.get('dependsOn') else []),env=env,cwd=os.environ['RT_AM'],capture_output=True,text=True,timeout=60)
 n=os.path.basename(p.stdout.strip().split()[-1])[:-5] if p.stdout.strip() else ''; assert n and glob.glob(Q+'adhoc/'+n+'.json'),p.stdout+p.stderr
 ok=True
 for g in glob.glob(Q+'adhoc/*.json')+glob.glob(Q+'pending/*.json'):
