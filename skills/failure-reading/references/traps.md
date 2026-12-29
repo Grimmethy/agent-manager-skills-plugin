@@ -31,3 +31,4 @@
 
 ## Challenge checklist (answer before you are asked)
 Is the cause proven by records I read, or a guess? Which line proves it? What would show it is wrong? Does the fix change the cause or only the label? Can the lane that builds it see the evidence? Are the numbers for the same window?
+- 2026-12-29 (session 73162fd0): never name a file to create and a "do not touch" file in the same sentence or line of a correction: extractForbiddenPaths (agent-manager src/adhoc-diff-sanity.js) forbids every path on it, and the right draft is refused until its retries are gone. Run that function on the wording first (it must return an empty list), and move the test-file name in the acceptance criteria too.
