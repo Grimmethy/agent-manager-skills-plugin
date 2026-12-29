@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `skills/grill-topic/SKILL.md` -- A skill definition for grilling owners on plans with numbered questions, layered from CEO to roles, with automated steps and manual judgement.
+- `skills/grill-topic/SKILL.md` -- A skill definition for a planning tool that asks layered questions and saves decisions to markdown files.
 <!-- wiki-index:end -->

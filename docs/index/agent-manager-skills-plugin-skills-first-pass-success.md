@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `skills/first-pass-success/SKILL.md` -- The file describes a process for analyzing first build failures, identifying causes, and filing fixes.
+- `skills/first-pass-success/SKILL.md` -- The file describes a process to improve first-pass build success rates by analyzing failures and filing fixes.
 <!-- wiki-index:end -->

@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `skills/chrome-ui-session/SKILL.md` -- A guide for driving a web UI in Brave via a Claude extension, covering modes, setup, and page interaction techniques.
+- `skills/chrome-ui-session/SKILL.md` -- A markdown document describing how to drive a web UI in Brave via a Claude extension.
 <!-- wiki-index:end -->
