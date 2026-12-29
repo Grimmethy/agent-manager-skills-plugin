@@ -58,6 +58,7 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-28 (chat manager's unblocker): a claude-* lane runs with no turn cap (record field implementTurns.cap is null), so its own 'BLOCKER-TYPE: budget-exhausted' or 'turn budget exhausted' wording is not evidence that anything ran out. Read turnsUsed and cap before believing it. After editing a helper script with a regex, read the changed line back.
 - 2026-12-29: a fix that stops new parking does not free tasks already parked (their counters stay). Re-admission is one entry in agent-manager's src/known-fixed-failures.js: fix-signature-sweep.js requeues each match once, clears the counters and drops partial work; it skips a task that already has an applied branch. Say this in the same report as the fix.
 - 2026-12-29: before proposing a threshold, check that the runs record what it needs. If they do not, file the measurement first and pick the rule from its rows.
+- 2026-12-29: to build on another task's unmerged patch: apply that patch in your worktree, `git add -A src`, then edit; `git diff` (unstaged, new files with `git add -N`) is exactly your own change. File with depends-on that task and say not to repeat its change. Note that `queue-adhoc-task.js` keeps only the last of repeated `--depends-on`/`--blocks` flags: give one comma list and read `dependsOn` back.
 
 ## Automated
 (none yet)
