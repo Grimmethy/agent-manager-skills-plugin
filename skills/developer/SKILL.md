@@ -95,6 +95,9 @@ The check-in shape for the CEO: what ran since last time (numbers, not adjective
 ## Learned
 - 2026-12-17 (session cb40d18d): merged in the evidence rules, challenge checklist, traps, open duties and check-in shape from the hub-split / failure-investigation session; the checklist came from the owner's own questions in that session.
 - 2026-12-27 (session 269144034009): a route test with a stand-in function accepts any argument, so a caller merged before its callee broke every render session for two days. Bind the call to the real signature (inspect.signature(real).bind) or use autospec, and in a chain merge the callee's new argument before the caller that passes it.
+- 2026-12-29 (second readings of repairs a chat wrote): before filing a change to what a reader or check is shown, run the changed function over every stored record it would judge today, grouped by source, records changed by later writers (requeue notes) included, and count those that still show nothing. A repair passed its reading for records with a request and left two whole groups empty.
+- 2026-12-29 (same): before filing a fix to a fallback chain, list every field in the chain and test each one under the condition that hides it, not only the field in the evidence. A repair fixed the item fields hidden behind a note and left the body field hidden the same way.
+- 2026-12-29 (same): before filing a rule that exempts something from a check, write the inputs that must NOT get the exemption (a mere mention, a "do not touch" sentence, an edit of an existing file, a file name with + or a bracket) and run them; planted faults in my own code only test what I already thought of.
 
 ## Automated
 (none yet)
