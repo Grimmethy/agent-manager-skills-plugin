@@ -88,6 +88,7 @@ Steps 3 and 4 are plain scripts. Steps 5 and 6 are small questions for a local m
 - 2026-12-30: when sorting a group of stuck tasks, save the id list you sorted (an earlier row saved none, so two counts could not be matched), and use the manager's shared cases ledger when the job names it.
 - 2026-12-30: a staleness note (duplicate or similar text) on a parked task is advisory, not the park reason; read needsClarification. Matching titles or prompt text can still be different work: compare the payload fields (digest items, deep-dive community files, the brain-dump id) before calling a duplicate.
 - 2026-12-30: a flag saying every named file is absent is only as good as the root it checked: records from another node carry that node's path. Check the files against the default branch of the owning repo and of the sibling repos before trusting a retire advice.
+- 2026-12-30 (session 43e4a2b7): before answering a parked "add a test" or "add a check" step, look for the asserted behaviour on the main branch; a neighbouring existing case may already cover it, and requeueing only makes another conflicting draft. On a loaded machine run the new test module alone first (three tiny tests took 48 s); a group run that times out says nothing about which one failed.
 
 ## Automated
 (none yet)
