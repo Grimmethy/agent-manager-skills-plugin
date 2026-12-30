@@ -65,6 +65,9 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-30: "missing piece" after a merged prerequisite can also mean the helper landed under another file: read the merge commit's file list before believing the block.
 - 2026-12-30: when sorting many parks, take the CURRENT question (needsClarification.openQuestions, or blockedReason when blocked); matching all the old reasons together put tasks in causes they had already left.
 - 2026-12-30: a second reading of a checker or gate branch: extract the branch files with `git show` into a new scratch folder and run them on toy input. Running it found faults that reading had not.
+- 2026-12-30: second readings that found real faults: (1) run the branch code with a fake local HTTP server for lease and arbiter changes, under `env -i` with HOME, pipeline and instances dirs in the scratch folder, so no real queue or card is touched; (2) on a re-reading, re-run your own earlier examples first, then vary each one (the fix often covers the example, not the class).
+- 2026-12-30: a change that moves calls into a shared queue also moves them under its kill and cancel paths: check what `cancelBelow` or any preempt can now see that it could not before.
+- 2026-12-30: `queue-adhoc-task.js --prompt-context-file` takes JSON (`{"rawText": ...}`), not plain text.
 
 ## Automated
 (none yet)
