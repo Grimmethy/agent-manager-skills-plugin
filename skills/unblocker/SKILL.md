@@ -123,3 +123,5 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-30: a lock or release patch: probe double release, overlap in both orders, a throw between take and give back, two keys, and a late release after the file number was reused; compare each with the unpatched code.
 - 2026-12-30: chat plugin tests need that repo's own `.venv` Python (system Python has no flask); a task in review with no branch yet is read from the patch in its request, and the reading says the build must be checked against it.
 - 2026-12-30: a boxed run script for readings: `env -u AGENT_MANAGER_PIPELINE_DIR -u AGENT_MANAGER_CRITICAL_STATE_DIR OLLAMA_URL=http://127.0.0.1:9 AGENT_MANAGER_REPO_ROOT=<empty> HOME=<empty> boxed.sh "$@"`, written into the scratch folder and marked executable.
+- 2026-12-30: a pending task can be claimed while you read it: when the record is gone from `pending/`, glob `queue/drafting/*/` too, and take the patch from there.
+- 2026-12-30: a run that uses `node --test` from a shell with live settings reaches the real model line; always the boxed run script, and report which refusals were only shown with the test mark set.
