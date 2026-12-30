@@ -94,6 +94,7 @@ Steps 3 and 4 are plain scripts. Steps 5 and 6 are small questions for a local m
 - 2026-12-30 (session 43e4a2b7): when review refuses the same principle line twice, look for that line in the task text itself: every redraft copies it. When a builder says an earlier step is missing, search main for wrapper calls before believing it.
 - 2026-12-30 (session 43e4a2b7): to read a rule that matches words in task text, replay it over every real task record (skip the worklogs and node-packages folders) and list both what it matches and the real requests it misses; its own tests use the shape and wording its writer had in mind.
 - 2026-12-30 (session 43e4a2b7): reading a built safety branch: try it on current main, not only on its own base, and run every test file that uses the behaviour it newly refuses; a request line 'if file X is on the base, also change it' is easy for a build to skip. Then try the ways round it (a child process, an emptied environment) with the writes replaced by stand-ins.
+- 2026-12-30 (session 43e4a2b7): correcting a stacked repair task: write the patch against the branch tip, test it there AND merged onto current main, then amend the pending repair record (the amend route takes pending and keeps `stacked`); say which head must never merge alone. A file may be on the branch tip even when the branch's own run never executed its tests.
 
 ## Automated
 (none yet)
