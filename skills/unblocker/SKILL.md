@@ -77,6 +77,10 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-30: when a fix only silences a wrong message, probe the sibling paths of the same message (resend and first send) before filing; the second one was found by another reader.
 - 2026-12-30: a task parked for "the saved request/log of <date>": look whether it was ever saved (entry data, the day's scratch folder) before passing it up, and whether a sibling item merged with a made-up fixture. Swapping real data for made-up changes the acceptance test, so it goes to the owner as one yes/no with that precedent.
 - 2026-12-30: never open every record under done/ in one call (it runs past 90 s): pick files by name, or check only the live state folders.
+- 2026-12-30: before answering a parked question, look for a queued copy of the same work (the other steps of its chain, `decomposedFrom`, `dependsOn`): answering a duplicate builds it twice; ask the terminal to retire it instead.
+- 2026-12-30: a pending task whose `dependsOn` are all merged is only waiting its turn (read its place in the dispatch queue). When others wait on it, `amend` with only `blocks: [<id>]` (no rawText: no re-plan) raises it; add it to the watch lists.
+- 2026-12-30: "wanted in the end" and "already filed" can differ: read what the filed tasks actually build (a restart route and a button are not an automatic restart) and report the gap.
+- 2026-12-30: a queued step that names a file and says "else stop and report" will park when the file is wrong: check the named file really draws or owns the thing before its turn comes.
 
 ## Automated
 (none yet)
