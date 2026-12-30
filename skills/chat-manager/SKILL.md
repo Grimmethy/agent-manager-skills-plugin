@@ -104,6 +104,7 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-30: a repair of guard, gate, review or merge code carries its own request line starting 'HOLD AND SECOND READER'; no rule holds safety code by itself (a guard change merged unread that way). Put it in the job text.
 - 2026-12-30: a chat may close a delivered piece with the dashboard done control only when a SECOND chat has confirmed with file and line that the work is on master, never for a task waiting on an owner's decision.
 - 2026-12-30: the manager's working files: carry-work/manager-chat/{state.md (terminal's, read every round), backlog.md, outbox.jsonl (ids m-NNN, next after the last), needs-terminal.md, owner-questions.md}. Each round: new state sections, unread.py, one claim checked, outbox line, then the handoff line.
+- 2026-12-30 (session 9945210c): every job that asks for an exact patch also asks for it inside a ```diff fence in the task text. A patch without the fence was not recognised as finished, was cut into three steps that no longer held it, and all three had to be archived.
 
 ## Automated
 (none yet)
