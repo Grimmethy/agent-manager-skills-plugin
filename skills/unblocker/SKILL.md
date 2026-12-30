@@ -155,4 +155,5 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-30 (unblocker): 'already exists in working directory' at review on a stacked piece: see whether the default branch already has a file of that name (another feature may have taken it). Rename in the task text. The check comparing new files with the live checkout is task 1798657517115.
 - 2026-12-30 (unblocker): 'tagged infra-error but no tool call failed' is a label, not a cause; read the final text. A linked sibling package that 'is not in the sandbox' after the copy was relinked means the draft shell does not bind the target (task 1798657497439).
 - 2026-12-30 (unblocker): before sending a task back, run its grep-style acceptance lines on the default branch: `push.*-u` also matched six ordinary branch pushes, so the line could never pass.
+- 2026-12-30 (unblocker, second readings): for a patch that changes what a predicate or guard counts as passed, also read the manual replay or tripwire script for it (it often reads the same field and goes blind the same way), and compare the old and new answers over the parked records, read only.
 
