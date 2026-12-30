@@ -58,6 +58,8 @@ None of its own. Traps and worked lessons: `references/traps.md`.
 - 2026-12-28 (Unblocker): a chain can merge every step green and still do nothing: the ledger step's tests fed it a shape the intake step never writes, and nothing called the hook. When a late step of a chain stops on 'cannot find the site', grep the callers of each earlier step's exports and run one value from producer to reader. Also check which step the task really is: a docs step was built as the whole request it quotes for context.
 - 2026-12-30 (session e3d67ffa): a count over queue records must read two levels below the queue folder: a draft in progress sits in drafting/worker-<lane>/ and an archived step in done/_archived_no_action/; a one-level glob reports the record as missing.
 - 2026-12-30 (session e3d67ffa): a rewritten task's earlier words are in its history (stage manager-action-rewrite-old); judge a past stop against those, not against today's text. An amend leaves no old copy, and the last step of a split carries the request's record with its text replaced.
+- 2026-12-30 (session e3d67ffa): when a refusal should already be excused by an existing exemption, check what the exemption reads from the record. The record keeps only the first 40 tool calls of an attempt (listTruncated), so a word printed by a later command was refused as made up.
+- 2026-12-30 (session e3d67ffa): a kept draft text is the latest attempt, not the refused one; to judge an older refusal look in the worklog's commands, and count what cannot be told as its own group.
 
 ## Automated
 (none yet)
