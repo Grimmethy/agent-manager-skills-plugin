@@ -54,6 +54,11 @@ Owner, 2026-12-29: "I'd like to be able to frame out the full build idea. We can
 - 2026-12-29: check the whole swing, not only the working range: the arm folded up fitted under the shelf at 90 degrees but was higher at 65 to 70.
 - 2026-12-29: keep each plan as its own set of groups in one parts file, chosen by a name, so the shared parts and checks stay one copy and the old plan can still be drawn.
 - 2026-12-29: animation: draw one test frame for each end of the movement, let 3 workers skip finished frames, then join with ffmpeg. Put the high point of a movement where nothing hides it. Send stills first when the owner wants to decide.
+- 2026-12-29 (session 6f634cc8): a contact check with Python sets of cells ran over its time limit and printed nothing, which is not a pass. Pack each cell into one whole number and compare with numpy `isin` (14 s instead of over 100), then prove the check still works by moving a part on purpose and seeing it reported.
+- 2026-12-29: where a size rests on a guess (lens angle, model height), make it adjustable and check the shortest, middle and longest setting through the whole movement. An adjustable part often solves another limit too: here the shorter arm also folds under the shelf.
+- 2026-12-29: a showcase video never shows the plain back: go from one edge of the backstop round the front to the other, and put the camera's own view beside it (owner asked for both).
+- 2026-12-29: Python maths written with the at sign between names reads as an email address in the push check: use `np.matmul`. Never loosen the check for it.
+- 2026-12-29: Blender runs from its own unpacked folder, no admin rights: `{REPOS}/_work/blender/blender-<version>/blender -b --factory-startup -P <script>`. Shapes and checks stay in the CAD files, Blender only draws them; keep it on the processor unless the GPU broker gives a slot.
 
 ## Automated
 (none yet)
