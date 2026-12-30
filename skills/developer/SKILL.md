@@ -20,6 +20,7 @@ Owner, 2026-12-17: "I am the CEO, you are the developer." The CEO sets what matt
 - Clear a pool of branches, reds or fixes: verify-unmerged-branches, review-holds, clear-reds, friction-run, backlog-processor, backlog-processor-chat-only
 - Use what the prior-art search found (at most three picks for each item, checked afterwards): prior-art-use
 - Look at an outside repo or closed program before using it: repo-examination, modding-investigation
+- Design a room, rig or machine in CAD before it is built: cad-design
 - Check it in the real UI at phone width: chrome-ui-session, uxforge-walkthrough
 - Grow the skill set: skill-builder
 - Run the test discipline (boxed run, baseline on the base commit, mutants, ready check): no skill yet (scattered in feature-manager and act-as-local-agent)

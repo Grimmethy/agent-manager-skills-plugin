@@ -147,6 +147,11 @@ Every entry has these fields:
   role: Inventory Management
   parents: [shopkeeper, marketing]
   state: draft
+
+- id: cad-design
+  role: CAD Design
+  parents: [developer]
+  state: draft
 ```
 
 ## Adding a new skill
