@@ -96,6 +96,10 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-30: a job that runs tests must give the safe settings in its text: AGENT_MANAGER_PIPELINE_DIR unset, OLLAMA_URL pointed at a closed local port, AGENT_MANAGER_REPO_ROOT an empty scratch folder, run through feature-manager scripts/boxed.sh, HOME set, and never print an environment or a token. Without them a chat's test runs stood in the real line for the graphics card and one chat printed two tokens into its transcript.
 - 2026-12-30: second readings keep finding real faults in builds and patches that looked right (a lifted hold, a split with missing pieces, a trigger that stops for good, a test writing into the live news folder). Route every new patch to a chat that did not write it, merge-blocking ones first, in the order state.md gives.
 - 2026-12-30: a held build can now announce itself as reader-wanted-<number>-<head>.md, and a watcher may announce it too: hand it out once. A repair that the chats wait for is filed premium by its writer.
+- 2026-12-30: a round may start while chats still work; its message names the free chats, hand pieces only to them.
+- 2026-12-30: an exact patch gets cut in two and given invented acceptance lines unless the planner is told: every hand-over says to write 'ONE PIECE. Do NOT split. Hand in the code, not a plan.', give its own acceptance lines from its tests, keep the patch file in the scratch folder, and run tests with HOME and CHAT_HANDLER_STATE on scratch folders (a chat test wrote a fake request into the live list).
+- 2026-12-30: a change that waits for the owner's yes (a loosened check) can be merged by the loop before anyone answers. Ask the chat that files it to hold it by a control, and check at the next round whether anything waiting on a yes has already merged; if it has, tell the owner first.
+- 2026-12-30: a piece that would change a record's state (closing a delivered task) is not the manager's: it goes to needs-terminal.md with the exact step.
 
 ## Automated
 (none yet)
