@@ -170,3 +170,6 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-30: before naming a task as one to wait on, read the newest hand-off note and the reader's file for it: a task read as not fit is being replaced, so make the new piece stand on the main branch alone.
 - 2026-12-30: before fixing or listing a code path, search for its caller. A function that is only exported and tested is not a live path; one was counted as a fix site and then reported as a gap by a reader.
 - 2026-12-30: when a safety box needs a list of things to hide, first see whether an existing sandbox that lists what is visible can be reused; it closes the whole class and already runs inside the drafting sandbox.
+- 2026-12-30: a safety-box patch is tested in the drafting sandbox too, with a scratch copy that is not under /tmp or a home folder: a box that hides those folders makes a test about hiding a file pass without testing it.
+- 2026-12-30: replay stored builds through a new box from both the real path and a path that goes through a link (find the real one with readlink -f). A dependency folder linked through a symlinked path failed every such run and it was blamed on the build.
+- 2026-12-30: a reading job writes FIT or NOT FIT with the full head; it does not record a merge verdict, even when the job asks for it.
