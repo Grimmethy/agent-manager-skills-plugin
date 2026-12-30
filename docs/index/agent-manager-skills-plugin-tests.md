@@ -17,7 +17,7 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 - `tests/test_goal_checker_unused_files.py` -- Python unittest file testing the unused_files script by creating temporary git repos and verifying its output.
 - `tests/test_grill_topic_update.py` -- The file contains Python unittest tests for a skill usage log script with helper functions and test cases.
 - `tests/test_move_skills.py` -- The file contains Python unittest cases for a move_skills script, testing copy and link operations with privacy checks.
-- `tests/test_peer_status.py` -- A Python test file for peer_status.py that verifies SSH output parsing, lock detection, session selection, and read-only remote script behavior.
+- `tests/test_peer_status_cli.py` -- A Python test file for peer_status.py that verifies SSH output parsing, lock detection, session selection, and read-only remote script behavior.
 - `tests/test_pipeline_pause_hook.py` -- Python unittest file that tests the pipeline pause hook script's behavior with markers and state.
 - `tests/test_plan_split_scripts.py` -- Tests three plan-split-patterns scripts on a fake Agent Manager checkout using unittest.
 - `tests/test_precompact_skill_update.py` -- It contains Python unit tests for a script that triggers skill updates before context compaction.
