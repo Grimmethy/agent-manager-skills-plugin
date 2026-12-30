@@ -103,6 +103,10 @@ Steps 3 and 4 are plain scripts. Steps 5 and 6 are small questions for a local m
 - 2026-12-30 (chat e046c344): "nobody does X" may mean X was built and does nothing: find the Feature Forge entry, then check the effect, not the ledger (a plugin restart logged "restarted" 0.1 s after it began; the call was `ensure-started`, a no-op on a running plugin).
 - 2026-12-30: timing of chat work: `~/.local/state/agent-manager/chat-handoff/handoffs.jsonl` has one row per state (queued, sending, sent) with `at` in UTC; restart and hold requests are in `~/.local/state/agent-manager/logs/plugin-agent-manager-chat-plugin.log` (local time).
 - 2026-12-30: filing against the chat plugin, the friction script's repo label is `agent-manager-chat-plugin-am` (the live folder's label has no pipelineDir and the script stops).
+- 2026-12-30 (session chat-1798459951-e046c344): a built, replaced task (queue/done, waiting to merge) has no safe retire route: archive refuses done, and Requeue from done deletes its remote branch. Say it is replaced and left held. Re-read origin's main branch just before writing a verdict.
+- 2026-12-30 (session chat-1798459951-e046c344): a child program that catches its own errors and exits 0 loses its stderr when the caller pipes it and reads nothing on success: probe the failure and look for the log line.
+- 2026-12-30 (session chat-1798459951-e046c344): replaying branches in a test box: give scratch clones hardlink copies of node_modules and .venv (not links to the live ones, the box writes caches into them), keep the scratch on a path with no symlink in it, and read failures from the whole runner result.
+- 2026-12-30 (session chat-1798459951-e046c344): a chat that reads a build records no merge verdict: write FIT or NOT FIT with the full head in the note and the manager's needs-terminal list; the terminal records it.
 
 ## Automated
 (none yet)
