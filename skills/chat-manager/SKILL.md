@@ -74,6 +74,11 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-28 (session d770a02d): Goal Checker cannot see your list of known faults. Before you pass its "ready, ask the owner" on, check your own list for something that blocks it.
 - 2026-12-29 (session d770a02d): code that starts chat turns by itself needs tests with the REAL chat store, two or more waiting pieces and real threads; only the model is faked. Tests with stand-ins for the store passed while five faults were in the code. Anything done after `stream_message` ends (store the error, clear the stop event) races with the next automatic turn: run one drain at a time per chat.
 - 2026-12-29 (session d770a02d): before you tell the owner a critical slot is free, read the live list; another session can have filled it. And after a round of pieces ends, start the next round at once or say why not: five chats sat idle for four hours while the manager did something else.
+- 2026-12-30 (manager chat): a hand-over goes as one `handoff` line that only says to read the job field of a numbered line in the hand-over file. Write the line in the file first: the long text stays on record and the handoff stays short.
+- 2026-12-30: at the start of every round read the terminal's state note again, not only the results. A second reading was handed out for a branch the note had already marked replaced. A held branch's newest verdict can stand later in its record than a short look shows: read the stored branch verdict.
+- 2026-12-30: a lead is not a fact. Check the named code before writing a job from it (one lead said only one wording passed a review rule; the code already excused several), and put what the code says into the job.
+- 2026-12-30 (owner): an empty own list is not "nothing to do". Before resting look in turn at: leftovers of the last results; the next open item of each critical feature, read against the code before it is built; blocked and then clarification queues; causes of failed first builds; finished features nobody checked against their request. Name what was looked at.
+- 2026-12-30: reading the next items against the code before the build is worth a round: every one of nine items read had a gap (already built, a missing caller, a missing capability).
 
 ## Automated
 (none yet)
