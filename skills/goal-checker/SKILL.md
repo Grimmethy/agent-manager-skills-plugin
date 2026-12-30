@@ -96,6 +96,10 @@ Steps 3 and 4 are plain scripts. Steps 5 and 6 are small questions for a local m
 - 2026-12-30 (session 43e4a2b7): reading a built safety branch: try it on current main, not only on its own base, and run every test file that uses the behaviour it newly refuses; a request line 'if file X is on the base, also change it' is easy for a build to skip. Then try the ways round it (a child process, an emptied environment) with the writes replaced by stand-ins.
 - 2026-12-30 (session 43e4a2b7): correcting a stacked repair task: write the patch against the branch tip, test it there AND merged onto current main, then amend the pending repair record (the amend route takes pending and keeps `stacked`); say which head must never merge alone. A file may be on the branch tip even when the branch's own run never executed its tests.
 - 2026-12-30 (chat e046c344): when counting events in a date window, date each record by the event counted (review-started/done), not by any history line: a hub's later coordinator events pulled older approvals in. A commit found by task text can be a sync merge; name the merge of the task's own branch.
+- 2026-12-30 (chat e046c344): checking a merge that went in over a refusal: take each objection against current main (a later task often filled it), then ask the harm questions directly (who can, twice, old control, failure reported as success); the real gaps found were beside the objections.
+- 2026-12-30: comparing with and without a change in a scratch copy: export the base into its own folder. `git init` then `git stash` with no commit does nothing and "base" silently runs the patched files.
+- 2026-12-30: reading a rule that judges free text: probe refusing sentences the writer's denial list misses ("I decline to approve", "I don't think we should"), and replay the stored answers through the old and new function side by side.
+- 2026-12-30: an unstarted task's text is `promptContext.rawText`; amend it (route `/api/task/<state>/<id>/amend`, field rawText) only when its history is just `created` (no carried work to lose).
 
 ## Automated
 (none yet)
