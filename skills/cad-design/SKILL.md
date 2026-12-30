@@ -45,6 +45,9 @@ Owner, 2026-12-29: "I'd like to be able to frame out the full build idea. We can
 - 2026-12-29: a rendered turning video (point cloud with a depth buffer, numpy only, frames split over 4 processes, finished frames skipped on a rerun) showed the owner more than the table of numbers did. Look at a frame before finishing the rest.
 - 2026-12-29: a CAD export takes 20 to 100 s or more when the machine is busy: export in the background, in groups (still part, moving part), so a pose is turned in code and needs no new export.
 - 2026-12-29 (session 6f634cc8): PartCAD 0.10.43 reuses an old shape when only the script behind a part changed: put a checksum of the part's sizes and code in its parameters. build123d scale() of a moved solid scales it in place, it does not move it: build in millimetres from the start. Compare each exported part with its planned box before believing any other check, and print all distinct contacts, never the first twelve.
+- 2026-12-29 (session 6f634cc8): PartCAD refuses a group (assembly) with the same name as a part. Model a moving machine as groups by how they move (still, carriage, tilting head) and one pose function used by both the collision check and the pictures; give every collision check the full list of poses, and split it over processes by foot position when it passes a minute.
+- 2026-12-29: ask what parts the owner already has (a photo is enough: size, mount, where the buttons and the cable are) before drawing that part; the ring light's size alone set the highest camera angle under the shelf. Offer the size limits as a small table, so the measured size picks the row.
+- 2026-12-29: before a long arm on one joint, try a straight leaning rail on the bench: a chord of the camera's arc kept the distance within an inch and a half and moved the load from the joint to the bench.
 
 ## Automated
 (none yet)
