@@ -87,6 +87,8 @@ Owner, 2026-12-30: "If you have an end goal in mind when working in the future y
 - 2026-12-29 (session 6f634cc8): one PartCAD package can use another: `dependencies: rig: {type: local, path: ...}`, then `assembly: rig:base` in the .assy. That export is y-up with node transforms (turn it: x, -z, y) and one mesh per box side, so look for all 8 corners of a box, with a moved copy as control.
 - 2026-12-29: a room drawing needs the person left out of the main view (they hide the machine) and two lights: a wide lamp under the ceiling plus the machine's own ring, added together.
 - 2026-12-29: `pkill -f <text>` over ssh also kills the shell that holds that text: write the pattern as `[r]oom_...`.
+- 2026-12-30 (session 6f634cc8): characters from code: a recipe of about 30 knobs (skin, hair, curls, hat, outfit, weapon, height) and a few shape functions (ball, tapering tube along a curve, lathe, ring, thin sheet, spots that follow the face) gave the owner's character and four others from one script in under a second (shapes.py, character.py in the private work folder code-characters). PartCAD is for hard machine parts: it only holds such a figure as a finished mesh and is slow with it. Look at the reference art first, light it from the front below the hat brim, draw a quick preview with few lamps, then the real picture.
+- 2026-12-30: round shapes need `soft=soften(T, group)` in cadforge `ring_light`, or the flat facets show. Averaging must compare the faces pair by pair: an area-weighted mean let light bleed round a sharp edge beside a large face; a test with a box beside a floor caught it. A test fold must not be symmetrical to the light.
 
 ## Automated
 (none yet)
