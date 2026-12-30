@@ -66,6 +66,9 @@ Owner, 2026-12-29: "I'd like to be able to frame out the full build idea. We can
 - 2026-12-29 (session 6f634cc8): two views of one moment share the same lamp shadow maps (light.py `lamps`, then `shade` per view): a lit frame with both views took 34 s. After splitting a drawing function, draw one old picture again and compare the raw values (biggest change must be 0). Delete the trial frame before the full run: finished frames are skipped, so an old one would end up in the video.
 - 2026-12-29: a light on the camera makes flat glossy faces flare white when they face the lens; rounded parts only show dots. Put at least one flat glossy face in the test scene.
 - 2026-12-29 (owner yes): shared drawing and 3D tools go into the public cadforge repo, not a new repo and not a copy per project.
+- 2026-12-29 (session 6f634cc8): check the handedness of a model's axes before placing anything that is not symmetrical in it: x right along a wall, y towards you, z up is a MIRROR world. Boxes hide it; a machine with a left and a right comes out swapped. Use y into the wall instead.
+- 2026-12-29: before sharing a drawing tool, draw a tiny made-up example with it: the first one (balls on a floor) had no floor, because faces that run behind the eye were dropped. They are now cut at a near distance (cadforge `ring_light`, tested). After a move or rewrite, compare raw pictures from a fresh public clone (biggest change 0).
+- 2026-12-29: machine in a room: gap of each true face's bounds to each room box, at every arm angle and length, plus a control that moves the machine into the wall and must report it.
 
 ## Automated
 (none yet)
