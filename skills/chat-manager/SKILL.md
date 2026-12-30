@@ -54,6 +54,8 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - `scripts/chats.py list`: the live chats, newest first, with provider, whether Edits are on, busy or idle, and the first words.
 - `scripts/chats.py wait <chat id> --after "<words>" [--minutes N]`: ends with the reply (or the stored error) to the newest message that holds those words. Reads files only.
 
+- `scripts/unread.py {REPOS} {WORK} [--days N] [--list N]`: stuck tasks of all projects that stand in no chat's ledger yet. Reads files only. The chats rest only when it says 0.
+
 ## Learned
 - 2026-12-28 (session d770a02d): the first chat run this way (Goal Checker, Sonnet, Edits on) checked a feature, filed three repairs with evidence and corrected its own first report. Small pieces with a named result file made it work.
 - 2026-12-28: the first reply was cut at 20 steps although the chat said 30, and the message blamed a token limit. The result was safe because it was written to the ledger first.
@@ -142,3 +144,4 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-30 (owner asked why the Manager found nothing worth handing out): it had read only its own list and the state notes. An empty list is not an empty pipeline. Before resting, look at: leftovers of the last results, the next open item of each critical feature (read against the code before it is built), blocked and waiting tasks, causes of failed first builds, finished features nobody checked. Hand out one piece per free chat, not one in all, and name what was looked at when resting.
 - 2026-12-30 (session d770a02d): a task marked "genuine design question, left for a human" is often an engineering choice, not the owner's. Before anyone reports "waits for the owner", read the question itself. The largest blocked cause sat three days on two of these; a chat's reading (does what exists already do this? how many blocked tasks would it have helped?) showed 0 of 76, and the chain was archived instead of answered. Ask those two questions before settling the design.
 - 2026-12-30: chats put every open choice on the owner's list. Tell them what belongs there: money, public posts, deletes, permissions, private data, product choices, loosening a check.
+- 2026-12-30 (session d770a02d): the Manager rested with 606 stuck tasks of three days that no chat had read. "I looked everywhere" was its judgement over three projects; a count over all projects is the rule now. Tell each chat to write every task number it looked at in its ledger, also the ones it leaves alone, or the count never falls.
