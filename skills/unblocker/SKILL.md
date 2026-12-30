@@ -88,6 +88,8 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-30 (session aebcf794): a step built from prose after a cut can be inert while its own tests pass (it read rec['rawText']; records keep promptContext.rawText). Read a built step by diffing its added lines against the whole patch, then probe it with a record shaped like a real one.
 - 2026-12-30 (session aebcf794): to file a repair with its own acceptance lines, use src/queue-adhoc-task.js with a prompt context file {"rawText","acceptanceCriteria"} (the whole object is kept); file_friction.py passes rawText only. Keep every patch file: it is what survives a cut.
 - 2026-12-30 (session aebcf794): a scratch copy for agent-manager's Python dashboard tests needs src/ beside python/ (nc-reasons.json), or every endpoint test errors.
+- 2026-12-30 (session aebcf794): a test that fails with your patch: run it alone and run the module on the base several times before calling it yours (one chat rounds test fails about one run in three on master).
+- 2026-12-30 (session aebcf794): holding self-starting chat turns means gating where a piece is marked as being sent (drain, rounds, kept messages, answer replies), not in stream_message: a refused hand-over stays queued and the drain loop would spin.
 
 ## Automated
 (none yet)
