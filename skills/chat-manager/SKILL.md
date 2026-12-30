@@ -116,6 +116,10 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-30: while a chat still works on a search that may file tasks, do not hand the follow-up pieces of the same subject to another chat: wait for its report, so nothing is filed twice.
 - 2026-12-30: a yes relayed in the hand-over file is the terminal's report of it: act on what it names and nothing more, and tell the owner in one line what is being acted on so they can object.
 - 2026-12-30: keep file searches inside named folders with a time limit; a find over the temp folder outlived the turn's limit and had to be stopped.
+- 2026-12-30: a 'fit' from a reader who wrote some of the lines (their own correction, folded in) is not independent for those lines: say so to whoever merges, and give the whole to a chat that wrote none of it.
+- 2026-12-30: two open tasks that change the same lines break each other's finished patch: ask each reader to check for it; the fix is a replacement task carrying a rebased patch that depends on the first, and the old one is not built.
+- 2026-12-30: resume after a compaction from backlog.md's newest sections and the hand-over file's newest sections; the last job id is the last line of outbox.jsonl, and the chats named free by the rounds message are the only ones to hand to.
+- 2026-12-30: dashboard Python tests run about six times faster with TMPDIR in their own folder under /dev/shm (removed after); put it in jobs that run them.
 
 ## Automated
 (none yet)
