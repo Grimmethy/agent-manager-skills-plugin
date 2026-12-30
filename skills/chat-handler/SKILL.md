@@ -137,6 +137,7 @@ Owner, 2026-12-14: "The handler will be Cletus' interface with the backend." and
 - 2026-12-29 (session d770a02d): the handler lane was ticked as built and proven while nothing started it (its trigger was not in the plugin's start list and it had no settings file). Before saying the handler works, check the start list, its mode, and the time of its newest log row.
 - 2026-12-29 (session d770a02d): before a request may start work by itself, check who can produce a row that says `asker: owner`. The default of `file_request` is owner, and a member's refused `!ping` was filed that way. A trigger compares `asker_id` with the configured owner account and never trusts the label alone; a default that names the most trusted person is a fault.
 - 2026-12-29: a part that wakes the handler also needs an answer for a wake that fails: mark the request failed and tell the owner, also when the gateway is not connected yet (after a restart).
+- 2026-12-29 (session d770a02d): before something starts working through a list by itself, read what is on that list. 18 open owner rows were mostly conversation from days ago, and the wake-up text said to take the older ones too: it would have answered old chatter in public. A wake names one request and says to leave the rest alone.
 
 ## Automated
 (none yet)
