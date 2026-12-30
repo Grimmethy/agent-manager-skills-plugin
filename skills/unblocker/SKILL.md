@@ -81,6 +81,10 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-30: a pending task whose `dependsOn` are all merged is only waiting its turn (read its place in the dispatch queue). When others wait on it, `amend` with only `blocks: [<id>]` (no rawText: no re-plan) raises it; add it to the watch lists.
 - 2026-12-30: "wanted in the end" and "already filed" can differ: read what the filed tasks actually build (a restart route and a button are not an automatic restart) and report the gap.
 - 2026-12-30: a queued step that names a file and says "else stop and report" will park when the file is wrong: check the named file really draws or owns the thing before its turn comes.
+- 2026-12-30 (session aebcf794): before acting on a waiting owner question, read it again. A verdict or stall question whose task merged is closed by itself seconds to minutes later (src/question-settled.js and the claim check); one was closed 13 s after it reached the owner. No longer waiting = say so and stop.
+- 2026-12-30 (session aebcf794): before filing "this can be lost", probe what the receiver is actually handed, not only the order of rows: a late answer that looked unused was put in front of the next message by the chat service (my first reading was wrong).
+- 2026-12-30 (session aebcf794): every exact patch in a filed task says "ONE PIECE. Do NOT split. Hand in the code, not a plan." and carries its own promptContext.acceptanceCriteria from its tests (at most 8, under 240 characters each): the planner otherwise cuts it or invents requirements the reviewers refuse on.
+- 2026-12-30 (session aebcf794): chat plugin tests run with HOME and CHAT_HANDLER_STATE both set to scratch folders (a single test module does not load the sandbox and once wrote into the real request list). `node --test` with a file name that does not exist says nothing: compare the test count with the expected one.
 
 ## Automated
 (none yet)
