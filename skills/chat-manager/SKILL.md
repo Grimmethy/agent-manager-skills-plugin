@@ -106,6 +106,10 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-30: the manager's working files: carry-work/manager-chat/{state.md (terminal's, read every round), backlog.md, outbox.jsonl (ids m-NNN, next after the last), needs-terminal.md, owner-questions.md}. Each round: new state sections, unread.py, one claim checked, outbox line, then the handoff line.
 - 2026-12-30 (session 9945210c): every job that asks for an exact patch also asks for it inside a ```diff fence in the task text. A patch without the fence was not recognised as finished, was cut into three steps that no longer held it, and all three had to be archived.
 - 2026-12-30 (session 9945210c): every patch-request job also says: the request's P-4 line reads '<failure> -> caught by <event>, goes to <role>' or starts 'no new failure state:', and new files on the Files line carry '(new)'. A finished patch skips the plan, so a bad P line is only seen at review, after a build (one task was built and refused three times).
+- 2026-12-30 (session 9945210c): run a correction past what comes back before telling the owner a count of bad events: a count of 'approvals that said REJECT' included votes whose field said REJECT and whose text said approve. Say what was checked, and retract in plain words when a later reading shrinks it.
+- 2026-12-30: a dashboard amend with new text on a pending or adhoc task clears its carried work and answers ok; say so in every job that amends, and do not ask for an amend of a task that is being drafted (file on top instead).
+- 2026-12-30: when a job forbids a setting in tests (pipeline folder unset) but a fault only shows with it set, allow an empty scratch folder in the job's own words and ask the chat to say when it used one.
+- 2026-12-30: the rounds message can name a chat as still working while its report is already in (and the reverse): hand pieces only to the named free chats and keep the rest in backlog.md in order, with who may not take each (a writer never reads its own patch).
 
 ## Automated
 (none yet)
