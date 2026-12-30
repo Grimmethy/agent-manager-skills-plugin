@@ -85,6 +85,8 @@ Steps 3 and 4 are plain scripts. Steps 5 and 6 are small questions for a local m
 - 2026-12-30: checking items against code before they are built (session 43e4a2b7). Look for the part by what it does, not by the name the item gives it (a second copy of owner approval buttons and a job-thread map were already there). Read the item's task record and the queue for step tasks: an item can be half built or parked with a question. Two listed checkouts can be one remote. For each new part ask who calls it, where its input comes from, and what stored value a stub still returns.
 - 2026-12-30: before a second reading of a held branch, read its latest branch verdict: a hold that says replaced or never merge needs no reader.
 - 2026-12-30: for any worker with a dry-run mode, follow every write path to a mode check; one unguarded helper makes the default run change real data. Prove it with stand-ins in a sealed copy.
+- 2026-12-30: when sorting a group of stuck tasks, save the id list you sorted (an earlier row saved none, so two counts could not be matched), and use the manager's shared cases ledger when the job names it.
+- 2026-12-30: a staleness note (duplicate or similar text) on a parked task is advisory, not the park reason; read needsClarification. Matching titles or prompt text can still be different work: compare the payload fields (digest items, deep-dive community files, the brain-dump id) before calling a duplicate.
 
 ## Automated
 (none yet)
