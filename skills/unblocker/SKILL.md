@@ -70,6 +70,11 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-30: `queue-adhoc-task.js --prompt-context-file` takes JSON (`{"rawText": ...}`), not plain text.
 - 2026-12-30 (terminal, carry-work state.md 10:55Z): the chat that finds a fault writes the fix as a patch in its own scratch folder with a test that fails without it, files it (premium only when it blocks) and never records the verdict on its own patch; another chat reads it. Before writing, look in the queues (review too) for a rewrite already under way.
 - 2026-12-30: a repair stacked on a held branch goes stale when the branch is replaced: after the replacement merges, compare and recommend retiring it.
+- 2026-12-30: second reading or repair of a queued patch task: take the diff from the record's `promptContext.rawText` and stack the queued patches, in order, in a scratch git repo. A queue record is never edited by hand, also an unclaimed one: file a follow-up with `dependsOn` (file_friction.py takes it), or one task that says it replaces the old one and ask the terminal to retire that one (manager-chat/needs-terminal.md).
+- 2026-12-30: a finished reading or fix also gets a file in the chat-handoff `news/` folder, first line saying what is ready. A chat is told each note NAME once: a new event needs a new file name.
+- 2026-12-30: check the scratch copy exists before each run (one under /tmp was gone between two calls). A call cut off by a restart has an unknown outcome: look at what it left before running it again.
+- 2026-12-30: before saying a proposed fix covers your examples, run it on each of them (a regex suggestion in a reading dropped only one of two). Replay a matching rule on the stored real records too: it shows missed wordings that made-up cases do not.
+- 2026-12-30: when a fix only silences a wrong message, probe the sibling paths of the same message (resend and first send) before filing; the second one was found by another reader.
 
 ## Automated
 (none yet)
