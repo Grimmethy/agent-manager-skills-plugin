@@ -44,6 +44,7 @@ Owner, 2026-12-29: "I'd like to be able to frame out the full build idea. We can
 - 2026-12-29 (session 6f634cc8): a camera question (what hides what, which height, which formation) is answered in CAD: model stand-ins with their real outline (arms, weapons, banner), export once, place copies in code, and photograph them with a virtual camera of a stated lens angle, counting the visible part of the most hidden one over a full turn. Plain cylinders gave numbers that were too good (90% against 75% with weapons). Check that placed copies agree with one real CAD export of the whole layout.
 - 2026-12-29: a rendered turning video (point cloud with a depth buffer, numpy only, frames split over 4 processes, finished frames skipped on a rerun) showed the owner more than the table of numbers did. Look at a frame before finishing the rest.
 - 2026-12-29: a CAD export takes 20 to 100 s or more when the machine is busy: export in the background, in groups (still part, moving part), so a pose is turned in code and needs no new export.
+- 2026-12-29 (session 6f634cc8): PartCAD 0.10.43 reuses an old shape when only the script behind a part changed: put a checksum of the part's sizes and code in its parameters. build123d scale() of a moved solid scales it in place, it does not move it: build in millimetres from the start. Compare each exported part with its planned box before believing any other check, and print all distinct contacts, never the first twelve.
 
 ## Automated
 (none yet)
