@@ -73,6 +73,7 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-28 (session d770a02d): a good piece for a chat asks for the count first and the fix second ("in how many of the others", "what does the code say today, quote the line"). First Failure went from 34 unexplained failures to a measured cause (drafts are shown the review's tests but not told to run them: 0 of 92 stopped when all were run, 8 of 135 when not) in two such pieces.
 - 2026-12-28 (session d770a02d): Goal Checker cannot see your list of known faults. Before you pass its "ready, ask the owner" on, check your own list for something that blocks it.
 - 2026-12-29 (session d770a02d): code that starts chat turns by itself needs tests with the REAL chat store, two or more waiting pieces and real threads; only the model is faked. Tests with stand-ins for the store passed while five faults were in the code. Anything done after `stream_message` ends (store the error, clear the stop event) races with the next automatic turn: run one drain at a time per chat.
+- 2026-12-29 (session d770a02d): before you tell the owner a critical slot is free, read the live list; another session can have filled it. And after a round of pieces ends, start the next round at once or say why not: five chats sat idle for four hours while the manager did something else.
 
 ## Automated
 (none yet)
