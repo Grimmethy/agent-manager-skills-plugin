@@ -35,6 +35,8 @@ Owner, 2026-12-29: "I'd like to be able to frame out the full build idea. We can
 - 2026-12-29 (session 6f634cc8): work out the mechanism before listing parts, because it changes which parts exist. Numbers that changed a design in one sitting: beam sag against the clearance the machine needs (a long light beam sagged more than the fork's play, so the weight moved to a floor track), and the reach of a slide (a stage must keep overlap, so reaching both ways needs a telescope; reaching one way needs one rail).
 - 2026-12-29: when a motion test passes at the first try, plant faults (a part too wide, too near, too tall) and require a hit for each before believing it. Test the moving parts against each other and the load against its own arm too.
 - 2026-12-29: give each part in the size script the name of its drawing page: the page list then counts itself. List apart: made, bought, assembly, and parts that are needed but not drawn yet.
+- 2026-12-29 (session 6f634cc8): owner: "We should build multiple plans for different components. As is tradition, think in modules." Cut a machine into modules with a fixed joint between them, keep several plans for each in docs/modules/<module>.md, then combine them into two or three complete plans with one suggested. Ask what electronics the owner already has before choosing any.
+- 2026-12-29: a hardware project gets its own master repo in the monocle layout (README, requirements, decisions, architecture, options, bom, repos.yaml, cad, a page for each part). Before making one, list the owner's GitHub repos by topic word: an older repo for the same project already existed and was reused. The room it stands in stays out of the public repo.
 
 ## Automated
 (none yet)
