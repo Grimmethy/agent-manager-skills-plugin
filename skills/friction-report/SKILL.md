@@ -69,6 +69,7 @@ Owner rules (CLAUDE.md): "A workaround is a finding" (rule 2), "check for an exi
 - 2026-12-30 (First Failure chat): a filed task that carries its whole patch is still sized and may be cut unless the text says exactly `Do NOT split` (src/lib/no-split-directive.js; `ONE PIECE.` alone is not read), and the planner writes its own acceptance lines unless the record has `promptContext.acceptanceCriteria`. Write both: the phrase, and lines taken from the patch's tests (at most 8, under 240 characters), set with the dashboard amend route while the task is unclaimed.
 - 2026-12-30 (First Failure chat): the dashboard amend route refuses `acceptanceCriteria` alone ('give at least one of rawText or files'): send the unchanged rawText with them. A P-4 line passes only as `<failure> -> caught by <event>, goes to <role>`.
 - 2026-12-30 (session e3d67ffa): the duplicate check can count a filing as a sighting of a task that was REPLACED, which then files nothing. Run --check first; if the match is the replaced task, name in `where` the place the fault actually shows and check again.
+- 2026-12-30 (session chat-1798459951-e046c344): the `replaces` field only records the link; the duplicate gate does not read it, so a replacement can be swallowed as a sighting of the task it replaces (fix filed).
 
 ## Automated
 (none yet)
