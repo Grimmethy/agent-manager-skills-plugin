@@ -69,6 +69,9 @@ Owner, 2026-12-29: "I'd like to be able to frame out the full build idea. We can
 - 2026-12-29 (session 6f634cc8): check the handedness of a model's axes before placing anything that is not symmetrical in it: x right along a wall, y towards you, z up is a MIRROR world. Boxes hide it; a machine with a left and a right comes out swapped. Use y into the wall instead.
 - 2026-12-29: before sharing a drawing tool, draw a tiny made-up example with it: the first one (balls on a floor) had no floor, because faces that run behind the eye were dropped. They are now cut at a near distance (cadforge `ring_light`, tested). After a move or rewrite, compare raw pictures from a fresh public clone (biggest change 0).
 - 2026-12-29: machine in a room: gap of each true face's bounds to each room box, at every arm angle and length, plus a control that moves the machine into the wall and must report it.
+- 2026-12-29 (session 6f634cc8): one PartCAD package can use another: `dependencies: rig: {type: local, path: ...}`, then `assembly: rig:base` in the .assy. That export is y-up with node transforms (turn it: x, -z, y) and one mesh per box side, so look for all 8 corners of a box, with a moved copy as control.
+- 2026-12-29: a room drawing needs the person left out of the main view (they hide the machine) and two lights: a wide lamp under the ceiling plus the machine's own ring, added together.
+- 2026-12-29: `pkill -f <text>` over ssh also kills the shell that holds that text: write the pattern as `[r]oom_...`.
 
 ## Automated
 (none yet)
