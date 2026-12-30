@@ -48,6 +48,7 @@ Owner, 2026-12-29: "I'd like to be able to frame out the full build idea. We can
 - 2026-12-29 (session 6f634cc8): PartCAD refuses a group (assembly) with the same name as a part. Model a moving machine as groups by how they move (still, carriage, tilting head) and one pose function used by both the collision check and the pictures; give every collision check the full list of poses, and split it over processes by foot position when it passes a minute.
 - 2026-12-29: ask what parts the owner already has (a photo is enough: size, mount, where the buttons and the cable are) before drawing that part; the ring light's size alone set the highest camera angle under the shelf. Offer the size limits as a small table, so the measured size picks the row.
 - 2026-12-29: before a long arm on one joint, try a straight leaning rail on the bench: a chord of the camera's arc kept the distance within an inch and a half and moved the load from the joint to the bench.
+- 2026-12-29 (session 6f634cc8): a guessed lens angle (38 degrees; the real camera has 73) made the machine 12 in too long. Find the model of every part the owner already has (`lsusb`, the video device name) and look up its data before the first layout. A wider lens sees past the backstop: check its edges again, short side wings close the gap. Say the total length on the bench with every version, the owner judges a small room by it.
 
 ## Automated
 (none yet)
