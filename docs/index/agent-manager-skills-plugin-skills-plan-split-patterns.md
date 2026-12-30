@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `skills/plan-split-patterns/SKILL.md` -- The file defines a skill for analyzing task split patterns and improving the planning phase to reduce hub decompositions.
+- `skills/plan-split-patterns/SKILL.md` -- The file describes a skill for finding and reducing hub task decompositions during builds by improving the planning phase.
 <!-- wiki-index:end -->
