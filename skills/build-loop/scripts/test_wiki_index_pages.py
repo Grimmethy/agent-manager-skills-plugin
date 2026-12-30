@@ -13,6 +13,8 @@ DOCS = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'docs', 'index'))
 START = '<!-- wiki-index:start -->'
 END = '<!-- wiki-index:end -->'
 LINK = re.compile(r'\[\[doc/index/([^|\]]+)(?:\|[^\]]*)?\]\]')
+BULLET = re.compile(r'- `([^`]+)` -- ')
+ROOT = os.path.normpath(os.path.join(DOCS, '..', '..'))
 PRIOR_ART = [
     'agent-manager-skills-plugin-skills-prior-art-use.md',
     'agent-manager-skills-plugin-skills-prior-art-use-logs.md',
@@ -105,6 +107,49 @@ class Mutations(unittest.TestCase):
         self.mutate('[[doc/index/agent-manager-skills-plugin|',
                     '[[doc/index/no-such-page|')
         self.assertNotEqual(page_problems(self.docs, PRIOR_ART[0]), [])
+
+
+def block_paths(docs, name):
+    with open(os.path.join(docs, name), encoding='utf-8') as fh:
+        text = fh.read()
+    if START not in text or END not in text:
+        return []
+    block = text[text.index(START):text.index(END)]
+    paths = []
+    for line in block.splitlines():
+        m = BULLET.match(line)
+        if m:
+            paths.append(m.group(1))
+    return paths
+
+
+def missing_paths(root, docs, name):
+    return [p for p in block_paths(docs, name)
+            if not os.path.exists(os.path.join(root, p))]
+
+
+class ListedPaths(unittest.TestCase):
+    def test_every_marked_page_lists_existing_paths(self):
+        for name in marked_pages(DOCS):
+            with self.subTest(page=name):
+                self.assertEqual(missing_paths(ROOT, DOCS, name), [])
+
+    def test_missing_listed_path_is_reported(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            docs = os.path.join(tmp, 'docs', 'index')
+            shutil.copytree(DOCS, docs)
+            page = os.path.join(docs, 'agent-manager-skills-plugin-skills-after-sale-scripts.md')
+            with open(page, encoding='utf-8') as fh:
+                text = fh.read()
+            self.assertIn('skills/after-sale/scripts/check_sales.py', text)
+            with open(page, 'w', encoding='utf-8') as fh:
+                fh.write(text.replace('skills/after-sale/scripts/check_sales.py',
+                                      'skills/after-sale/scripts/no_such.py', 1))
+            missing = missing_paths(ROOT, docs, 'agent-manager-skills-plugin-skills-after-sale-scripts.md')
+            self.assertEqual(missing, ['skills/after-sale/scripts/no_such.py'])
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
 
 
 if __name__ == '__main__':
