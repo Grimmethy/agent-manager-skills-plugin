@@ -100,6 +100,8 @@ Steps 3 and 4 are plain scripts. Steps 5 and 6 are small questions for a local m
 - 2026-12-30: comparing with and without a change in a scratch copy: export the base into its own folder. `git init` then `git stash` with no commit does nothing and "base" silently runs the patched files.
 - 2026-12-30: reading a rule that judges free text: probe refusing sentences the writer's denial list misses ("I decline to approve", "I don't think we should"), and replay the stored answers through the old and new function side by side.
 - 2026-12-30: an unstarted task's text is `promptContext.rawText`; amend it (route `/api/task/<state>/<id>/amend`, field rawText) only when its history is just `created` (no carried work to lose).
+- 2026-12-30 (chat e046c344): "nobody does X" may mean X was built and does nothing: find the Feature Forge entry, then check the effect, not the ledger (a plugin restart logged "restarted" 0.1 s after it began; the call was `ensure-started`, a no-op on a running plugin).
+- 2026-12-30: timing of chat work: `~/.local/state/agent-manager/chat-handoff/handoffs.jsonl` has one row per state (queued, sending, sent) with `at` in UTC; restart and hold requests are in `~/.local/state/agent-manager/logs/plugin-agent-manager-chat-plugin.log` (local time).
 
 ## Automated
 (none yet)
