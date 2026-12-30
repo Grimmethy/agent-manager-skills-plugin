@@ -139,3 +139,6 @@ None of its own. Traps and worked lessons: `references/traps.md`.
 - 2026-12-30 (First Failure chat): "brain-dump entry changed since this task was drafted" again and again can mean two entries share one id: compare the task's own text with every entry of that id.
 - 2026-12-30 (First Failure chat): a fix that renames stored ids must also count the waiting tasks that still name the old id, and say what ends each of them.
 - 2026-12-30 (First Failure chat): a claim-guard block can follow two claims that both landed edits and were requeued as continuations; read the two claims before calling it a loop.
+- 2026-12-30 (First Failure chat): a stop that says a dashboard control "is not in this repo" may have searched for the full route text; the pages build action URLs from variables, so search the action name (static/js/queue-tab.js holds the task card's buttons). Requeue with the file path.
+- 2026-12-30: a cloud build tagged infra-error with no failed tool call can be the model taking the gateway's ACTION RESULT blocks for pasted user text. Requeue with a line saying they are real; the queued persistent-session fix in cloud-providers covers only part of it.
+- 2026-12-30: "missing Principles section" from a local lane: read the plan's length and tail; a very long plan that never writes the section is answered by asking for a short plan that ends with it.
