@@ -110,6 +110,7 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-30: a dashboard amend with new text on a pending or adhoc task clears its carried work and answers ok; say so in every job that amends, and do not ask for an amend of a task that is being drafted (file on top instead).
 - 2026-12-30: when a job forbids a setting in tests (pipeline folder unset) but a fault only shows with it set, allow an empty scratch folder in the job's own words and ask the chat to say when it used one.
 - 2026-12-30: the rounds message can name a chat as still working while its report is already in (and the reverse): hand pieces only to the named free chats and keep the rest in backlog.md in order, with who may not take each (a writer never reads its own patch).
+- 2026-12-30: never put 'then watch until it is claimed' in a job: waiting prints nothing and the turn is stopped after 20 silent minutes (the work was done, the report was lost). Ask for the action and an immediate read-back, and check the outcome yourself in a later round. After a lost turn, read the records before handing the job over again.
 
 ## Automated
 (none yet)
