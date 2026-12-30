@@ -61,6 +61,10 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-29: to build on another task's unmerged patch: apply that patch in your worktree, `git add -A src`, then edit; `git diff` (unstaged, new files with `git add -N`) is exactly your own change. File with depends-on that task and say not to repeat its change. Note that `queue-adhoc-task.js` keeps only the last of repeated `--depends-on`/`--blocks` flags: give one comma list and read `dependsOn` back.
 - 2026-12-29: a script that files with exact patches (feature-manager file_exact_patch.py) may pass one --depends-on per dependency; until the filing fix merges only the last counts, so join them with commas and read dependsOn back.
 - 2026-12-29: in stuck records, 'No decision is needed from anyone' is the stock automatic-requeue note, not the task author's words: compare its date with when the question was raised before counting it as evidence.
+- 2026-12-30: a chain step can merge without a name its shared contract gives it (the step's own text never asked), and a later step blocks on "missing piece". Compare the step's own build text with the "DEFINED BY SUBTASK" lines, then add the missing names to the blocked step through the amend route.
+- 2026-12-30: "missing piece" after a merged prerequisite can also mean the helper landed under another file: read the merge commit's file list before believing the block.
+- 2026-12-30: when sorting many parks, take the CURRENT question (needsClarification.openQuestions, or blockedReason when blocked); matching all the old reasons together put tasks in causes they had already left.
+- 2026-12-30: a second reading of a checker or gate branch: extract the branch files with `git show` into a new scratch folder and run them on toy input. Running it found faults that reading had not.
 
 ## Automated
 (none yet)
