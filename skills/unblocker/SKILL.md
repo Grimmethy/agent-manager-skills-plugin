@@ -68,6 +68,8 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-30: second readings that found real faults: (1) run the branch code with a fake local HTTP server for lease and arbiter changes, under `env -i` with HOME, pipeline and instances dirs in the scratch folder, so no real queue or card is touched; (2) on a re-reading, re-run your own earlier examples first, then vary each one (the fix often covers the example, not the class).
 - 2026-12-30: a change that moves calls into a shared queue also moves them under its kill and cancel paths: check what `cancelBelow` or any preempt can now see that it could not before.
 - 2026-12-30: `queue-adhoc-task.js --prompt-context-file` takes JSON (`{"rawText": ...}`), not plain text.
+- 2026-12-30 (terminal, carry-work state.md 10:55Z): the chat that finds a fault writes the fix as a patch in its own scratch folder with a test that fails without it, files it (premium only when it blocks) and never records the verdict on its own patch; another chat reads it. Before writing, look in the queues (review too) for a rewrite already under way.
+- 2026-12-30: a repair stacked on a held branch goes stale when the branch is replaced: after the replacement merges, compare and recommend retiring it.
 
 ## Automated
 (none yet)
