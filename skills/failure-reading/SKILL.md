@@ -68,6 +68,8 @@ None of its own. Traps and worked lessons: `references/traps.md`.
 - 2026-12-30 (First Failure chat): a claim-repeat block is a symptom; read the outcome before it. A review rejection clears the draft and writes only "requeued", so the guard counts those claims as having no result.
 - 2026-12-30 (First Failure chat): to check whether an earlier piece landed, check the repo's default branch name first (several use master; a search on main then silently finds nothing), and a record in done/ with no merge time may have put nothing on the branch.
 - 2026-12-30 (First Failure chat): a builder's "the page is missing" may mean it looked in the wrong folder (a templates folder while the page lives under ui/). Another session may already have filed the prerequisite: read the record's advisory lines and new dependsOn before filing.
+- 2026-12-30 (First Failure chat): a task blocked on a missing prerequisite: do not stop at the builder's words. Read the dependency's own record and ask `dependencyState` (src/dependency-release.js) why it counts as released; released is not built (a stacked step archived as 'no action' releases its dependents).
+- 2026-12-30 (First Failure chat): before filing a rule that trusts a marker in the text, replay it over the last 14 days and check what the marker proves (a diff fence is not a diff that applies; a readable line is not a line the model wrote). Two filed patches needed a correction after a reader did this.
 
 ## Automated
 (none yet)
