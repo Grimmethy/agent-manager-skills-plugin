@@ -1,4 +1,5 @@
 """Tests for scripts/pipeline_pause_hook.py: the hook that tells open sessions a picture run has paused the machine, and when it is over."""
+import datetime
 import json
 import os
 import shutil
@@ -114,6 +115,48 @@ class PauseHookTest(unittest.TestCase):
         second = self.run_script(json.dumps({'hook_event_name': 'PostToolUse', 'session_id': 'sess-2'}))
         self.assertEqual(second.returncode, 0)
         self.assertEqual(second.stdout.strip(), '')
+
+    def test_earliest_start_wins_across_both_sources(self):
+        self.set_forge_pause(True)
+        node = os.path.join(self.tmp, 'node-pause')
+        with open(node, 'w') as f:
+            f.write('paused')
+        early, late = 1700000000, 1800000000
+        os.utime(self.marker, (early, early))
+        os.utime(node, (late, late))
+        with mock.patch.dict(os.environ, {'PIPELINE_NODE_PAUSE_MARKER': node}):
+            event, message = self.call('PostToolUse')
+        self.assertEqual(event, 'PostToolUse')
+        expected = datetime.datetime.fromtimestamp(early).strftime('%H:%M on %Y-%m-%d')
+        self.assertEqual(message, 'Picture run on since {}: hold builds, tests and merges.'.format(expected))
+
+    def test_hold_line_gives_the_exact_start_time(self):
+        self.set_forge_pause(True)
+        start = 1750000000
+        os.utime(self.marker, (start, start))
+        event, message = self.call('UserPromptSubmit')
+        self.assertEqual(event, 'UserPromptSubmit')
+        expected = datetime.datetime.fromtimestamp(start).strftime('%H:%M on %Y-%m-%d')
+        self.assertEqual(message, 'Picture run on since {}: hold builds, tests and merges.'.format(expected))
+
+    def test_unreadable_marker_after_announcement_is_not_an_end(self):
+        self.set_forge_pause(True)
+        self.assertIn('Picture run on since', self.call()[1])
+        record = pph.record_path('sess-1')
+        self.assertTrue(os.path.exists(record))
+        real_open = open
+
+        def fake_open(path, *args, **kwargs):
+            if os.path.abspath(str(path)) == os.path.abspath(self.marker):
+                raise PermissionError('denied')
+            return real_open(path, *args, **kwargs)
+
+        with mock.patch('builtins.open', side_effect=fake_open):
+            self.assertIsNone(self.call('PostToolUse'))
+        self.assertTrue(os.path.exists(record))
+        self.set_forge_pause(False)
+        self.assertEqual(self.call('PostToolUse')[1], 'Picture run is over: builds, tests and merges may resume.')
+        self.assertFalse(os.path.exists(record))
 
     def test_bad_stdin_gives_no_output_and_exit_zero(self):
         self.set_forge_pause(True)
