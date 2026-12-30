@@ -5,7 +5,7 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## collect
 
-- `skills/course-replay-pull/scripts/collect_send_compact.js` -- JavaScript snippet scrolling a Zoom transcript and POSTing the text to a local receiver.
+- `skills/course-replay-pull/scripts/collect_send_compact.js` -- A JS snippet scrolling a transcript list and POSTing the formatted text to localhost.
 - `skills/course-replay-pull/scripts/collect_zoom_transcript.js` -- JavaScript snippet collecting a Zoom transcript by scrolling and providing a second step to POST it.
 
 ## recv
