@@ -557,3 +557,5 @@ Failure-investigation traps are in the `failure-reading` skill. Full dated origi
 - 2026-12-30: chats' test runs can stand in the real line for the card. Look at the working folder of each waiting process before blaming a worker.
 - 2026-12-30 (session d770a02d): a new premium task without `dependsOn` can still sit in adhoc at place 406 of 3424. The assign-task route takes it from adhoc at once when it waits for nothing; only a task with open dependencies is refused. Do not write a lane watcher that waits for it to leave adhoc by itself.
 - 2026-12-30: find a queue record by its number with the queue STATE folders named: a glob over all folders also matches `worklogs`, which has no `id`.
+- 2026-12-30 (session d770a02d): the standing reviewer is restarted by `POST /api/instances/reviewer/restart`: it leaves after its current review and the watchdog starts it again about 5 minutes later. No start script is needed.
+- 2026-12-30: a lock that one process can take twice must come free with the LAST user, whichever that is. Try it with two overlapping holders ended in both orders, and ask with `flock -n` from outside whether it is free.
