@@ -99,6 +99,7 @@ The check-in shape for the CEO: what ran since last time (numbers, not adjective
 - 2026-12-29 (second readings of repairs a chat wrote): before filing a change to what a reader or check is shown, run the changed function over every stored record it would judge today, grouped by source, records changed by later writers (requeue notes) included, and count those that still show nothing. A repair passed its reading for records with a request and left two whole groups empty.
 - 2026-12-29 (same): before filing a fix to a fallback chain, list every field in the chain and test each one under the condition that hides it, not only the field in the evidence. A repair fixed the item fields hidden behind a note and left the body field hidden the same way.
 - 2026-12-29 (same): before filing a rule that exempts something from a check, write the inputs that must NOT get the exemption (a mere mention, a "do not touch" sentence, an edit of an existing file, a file name with + or a bracket) and run them; planted faults in my own code only test what I already thought of.
+- 2026-12-30 (session e3d67ffa): a green test with a hand-written fake proves nothing about the real class. Before trusting it, list the fake's public methods and check each exists on the real class with the same arguments; a scheduling step called three methods that only its test's fake had. Such a mismatch stays unseen while nothing calls the step.
 
 ## Automated
 (none yet)
