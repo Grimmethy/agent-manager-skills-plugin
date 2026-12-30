@@ -32,3 +32,8 @@ Owner, 2026-12-30: "This is foundation work that would be good to do before we g
 - `developer`: the code side of the same work; the Game Developer hands the build to it when a change goes through the pipeline.
 - `ceo`: the parent, and the owner's voice on goals and limits.
 - `ff-entry-update` and `feature-manager`: where each game entry is filed and tracked.
+
+## Learned
+- 2026-12-30 (session 6f634cc8): sounds without recordings: write each as a function (context, output, time) so the same code plays live and renders in an OfflineAudioContext; measure peak, length and loudness of each and balance them, because a session cannot hear them (say so, and let the owner judge). Keep a list of the names played: a test then proves the right sound at the right event. A phone needs a touch before it plays anything.
+- 2026-12-30: an effect that must follow a weapon samples the real swing clip (grip and tip) into a path, moves with whoever swings, and is turned to the camera at each point with a widely smoothed direction; end it before the weapon turns back, or the last letters fold.
+- 2026-12-30: after removing a variable, grep the whole file for the bare word: a syntax check does not see an undefined name. New goblins need a moment to load in a test: spawn, wait, then place them by hand.
