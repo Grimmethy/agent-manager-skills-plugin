@@ -75,6 +75,8 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-30: check the scratch copy exists before each run (one under /tmp was gone between two calls). A call cut off by a restart has an unknown outcome: look at what it left before running it again.
 - 2026-12-30: before saying a proposed fix covers your examples, run it on each of them (a regex suggestion in a reading dropped only one of two). Replay a matching rule on the stored real records too: it shows missed wordings that made-up cases do not.
 - 2026-12-30: when a fix only silences a wrong message, probe the sibling paths of the same message (resend and first send) before filing; the second one was found by another reader.
+- 2026-12-30: a task parked for "the saved request/log of <date>": look whether it was ever saved (entry data, the day's scratch folder) before passing it up, and whether a sibling item merged with a made-up fixture. Swapping real data for made-up changes the acceptance test, so it goes to the owner as one yes/no with that precedent.
+- 2026-12-30: never open every record under done/ in one call (it runs past 90 s): pick files by name, or check only the live state folders.
 
 ## Automated
 (none yet)
