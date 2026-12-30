@@ -108,6 +108,7 @@ The check-in shape for the CEO: what ran since last time (numbers, not adjective
 - 2026-12-30 (session e3d67ffa): two ready patches that edit neighbouring lines cannot both stay ready: after one merges, the other no longer applies and is judged as an ordinary request. Apply them in both orders in scratch and hand over a rebased patch.
 - 2026-12-30 (session e3d67ffa): probe a guard with the arguments each real caller passes, not only the form the task shows: one caller's different argument can skip it.
 - 2026-12-30 (session e3d67ffa): asked to read a build that holds your own earlier correction, say first that you are not an independent reader of those lines; the one asking decides whether that satisfies the hold.
+- 2026-12-30 (session e3d67ffa): a change that widens what a predicate accepts also changes what the manual replay or tripwire script for it sees: run that script on one made-up record of each kind, with the fix in and taken out.
 
 ## Automated
 (none yet)
