@@ -101,6 +101,9 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-30: a change that waits for the owner's yes (a loosened check) can be merged by the loop before anyone answers. Ask the chat that files it to hold it by a control, and check at the next round whether anything waiting on a yes has already merged; if it has, tell the owner first.
 - 2026-12-30: a piece that would change a record's state (closing a delivered task) is not the manager's: it goes to needs-terminal.md with the exact step.
 - 2026-12-30: a chat's turn is stopped after 20 minutes of silence; one ran many test files in one command and lost its answer. A job that runs tests says: a few files per command, each with a time limit, and report after each part. When a chat 'could not finish', read its scratch folder and news notes for what was done before handing the rest out again.
+- 2026-12-30: a repair of guard, gate, review or merge code carries its own request line starting 'HOLD AND SECOND READER'; no rule holds safety code by itself (a guard change merged unread that way). Put it in the job text.
+- 2026-12-30: a chat may close a delivered piece with the dashboard done control only when a SECOND chat has confirmed with file and line that the work is on master, never for a task waiting on an owner's decision.
+- 2026-12-30: the manager's working files: carry-work/manager-chat/{state.md (terminal's, read every round), backlog.md, outbox.jsonl (ids m-NNN, next after the last), needs-terminal.md, owner-questions.md}. Each round: new state sections, unread.py, one claim checked, outbox line, then the handoff line.
 
 ## Automated
 (none yet)
