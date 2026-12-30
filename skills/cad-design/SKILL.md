@@ -62,6 +62,7 @@ Owner, 2026-12-29: "I'd like to be able to frame out the full build idea. We can
 - 2026-12-29 (session 6f634cc8): owner: the primary node is never calm ("I run this thing hard all day long"), so never plan a job for "when it is calm". Drawing frames goes to the second node's processor: 5 s a frame there against 45 on the primary node. It has no numpy of its own: copy `numpy*`, `PIL` and `pillow*` from a venv with the same Python version into a folder and set PYTHONPATH. Check its load first (`ssh`, `/proc/loadavg`) and use at most the free cores.
 - 2026-12-29: Blender's realistic renderer does not run on AMD cards older than Vega (the RX 580 is one generation too old); its processor mode works anywhere. A flat-shaded frame took about four times as long as the numpy renderer, so Blender is for light and reflections only.
 - 2026-12-29: output piped through `grep` arrives late: an empty log is not proof that nothing was drawn (I told the owner so and was wrong). Use `grep --line-buffered` or look at the files.
+- 2026-12-29 (session 6f634cc8): lit pictures without Blender: `cad/light.py` in the photo rig repo (numpy; a ring light as 24 small lights, a depth map per light for shadows, the GGX shine formula). Compare light in raw values (Blender EXR to npy), never in finished PNGs: the two programs map brightness differently. Shortcuts for shine were wrong by more than two times; the standard formula matched with no tuning. Fill triangles exactly at pixel centres: scattering random dots leaves about 2% holes that look like dirt.
 
 ## Automated
 (none yet)
