@@ -81,6 +81,9 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-30: a lead is not a fact. Check the named code before writing a job from it (one lead said only one wording passed a review rule; the code already excused several), and put what the code says into the job.
 - 2026-12-30 (owner): an empty own list is not "nothing to do". Before resting look in turn at: leftovers of the last results; the next open item of each critical feature, read against the code before it is built; blocked and then clarification queues; causes of failed first builds; finished features nobody checked against their request. Name what was looked at.
 - 2026-12-30: reading the next items against the code before the build is worth a round: every one of nine items read had a gap (already built, a missing caller, a missing capability).
+- 2026-12-30 (manager chat): grouping stuck tasks: the last history note is often a later advisory (a staleness flag), not why the task is parked, and a `blockedReason` or question can be empty. Say in the job that the grouping is by recorded note only and have the chat check a sample. Save each group's record paths to a file and put the file in the job.
+- 2026-12-30: ask the owner only about money, public posts, deletes, permissions, private data, product choices and loosening a check. A technical choice goes to the terminal with a recommendation; a question a chat wrote for the owner that is technical is corrected, not repeated.
+- 2026-12-30: when a chat says it added a note or sighting, look for it on the record before passing it on; one could not be found.
 
 ## Automated
 (none yet)
