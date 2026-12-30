@@ -104,6 +104,8 @@ The check-in shape for the CEO: what ran since last time (numbers, not adjective
 - 2026-12-30 (First Failure chat): a chat turn that prints nothing for 20 minutes is stopped. Never run a long loop over many test files in one command: a few files per command, each with a time limit, and say what is done after each. For a whole related set use a background command that writes one DONE line per file, so partial results survive.
 - 2026-12-30 (First Failure chat): code that looks up a task's repo must try `task.nodeRepoPath` before `task.generatedForRepoRoot`: the second is the primary node's path and does not exist on other nodes. Test with a record whose recorded path is absent.
 - 2026-12-30 (First Failure chat): a task in `review` can be neither amended, held nor requeued from the dashboard (amend: blocked, needs-clarification, adhoc, pending; requeue: not review). Put the whole text, the HOLD line included, on the task when it is filed.
+- 2026-12-30 (session e3d67ffa): reading a change that says 'the owner's button lifts it', read the CLIENT code too and see that it sends what the server asks for. A server path with passing tests had no caller for months.
+- 2026-12-30 (session e3d67ffa): two ready patches that edit neighbouring lines cannot both stay ready: after one merges, the other no longer applies and is judged as an ordinary request. Apply them in both orders in scratch and hand over a rebased patch.
 
 ## Automated
 (none yet)
