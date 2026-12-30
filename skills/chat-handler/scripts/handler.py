@@ -145,7 +145,8 @@ def new_messages(config, api=call):
 
 def reply(config, message_id, text, check, api=call, follow_up=False):
     '''Post as a reply that notifies only the person replied to. Text the filter blocks is never posted.'''
-    text = text.strip()
+    # A `JOB: <task> <project>` line is for the chat service and stays in the chat: it is never posted.
+    text = '\n'.join(line for line in text.split('\n') if not line.startswith('JOB:')).strip()
     request = listed_request(message_id)
     if request and answered(message_id) and not follow_up:
         raise ValueError('that request already has its reply (--follow-up sends another)')
