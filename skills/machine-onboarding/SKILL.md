@@ -93,3 +93,4 @@ First run: the AMD Developer Cloud credit, {MODEL_CACHE}/amd-cloud-run/ (memory:
 
 ## Automated
 (none yet)
+- 2026-12-29 (AMD rental terminal): before starting a paid machine measure the work it would get, not only its speed: escalations were 12 a day (about 2 lane hours), so a rented card would have stood idle, while 1,346 parked tasks passed the existing carry filter (`candidates` in pipeline-ops src/overseer-backlog-carry.js; read-only, seconds). Also check CPU here: tests and git of remote lanes run on this machine.
