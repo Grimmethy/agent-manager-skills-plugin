@@ -103,3 +103,6 @@ The check-in shape for the CEO: what ran since last time (numbers, not adjective
 
 ## Automated
 (none yet)
+- 2026-12-30 (First Failure chat): in a scratch copy start every command with `cd <copy> || exit 1`. A failed `cd` ran a with-and-without test in the live checkout, where "check out the old file" reset a real source file (it was put back from the copy taken first).
+- 2026-12-30: a command cut off by a service restart may still be running and finish its work. Look for its process and its output files before running it again.
+- 2026-12-30: dashboard tests need the repo's own `.venv/bin/python`; the system Python has no flask, and twelve errors that also happen without your change are that.
