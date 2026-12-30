@@ -102,6 +102,8 @@ The check-in shape for the CEO: what ran since last time (numbers, not adjective
 - 2026-12-30 (session e3d67ffa): a green test with a hand-written fake proves nothing about the real class. Before trusting it, list the fake's public methods and check each exists on the real class with the same arguments; a scheduling step called three methods that only its test's fake had. Such a mismatch stays unseen while nothing calls the step.
 - 2026-12-30 (First Failure chat): `boxed.sh` isolates processes, not files, and a test that empties os.environ (`mock.patch.dict(..., clear=True)`) loses the scratch HOME, so `~` is the real home again: a test run wrote into a live request list. Keep the scratch state variable in the cleared environment; to check an unknown suite, run it with a Python audit hook (sitecustomize on PYTHONPATH) that refuses writes under the real home.
 - 2026-12-30 (First Failure chat): a chat turn that prints nothing for 20 minutes is stopped. Never run a long loop over many test files in one command: a few files per command, each with a time limit, and say what is done after each. For a whole related set use a background command that writes one DONE line per file, so partial results survive.
+- 2026-12-30 (First Failure chat): code that looks up a task's repo must try `task.nodeRepoPath` before `task.generatedForRepoRoot`: the second is the primary node's path and does not exist on other nodes. Test with a record whose recorded path is absent.
+- 2026-12-30 (First Failure chat): a task in `review` can be neither amended, held nor requeued from the dashboard (amend: blocked, needs-clarification, adhoc, pending; requeue: not review). Put the whole text, the HOLD line included, on the task when it is filed.
 
 ## Automated
 (none yet)
