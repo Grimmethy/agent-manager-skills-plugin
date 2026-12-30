@@ -555,3 +555,5 @@ Failure-investigation traps are in the `failure-reading` skill. Full dated origi
 - 2026-12-30: a change that moves a lock inward (from a whole review to one call) must be checked against every caller that already holds that lock from outside: git grep both the lock helper and the lease helper.
 - 2026-12-30: a build can be refused with "already exists in working directory" because another task put a file of the same name on the main branch meanwhile: read git log of that file, then ask what of the task is still needed. Do not remove the file.
 - 2026-12-30: chats' test runs can stand in the real line for the card. Look at the working folder of each waiting process before blaming a worker.
+- 2026-12-30 (session d770a02d): a new premium task without `dependsOn` can still sit in adhoc at place 406 of 3424. The assign-task route takes it from adhoc at once when it waits for nothing; only a task with open dependencies is refused. Do not write a lane watcher that waits for it to leave adhoc by itself.
+- 2026-12-30: find a queue record by its number with the queue STATE folders named: a glob over all folders also matches `worklogs`, which has no `id`.
