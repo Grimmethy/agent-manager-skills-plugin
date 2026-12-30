@@ -9,6 +9,21 @@ parents: [Developer]
 ## Purpose
 Owner, 2026-12-29: "I'd like to be able to frame out the full build idea. We can use partcad", and, on this skill, "yes, create the design skill and move the lessons over." The digital model is where mistakes are cheap: the space, the machine and its motion are settled there before money is spent. Deciding whether to use somebody else's CAD project is repo-examination.
 
+## Start from the finished picture
+Owner, 2026-12-30: "If you have an end goal in mind when working in the future you'll skip a lot of interim steps." The photo rig took about ten rounds to reach these; the next project aims at them in its first showing. Before drawing, write the finished state in five lines (what it is, who uses it, where it stands, what the hero picture and the video show, where it is published) and work back from it. Skip an in-between version unless it settles a question only the owner can answer.
+
+**What finished means, without being asked:**
+1. **The whole thing, dressed.** Each visible part in its real shape, its decoration and its load (painted backstop, a full unit on the tray), no grey boxes and no floating parts. Working parts are named; guesses are listed.
+2. **In its real place,** with the person who uses it. Smallest footprint, against a wall or in a corner, never has to move, free working space left beside it, reachable from the front.
+3. **Simple and strong.** Fewest motors, one part doing two jobs where it can, adjustable wherever a size rests on a guess, built for more than today's load. Several plans per module, one recommended.
+4. **It moves, and the motion is checked** at each angle and each setting, with planted faults that must be caught.
+5. **Lit pictures from the first showing:** real light and shadow (cadforge `ring_light`), one whole view, one close view. Flat shading is for my own checks only.
+6. **A short video when it moves:** the full range, the adjustment, a cutout of what its camera sees, never the plain back.
+7. **Opened on the owner's screen and sent in the chat** in the same turn, looked at by me first.
+8. **Published:** public repo, README opening with current pictures made by our own tools (never a rival program's picture as proof of ours), shared tools in cadforge. A picture of the room may be public; plans with sizes, doors and photos stay private.
+9. **Ready to share:** the two best pictures and a short plain text for Discord, posted when the owner says share.
+10. **Drawn where there is room:** the second node's free cores, or its RX 580 for Godot; never "when it is calm".
+
 ## Steps
 0. **Work steps first.** Before any machine: list each step the person does today, in order, with the space and the measured time of each, and mark which times are not known. Then choose which step a machine should take. [stays manual: the owner knows the work]
 1. **Collect the space.** Ask for sizes with their two end points (edge to wall, or edge to edge), what stands ABOVE and BELOW the work area, doors and which way they open, and one photo per wall. Write each answer down with its date at once. Add up the widths along each wall against the room size; when they do not fit, say so and ask, never draw around it. [stays manual: only the owner can measure]
