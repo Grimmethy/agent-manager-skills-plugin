@@ -117,3 +117,4 @@ The check-in shape for the CEO: what ran since last time (numbers, not adjective
 - 2026-12-30 (First Failure chat): a job that says a variable stays unset means every test run; if the fix can only be shown with it set, say so in the report.
 - 2026-12-30 (session e3d67ffa): when the new tests fail without the fix only because a new argument or field is missing, that proves little. Also remove just the guard lines and keep the signature; the behaviour test must still fail.
 - 2026-12-30 (session e3d67ffa): reading a containment fix, list every host-side read or command that touches the drafted folder (each model tool, search, test selection, git), not only the tools the patch names; then try each in a boxed scratch copy.
+- 2026-12-30 (session e3d67ffa): run every probe also WITHOUT the fix, and check that the control printed results. A wrong path once gave an empty control, and one probe never fired either way, so it proved nothing.
