@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `skills/machine-onboarding/SKILL.md` -- A skill document describing machine onboarding steps for Agent Manager, covering access, model servers, tunnels, lanes, and teardown.
+- `skills/machine-onboarding/SKILL.md` -- It describes onboarding machines to serve models as lanes or pull nodes, covering access, servers, tunnels, dry runs, verification, and teardown.
 <!-- wiki-index:end -->
