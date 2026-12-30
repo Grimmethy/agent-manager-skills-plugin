@@ -123,3 +123,6 @@ Steps 3 and 4 are plain scripts. Steps 5 and 6 are small questions for a local m
 - 2026-12-30: before requeueing a build that needs new packages, check the sandbox can have them: it has no network, so an uncached crate or a missing compile target hangs the check and the partial work is lost. That is a machine step, not a retry.
 - 2026-12-30: the dashboard amend route refuses acceptance lines alone: send the record's own rawText with them.
 - 2026-12-30: the fact-check gate refuses a made-up web address written only in a draft's report (for example one used to break code for a mutant). Task text can ask for the report to describe it in words.
+- 2026-12-30: DANGER: a dashboard amend with rawText on a pending or adhoc task clears its carried work (priorPartialDiff, continuation fields) and still answers ok (python/dashboard/routes/task_amend.py, clean slate). Before amending, look for priorPartialDiff; if it is there, do not amend, or save the diff to a file first and put it in the new text.
+- 2026-12-30: an exact patch's diff can hold triple backticks: take it between fence lines at column 0, not by the first pair of backticks. The plain ```diff form is what the pipeline reads.
+- 2026-12-30: when reading a change that finds a repo from a task record, probe a node record (generatedForRepoRoot is the primary's path, nodeRepoPath is the node's).
