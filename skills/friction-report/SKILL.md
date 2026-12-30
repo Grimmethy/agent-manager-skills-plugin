@@ -64,6 +64,8 @@ Owner rules (CLAUDE.md): "A workaround is a finding" (rule 2), "check for an exi
 - 2026-12-28 (Goal Checker chat): name every setting and field in a filed task, or write that no new setting is allowed. 'A setting's age' and 'not switched on' without names made a builder invent two settings and the build was rejected. A source path mentioned anywhere in the text counts as a source file for the task shape, a helper or settings file included.
 - 2026-12-28 (session 73162fd0): filing takes about 15 to 30 s per entry: six entries in one foreground run were cut off at 2 minutes with four filed. Run many entries in the background, and after a cut-off look in the queue folders for what was filed before sending only the missing ones.
 - 2026-12-29: file_friction.py refuses `kind: "friction"` (not a registered ledger kind) with a gate error and files nothing; leave `kind` out.
+- 2026-12-30 (First Failure chat): file_friction.py severity must be red, orange or yellow; any other value fails, and the printed line shows 'similar open' instead of the error. To see the error, or to confirm a filing, look for the new record in the queue; do not trust a quiet run.
+- 2026-12-30 (First Failure chat): run --check first and open the record it says it would SIGHT: a loose key matched an unrelated task, and every rerun added one more sighting to it. If the match is wrong, file with queue-adhoc-task.js, set premium by the dashboard route, and report the stray sightings.
 
 ## Automated
 (none yet)
