@@ -92,6 +92,7 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-30: when a second reading leads the terminal to replace a branch, check whether a repair a chat filed against the old branch is now redundant and note it for the terminal; a queued duplicate still gets built.
 - 2026-12-30: a hand-over that says 'correct the queued task' gets the record edited by hand, which the roles may not do. Say how: a dashboard control, or a follow-up task that names the one it replaces; repeat 'edit no queue record by hand' in any job that touches a queued task.
 - 2026-12-30: every hand-over says: when a reading or a fix is finished, leave a file in the chat service's news folder (chat-handoff/news/ under the agent-manager state folder), first line saying what is ready; it starts the manager's round by itself. After a restart of the chat service, check what the cut-off jobs left, then send them again.
+- 2026-12-30: a chat whose turn was cut off reran a test after its scratch copy was gone and so worked in the live checkout. Every job that runs code says: work only in a scratch copy, check it exists before each run; and after such a report the manager checks git status of the live repo.
 
 ## Automated
 (none yet)
