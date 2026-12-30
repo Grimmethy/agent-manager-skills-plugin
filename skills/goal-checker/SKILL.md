@@ -89,6 +89,10 @@ Steps 3 and 4 are plain scripts. Steps 5 and 6 are small questions for a local m
 - 2026-12-30: a staleness note (duplicate or similar text) on a parked task is advisory, not the park reason; read needsClarification. Matching titles or prompt text can still be different work: compare the payload fields (digest items, deep-dive community files, the brain-dump id) before calling a duplicate.
 - 2026-12-30: a flag saying every named file is absent is only as good as the root it checked: records from another node carry that node's path. Check the files against the default branch of the owning repo and of the sibling repos before trusting a retire advice.
 - 2026-12-30 (session 43e4a2b7): before answering a parked "add a test" or "add a check" step, look for the asserted behaviour on the main branch; a neighbouring existing case may already cover it, and requeueing only makes another conflicting draft. On a loaded machine run the new test module alone first (three tiny tests took 48 s); a group run that times out says nothing about which one failed.
+- 2026-12-30 (session 43e4a2b7): amending a blocked record whose apply failed re-queues the OLD draft diff and ignores the new text; follow with a requeue that carries `requeueFeedback`, then check the record is in pending without rawDiff.
+- 2026-12-30 (session 43e4a2b7): the amend route refuses an adhoc-shaped needs-clarification record; send the correction through `/answer` with `acceptanceCriteria` and `acceptanceReason` together. A filed task gets its acceptance lines by the amend route while still in adhoc or pending.
+- 2026-12-30 (session 43e4a2b7): when review refuses the same principle line twice, look for that line in the task text itself: every redraft copies it. When a builder says an earlier step is missing, search main for wrapper calls before believing it.
+- 2026-12-30 (session 43e4a2b7): to read a rule that matches words in task text, replay it over every real task record (skip the worklogs and node-packages folders) and list both what it matches and the real requests it misses; its own tests use the shape and wording its writer had in mind.
 
 ## Automated
 (none yet)
