@@ -156,5 +156,45 @@ class NodeTest(unittest.TestCase):
         self.assertEqual(self.watched(), before)
 
 
+class ParseEdgeTest(unittest.TestCase):
+    def test_first_address_part_without_slash_gives_none(self):
+        text = 'options netconsole netconsole=6665@192.0.2.10,6666@192.0.2.20/eth1\n'
+        self.assertIsNone(nc.parse_netconsole_device(text))
+
+    def test_empty_device_after_slash_gives_none(self):
+        text = 'options netconsole netconsole=6665@192.0.2.10/,6666@192.0.2.20/eth1\n'
+        self.assertIsNone(nc.parse_netconsole_device(text))
+
+
+class ModuleLineTest(unittest.TestCase):
+    def test_strip_keeps_lines_that_only_contain_netconsole(self):
+        data = b'netconsole-extra\nlo\n'
+        self.assertEqual(nc.strip_module(data), data)
+
+    def test_strip_removes_exact_line_with_surrounding_spaces(self):
+        self.assertEqual(nc.strip_module(b'lo\n  netconsole  \next4\n'), b'lo\next4\n')
+
+    def test_find_ignores_non_conf_files(self):
+        with tempfile.TemporaryDirectory() as root:
+            with open(os.path.join(root, 'netconsole.txt'), 'wb') as handle:
+                handle.write(b'netconsole\n')
+            self.assertIsNone(nc.find_module_file(root))
+
+    def test_find_returns_none_for_missing_dir(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.assertIsNone(nc.find_module_file(os.path.join(root, 'absent')))
+
+
+class HookQuotingTest(unittest.TestCase):
+    def test_hostile_port_name_is_shell_quoted_in_hook(self):
+        text = nc.build_hook('eth0;touch x').decode('utf-8')
+        self.assertIn("IFACE_WANTED='eth0;touch x'", text)
+        self.assertNotIn('IFACE_WANTED=eth0;touch', text)
+
+    def test_plain_port_name_is_written_as_is(self):
+        text = nc.build_hook('eth0').decode('utf-8')
+        self.assertIn('IFACE_WANTED=eth0\n', text)
+
+
 if __name__ == '__main__':
     unittest.main()
