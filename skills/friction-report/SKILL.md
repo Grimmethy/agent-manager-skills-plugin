@@ -66,6 +66,7 @@ Owner rules (CLAUDE.md): "A workaround is a finding" (rule 2), "check for an exi
 - 2026-12-29: file_friction.py refuses `kind: "friction"` (not a registered ledger kind) with a gate error and files nothing; leave `kind` out.
 - 2026-12-30 (First Failure chat): file_friction.py severity must be red, orange or yellow; any other value fails, and the printed line shows 'similar open' instead of the error. To see the error, or to confirm a filing, look for the new record in the queue; do not trust a quiet run.
 - 2026-12-30 (First Failure chat): run --check first and open the record it says it would SIGHT: a loose key matched an unrelated task, and every rerun added one more sighting to it. If the match is wrong, file with queue-adhoc-task.js, set premium by the dashboard route, and report the stray sightings.
+- 2026-12-30 (First Failure chat): a filed task that carries its whole patch is still sized and may be cut unless the text says exactly `Do NOT split` (src/lib/no-split-directive.js; `ONE PIECE.` alone is not read), and the planner writes its own acceptance lines unless the record has `promptContext.acceptanceCriteria`. Write both: the phrase, and lines taken from the patch's tests (at most 8, under 240 characters), set with the dashboard amend route while the task is unclaimed.
 
 ## Automated
 (none yet)
