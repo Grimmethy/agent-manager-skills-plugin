@@ -60,6 +60,15 @@ class HandlerTests(unittest.TestCase):
                 handler.done('1', outcome, why)
         self.assertEqual(handler.cursor(), 0)
 
+    def test_a_job_line_is_never_posted(self):
+        posted = []
+
+        def api(token, path, body=None):
+            posted.append(body['content'])
+            return {'id': '99'}
+        handler.reply(CONFIG, '10', 'Built.\nJOB: task-1 books\n', passes, api)
+        self.assertEqual(posted, ['Built.'])
+
     def test_a_reply_notifies_only_the_person_and_is_recorded_as_the_handlers(self):
         self.assertEqual(handler.reply(CONFIG, '10', ' done ', passes, self.api), '99')
         body = self.calls[0][1]
