@@ -72,6 +72,7 @@ None of its own. Traps and worked lessons: `references/traps.md`.
 - 2026-12-30 (First Failure chat): before filing a rule that trusts a marker in the text, replay it over the last 14 days and check what the marker proves (a diff fence is not a diff that applies; a readable line is not a line the model wrote). Two filed patches needed a correction after a reader did this.
 - 2026-12-30 (First Failure chat): an archive note `local vote: DENY: ...` means a DENY answer was counted as CONFIRM (fix task 1798649366179): the task may be real work thrown away. Read the answer, not the archive.
 - 2026-12-30 (session e3d67ffa): replaying a gate over all stored records: scan the queue folders with a resumable script (threads, a progress file, under the command time limit; about 64,000 records took 8 minutes). A shell loop with a relative glob for drafting/ silently skips folders and can run past the limit into the background.
+- 2026-12-30 (First Failure chat): a task brought back from the archive, or cut from a hub, carries its old text, old contract and old rejection notes. Before any requeue, check each thing the text names (module, store, switch, registry name) against current main; three refusals in a row for different reasons can all come from the text asking for things the code does not have.
 
 ## Automated
 (none yet)
