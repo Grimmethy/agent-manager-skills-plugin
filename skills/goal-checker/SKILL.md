@@ -107,6 +107,9 @@ Steps 3 and 4 are plain scripts. Steps 5 and 6 are small questions for a local m
 - 2026-12-30 (session chat-1798459951-e046c344): a child program that catches its own errors and exits 0 loses its stderr when the caller pipes it and reads nothing on success: probe the failure and look for the log line.
 - 2026-12-30 (session chat-1798459951-e046c344): replaying branches in a test box: give scratch clones hardlink copies of node_modules and .venv (not links to the live ones, the box writes caches into them), keep the scratch on a path with no symlink in it, and read failures from the whole runner result.
 - 2026-12-30 (session chat-1798459951-e046c344): a chat that reads a build records no merge verdict: write FIT or NOT FIT with the full head in the note and the manager's needs-terminal list; the terminal records it.
+- 2026-12-30 (session chat-1798459951-e046c344): a fix that makes a program re-read a settings file is probed with a line REMOVED or commented out, not only set to off; and search the repo for a loader that already does it before judging the patch's own.
+- 2026-12-30 (session chat-1798459951-e046c344): when checking whether you wrote part of a build handed to you, compare the added lines of its patch with your filed correction diffs before reading it; matching lines mean skip it.
+- 2026-12-30 (session chat-1798459951-e046c344): a new test box hides folders: for every program the caller starts by path (an interpreter, a tool, a linked dependency folder), follow its links and check the target is still visible inside.
 
 ## Automated
 (none yet)
