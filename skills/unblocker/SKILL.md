@@ -141,3 +141,5 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-30: keep a scratch removal (rm -rf) out of a command that also runs tests: in don't-ask mode the whole command is refused. Use a new folder name instead.
 - 2026-12-30: a scratch copy made with git archive needs 'git init' AND a commit before patching, else 'git diff' holds only new files; check the diff's file list before putting it in a task.
 - 2026-12-30: a replacement task's patch must not add a test file under the same name as the old, still unmerged build adds: the duplicate check answers needs-work. Give the new test its own name.
+- 2026-12-30: reading a fix of how a model's answer is parsed: also check what answer format the call forces (a default schema can ask for other words than the parser reads) and probe negated sentences.
+- 2026-12-30: a follow-up on a build that is in review and has no pushed branch is apply-checked against the diff kept in the record, then filed with --depends-on.
