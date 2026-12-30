@@ -3,6 +3,7 @@
 Run from the repo root:
     python3 -m unittest tests.test_collect_send_compact
 """
+import json
 import os
 import shutil
 import subprocess
@@ -56,6 +57,77 @@ class PlaceholderTest(unittest.TestCase):
         for name in ('NAME', 'DATE', 'FILE'):
             self.assertIn(name, unknown)
             self.assertIn('{' + name + '}', rendered)
+
+
+FIXTURE_NAME = 'Fixture Course'
+FIXTURE_DATE = '2026-01-02'
+FIXTURE_FILE = 'fixture.md'
+
+
+@unittest.skipUnless(shutil.which('node'), 'node is not installed')
+class PageLogicTest(unittest.TestCase):
+    # Runs the snippet under node with a stub document and fetch; nothing is sent.
+    HEADER = ('# Fixture Replay - Fixture Course '
+              '(Zoom replay transcript, pulled 2026-01-02)\n\n')
+    # Document order: Carol, Alice, Bob, then a second Alice with the same key.
+    ROWS = [
+        {'index': '2', 'text': 'Carol\n00:00:20\nLate line', 'top': 200},
+        {'index': '1', 'text': 'Alice\n00:00:05\nFirst line', 'top': 100},
+        {'index': '3', 'text': 'Bob\nfollowing words', 'top': 300},
+        {'index': '1', 'text': 'Alice\n00:00:05\nFirst line', 'top': 400},
+    ]
+
+    def _run(self, rows):
+        with open(SNIPPET, encoding='utf-8') as fh:
+            text = fh.read()
+        text = (text.replace('{NAME}', FIXTURE_NAME)
+                    .replace('{DATE}', FIXTURE_DATE)
+                    .replace('{FILE}', FIXTURE_FILE))
+        js = (
+            'const __fetches = [];\n'
+            'const __rows = ' + json.dumps(rows) + ';\n'
+            'const __container = {scrollHeight: 1000, clientHeight: 200, '
+            'overflowY: "auto", parentElement: null, _top: 0,\n'
+            '  get scrollTop() { return this._top; },\n'
+            '  set scrollTop(v) { this._top = Math.max(0, '
+            'Math.min(v, this.scrollHeight - this.clientHeight)); }};\n'
+            'const __els = __rows.map((r) => ({innerText: r.text, '
+            'offsetTop: r.top, parentElement: __container,\n'
+            '  getAttribute: (n) => (n === "data-index" ? r.index : null)}));\n'
+            'globalThis.getComputedStyle = (el) => ({overflowY: el.overflowY});\n'
+            'globalThis.document = {title: ' + json.dumps('Fixture Replay') + ', '
+            'querySelector: (sel) => (sel === ".transcript-list-item" && __els.length ? __els[0] : null), '
+            'querySelectorAll: (sel) => (sel === ".transcript-list-item" ? __els : [])};\n'
+            'globalThis.fetch = async (url, opts) => { '
+            '__fetches.push({url: url, body: opts.body}); return {ok: true}; };\n'
+            'const __run = eval(' + json.dumps(text) + ');\n'
+            '__run.then((v) => console.log(JSON.stringify({ret: v, fetches: __fetches})));\n'
+        )
+        proc = subprocess.run(['node', '-e', js], capture_output=True, text=True, timeout=20)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        return json.loads(proc.stdout)
+
+    def test_body_is_header_then_sorted_formatted_deduped_rows(self):
+        out = self._run(self.ROWS)
+        self.assertEqual(out['ret'], 'sent 3')
+        self.assertEqual(len(out['fetches']), 1)
+        self.assertEqual(out['fetches'][0]['body'],
+                         self.HEADER +
+                         '[00:00:05] Alice: First line\n'
+                         '[00:00:20] Carol: Late line\n'
+                         '    (continued) Bob following words\n')
+
+    def test_posts_to_file_url(self):
+        out = self._run(self.ROWS)
+        self.assertEqual(out['fetches'][0]['url'], 'http://127.0.0.1:7791/fixture.md')
+
+    def test_duplicate_row_is_sent_once(self):
+        out = self._run(self.ROWS)
+        self.assertEqual(out['fetches'][0]['body'].count('First line'), 1)
+
+    def test_no_transcript_row_returns_without_fetch(self):
+        out = self._run([])
+        self.assertEqual(out, {'ret': 'no-transcript', 'fetches': []})
 
 
 if __name__ == '__main__':
