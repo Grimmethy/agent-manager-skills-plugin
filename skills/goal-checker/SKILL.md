@@ -87,6 +87,7 @@ Steps 3 and 4 are plain scripts. Steps 5 and 6 are small questions for a local m
 - 2026-12-30: for any worker with a dry-run mode, follow every write path to a mode check; one unguarded helper makes the default run change real data. Prove it with stand-ins in a sealed copy.
 - 2026-12-30: when sorting a group of stuck tasks, save the id list you sorted (an earlier row saved none, so two counts could not be matched), and use the manager's shared cases ledger when the job names it.
 - 2026-12-30: a staleness note (duplicate or similar text) on a parked task is advisory, not the park reason; read needsClarification. Matching titles or prompt text can still be different work: compare the payload fields (digest items, deep-dive community files, the brain-dump id) before calling a duplicate.
+- 2026-12-30: a flag saying every named file is absent is only as good as the root it checked: records from another node carry that node's path. Check the files against the default branch of the owning repo and of the sibling repos before trusting a retire advice.
 
 ## Automated
 (none yet)
