@@ -90,6 +90,7 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-30: a chat that says it is near a compaction gets a small next piece.
 - 2026-12-30: the terminal's way of working since 10:55Z: the chat that finds a fault also writes the fix (a patch in its own scratch folder with a test that fails without it, filed, premium only when it blocks) and never records the merge verdict on its own patch; a different chat reads it (the two reading roles read each other's). Money, public posts, deletes, switching things on and loosening a check still go to the owner; merges of safety code and restarts stay with the terminal. Put this into each hand-over text, and tell the chat what another chat already found about the same subject.
 - 2026-12-30: when a second reading leads the terminal to replace a branch, check whether a repair a chat filed against the old branch is now redundant and note it for the terminal; a queued duplicate still gets built.
+- 2026-12-30: a hand-over that says 'correct the queued task' gets the record edited by hand, which the roles may not do. Say how: a dashboard control, or a follow-up task that names the one it replaces; repeat 'edit no queue record by hand' in any job that touches a queued task.
 
 ## Automated
 (none yet)
