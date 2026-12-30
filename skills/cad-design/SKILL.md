@@ -106,3 +106,5 @@ Owner, 2026-12-30: "If you have an end goal in mind when working in the future y
 
 ## Automated
 (none yet)
+- 2026-12-30 (browser game on a phone): a button wired with `onclick` does nothing while another finger holds the walking stick (a phone sends no click for a second touch), so jump, dodge and kick "only worked standing still". Action buttons start on `pointerdown`; test them with TWO real touches (browser protocol `Input.dispatchTouchEvent`), never with one click.
+- 2026-12-30 (home screen icon): Chrome installs a page only from https. On the tailnet that is `tailscale serve --bg --https=<port> http://127.0.0.1:<port>`, which needs the owner's admin password once. Saved data belongs to one address: moving to https needs a link that carries it along. Serve it from a systemd user service, not from a session's background task.
