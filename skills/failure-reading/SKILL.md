@@ -60,6 +60,9 @@ None of its own. Traps and worked lessons: `references/traps.md`.
 - 2026-12-30 (session e3d67ffa): a rewritten task's earlier words are in its history (stage manager-action-rewrite-old); judge a past stop against those, not against today's text. An amend leaves no old copy, and the last step of a split carries the request's record with its text replaced.
 - 2026-12-30 (session e3d67ffa): when a refusal should already be excused by an existing exemption, check what the exemption reads from the record. The record keeps only the first 40 tool calls of an attempt (listTruncated), so a word printed by a later command was refused as made up.
 - 2026-12-30 (session e3d67ffa): a kept draft text is the latest attempt, not the refused one; to judge an older refusal look in the worklog's commands, and count what cannot be told as its own group.
+- 2026-12-30 (First Failure chat): a review refusal often has two votes with different reasons. Check each claim about code against the repo (several were false: a helper said missing that exists, a doc read backwards), and before calling the refusal wrong check that the second reason does not stand by itself.
+- 2026-12-30 (First Failure chat): before blaming the model, ask whether the request could be met at all: a gap the checker names that no test can close (its mutant check covers one language only), a criterion that demands a file pass which already fails on the base, or a model call whose prompt was built from a field nothing sets (print the built prompt for one real record).
+- 2026-12-30 (First Failure chat): when globbing queue records by id, leave out the worklogs and node-packages folders, or the first match is not the task record.
 
 ## Automated
 (none yet)
