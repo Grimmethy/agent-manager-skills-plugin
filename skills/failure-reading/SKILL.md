@@ -63,6 +63,9 @@ None of its own. Traps and worked lessons: `references/traps.md`.
 - 2026-12-30 (First Failure chat): a review refusal often has two votes with different reasons. Check each claim about code against the repo (several were false: a helper said missing that exists, a doc read backwards), and before calling the refusal wrong check that the second reason does not stand by itself.
 - 2026-12-30 (First Failure chat): before blaming the model, ask whether the request could be met at all: a gap the checker names that no test can close (its mutant check covers one language only), a criterion that demands a file pass which already fails on the base, or a model call whose prompt was built from a field nothing sets (print the built prompt for one real record).
 - 2026-12-30 (First Failure chat): when globbing queue records by id, leave out the worklogs and node-packages folders, or the first match is not the task record.
+- 2026-12-30 (First Failure chat): a "design question" that is half a sentence is usually a pass that stopped on a full context, not a question. The plain requeue route refuses adhoc tasks in needs-clarification; answer through POST /api/task/needs-clarification/<id>/answer (body: answer, project) and say what is already on main.
+- 2026-12-30 (First Failure chat): before blaming the builder or the planner, read the length of promptContext.rawText. An automatic requeue can leave only its own note there, and the build then invents file names that a plan check refuses again and again.
+- 2026-12-30 (First Failure chat): a claim-repeat block is a symptom; read the outcome before it. A review rejection clears the draft and writes only "requeued", so the guard counts those claims as having no result.
 
 ## Automated
 (none yet)
