@@ -84,6 +84,10 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-30 (manager chat): grouping stuck tasks: the last history note is often a later advisory (a staleness flag), not why the task is parked, and a `blockedReason` or question can be empty. Say in the job that the grouping is by recorded note only and have the chat check a sample. Save each group's record paths to a file and put the file in the job.
 - 2026-12-30: ask the owner only about money, public posts, deletes, permissions, private data, product choices and loosening a check. A technical choice goes to the terminal with a recommendation; a question a chat wrote for the owner that is technical is corrected, not repeated.
 - 2026-12-30: when a chat says it added a note or sighting, look for it on the record before passing it on; one could not be found.
+- 2026-12-30 (manager chat): an unread count of 0 means every stuck task was read, not fixed. Say that to the owner with the numbers still waiting. In six large rounds only a few tasks could be sent back; most needed a code repair, a corrected task or a decision.
+- 2026-12-30: a merged release entry reaches each project only at its next sweep pass, hours under load. "None released yet" is not a fault; do not requeue by hand.
+- 2026-12-30: the terminal adds pieces as new dated sections in its state note. Count the sections each round and read every new one, not only the last: two pieces stood in two sections.
+- 2026-12-30: a chat that says it is near a compaction gets a small next piece.
 
 ## Automated
 (none yet)
