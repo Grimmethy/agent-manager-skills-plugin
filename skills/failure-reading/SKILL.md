@@ -66,6 +66,8 @@ None of its own. Traps and worked lessons: `references/traps.md`.
 - 2026-12-30 (First Failure chat): a "design question" that is half a sentence is usually a pass that stopped on a full context, not a question. The plain requeue route refuses adhoc tasks in needs-clarification; answer through POST /api/task/needs-clarification/<id>/answer (body: answer, project) and say what is already on main.
 - 2026-12-30 (First Failure chat): before blaming the builder or the planner, read the length of promptContext.rawText. An automatic requeue can leave only its own note there, and the build then invents file names that a plan check refuses again and again.
 - 2026-12-30 (First Failure chat): a claim-repeat block is a symptom; read the outcome before it. A review rejection clears the draft and writes only "requeued", so the guard counts those claims as having no result.
+- 2026-12-30 (First Failure chat): to check whether an earlier piece landed, check the repo's default branch name first (several use master; a search on main then silently finds nothing), and a record in done/ with no merge time may have put nothing on the branch.
+- 2026-12-30 (First Failure chat): a builder's "the page is missing" may mean it looked in the wrong folder (a templates folder while the page lives under ui/). Another session may already have filed the prerequisite: read the record's advisory lines and new dependsOn before filing.
 
 ## Automated
 (none yet)
