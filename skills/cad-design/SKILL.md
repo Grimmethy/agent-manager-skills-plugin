@@ -63,6 +63,9 @@ Owner, 2026-12-29: "I'd like to be able to frame out the full build idea. We can
 - 2026-12-29: Blender's realistic renderer does not run on AMD cards older than Vega (the RX 580 is one generation too old); its processor mode works anywhere. A flat-shaded frame took about four times as long as the numpy renderer, so Blender is for light and reflections only.
 - 2026-12-29: output piped through `grep` arrives late: an empty log is not proof that nothing was drawn (I told the owner so and was wrong). Use `grep --line-buffered` or look at the files.
 - 2026-12-29 (session 6f634cc8): lit pictures without Blender: `cad/light.py` in the photo rig repo (numpy; a ring light as 24 small lights, a depth map per light for shadows, the GGX shine formula). Compare light in raw values (Blender EXR to npy), never in finished PNGs: the two programs map brightness differently. Shortcuts for shine were wrong by more than two times; the standard formula matched with no tuning. Fill triangles exactly at pixel centres: scattering random dots leaves about 2% holes that look like dirt.
+- 2026-12-29 (session 6f634cc8): two views of one moment share the same lamp shadow maps (light.py `lamps`, then `shade` per view): a lit frame with both views took 34 s. After splitting a drawing function, draw one old picture again and compare the raw values (biggest change must be 0). Delete the trial frame before the full run: finished frames are skipped, so an old one would end up in the video.
+- 2026-12-29: a light on the camera makes flat glossy faces flare white when they face the lens; rounded parts only show dots. Put at least one flat glossy face in the test scene.
+- 2026-12-29 (owner yes): shared drawing and 3D tools go into the public cadforge repo, not a new repo and not a copy per project.
 
 ## Automated
 (none yet)
