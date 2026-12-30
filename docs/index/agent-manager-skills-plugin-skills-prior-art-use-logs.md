@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `skills/prior-art-use/logs/picks.md` -- A markdown table of prior-art picks with owner answers and a hexx library evaluation.
+- `skills/prior-art-use/logs/picks.md` -- A markdown table listing prior-art picks for feature items with dates, sources, reasons, depth, and usage status.
 <!-- wiki-index:end -->
