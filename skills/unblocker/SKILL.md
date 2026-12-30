@@ -140,3 +140,4 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-30: a scan over every queue's records takes over 10 minutes when disk pressure is up (/proc/pressure/io): start it in the background at the start of the job, read each file once and test for the word before parsing it.
 - 2026-12-30: keep a scratch removal (rm -rf) out of a command that also runs tests: in don't-ask mode the whole command is refused. Use a new folder name instead.
 - 2026-12-30: a scratch copy made with git archive needs 'git init' AND a commit before patching, else 'git diff' holds only new files; check the diff's file list before putting it in a task.
+- 2026-12-30: a replacement task's patch must not add a test file under the same name as the old, still unmerged build adds: the duplicate check answers needs-work. Give the new test its own name.
