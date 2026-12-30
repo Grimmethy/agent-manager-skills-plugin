@@ -85,6 +85,9 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-30 (session aebcf794): before filing "this can be lost", probe what the receiver is actually handed, not only the order of rows: a late answer that looked unused was put in front of the next message by the chat service (my first reading was wrong).
 - 2026-12-30 (session aebcf794): every exact patch in a filed task says "ONE PIECE. Do NOT split. Hand in the code, not a plan." and carries its own promptContext.acceptanceCriteria from its tests (at most 8, under 240 characters each): the planner otherwise cuts it or invents requirements the reviewers refuse on.
 - 2026-12-30 (session aebcf794): chat plugin tests run with HOME and CHAT_HANDLER_STATE both set to scratch folders (a single test module does not load the sandbox and once wrote into the real request list). `node --test` with a file name that does not exist says nothing: compare the test count with the expected one.
+- 2026-12-30 (session aebcf794): a step built from prose after a cut can be inert while its own tests pass (it read rec['rawText']; records keep promptContext.rawText). Read a built step by diffing its added lines against the whole patch, then probe it with a record shaped like a real one.
+- 2026-12-30 (session aebcf794): to file a repair with its own acceptance lines, use src/queue-adhoc-task.js with a prompt context file {"rawText","acceptanceCriteria"} (the whole object is kept); file_friction.py passes rawText only. Keep every patch file: it is what survives a cut.
+- 2026-12-30 (session aebcf794): a scratch copy for agent-manager's Python dashboard tests needs src/ beside python/ (nc-reasons.json), or every endpoint test errors.
 
 ## Automated
 (none yet)
