@@ -111,6 +111,11 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-30: when a job forbids a setting in tests (pipeline folder unset) but a fault only shows with it set, allow an empty scratch folder in the job's own words and ask the chat to say when it used one.
 - 2026-12-30: the rounds message can name a chat as still working while its report is already in (and the reverse): hand pieces only to the named free chats and keep the rest in backlog.md in order, with who may not take each (a writer never reads its own patch).
 - 2026-12-30: never put 'then watch until it is claimed' in a job: waiting prints nothing and the turn is stopped after 20 silent minutes (the work was done, the report was lost). Ask for the action and an immediate read-back, and check the outcome yourself in a later round. After a lost turn, read the records before handing the job over again.
+- 2026-12-30: a patch that adds a new JavaScript file needs its principle P-2 line in the request, or review sends it back once before anyone reads it; say so in the job.
+- 2026-12-30: when the writer of a correction and the writer of the first patch differ, the next reader must have written neither: pick the folder and the reader together before handing either out.
+- 2026-12-30: while a chat still works on a search that may file tasks, do not hand the follow-up pieces of the same subject to another chat: wait for its report, so nothing is filed twice.
+- 2026-12-30: a yes relayed in the hand-over file is the terminal's report of it: act on what it names and nothing more, and tell the owner in one line what is being acted on so they can object.
+- 2026-12-30: keep file searches inside named folders with a time limit; a find over the temp folder outlived the turn's limit and had to be stopped.
 
 ## Automated
 (none yet)
