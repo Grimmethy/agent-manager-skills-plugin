@@ -212,3 +212,4 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-30: an amend works only while a task is unclaimed. A lane often builds the unfit text first, so put 'do not release' in the terminal's file the moment a reading says not fit, and expect the writer to file a replacement.
 - 2026-12-30: a replaced task that is already built (waiting to merge) cannot be archived by a chat: keep its hold, tell the terminal the replacement id, and do not send a second chat at it.
 - 2026-12-30: a reader's folder of notes can hold whole code copies: never search it recursively, name the note files.
+- 2026-12-31 (session d770a02d): say in each reading piece whether the chat may RECORD a merge verdict. "Merge as soon as read fit" was taken as leave to record it, which is releasing a build. The chat writes FIT and the head; the manager records.
