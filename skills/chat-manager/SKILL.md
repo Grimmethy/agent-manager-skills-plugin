@@ -145,6 +145,9 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 
 - 2026-12-31: on the small second login, one Manager, one worker chat and the terminal used up a 5-hour allowance about an hour and a half after the chats started. A chat's stored error is only `true`: the words stand at the end of the failed message's `text` ("hit your 5-hour limit, resets 11:10am"). After the reset turn the rounds off and on, look at what the cut-off piece saved, then hand it out again.
 
+- 2026-12-31: a finished patch in a task is NOT applied by the system: a local model retypes it (exactPatchOf only skips the plan and the cut). Short ones get through; one of 38,000 characters failed three times. Until the apply step is live keep a patch well under 10,000 characters, or hold the task.
+- 2026-12-31: when two builds of one chain meet, read the second against the FIRST as merged: the rounds build asked the limit reader without the time of the error, so "resets 11:10am" always meant tomorrow. Its own tests used a full date and passed.
+
 ## Automated
 (none yet)
 - 2026-12-28 (session d770a02d): since the chat plugin's 0de159e a reply keeps running when the page closes (proved: a 12-minute reply finished whole with the page shut after 40 s). The page may be closed or another chat opened while one works.
