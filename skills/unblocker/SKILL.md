@@ -196,4 +196,4 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-31 (m-327): to check a task cut into a chain against what was asked, the original request is in queue/node-packages/<parent id>.json (record.promptContext.rawText); the parent record itself now holds only the last step's text.
 - 2026-12-31 (m-327): a task or chain step that asks a test to run scripts/stop.sh or scripts/launch.sh is unsafe with any HOME: stop.sh also kills by `pgrep -f` pattern (workers, reviewers, dashboard) across the machine, and launch.sh starts the real pipeline. Say so before it is drafted.
 - 2026-12-31 (m-327): a build stopped by a full context: read queue/worklogs/<id>.json (tiers[].calls[] has args and resultBytes) and total the bytes by kind before naming a cause; whole-file reads and whole test-file output usually outweigh any single call.
-
+- 2026-12-31 (m-329): filing with --replaces and --feature-slug does not change the Feature Forge checklist line: it still names the old task id. Say so in the report.
