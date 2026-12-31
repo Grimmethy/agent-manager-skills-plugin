@@ -90,5 +90,7 @@ Owner, 2026-12-30: "If you have an end goal in mind when working in the future y
 - 2026-12-30: round shapes need `soft=soften(T, group)` in cadforge `ring_light`, or the flat facets show. Averaging must compare the faces pair by pair: an area-weighted mean let light bleed round a sharp edge beside a large face; a test with a box beside a floor caught it. A test fold must not be symmetrical to the light.
 - 2026-12-30 (session 6f634cc8): cadforge ring_light's `half` is half the picture's WIDTH in degrees, not a size: half = degrees(atan(scene width / 2 / camera distance)). Good pictures go to the second machine (idle, about a minute or two for five figures at detail .7) while the main one is loaded.
 
+> **Note:** Lessons on code characters, moving a character, swappable parts, fights, camera and touch controls, game pages, phone buttons, picture runs and things that break apart have moved to the game building skill. See `skills/game-building/SKILL.md`.
+
 ## Automated
 (none yet)
