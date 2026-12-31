@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `skills/inventory-management/SKILL.md` -- It describes inventory intake steps, scripts, and lessons for handling trade miniatures.
+- `skills/inventory-management/SKILL.md` -- The file describes inventory management steps including capture, entry, filing, marketing, and scripts.
 <!-- wiki-index:end -->
