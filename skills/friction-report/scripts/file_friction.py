@@ -17,6 +17,7 @@ def add(repo,title,premium,why,keys,text): T.append(dict(repo=repo,title=title,p
 # tasks.json = [{"repo": "<project label in agent-manager projects.json>", "title": "...", "premium": true|false, "why": "one line: why premium or not",
 #                "keys": ["two words or phrases used to look for an open task that already covers it"], "text": "the task text: SAW / COST / WANTED / ACCEPTANCE",
 #                optional "dependsOn": ["<task id in the SAME repo>", ...] (cross-repo dependsOn is not supported yet),
+#                optional "replaces": ["<id of a task in the SAME repo that this one replaces>", ...] (the duplicate gate passes over it; recorded on the new task),
 #                optional "blocks": ["<task id or Feature Forge feature name this fix unblocks>", ...], optional "severity": "red"|"orange"|"yellow"}]
 # Every task is filed as kind friction. The Work queue and dispatch put a fix above a feature only when `blocks` names that feature or a task of it
 # (owner 2026-12-14): a fix that names nothing sits below all features. severity: red blocks work now, orange blocks something not urgent, yellow blocks nothing.
@@ -37,7 +38,7 @@ def p4_ok(text):
     return bool(parts) and all(re.search(r'caught by\s*[^,\s].*goes to\s*\S',c,re.I) for c in parts)
 for t in T:
     if not p4_ok(t['text']): print(f"WARNING: no usable P-4 line in '{t['title'][:60]}': its plan can be parked. Add one line: {P4_FORM}; ... or 'P-4: no new failure state: <reason>'",file=sys.stderr)
-for t,src in zip(T,json.load(open(args[0]))): t.update({k:src[k] for k in ("kind","where","dependsOn","blocks","severity") if src.get(k)})   # optional gate fields
+for t,src in zip(T,json.load(open(args[0]))): t.update({k:src[k] for k in ("kind","where","dependsOn","blocks","severity","replaces") if src.get(k)})   # optional gate fields
 # The dedupe gate (missing-trigger sweep FF-1, owner grill 2026-12-08 Q10): one fingerprint ledger shared with the sweep. A known failure (same kind + where)
 # or a strong match (every key in one open record) is a SIGHTING on that task, not a new filing; repeat sightings raise its priority (FF-2).
 # Optional per entry: "kind" (default workaround) and "where" (the file, route or stage; default the first key). Skipped, with a note, until the gate is merged.
@@ -47,8 +48,9 @@ def gate(cmd,obj):
     try: r=subprocess.run(['node',GATE,cmd,json.dumps(obj)],capture_output=True,text=True,timeout=int(os.environ.get('DEDUPE_GATE_TIMEOUT') or 120))
     except subprocess.TimeoutExpired: return {'error':'the dedupe gate did not answer in time (not run for this entry; any matches listed with it come from this script search of the queues)'}   # one slow gate must not end the run (friction row 2731); the limit stays 120 s unless a test sets it
     try: return json.loads(r.stdout.strip().splitlines()[-1])
-    except Exception: return {'error':(r.stderr or r.stdout)[:160]}
-def finding(t): return {'kind':t.get('kind') or 'workaround','where':t.get('where') or t['keys'][0],'repo':t['repo'],'keys':t['keys'],'title':t['title'],'whatSeen':t['title'],'by':RF,'blocksWork':t['premium']}
+    except Exception: return {'error':(r.stderr or r.stdout)[:160] or f'no answer, exit {r.returncode}'}
+def replaced(t): r=t.get('replaces') or []; return [i.strip() for i in (r.split(',') if isinstance(r,str) else r) if i.strip()]
+def finding(t): return {**({'replaces':replaced(t)} if replaced(t) else {}),'kind':t.get('kind') or 'workaround','where':t.get('where') or t['keys'][0],'repo':t['repo'],'keys':t['keys'],'title':t['title'],'whatSeen':t['title'],'by':RF,'blocksWork':t['premium']}
 out=[]
 for t in T:
     p=P[t['repo']]; q=p['pipelineDir']+'/queue'
@@ -74,6 +76,10 @@ for t in T:
         gl=f"gate: SIGHTING on {g['taskId']}" if g.get('action')=='sighted' else (f"gate: new (closest {(g.get('closest') or {}).get('id')})" if g.get('action')=='file' else f"gate: {g.get('error')}")
         out.append((t['repo'],t['title'][:70],'CHECK ONLY, not filed | '+gl,'',dup)); continue
     g=gate('check',finding(t))
+    # A kind the ledger does not know means no duplicate check ran at all: nothing is filed for this entry (leave "kind" out, or name a registered one).
+    if 'unknown finding kind' in str(g.get('error') or ''):
+        out.append((t['repo'],t['title'][:50],f"FAILED, not filed: {g['error']}",'',dup)); continue
+    unchecked=f" | duplicate gate NOT run: {g['error']}" if g.get('error') else ''
     if g.get('action')=='sighted':
         lost=' (blocks NOT added to it)' if t.get('blocks') else ''
         out.append((t['repo'],t['title'][:50],f"SIGHTED {g['taskId']} ({g.get('sightings')} sightings), not filed{lost}",'',dup)); continue
@@ -84,6 +90,7 @@ for t in T:
     if t.get('dependsOn'): cmd+=['--depends-on',','.join(t['dependsOn'])]
     if t.get('blocks'): cmd+=['--blocks',t['blocks'] if isinstance(t['blocks'],str) else ','.join(t['blocks'])]
     if t.get('severity'): cmd+=['--severity',t['severity']]
+    if replaced(t): cmd+=['--replaces',','.join(replaced(t))]
     r=subprocess.run(cmd,cwd=AM,env=env,capture_output=True,text=True,timeout=120)
     m=re.search(r'queued adhoc task:\s*(\S+\.json)',r.stdout)
     if not m: out.append((t['repo'],t['title'][:50],'FAILED',(r.stderr or r.stdout)[:160])); continue
@@ -98,6 +105,6 @@ for t in T:
     rec=json.load(open(back[0])) if back else {}
     if t['premium']: prem='yes' if rec.get('premiumPriority') else 'NOT SET'
     blocked=','.join(rec.get('blocks') or []) or ('nothing: it sits below all features' if t['premium'] else 'nothing')
-    out.append((t['repo'],tid,f"premium: {prem} | blocks: {blocked}",t['why'],t['dup']))
+    out.append((t['repo'],tid,f"premium: {prem} | blocks: {blocked}{unchecked}",t['why'],t['dup']))
 json.dump(out,open(value('WORK', missing='{WORK}')+'/friction/filed.json','w'),indent=1)
 for o in out: print(o[0],'|',o[1][-70:],'|',o[2],'| similar open:',o[4] if len(o)>4 else '')

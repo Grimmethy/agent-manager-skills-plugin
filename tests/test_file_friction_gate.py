@@ -54,6 +54,39 @@ class GateDoesNotAnswer(unittest.TestCase):
         self.assertEqual(out.count('entry '), 2, out)
         self.assertIn('gate:', out)
 
+    def file(self, gate_js, **extra):
+        am = self.tmp / 'am' / 'src'
+        am.mkdir(exist_ok=True)
+        (am / 'queue-adhoc-task.js').write_text(
+            "const fs=require('fs'),p=require('path');const f=p.join(process.env.AGENT_MANAGER_PIPELINE_DIR,'queue','pending','adhoc-new.json');"
+            "fs.writeFileSync(f,JSON.stringify({argv:process.argv.slice(2)}));console.log('queued adhoc task: '+f);")
+        entry = dict(repo='proj', title='entry', premium=False, why='t', keys=['zz one', 'zz two'], text='SAW', **extra)
+        (self.tmp / 'tasks.json').write_text(json.dumps([entry]))
+        gate = self.tmp / 'gate.js'
+        gate.write_text(gate_js)
+        self.env['DEDUPE_GATE_BIN'] = str(gate)
+        run = subprocess.run([sys.executable, str(FILER), str(self.tmp / 'tasks.json')], env=self.env, capture_output=True, text=True, timeout=60)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        new = self.tmp / 'proj' / 'queue' / 'pending' / 'adhoc-new.json'
+        return run.stdout, json.loads(new.read_text())['argv'] if new.exists() else None
+
+    def test_replaces_reaches_the_gate_and_the_filing(self):
+        seen = self.tmp / 'seen.json'
+        out, argv = self.file("if(process.argv[2]==='check')require('fs').writeFileSync(%s,process.argv[3]);console.log(JSON.stringify({action:'file',fingerprint:'fp:a|b'}))" % json.dumps(str(seen)),
+                              replaces=['adhoc-open-one'])
+        self.assertEqual(json.loads(seen.read_text())['replaces'], ['adhoc-open-one'])
+        self.assertEqual(argv[argv.index('--replaces') + 1], 'adhoc-open-one', out)
+
+    def test_an_unknown_kind_files_nothing(self):
+        out, argv = self.file("console.log(JSON.stringify({error:'gate: unknown finding kind x'}));process.exit(2)", kind='x')
+        self.assertIsNone(argv, out)
+        self.assertIn('not filed', out)
+
+    def test_a_gate_that_cannot_answer_files_and_says_so(self):
+        out, argv = self.file('process.exit(3);')
+        self.assertIsNotNone(argv, out)
+        self.assertIn('duplicate gate NOT run', out)
+
 
 if __name__ == '__main__':
     unittest.main()
