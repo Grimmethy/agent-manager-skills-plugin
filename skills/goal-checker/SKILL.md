@@ -110,6 +110,7 @@ Steps 3 and 4 are plain scripts. Steps 5 and 6 are small questions for a local m
 - 2026-12-30 (session chat-1798459951-e046c344): a fix that makes a program re-read a settings file is probed with a line REMOVED or commented out, not only set to off; and search the repo for a loader that already does it before judging the patch's own.
 - 2026-12-30 (session chat-1798459951-e046c344): when checking whether you wrote part of a build handed to you, compare the added lines of its patch with your filed correction diffs before reading it; matching lines mean skip it.
 - 2026-12-30 (session chat-1798459951-e046c344): a new test box hides folders: for every program the caller starts by path (an interpreter, a tool, a linked dependency folder), follow its links and check the target is still visible inside.
+- 2026-12-30 (session chat-1798459951-e046c344): to compare replayed test runs with stored ones, take the whole branch (merge-base with main, or of the merge commit's first parent), not the last commit only; symlinked node_modules and .venv from the live checkout stay read-only in a test box and match production.
 
 ## Automated
 (none yet)
