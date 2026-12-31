@@ -129,6 +129,9 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-31: read a failed chat's error from its END: the start is ten lane warnings, the cause ("You've hit your weekly limit, resets ...") is the last sentence. The service takes it for a short rate limit because the text holds 429 (repair chain filed 2026-12-31: limit wording, rounds go on after a reset, cut-off pieces sent again, allowance spread over the week; plus merge rule step 2 in pipeline-ops). Trim the limit lines above when those are live.
 - 2026-12-31: a finished patch that review refused once is planned from nothing on its next try ("plan-not-skipped-named-change: unnamed-criterion") and can park as "Plan pass degenerate: truncated". Seen on merge rule step 1; cause not yet found.
 
+- 2026-12-31: running the chats on the second node's login. The chat service can switch accounts per chat (accounts.json: label, host, tokenFile; the swap route; a swap starts a fresh Claude session from the transcript), but only one account is registered, and it reads a token file on the primary node. Owner's rule (Feature Forge entry accounts-a-profession-can-be-pinned-..., 2026-12-16): the second node's credential stays there, and accounts switch only when a limit is hit. So a copied token needs the owner's new yes; the planned way is that entry's FF-3 (not filed yet). That login is a smaller plan and also carries the session that manages the chats: four chats there can stop the manager too.
+- 2026-12-31: a task that vanishes from the top of dispatch-queue.json to its end has usually been claimed: look at claimedBy in the row before worrying.
+
 ## Automated
 (none yet)
 - 2026-12-28 (session d770a02d): since the chat plugin's 0de159e a reply keeps running when the page closes (proved: a 12-minute reply finished whole with the page shut after 40 s). The page may be closed or another chat opened while one works.
