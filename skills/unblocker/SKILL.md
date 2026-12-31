@@ -90,6 +90,7 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-30 (session aebcf794): a scratch copy for agent-manager's Python dashboard tests needs src/ beside python/ (nc-reasons.json), or every endpoint test errors.
 - 2026-12-30 (session aebcf794): a test that fails with your patch: run it alone and run the module on the base several times before calling it yours (one chat rounds test fails about one run in three on master).
 - 2026-12-30 (session aebcf794): holding self-starting chat turns means gating where a piece is marked as being sent (drain, rounds, kept messages, answer replies), not in stream_message: a refused hand-over stays queued and the drain loop would spin.
+- 2026-12-31: a file pattern on a task's 13-digit id also matches its successors (their names end '...replaces-<old id>-<own id>'): match the END of the name (`*-<id>.json`) before reading a date or a merge off a record.
 
 ## Automated
 (none yet)
