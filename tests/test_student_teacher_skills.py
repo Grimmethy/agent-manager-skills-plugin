@@ -5,6 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ROLES = {'student': 'Student', 'teacher': 'Teacher'}
+REQUIRED = ['Purpose', 'Duties', 'Rules', 'Neighbours']
 
 
 def text(name):
@@ -16,15 +17,25 @@ def section(name, title):
     return m.group(1).strip() if m else ''
 
 
+def required_order(headings):
+    return [h for h in headings if h in REQUIRED] == REQUIRED
+
+
 class StudentTeacherSkills(unittest.TestCase):
     def test_sections_in_order_and_no_parents(self):
         for name, label in ROLES.items():
             with self.subTest(name):
-                self.assertEqual(re.findall(r'^## (.+)$', text(name), re.M), ['Purpose', 'Duties', 'Rules', 'Neighbours'])
+                self.assertTrue(required_order(re.findall(r'^## (.+)$', text(name), re.M)))
                 self.assertIn(f'# {label} (role)', text(name))
                 front = text(name).split('---')[1]
                 self.assertIn(f'name: {name}\n', front)
                 self.assertNotIn('parents:', front)
+
+    def test_required_sections_missing_or_out_of_order_fail(self):
+        self.assertFalse(required_order(['Purpose', 'Duties', 'Rules']))
+        self.assertFalse(required_order(['Purpose', 'Rules', 'Duties', 'Neighbours']))
+        self.assertFalse(required_order(['Purpose', 'Duties', 'Rules', 'Neighbours', 'Rules']))
+        self.assertTrue(required_order(['Purpose', 'Duties', 'References', 'Rules', 'Neighbours', 'On trial', 'Learned']))
 
     def test_every_duty_names_a_skill_or_an_open_slot(self):
         for name in ROLES:
