@@ -116,6 +116,7 @@ New lessons go where the reader looks: a failure trap in `failure-reading`, a pi
 - 2026-12-31 (First Failure chat): the amend route refuses an adhoc-shaped task in needs-clarification (400, record unchanged) unless the same body also carries causeFixed with what was fixed; then it amends and sends it back to adhoc. Do not use /answer for this: it records a human decision.
 - 2026-12-31 (First Failure chat): a claim from the dispatch queue has no lease row: look in ~/.local/state/agent-manager/dispatch-queue.json (claimedBy) and the record's leasedTo, not claim-ledger.json or nodes/leases.json. A node holds such a claim for as long as the record sits in its node-outbox.
 - 2026-12-31 (First Failure chat): a size-limited disk walk over many repos can pass the 200 s foreground limit on the primary node's disk; start name checks with one os.scandir pass per named folder at a small depth, not one walk per project plus extras.
+- 2026-12-31 (First Failure chat): who decided what on a branch over time is in the task record's history (stage branch-verdict, the source in brackets), not only in queue/branch-verdicts.json, which keeps one row per head. Read it before repeating someone's account of which verdict replaced which.
 
 ## Automated
 - 2026-12-04: lane feeder, 5-minute wake loop, one-task cloud pins, merge_carry bypass -> overseer FF-13/FF-14/FF-23, merge loop.
