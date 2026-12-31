@@ -134,6 +134,10 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 
 - 2026-12-31: a second login for the chats, on the owner's yes (they made the token themselves): `claude setup-token` in the owner's own terminal, never through this session; the token goes into an empty file with mode 600; check only its shape (one line, known start, no spaces), prove it with one tiny `claude -p` call, copy it over ssh into the chat plugin's config folder, `accounts.add` (the old account stays live), then POST api/chat/<id>/swap with provider, model and account for each chosen chat. Tell the Manager in state.md which chats may get work: the others still fail on the old login.
 
+- 2026-12-31: try a fix that reads a message on the REAL messages before merging (search the session records for the wording): the weekly limit fix read only a full date, while nearly every stored limit message says just "resets 10pm" or "resets Dec 26, 11am".
+- 2026-12-31: merge test commands: the chat plugin's route tests need the agent-manager .venv python (Flask); agent-manager's src/local-draft-*.test.js need AGENT_MANAGER_REPO_ROOT set to an empty scratch folder. Both look like a broken build otherwise.
+- 2026-12-31: the depends-on route takes one id in `taskId`, not a list. Link a follow-up BEFORE the merge of what it follows: the merge releases the waiting task within a minute.
+
 ## Automated
 (none yet)
 - 2026-12-28 (session d770a02d): since the chat plugin's 0de159e a reply keeps running when the page closes (proved: a 12-minute reply finished whole with the page shut after 40 s). The page may be closed or another chat opened while one works.
