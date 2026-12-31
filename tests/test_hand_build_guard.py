@@ -136,6 +136,41 @@ class HandBuildGuardTest(unittest.TestCase):
         self.assertNotEqual(rec.returncode, 0)
         self.deny_reason(self.hook(os.path.join(self.proj_a, 'src', 'app.py')))
 
+    def test_nested_work_copy_takes_the_longest_root(self):
+        copy = os.path.join(self.proj_a, 'copy')
+        os.makedirs(copy)
+        self.write_registry([self.proj_a, copy])
+        self.record(self.proj_a, 'yes, edit proj-a directly')
+        reason = self.deny_reason(self.hook(os.path.join(copy, 'src', 'app.py')))
+        self.assertIn('hand_build_guard.py record --root %s' % copy, reason)
+        self.assertEqual(self.history()[-1]['root'], copy)
+
+    def test_exempt_folders_pass(self):
+        for folder in ('skills', 'notes', 'scratch', 'helpers'):
+            with self.subTest(folder=folder):
+                self.assert_passes(self.hook(os.path.join(self.proj_a, folder, 'tool.py')))
+                self.assertEqual(self.history()[-1]['decision'], 'exempt-pass')
+
+    def test_non_source_extensions_pass(self):
+        for name in ('README.md', 'data.json'):
+            with self.subTest(name=name):
+                self.assert_passes(self.hook(os.path.join(self.proj_a, name)))
+                self.assertEqual(self.history()[-1]['decision'], 'not-source-pass')
+
+    def test_entry_without_repo_root_lets_the_edit_pass_with_one_line(self):
+        with open(self.registry, 'w', encoding='utf-8') as fh:
+            json.dump([{'repoRoot': self.proj_a}, {'name': 'orphan'}], fh)
+        proc = self.hook(os.path.join(self.proj_a, 'src', 'app.py'))
+        self.assert_passes(proc)
+        self.assertEqual(len(proc.stderr.strip().splitlines()), 1)
+        self.assertEqual(self.history()[-1]['decision'], 'fail-open')
+
+    def test_recorded_entry_without_words_does_not_pass(self):
+        os.makedirs(os.path.dirname(self.state))
+        with open(self.state, 'w', encoding='utf-8') as fh:
+            json.dump({self.proj_a: [{'words': '', 'time': 'x', 'session': ''}]}, fh)
+        self.deny_reason(self.hook(os.path.join(self.proj_a, 'src', 'app.py')))
+
     def test_consumer_is_declared_in_the_readme(self):
         with open(os.path.join(REPO, 'README.md'), encoding='utf-8') as fh:
             readme = fh.read()
