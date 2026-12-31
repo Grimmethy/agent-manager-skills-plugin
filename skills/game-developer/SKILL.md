@@ -18,6 +18,7 @@ Owner, 2026-12-30: "This is foundation work that would be good to do before we g
 - Combat and rules: no skill yet
 - Places and the hex arena: no skill yet
 - Playtesting at phone size: chrome-ui-session (phone layout at 375 px)
+- Films and pictures of the game: this skill (Making a film, below); posting them: community-posts
 - Recording the work in Feature Forge before and after a build: ff-entry-update, feature-manager
 - Joining the arena with WorldForge: open, waits for the owner
 
@@ -27,6 +28,21 @@ Owner, 2026-12-30: "This is foundation work that would be good to do before we g
 - The phone game is sideways.
 - Class outfits are looks only.
 - Only open rules (SRD 5.1) and own art in public.
+- True Strike is one d20 with the spellcasting modifier in place of the weapon's, to hit and for damage; it is not advantage. Advantage (two dice) comes only from an opening: a target wide open or netted.
+- Hooble is for the owner only: a film for others uses an ordinary character.
+
+## Making a film
+1. Serve the game from a worktree on 127.0.0.1:8794 (its own serve.py) and start a headless browser on the second node with remote debugging on port 9333 and its own profile folder; one ssh connection forwards 9333 here and 8794 there.
+2. `film.py find 1 60` plays takes and prints for each: kills by bow and by sword, lowest health, distance from the hovel at the weapon change. Pick one that tells the story asked for and where the player stays up.
+3. `film.py shoot SEED OUTDIR 0 450` and `... 450 900` side by side in the background, then `cmp` the two sound logs: equal means both drew the same fight.
+4. `filmsound.py OUTDIR/sound-0.json film.wav 30`, then join with ffmpeg in the background.
+5. Look at a contact sheet of the frames, check length, frame count and loudness, and make a small copy (under 10 MB) for posting.
+6. Stop the browser, the tunnel and the server by their own ids. A browser started through its wrapper script leaves the real program running: check that port 9333 is closed.
+7. Show the owner. Posting anywhere needs the owner's yes for that place.
+
+## Scripts
+- `scripts/film.py find FROM TO` | `shoot SEED OUTDIR FIRST LAST`: the director (who walks, aims, swaps weapon, blocks and swings) is the DIRECT text in it; change that for another story.
+- `scripts/filmsound.py LOG OUT SECONDS`: the game's own sounds at their moments through the game's own mix. A session cannot hear it: say so.
 
 ## Neighbours
 - `developer`: the code side of the same work; the Game Developer hands the build to it when a change goes through the pipeline.
@@ -43,3 +59,5 @@ Owner, 2026-12-30: "This is foundation work that would be good to do before we g
 - 2026-12-30: two software-rendered browsers at once is the limit; a third made screenshots time out. Delete the old test pictures first, or a failed run shows last time's picture as if it were new. Step the game inside the page and draw only at the moments to be pictured.
 - 2026-12-30: a film of the game is made from the real game: replace requestAnimationFrame, performance.now and Math.random before the page loads, step 1/30 s at a time, let a small script play, and log each sound with its time for an offline render. A 30 s take runs in 2 s, so try many seeds and film the best. A headless browser on the second machine's graphics card, reached through an ssh tunnel with connect_over_cdp, draws it without loading the main machine.
 - 2026-12-30: a film take only repeats exactly when each take starts on a fresh page and every started load (weapon change, new goblin) is awaited before the next step. Then two windows can each draw half the frames; compare their sound logs to prove both played the same fight. Render the sound on the second machine too, join pictures and sound in the background (nine seconds of film took 105 s on the busy main machine), write fade lengths as 0.5, and make a copy under 10 MB for Discord and browser uploads (30 MB is the limit for sending to the owner).
+- 2026-12-30 (session 6f634cc8): owner: True Strike "gives the equivalent of advantage ... It should use the characters spell casting modifier instead of the weapons standard modifier". A spell or feat named after a D&D one is built from the rule text, not from memory of what it roughly does: older and newer editions differ, so name the version and ask when they do. When a stat does not exist yet, use a stand-in, put it in one function (`casting`), and tell the owner what stands in and who gains nothing yet (a plain human has +0).
+- 2026-12-30: the first films failed as a story, not as pictures: the sword came out 9 m from the hovel and the player ran out of breath. Print what the story needs (who fell to which weapon, where the change happened) for each take, and fix the director before drawing any frame.
