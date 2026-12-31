@@ -19,6 +19,7 @@ base. Prints ONE line `PHASE <phase> ...` first, then details. Phases:
   verdict-discard branch verdict discard
   merged          the branch is an ancestor of the base (or the record says merged)
   done-nobranch   done, no branch (noop, direct-to-main, recorded)
+  dashboard-unreachable   the dashboard could not be read and the branch is not proven merged: not branch-gone
 """
 import json, os, subprocess, sys, urllib.request
 # Machine values come from skill-config (agent-manager-skills-plugin, principle P-22): the repo's scripts/ folder when this skill
@@ -76,11 +77,15 @@ def find_records(fragment, label=None):
     return out
 
 
+class DashboardUnreachable(Exception):
+    """The dashboard could not be read (down, timeout, bad answer). Not the same as an empty answer."""
+
+
 def api(path):
     try:
         return json.load(urllib.request.urlopen('http://localhost:7420' + path, timeout=60))
-    except Exception:
-        return None
+    except Exception as e:
+        raise DashboardUnreachable(str(e))
 
 
 def git(repo, *args):
@@ -151,7 +156,12 @@ def compute(fragment, label=None, _expand=True):
             phase = 'applied'
             base = None
             repo = proj.get('repoRoot')
-            rows = api('/api/git/unmerged-branches?projects=all') or []
+            # a failed read is NOT an empty list: it must not be reported as "not on the list" (branch-gone)
+            dashboard_ok = True
+            try:
+                rows = api('/api/git/unmerged-branches?projects=all') or []
+            except DashboardUnreachable:
+                rows, dashboard_ok = [], False
             rows = rows.get('branches', []) if isinstance(rows, dict) else rows  # 2026-12-08: route returns {branches, scan}
             row = next((r for r in rows if r.get('branch') == branch), None)
             if row:
@@ -180,14 +190,14 @@ def compute(fragment, label=None, _expand=True):
                                 r = git(repo, 'log', f'origin/{b}', '--merges', '-F', f'--grep={title}', '-1', '--format=%h %s') if title else None
                                 if r is not None and r.stdout.strip():
                                     hit = r.stdout.strip(); break
-                            phase = 'merged' if hit else 'branch-gone'
+                            phase = 'merged' if hit else ('branch-gone' if dashboard_ok else 'dashboard-unreachable')
                             if hit:
                                 info['mergeCommit'] = hit[:120]
                         else:
                             phase = 'applied'
         if rec.get('mergedAt') and phase in ('done-nobranch', 'applied'):
             phase = 'merged'
-    if info.get('branch') and phase in ('applied', 'verdict-merge', 'verdict-hold', 'verdict-needs-work', 'verdict-discard'):
+    if info.get('branch') and phase in ('applied', 'verdict-merge', 'verdict-hold', 'verdict-needs-work', 'verdict-discard', 'dashboard-unreachable'):
         repo = proj.get('repoRoot')
         base = (info.get('branchVerdict') or {}).get('mainBranch') or ('main' if repo and git(repo, 'rev-parse', '--verify', 'origin/main').returncode == 0 else 'master')
         sha = (git(repo, 'rev-parse', f'origin/{info["branch"]}').stdout.strip() if repo else '')
