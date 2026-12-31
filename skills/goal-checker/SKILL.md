@@ -112,6 +112,7 @@ Steps 3 and 4 are plain scripts. Steps 5 and 6 are small questions for a local m
 - 2026-12-30 (session chat-1798459951-e046c344): a new test box hides folders: for every program the caller starts by path (an interpreter, a tool, a linked dependency folder), follow its links and check the target is still visible inside.
 - 2026-12-30 (session chat-1798459951-e046c344): to compare replayed test runs with stored ones, take the whole branch (merge-base with main, or of the merge commit's first parent), not the last commit only; symlinked node_modules and .venv from the live checkout stay read-only in a test box and match production.
 - 2026-12-30 (session chat-1798459951-e046c344): a test of what a test box hides must name its hidden folder outright (for example under /tmp): a scratch TMPDIR outside the hidden places makes the new test pass with and without the change. For a box that covers settings files, also probe from a repository nested one folder down.
+- 2026-12-31 (session chat-1798459951-e046c344): to compare a build with a read patch, apply the patch to the build's parent commit in a scratch clone and compare `git write-tree` with the head's tree id: equal ids mean equal line for line.
 
 ## Automated
 (none yet)
