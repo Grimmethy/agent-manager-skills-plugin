@@ -118,6 +118,8 @@ Steps 3 and 4 are plain scripts. Steps 5 and 6 are small questions for a local m
 - 2026-12-31 (session chat-1798459951-e046c344): a protective hold on a branch is the verdict route with verdict "hold", source "chat" and the head sha; branch-verdicts.json is keyed branch, then head sha. The amend route takes a blocked task and requeues it; the archive route refuses a done record, so say so and do not work around it.
 - 2026-12-31 (session chat-1798459951-e046c344): a rule keyed on a history line is read by listing every path that writes that line and running the rule on the incident record itself; here the dashboard archive wrote none, so the merged fix did not hold for its own case.
 - 2026-12-31 (session chat-1798459951-e046c344): a redo is read against what master has NOW for its original ask: a Needs-Work redo built from the first request can undo a follow-up merged since (git log the file first). An approved, pending-merge build that must not land gets the protective hold before the rest of the write-up. Pipeline-ops' default branch is main, agent-manager's is master.
+- 2026-12-31 (session chat-1798459951-e046c344): a rule that decides what is thrown away is probed on a real scratch repo with a removal the rival lacks and a line that is part of a longer one. A build that only ever discards less than main is FIT with its holes filed as a follow-up: holding it keeps the worse rule live.
+- 2026-12-31 (session chat-1798459951-e046c344): standing job shape (manager chat): read the one outbox line by id; answer starts 'GoalChecker- '; write goal-checks/m-NNN-*.md, a ledger.jsonl row, needs-terminal.md and chat-handoff/news/mNNN.md; no merge verdict; scratch under /dev/shm/gcNNN removed after.
 
 ## Automated
 (none yet)
