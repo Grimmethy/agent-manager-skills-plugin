@@ -207,3 +207,5 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-31: before believing a claim-contradicts-output rejection, compare it with the record's executedVerification.tests (passedFiles, dependentsUnverified): both votes named a passed test as unfinished.
 - 2026-12-31: a patch or note that quotes the human decision heading with its opening bracket and 'answered' is read by policy-change.js as a person's decision: grep the patch for it before filing.
 - 2026-12-31: a parked adhoc task goes back without a human-decision heading by POST needs-clarification/<id>/requeue with causeFixed, only when the cause really is fixed; then amend it while unclaimed.
+- 2026-12-31: `git stash -u` refuses when a file is only intent-to-add (`git add -N`), so a "base" test run silently keeps the change. Compare against the base in a second `git worktree`, never by stashing.
+- 2026-12-31: a build step that makes no model call must say its tools were off (toolSessionTelemetry.toolsEnabled false), or the empty tool log is tagged worker-infra-fault.
