@@ -23,6 +23,16 @@ Every entry has these fields:
   parents: []
   state: ready
 
+- id: game-developer
+  role: Game Developer
+  parents: [ceo]
+  state: draft
+
+- id: game-building
+  role: Game Building
+  parents: [game-developer]
+  state: draft
+
 - id: act-as-local-agent
   role: Local Agent
   parents: [ceo]
