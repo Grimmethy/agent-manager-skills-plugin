@@ -26,6 +26,14 @@ Skills name no machine, path, host or business (principle P-22). A step that nee
 "PreToolUse": [{"matcher": "Bash|Grep|Glob", "hooks": [{"type": "command", "timeout": 10, "command": "f=\"$(dirname \"$(readlink -f \"$HOME/.local/bin/skill-config\")\")/search_guard.py\"; [ ! -f \"$f\" ] || python3 \"$f\""}]}]
 ```
 
+## Hand-build guard (not installed)
+
+`scripts/hand_build_guard.py` is a Claude Code PreToolUse hook (matcher `Edit|Write|Bash`). It stops an interactive session's first Edit, Write or `git commit` that changes source in a project listed in `projects.json` (work copies included), and says: file it for a lane, or record the owner's words that allow direct work in that project with `python3 -I scripts/hand_build_guard.py record --root <project root> --words "<quote>"`. Lanes, helper agents, skills, notes and scratch folders are never stopped; a missing or malformed registry lets the call through and prints one line. Every decision goes to `history.jsonl` in the machine state folder. It is NOT installed: after the owner has reviewed it, each machine adds this entry to `~/.claude/settings.json`, beside the search guard entry:
+
+```json
+"PreToolUse": [{"matcher": "Edit|Write|Bash", "hooks": [{"type": "command", "timeout": 10, "command": "f=\"$(dirname \"$(readlink -f \"$HOME/.local/bin/skill-config\")\")/hand_build_guard.py\"; [ ! -f \"$f\" ] || python3 -I \"$f\""}]}]
+```
+
 ## Saving a skill edit (every machine)
 
 A session that changes a skill (a Learned line, a step pointer, wording) saves it for every machine with `python3 scripts/skill_commit.py <NAME> -m "<what changed>"`: it commits only `skills/<NAME>/`, refuses on a privacy hit (nothing is committed), rebases onto the remote and pushes. A conflict pushes nothing and leaves the commit local. New skills and reshaping a skill stay pipeline tasks.
