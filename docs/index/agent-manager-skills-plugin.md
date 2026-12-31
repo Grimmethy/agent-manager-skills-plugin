@@ -10,7 +10,7 @@
 - [[doc/index/agent-manager-skills-plugin-root|./]] -- 5 files
 - [[doc/index/agent-manager-skills-plugin-claude-md|claude-md/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-docs-agents|docs/agents/]] -- 1 file
-- [[doc/index/agent-manager-skills-plugin-scripts|scripts/]] -- 14 files
+- [[doc/index/agent-manager-skills-plugin-scripts|scripts/]] -- 17 files
 - [[doc/index/agent-manager-skills-plugin-skills-accountant|skills/accountant/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-act-as-local-agent|skills/act-as-local-agent/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-act-as-local-agent-scripts|skills/act-as-local-agent/scripts/]] -- 2 files
@@ -24,6 +24,8 @@
 - [[doc/index/agent-manager-skills-plugin-skills-backlog-processor-scripts|skills/backlog-processor/scripts/]] -- 3 files
 - [[doc/index/agent-manager-skills-plugin-skills-build-loop|skills/build-loop/]] -- 2 files
 - [[doc/index/agent-manager-skills-plugin-skills-build-loop-scripts|skills/build-loop/scripts/]] -- 10 files
+- [[doc/index/agent-manager-skills-plugin-skills-cad-design|skills/cad-design/]] -- 1 file
+- [[doc/index/agent-manager-skills-plugin-skills-cad-design-scripts|skills/cad-design/scripts/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-ceo|skills/ceo/]] -- 3 files
 - [[doc/index/agent-manager-skills-plugin-skills-ceo-archive-2026-12-21|skills/ceo/archive/2026-12-21/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-ceo-scripts|skills/ceo/scripts/]] -- 1 file
@@ -31,6 +33,8 @@
 - [[doc/index/agent-manager-skills-plugin-skills-character-forge-scripts|skills/character-forge/scripts/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-chat-handler|skills/chat-handler/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-chat-handler-scripts|skills/chat-handler/scripts/]] -- 2 files
+- [[doc/index/agent-manager-skills-plugin-skills-chat-manager|skills/chat-manager/]] -- 1 file
+- [[doc/index/agent-manager-skills-plugin-skills-chat-manager-scripts|skills/chat-manager/scripts/]] -- 2 files
 - [[doc/index/agent-manager-skills-plugin-skills-check-merge-ready-task|skills/check-merge-ready-task/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-check-merge-ready-task-scripts|skills/check-merge-ready-task/scripts/]] -- 4 files
 - [[doc/index/agent-manager-skills-plugin-skills-chrome-ui-session|skills/chrome-ui-session/]] -- 1 file
@@ -59,7 +63,7 @@
 - [[doc/index/agent-manager-skills-plugin-skills-feature-manager-archive-2026-12-21-references|skills/feature-manager/archive/2026-12-21/references/]] -- 2 files
 - [[doc/index/agent-manager-skills-plugin-skills-feature-manager-config|skills/feature-manager/config/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-feature-manager-references|skills/feature-manager/references/]] -- 13 files
-- [[doc/index/agent-manager-skills-plugin-skills-feature-manager-scripts|skills/feature-manager/scripts/]] -- 25 files
+- [[doc/index/agent-manager-skills-plugin-skills-feature-manager-scripts|skills/feature-manager/scripts/]] -- 32 files
 - [[doc/index/agent-manager-skills-plugin-skills-feature-request-handler|skills/feature-request-handler/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-ff-entry-update|skills/ff-entry-update/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-ff-entry-update-scripts|skills/ff-entry-update/scripts/]] -- 3 files
@@ -68,11 +72,15 @@
 - [[doc/index/agent-manager-skills-plugin-skills-first-pass-success-archive-2026-12-21|skills/first-pass-success/archive/2026-12-21/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-first-pass-success-archive-2026-12-22|skills/first-pass-success/archive/2026-12-22/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-first-pass-success-references|skills/first-pass-success/references/]] -- 1 file
-- [[doc/index/agent-manager-skills-plugin-skills-first-pass-success-scripts|skills/first-pass-success/scripts/]] -- 3 files
+- [[doc/index/agent-manager-skills-plugin-skills-first-pass-success-scripts|skills/first-pass-success/scripts/]] -- 4 files
 - [[doc/index/agent-manager-skills-plugin-skills-friction-report|skills/friction-report/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-friction-report-scripts|skills/friction-report/scripts/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-friction-run|skills/friction-run/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-friction-run-references|skills/friction-run/references/]] -- 1 file
+- [[doc/index/agent-manager-skills-plugin-skills-game-building|skills/game-building/]] -- 1 file
+- [[doc/index/agent-manager-skills-plugin-skills-game-building-scripts|skills/game-building/scripts/]] -- 2 files
+- [[doc/index/agent-manager-skills-plugin-skills-game-developer|skills/game-developer/]] -- 1 file
+- [[doc/index/agent-manager-skills-plugin-skills-game-developer-scripts|skills/game-developer/scripts/]] -- 2 files
 - [[doc/index/agent-manager-skills-plugin-skills-goal-checker|skills/goal-checker/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-goal-checker-scripts|skills/goal-checker/scripts/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-gpu-crash-recovery|skills/gpu-crash-recovery/]] -- 1 file
@@ -99,7 +107,7 @@
 - [[doc/index/agent-manager-skills-plugin-skills-plan-split-patterns-scripts-replay|skills/plan-split-patterns/scripts/replay/]] -- 3 files
 - [[doc/index/agent-manager-skills-plugin-skills-post-op|skills/post-op/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-post-op-archive-2026-12-21|skills/post-op/archive/2026-12-21/]] -- 1 file
-- [[doc/index/agent-manager-skills-plugin-skills-post-op-scripts|skills/post-op/scripts/]] -- 1 file
+- [[doc/index/agent-manager-skills-plugin-skills-post-op-scripts|skills/post-op/scripts/]] -- 2 files
 - [[doc/index/agent-manager-skills-plugin-skills-principles|skills/principles/]] -- 3 files
 - [[doc/index/agent-manager-skills-plugin-skills-prior-art-use|skills/prior-art-use/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-prior-art-use-logs|skills/prior-art-use/logs/]] -- 1 file
@@ -114,14 +122,16 @@
 - [[doc/index/agent-manager-skills-plugin-skills-security|skills/security/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-session-startup|skills/session-startup/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-session-startup-archive-2026-12-21|skills/session-startup/archive/2026-12-21/]] -- 1 file
-- [[doc/index/agent-manager-skills-plugin-skills-session-startup-scripts|skills/session-startup/scripts/]] -- 2 files
+- [[doc/index/agent-manager-skills-plugin-skills-session-startup-scripts|skills/session-startup/scripts/]] -- 3 files
 - [[doc/index/agent-manager-skills-plugin-skills-shopkeeper|skills/shopkeeper/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-skill-builder|skills/skill-builder/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-student|skills/student/]] -- 1 file
+- [[doc/index/agent-manager-skills-plugin-skills-student-references|skills/student/references/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-system-optimization|skills/system-optimization/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-system-optimization-scripts|skills/system-optimization/scripts/]] -- 6 files
 - [[doc/index/agent-manager-skills-plugin-skills-teacher|skills/teacher/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-ui-cleanup|skills/ui-cleanup/]] -- 1 file
+- [[doc/index/agent-manager-skills-plugin-skills-unblocker|skills/unblocker/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-uxforge-walkthrough|skills/uxforge-walkthrough/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-vehicle-maintenance-repair|skills/vehicle-maintenance-repair/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-verify-unmerged-branches|skills/verify-unmerged-branches/]] -- 1 file
@@ -129,5 +139,5 @@
 - [[doc/index/agent-manager-skills-plugin-skills-worker-tuning|skills/worker-tuning/]] -- 1 file
 - [[doc/index/agent-manager-skills-plugin-skills-worker-tuning-logs|skills/worker-tuning/logs/]] -- 6 files
 - [[doc/index/agent-manager-skills-plugin-skills-worker-tuning-scripts|skills/worker-tuning/scripts/]] -- 1 file
-- [[doc/index/agent-manager-skills-plugin-tests|tests/]] -- 31 files
+- [[doc/index/agent-manager-skills-plugin-tests|tests/]] -- 37 files
 <!-- wiki-index:end -->
