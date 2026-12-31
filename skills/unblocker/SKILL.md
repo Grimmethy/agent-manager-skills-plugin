@@ -91,6 +91,10 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-30 (session aebcf794): a test that fails with your patch: run it alone and run the module on the base several times before calling it yours (one chat rounds test fails about one run in three on master).
 - 2026-12-30 (session aebcf794): holding self-starting chat turns means gating where a piece is marked as being sent (drain, rounds, kept messages, answer replies), not in stream_message: a refused hand-over stays queued and the drain loop would spin.
 - 2026-12-31: a file pattern on a task's 13-digit id also matches its successors (their names end '...replaces-<old id>-<own id>'): match the END of the name (`*-<id>.json`) before reading a date or a merge off a record.
+- 2026-12-31: a queued task can move while you work on it (pending to approved in minutes, then split into pieces in adhoc). Read its folder again just before amending or retiring it, and retire the parent first, then dependent pieces, then the claimable one.
+- 2026-12-31: a node "holds a task for ever": read the node's own record (`ssh <node>`, read only) before designing anything. The answer was a finished recorded result its sender did not count as a draft (two functions both named `hasDraft` mean different things: rereview-task.js and review-package.js). The primary's intake already handled it.
+- 2026-12-31: `queue-adhoc-task.js --replaces` also finds archived records, so retire first and file after. File with AGENT_MANAGER_REPO_ROOT, _PIPELINE_DIR and _DOMAINS_PATH set from projects.json.
+- 2026-12-31: before a "did I write this task" judgement, search your own ledger and scratch scripts for the task id: cutting a task into pieces or amending it counts as writing it, also for a later redo that carries the same text.
 
 ## Automated
 (none yet)
