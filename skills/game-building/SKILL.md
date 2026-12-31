@@ -18,7 +18,7 @@ Owner, 2026-12-30: "This is foundation work that would be good to do before we g
 6. **Publish with a real picture, then record it in Feature Forge.** Publish only with a picture made from the real game, in the order model files, code, index; then write the build into its Feature Forge entry (skills `ff-entry-update`, `feature-manager`). [stays manual: posting needs the owner's yes for each place]
 
 ## Scripts
-None of its own yet. Shared tools: `cad-design` (cad_kit.py, cadforge `ring_light`) and the film scripts in `game-developer/scripts` (film.py, filmsound.py).
+`scripts/playtest.py URL [--picture FILE] [--stick SELECTOR] [--tap SELECTOR]` plays the page at 812 by 375 with two fingers and prints page errors and failed requests as JSON (exit 0 clean, 1 fault, 2 Playwright missing). Shared tools: `cad-design` (cad_kit.py, cadforge `ring_light`) and the film scripts in `game-developer/scripts` (film.py, filmsound.py).
 
 ## Learned
 - 2026-12-30 (session 6f634cc8): characters from code: a recipe of about 30 knobs (skin, hair, curls, hat, outfit, weapon, height) and a few shape functions (ball, tapering tube along a curve, lathe, ring, thin sheet, spots that follow the face) gave the owner's character and four others from one script in under a second (shapes.py, character.py in the private work folder code-characters). PartCAD is for hard machine parts: it only holds such a figure as a finished mesh and is slow with it. Look at the reference art first, light it from the front below the hat brim, draw a quick preview with few lamps, then the real picture.
