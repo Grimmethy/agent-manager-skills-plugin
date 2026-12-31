@@ -122,6 +122,10 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-30: dashboard Python tests run about six times faster with TMPDIR in their own folder under /dev/shm (removed after); put it in jobs that run them.
 - 2026-12-31: a build that adds a flag to stored verdicts does not cover holds written before it: ask the reader to test old records. Amending a pending task by the route also resets its reject count and last failure note; say so when handing over an amendment.
 
+- 2026-12-31 (owner): the session that manages the auto chats keeps them running and answers when needed; it does not repair a blocker itself but files it. "Improving the system produces exponential returns, whereas fixing the task yourself only solves that one issue the one time." Auto chat improvements are filed premium with a high place, and marked critical when the critical list has a free slot (a standing yes for auto chat improvements only).
+- 2026-12-31: the weekly Claude limit stops everything at once: the running pieces and the next round are stored as failed, the rounds then rest with "its last reply failed or was stopped", and nothing starts them when the limit resets. After a reset: rounds off and on, and have the Manager hand out the failed pieces again (newest state per id in handoffs.jsonl). Look at the login's weekly percentage before blaming a crash; the machine's `plan-usage` journal has it every ten minutes.
+- 2026-12-31: four Sonnet chats in rounds wrote about 5 million output tokens in a day and used up the week two and a half days early. While they cannot run the local lanes still build: use that time to file what blocks them.
+
 ## Automated
 (none yet)
 - 2026-12-28 (session d770a02d): since the chat plugin's 0de159e a reply keeps running when the page closes (proved: a 12-minute reply finished whole with the page shut after 40 s). The page may be closed or another chat opened while one works.
