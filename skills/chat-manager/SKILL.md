@@ -213,3 +213,7 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-30: a replaced task that is already built (waiting to merge) cannot be archived by a chat: keep its hold, tell the terminal the replacement id, and do not send a second chat at it.
 - 2026-12-30: a reader's folder of notes can hold whole code copies: never search it recursively, name the note files.
 - 2026-12-31 (session d770a02d): say in each reading piece whether the chat may RECORD a merge verdict. "Merge as soon as read fit" was taken as leave to record it, which is releasing a build. The chat writes FIT and the head; the manager records.
+- 2026-12-31: a build that says it waits for the owner's yes is not protected by those words, and a reader's release does not ask the owner. When filing or reading such a build, have a hold recorded on its head with a reason starting 'OWNER YES:', again after every rebuild, until the code enforces it. A protective hold is the safe direction; say it is not the owner's answer.
+- 2026-12-31: a verdict recorded on a branch does not by itself put it in the merge loop; after a reading, check that something will actually take the build, and give the terminal the head.
+- 2026-12-31: the archive route sees neither the derived folder nor finished records waiting to merge; do not send a second chat at those, note them for the terminal.
+- 2026-12-31: a long task title is cut in the file name and the number can be missing from it; before saying a task is not there, look by title.
