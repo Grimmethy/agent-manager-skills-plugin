@@ -138,6 +138,11 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-31: merge test commands: the chat plugin's route tests need the agent-manager .venv python (Flask); agent-manager's src/local-draft-*.test.js need AGENT_MANAGER_REPO_ROOT set to an empty scratch folder. Both look like a broken build otherwise.
 - 2026-12-31: the depends-on route takes one id in `taskId`, not a list. Link a follow-up BEFORE the merge of what it follows: the merge releases the waiting task within a minute.
 
+- 2026-12-31: a task with several parts whose text says "Do NOT split" fills the small local builder's context, is "requeued to be split", and loses its last try: four of five parked tasks that day. For anything over one source file let a chat write the finished patch and file that; do not file prose with "ONE PIECE".
+- 2026-12-31: in stalled-task-question.log.jsonl the code top-feature-rank-unreadable only means the task has no ranked feature and no critical link. It is not a broken alarm (nearly reported as one). Look for the question itself in queue/questions.
+- 2026-12-31: a build that wraps commands in another program: run it once for real and read stderr; its unit tests only compared the argument list and missed extra output and a coming change in how dollar signs are treated.
+- 2026-12-31: read a plan that a lane cut from your task before it is built: the watchdog task came back as another mechanism, with a test that ran the stop script. Put "no test runs launch.sh or stop.sh" in every task that touches them.
+
 ## Automated
 (none yet)
 - 2026-12-28 (session d770a02d): since the chat plugin's 0de159e a reply keeps running when the page closes (proved: a 12-minute reply finished whole with the page shut after 40 s). The page may be closed or another chat opened while one works.
