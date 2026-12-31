@@ -120,6 +120,7 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-30: two open tasks that change the same lines break each other's finished patch: ask each reader to check for it; the fix is a replacement task carrying a rebased patch that depends on the first, and the old one is not built.
 - 2026-12-30: resume after a compaction from backlog.md's newest sections and the hand-over file's newest sections; the last job id is the last line of outbox.jsonl, and the chats named free by the rounds message are the only ones to hand to.
 - 2026-12-30: dashboard Python tests run about six times faster with TMPDIR in their own folder under /dev/shm (removed after); put it in jobs that run them.
+- 2026-12-31: a build that adds a flag to stored verdicts does not cover holds written before it: ask the reader to test old records. Amending a pending task by the route also resets its reject count and last failure note; say so when handing over an amendment.
 
 ## Automated
 (none yet)
