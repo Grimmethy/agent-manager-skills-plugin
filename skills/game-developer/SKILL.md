@@ -14,8 +14,8 @@ parents: [ceo]
 Owner, 2026-12-30: "This is foundation work that would be good to do before we get heavy on the game dev." The CEO sets what matters and the limits (skill `ceo`); the Game Developer builds the game side of the system: characters, combat, places, playtests and the record of each build. The code side of the same work follows the `developer` role skill.
 
 ## Duties (one line per duty: the skills that cover it, or "no skill yet")
-- Characters, clothes and creatures from code: character-forge
-- Combat and rules: no skill yet
+- Characters, clothes and creatures from code: character-forge, game-building
+- Combat and rules: game-building
 - Places and the hex arena: no skill yet
 - Playtesting at phone size: chrome-ui-session (phone layout at 375 px)
 - Films and pictures of the game: this skill (Making a film, below); posting them: community-posts
