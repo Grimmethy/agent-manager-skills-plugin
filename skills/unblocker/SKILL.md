@@ -173,3 +173,5 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-30: a safety-box patch is tested in the drafting sandbox too, with a scratch copy that is not under /tmp or a home folder: a box that hides those folders makes a test about hiding a file pass without testing it.
 - 2026-12-30: replay stored builds through a new box from both the real path and a path that goes through a link (find the real one with readlink -f). A dependency folder linked through a symlinked path failed every such run and it was blamed on the build.
 - 2026-12-30: a reading job writes FIT or NOT FIT with the full head; it does not record a merge verdict, even when the job asks for it.
+- 2026-12-31: a command that holds a recursive delete is refused in don't-ask mode, and the whole command with it. Use a new mktemp folder instead of clearing an old one, and leave scratch for later cleanup.
+- 2026-12-31: telling "did not start" from "failed" needs the child's stderr: execFileSync fills e.stderr only when stderr is piped, so a marker check without the pipe calls every failure "did not start". Test a plain failing command.
