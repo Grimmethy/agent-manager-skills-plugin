@@ -95,6 +95,9 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-31: a node "holds a task for ever": read the node's own record (`ssh <node>`, read only) before designing anything. The answer was a finished recorded result its sender did not count as a draft (two functions both named `hasDraft` mean different things: rereview-task.js and review-package.js). The primary's intake already handled it.
 - 2026-12-31: `queue-adhoc-task.js --replaces` also finds archived records, so retire first and file after. File with AGENT_MANAGER_REPO_ROOT, _PIPELINE_DIR and _DOMAINS_PATH set from projects.json.
 - 2026-12-31: before a "did I write this task" judgement, search your own ledger and scratch scripts for the task id: cutting a task into pieces or amending it counts as writing it, also for a later redo that carries the same text.
+- 2026-12-31: never grep a whole `queue/done` for an id (it runs past the time limit and goes to the background): match file names with a glob on the task id; a build's record may be only in `queue/node-packages/` (a copy) while the task is under review on a node.
+- 2026-12-31: "already done" check before a retirement: each ask against origin/master, the asked-for tests run boxed, and for moved front-end code also check the served page loads the new file (two render files had no script tag).
+- 2026-12-31: a manager job that says "exact patch" for a merge or safety rule: search open AND done queues first, then read every path that can reach the same action (an earlier return in the decider can bypass the check you add).
 
 ## Automated
 (none yet)
