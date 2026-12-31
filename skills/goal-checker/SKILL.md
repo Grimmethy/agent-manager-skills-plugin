@@ -116,6 +116,7 @@ Steps 3 and 4 are plain scripts. Steps 5 and 6 are small questions for a local m
 - 2026-12-31 (session chat-1798459951-e046c344): a task that sits in review with only "draft received" in its history is usually waiting in line, not broken: a borrowed review visit takes ONE item, oldest first, projects take turns whatever their backlog, and a project reviews its own premium first. Count every project's queue/review, the items ahead of it, and check the project is in projects.json (one that is not is never visited).
 - 2026-12-31 (session chat-1798459951-e046c344): reading a guard that keys on words: probe the same meaning in other words ("keep X as it is", "no X changes", a curly apostrophe, a bare mention, a second file of the same name) on master and on the branch side by side; a list of "do not" words is never enough, ask for an asking word too.
 - 2026-12-31 (session chat-1798459951-e046c344): a protective hold on a branch is the verdict route with verdict "hold", source "chat" and the head sha; branch-verdicts.json is keyed branch, then head sha. The amend route takes a blocked task and requeues it; the archive route refuses a done record, so say so and do not work around it.
+- 2026-12-31 (session chat-1798459951-e046c344): a rule keyed on a history line is read by listing every path that writes that line and running the rule on the incident record itself; here the dashboard archive wrote none, so the merged fix did not hold for its own case.
 
 ## Automated
 (none yet)
