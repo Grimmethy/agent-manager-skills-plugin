@@ -143,6 +143,8 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-31: a build that wraps commands in another program: run it once for real and read stderr; its unit tests only compared the argument list and missed extra output and a coming change in how dollar signs are treated.
 - 2026-12-31: read a plan that a lane cut from your task before it is built: the watchdog task came back as another mechanism, with a test that ran the stop script. Put "no test runs launch.sh or stop.sh" in every task that touches them.
 
+- 2026-12-31: on the small second login, one Manager, one worker chat and the terminal used up a 5-hour allowance about an hour and a half after the chats started. A chat's stored error is only `true`: the words stand at the end of the failed message's `text` ("hit your 5-hour limit, resets 11:10am"). After the reset turn the rounds off and on, look at what the cut-off piece saved, then hand it out again.
+
 ## Automated
 (none yet)
 - 2026-12-28 (session d770a02d): since the chat plugin's 0de159e a reply keeps running when the page closes (proved: a 12-minute reply finished whole with the page shut after 40 s). The page may be closed or another chat opened while one works.
