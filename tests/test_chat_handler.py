@@ -12,6 +12,7 @@ PATH = os.path.join(os.path.dirname(__file__), '..', 'skills', 'chat-handler', '
 spec = importlib.util.spec_from_file_location('chat_handler', PATH)
 handler = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(handler)
+check = handler.check_answer
 
 CONFIG = {'token': 't', 'channel_id': '5', 'owner_user_id': '222'}
 
@@ -188,6 +189,41 @@ class HandlerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             handler.reply(CONFIG, '10', 'a key', blocks, self.api, follow_up=True)
         self.assertEqual(len(self.calls), 2)
+
+    def one_message(self, author):
+        def api(token, path, body=None):
+            self.calls.append((path, body))
+            return {'id': '444'} if path == '/users/@me' else {'id': path.rsplit('/', 1)[1], 'author': {'id': author}}
+        return api
+
+    def list_request(self, **more):
+        with open(os.path.join(self.dir, 'requests.jsonl'), 'w') as f:
+            f.write(json.dumps({'id': '10', **more}) + '\n')
+
+    def test_the_bots_own_later_answer_closes_a_listed_request_and_posts_nothing(self):
+        self.list_request(channel_id='7')
+        config = types.SimpleNamespace(load=lambda: CONFIG)
+        with mock.patch.dict(sys.modules, {'cletus_discord_config': config}), \
+                mock.patch.object(handler, 'plugin_dir', lambda: self.dir), \
+                mock.patch.object(handler, 'check_answer',
+                                  lambda c, m, a: check(c, m, a, self.one_message('444'))):
+            self.assertEqual(handler.main(['done', '10', 'answered', 'he told them', '--answered-by', '12']), 0)
+        self.assertEqual((self.log()[0]['outcome'], self.log()[0]['answeredBy']), ('answered', '12'))
+        self.assertEqual(self.calls, [('/channels/7/messages/12', None), ('/users/@me', None)])
+        self.assertEqual(handler.cursor(), 0)
+
+    def test_a_message_of_someone_else_is_no_answer(self):
+        self.list_request()
+        with self.assertRaisesRegex(ValueError, 'not written by the bot'):
+            handler.check_answer(CONFIG, '10', '12', self.one_message('333'))
+        self.assertEqual(self.calls[0][0], '/channels/5/messages/12')
+
+    def test_an_answer_must_come_after_a_listed_request(self):
+        self.list_request()
+        for request, answer in (('10', '10'), ('10', '9'), ('10', 'x'), ('11', '12')):
+            with self.assertRaises(ValueError):
+                handler.check_answer(CONFIG, request, answer, self.one_message('444'))
+        self.assertEqual(self.calls, [])
 
     def test_done_records_every_place_the_ideas_went(self):
         handler.done('11', 'filed', 'split', routes=[('feature', 'entry FF-2'), ('ceo-question', ' q-1 ')])

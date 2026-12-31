@@ -8,6 +8,8 @@
                                       --follow-up sends a further reply to a listed request that already has one
   handler.py done <id> <outcome> <why> [--route <to> <reference>]...
                                       record the decision (and where each idea went) and mark everything up to <id> dealt with
+  handler.py done <id> <outcome> <why> --answered-by <message id>
+                                      close a listed request the bot already answered itself; that message is looked up first
 
 <to> is feature (Feature Forge entry and item), friction (task id), ceo-concern (concern id) or ceo-question (question id).
 An entry on the request list whose id is not a Discord message (greeting-<member>) can be closed without a reply.
@@ -170,7 +172,21 @@ def reply(config, message_id, text, check, api=call, follow_up=False):
     return sent['id']
 
 
-def done(message_id, outcome, why, routes=()):
+def check_answer(config, message_id, answer_id, api=call):
+    '''Refuse unless answer_id is this bot's own message, later than the request and where it was asked.'''
+    request = listed_request(message_id)
+    if not request or not is_discord_id(message_id):
+        raise ValueError('--answered-by is only for a message on the request list')
+    if not is_discord_id(answer_id) or int(answer_id) <= int(message_id):
+        raise ValueError('the answer must be a message later than the request')
+    channel = request.get('channel_id') or config['channel_id']
+    found = api(config['token'], f'/channels/{channel}/messages/{answer_id}')
+    if str(found['author']['id']) != str(api(config['token'], '/users/@me')['id']):
+        raise ValueError('that message was not written by the bot')
+
+
+def done(message_id, outcome, why, routes=(), answer=None):
+    '''`answer` is a message id check_answer has accepted.'''
     if outcome not in OUTCOMES:
         raise ValueError('outcome is one of: ' + ', '.join(OUTCOMES))
     if not why.strip():
@@ -182,9 +198,11 @@ def done(message_id, outcome, why, routes=()):
     message = is_discord_id(message_id)
     if not request and not message:
         raise ValueError('not a Discord message id and not on the request list')
-    if request and message and not answered(message_id):
+    if request and message and not answered(message_id) and not answer:
         raise ValueError('that request was asked through the bot: reply to it before closing it')
     entry = {'message': message_id, 'outcome': outcome, 'why': why.strip()}
+    if answer:
+        entry['answeredBy'] = answer
     if routes:
         entry['routed'] = [{'to': to, 'ref': reference.strip()} for to, reference in routes]
     record(entry)
@@ -198,6 +216,12 @@ def done(message_id, outcome, why, routes=()):
 def main(argv):
     if argv[:1] == ['done'] and len(argv) >= 4 and len(argv) % 3 == 1 and all(a == '--route' for a in argv[4::3]):
         done(*argv[1:4], routes=list(zip(argv[5::3], argv[6::3])))
+        return 0
+    if argv[:1] == ['done'] and len(argv) == 6 and argv[4] == '--answered-by':
+        sys.path.insert(0, plugin_dir())
+        import cletus_discord_config
+        check_answer(cletus_discord_config.load(), argv[1], argv[5])
+        done(*argv[1:4], answer=argv[5])
         return 0
     if len(argv) == 2 and argv[0] == 'show':
         print(show(argv[1]))
