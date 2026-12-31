@@ -11,7 +11,7 @@ Owner, 2026-12-14: "We definitely need some kind of social media management or m
 ## Duties
 - Daily community update: community-posts
 - Plan and schedule social posts and video: no skill yet
-- Capture pictures and video for posting while other work happens: no skill yet
+- Capture pictures and video for posting while other work happens: inventory-management (pieces for sale), game-developer (films of the game); other work: no skill yet
 - Try a channel or an ad credit and measure what it brought: no skill yet
 - Learn which post times and kinds get the best response: no skill yet
 
