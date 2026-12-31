@@ -211,3 +211,4 @@ Steps 1, 3 and 7 are scripts. Steps 2 and 4 are the dev manager's small steps: a
 - 2026-12-31: a build step that makes no model call must say its tools were off (toolSessionTelemetry.toolsEnabled false), or the empty tool log is tagged worker-infra-fault.
 - 2026-12-31 (m-341): read a lookup over task records by running its own function, read only, on real ids: it passed 13 tests and marked 0 of 46 real replaced pairs. `queue-adhoc-task.js --replaces` writes only the successor's `replaces` field (no link on the old record), and replaced records sit in done/_archived_no_action.
 - 2026-12-31 (m-341): a test that only searches the source for a call passes with the call commented out: comment it out and run the test before counting the wiring as tested.
+- 2026-12-31 (m-344): a local clone made under heavy disk load under a time limit can fail with no output and leave no repo: use `git clone --shared` for a scratch copy and check the folder exists before using it.
