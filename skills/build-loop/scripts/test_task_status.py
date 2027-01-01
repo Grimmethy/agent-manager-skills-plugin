@@ -57,5 +57,49 @@ class TaskStatusConfigTest(unittest.TestCase):
         self.assertIn('PHASE not-found', r.stdout)
 
 
+class ComputeRemoteLsRemoteTest(unittest.TestCase):
+    """A failed `ls-remote` must not be read as 'branch deleted'. git and the dashboard are stubbed; no remote is touched."""
+
+    def setUp(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('task_status_under_test', SCRIPT)
+        self.ts = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.ts)
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        path = os.path.join(tmp.name, 'HUB0001.json')
+        with open(path, 'w') as f:
+            json.dump({'id': 'HUB0001', 'title': 'Example task',
+                       'history': [{'stage': 'applied', 'detail': 'agent/example-1 abc123'}]}, f)
+        self.ls_remote = None
+        self.ts.find_records = lambda fragment, label=None: [({'label': 'x', 'repoRoot': '/fake/repo'}, 'done', path)]
+        self.ts.api = lambda p: {'branches': []}
+        self.ts.git = self.fake_git
+
+    def fake_git(self, repo, *args):
+        if args[0] == 'ls-remote':
+            return self.ls_remote
+        if args[0] == 'merge-base':
+            return subprocess.CompletedProcess(args, 1, '', '')  # not an ancestor of main or master
+        return subprocess.CompletedProcess(args, 0, '', '')  # fetch, log: nothing found
+
+    def test_failed_ls_remote_is_not_branch_gone(self):
+        self.ls_remote = subprocess.CompletedProcess(['git'], 128, '', 'fatal: unable to access remote')
+        phase, info = self.ts.compute('HUB0001')
+        self.assertNotIn(phase, ('branch-gone', 'merged'))
+        self.assertEqual(phase, 'remote-unreachable')
+
+    def test_unreachable_git_call_is_not_branch_gone(self):
+        self.ls_remote = None  # git() returns None when the call raises (for example a timeout)
+        phase, info = self.ts.compute('HUB0001')
+        self.assertNotIn(phase, ('branch-gone', 'merged'))
+        self.assertEqual(phase, 'remote-unreachable')
+
+    def test_successful_empty_ls_remote_is_branch_gone(self):
+        self.ls_remote = subprocess.CompletedProcess(['git'], 0, '', '')
+        phase, info = self.ts.compute('HUB0001')
+        self.assertEqual(phase, 'branch-gone')
+
+
 if __name__ == '__main__':
     unittest.main()

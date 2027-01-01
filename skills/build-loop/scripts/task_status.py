@@ -19,6 +19,8 @@ base. Prints ONE line `PHASE <phase> ...` first, then details. Phases:
   verdict-discard branch verdict discard
   merged          the branch is an ancestor of the base (or the record says merged)
   done-nobranch   done, no branch (noop, direct-to-main, recorded)
+  branch-gone     done, origin answered and the branch is deleted, not merged into the base
+  remote-unreachable  done, origin could not be asked (ls-remote failed): cannot tell whether the branch is gone
 """
 import json, os, subprocess, sys, urllib.request
 # Machine values come from skill-config (agent-manager-skills-plugin, principle P-22): the repo's scripts/ folder when this skill
@@ -172,7 +174,11 @@ def compute(fragment, label=None, _expand=True):
                             phase = 'merged'; break
                     else:
                         gone = git(repo, 'ls-remote', '--heads', 'origin', branch)
-                        if gone is not None and not gone.stdout.strip():
+                        if gone is None or gone.returncode != 0:
+                            # the remote could not be asked (network, auth, exit 128): we cannot tell whether the branch is gone, so do not say it is
+                            phase = 'remote-unreachable'
+                            info['remoteError'] = ((gone.stderr if gone is not None else '') or 'git call failed').strip()[:200]
+                        elif not gone.stdout.strip():
                             # the branch is deleted: a dashboard merge leaves "Merge <title> (via dashboard)" on the base; a discard leaves nothing
                             title = (rec.get('title') or '')[:50]
                             hit = None
