@@ -116,6 +116,122 @@ class ChatHandlerStepsTest(unittest.TestCase):
             self.assertRegex(step, r'\[(automated by|stays manual): [^\]]+\]$')
 
 
+# Frontmatter parser for name, description, parents
+FRONTMATTER = re.compile(r'\A---\n(.*?)\n---\n', re.DOTALL)
+FM_NAME = re.compile(r'^name:\s*(.+)$', re.MULTILINE)
+FM_DESC = re.compile(r'^description:\s*(.+)$', re.MULTILINE)
+FM_PARENTS = re.compile(r'^parents:\s*\[([^\]]*)\]', re.MULTILINE)
+
+
+def parse_skill_frontmatter(skill_path):
+    """Parse frontmatter from a SKILL.md file."""
+    text = skill_path.read_text(errors='replace')
+    m = FRONTMATTER.match(text)
+    if not m:
+        return {}
+    body = m.group(1)
+    name_m = FM_NAME.search(body)
+    desc_m = FM_DESC.search(body)
+    parents_m = FM_PARENTS.search(body)
+    result = {}
+    if name_m:
+        result['name'] = name_m.group(1).strip()
+    if desc_m:
+        result['description'] = desc_m.group(1).strip()
+    if parents_m:
+        parents_str = parents_m.group(1)
+        result['parents'] = [p.strip().strip("'").strip('"') for p in parents_str.split(',') if p.strip()]
+    return result
+
+
+class GameBuildingSkillTest(unittest.TestCase):
+    """The game-building skill must keep its parents, description and core steps."""
+
+    def setUp(self):
+        self.skill_path = SKILLS / 'game-building' / 'SKILL.md'
+        self.fm = parse_skill_frontmatter(self.skill_path)
+        self.text = self.skill_path.read_text(errors='replace')
+
+    def test_frontmatter_name_matches_folder(self):
+        self.assertEqual(self.fm.get('name'), 'game-building')
+
+    def test_description_mentions_game_building(self):
+        self.assertIn('game', self.fm.get('description', '').lower())
+        self.assertIn('build', self.fm.get('description', '').lower())
+
+    def test_parents_include_game_developer(self):
+        self.assertIn('game-developer', self.fm.get('parents', []))
+
+    def test_has_phone_size_playtest_step(self):
+        self.assertIn('812 by 375', self.text)
+        self.assertIn('two fingers', self.text)
+
+    def test_has_publish_step(self):
+        self.assertIn('Feature Forge', self.text)
+
+    def test_has_learned_section(self):
+        self.assertIn('## Learned', self.text)
+
+
+class CadDesignSkillTest(unittest.TestCase):
+    """The cad-design skill must keep its parents, description and core steps."""
+
+    def setUp(self):
+        self.skill_path = SKILLS / 'cad-design' / 'SKILL.md'
+        self.fm = parse_skill_frontmatter(self.skill_path)
+        self.text = self.skill_path.read_text(errors='replace')
+
+    def test_frontmatter_name_matches_folder(self):
+        self.assertEqual(self.fm.get('name'), 'cad-design')
+
+    def test_description_mentions_cad(self):
+        self.assertIn('cad', self.fm.get('description', '').lower())
+
+    def test_parents_include_developer(self):
+        self.assertIn('Developer', self.fm.get('parents', []))
+
+    def test_has_collision_test_step(self):
+        self.assertIn('sweep', self.text)
+        self.assertIn('overlaps', self.text)
+
+    def test_has_export_step(self):
+        self.assertIn('Export', self.text)
+        self.assertIn('check_export', self.text)
+
+    def test_has_learned_section(self):
+        self.assertIn('## Learned', self.text)
+
+
+class GameDeveloperSkillTest(unittest.TestCase):
+    """The game-developer skill must keep its parents, description and core sections."""
+
+    def setUp(self):
+        self.skill_path = SKILLS / 'game-developer' / 'SKILL.md'
+        self.fm = parse_skill_frontmatter(self.skill_path)
+        self.text = self.skill_path.read_text(errors='replace')
+
+    def test_frontmatter_name_matches_folder(self):
+        self.assertEqual(self.fm.get('name'), 'game-developer')
+
+    def test_description_mentions_game(self):
+        self.assertIn('game', self.fm.get('description', '').lower())
+
+    def test_parents_include_ceo(self):
+        self.assertIn('ceo', self.fm.get('parents', []))
+
+    def test_has_duties_section(self):
+        self.assertIn('## Duties', self.text)
+
+    def test_has_rules_section(self):
+        self.assertIn('## Rules', self.text)
+
+    def test_has_film_section(self):
+        self.assertIn('## Making a film', self.text)
+
+    def test_has_scripts_section(self):
+        self.assertIn('## Scripts', self.text)
+
+
 class SharedClaudeMdTest(unittest.TestCase):
     def test_claude_md_exists_is_private_free_and_uses_defined_placeholders(self):
         self.assertTrue((CLAUDE_MD / 'CLAUDE.md').is_file())
