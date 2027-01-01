@@ -29,7 +29,7 @@ A=$(sc AM_REPO)
 HERE=$(cd "$(dirname "$0")" && pwd)
 for f in "$W/$n.json" "$W/$n-spec.json" "$PD/task-domains.json"; do [ -f "$f" ] || { echo "missing file: $f"; exit 1; }; done
 python3 -c "import json,sys;d=json.load(open(sys.argv[1]));assert d.get('rawText') and d.get('raisedFrom'),'the task file needs rawText and raisedFrom'" "$W/$n.json" || exit 1
-mkdir -p "$W/carry-$n" "$W/pl-$n" "$W/approved"; rm -f "$W/carry-$n"/*.json; rm -rf "$W/pl-$n/queue"; cp "$PD/task-domains.json" "$W/pl-$n/"
+mkdir -p "$W/carry-$n" "$W/pl-$n" "$W/approved"; rm -f "$W/carry-$n"/*.json; rm -rf "$W/pl-$n/queue"; cp "$PD/task-domains.json" "$W/pl-$n/"; rm -f "$W/approved/$n.reviewed.diff"
 (
   cd $A && set -a && source agent-manager.env && set +a
   export AGENT_MANAGER_REPO_ROOT=$R AGENT_MANAGER_PIPELINE_DIR=$W/pl-$n AGENT_MANAGER_DOMAINS_PATH=$W/pl-$n/task-domains.json
