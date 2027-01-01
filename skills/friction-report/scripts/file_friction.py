@@ -37,6 +37,27 @@ def p4_ok(text):
     return bool(parts) and all(re.search(r'caught by\s*[^,\s].*goes to\s*\S',c,re.I) for c in parts)
 for t in T:
     if not p4_ok(t['text']): print(f"WARNING: no usable P-4 line in '{t['title'][:60]}': its plan can be parked. Add one line: {P4_FORM}; ... or 'P-4: no new failure state: <reason>'",file=sys.stderr)
+P2_FORM="P-2: <why this new module is needed, from the plan>"
+def p2_ok(text):
+    return any(l.strip().startswith('P-2:') for l in (text or '').split('\n'))
+def new_files(text):
+    out=[]; cur=None
+    for l in (text or '').split('\n'):
+        s=l.strip()
+        m=re.match(r'diff --git a/(\S+) b/(\S+)',s)
+        if m: cur=m.group(2); continue
+        if s.startswith('new file mode') and cur:
+            out.append(cur); cur=None
+    return out
+def needs_p2(path):
+    base=os.path.basename(path); low='/'+path
+    if path.endswith('.rs') or path.endswith('.md'): return False
+    if '/docs/' in low or '/tests/' in low or base.startswith('test_') or '_test.' in base or '.test.' in base: return False
+    return True
+for t in T:
+    if p2_ok(t['text']): continue
+    for f in new_files(t['text']):
+        if needs_p2(f): print("WARNING: '"+t['title'][:60]+"' creates new module "+f+" but has no P-2 line: its plan can be parked. Add one line: "+P2_FORM, file=sys.stderr)
 for t,src in zip(T,json.load(open(args[0]))): t.update({k:src[k] for k in ("kind","where","dependsOn","blocks","severity") if src.get(k)})   # optional gate fields
 # The dedupe gate (missing-trigger sweep FF-1, owner grill 2026-12-08 Q10): one fingerprint ledger shared with the sweep. A known failure (same kind + where)
 # or a strong match (every key in one open record) is a SIGHTING on that task, not a new filing; repeat sightings raise its priority (FF-2).

@@ -64,5 +64,49 @@ class FileFriction(unittest.TestCase):
         self.assertIn('blocks: nothing', said)
 
 
+class P2Warning(unittest.TestCase):
+    # Runs --check only, so nothing is filed and no Agent Manager checkout is needed.
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.tmp = Path(tmp.name)
+        am, work = self.tmp / 'am', self.tmp / 'work'
+        am.mkdir()
+        (work / 'friction').mkdir(parents=True)
+        (am / 'projects.json').write_text(json.dumps([{'label': 'proj', 'repoRoot': str(self.tmp), 'pipelineDir': str(self.tmp / 'proj')}]))
+        config = self.tmp / 'config.toml'
+        config.write_text(f'[placeholders]\nAM_REPO = "{am}"\nWORK = "{work}"\nREPOS = "{self.tmp}"\n')
+        self.env = dict(os.environ, SKILLS_CONFIG=str(config), DEDUPE_GATE_BIN=str(self.tmp / 'no-gate'))
+
+    def stderr_for(self, text):
+        tasks = self.tmp / 'tasks.json'
+        tasks.write_text(json.dumps([{'repo': 'proj', 'title': 'add helper', 'premium': False, 'why': 'test', 'keys': ['zz helper'], 'text': text}]))
+        run = subprocess.run([sys.executable, str(FILERS[0]), '--check', str(tasks)], env=self.env, capture_output=True, text=True, timeout=200)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        return run.stderr
+
+    def test_new_js_module_without_p2_names_the_file(self):
+        text = 'SAW x\n```diff\ndiff --git a/src/helper.js b/src/helper.js\nnew file mode 100644\n--- /dev/null\n+++ b/src/helper.js\n@@ -0,0 +1 @@\n+export const x = 1;\n```\nP-4: no new failure state: test only\n'
+        err = self.stderr_for(text)
+        self.assertIn('src/helper.js', err)
+        self.assertIn('no P-2 line', err)
+
+    def test_p2_line_silences_the_warning(self):
+        text = 'SAW x\n```diff\ndiff --git a/src/helper.js b/src/helper.js\nnew file mode 100644\n--- /dev/null\n+++ b/src/helper.js\n@@ -0,0 +1 @@\n+export const x = 1;\n```\nP-2: a helper module is needed by the filer\nP-4: no new failure state: test only\n'
+        self.assertNotIn('no P-2 line', self.stderr_for(text))
+
+    def test_changing_only_existing_files_gives_no_warning(self):
+        text = 'SAW x\n```diff\ndiff --git a/src/helper.js b/src/helper.js\nindex 1111111..2222222 100644\n--- a/src/helper.js\n+++ b/src/helper.js\n@@ -1 +1 @@\n-old\n+new\n```\nP-4: no new failure state: test only\n'
+        self.assertNotIn('no P-2 line', self.stderr_for(text))
+
+    def test_new_rs_test_or_md_files_give_no_warning(self):
+        text = 'SAW x\n```diff\ndiff --git a/src/lib.rs b/src/lib.rs\nnew file mode 100644\n--- /dev/null\n+++ b/src/lib.rs\n@@ -0,0 +1 @@\n+fn x() {}\ndiff --git a/tests/test_x.py b/tests/test_x.py\nnew file mode 100644\n--- /dev/null\n+++ b/tests/test_x.py\n@@ -0,0 +1 @@\n+import os\ndiff --git a/docs/notes.md b/docs/notes.md\nnew file mode 100644\n--- /dev/null\n+++ b/docs/notes.md\n@@ -0,0 +1 @@\n+notes\n```\nP-4: no new failure state: test only\n'
+        self.assertNotIn('no P-2 line', self.stderr_for(text))
+
+    def test_p4_warning_is_unchanged_when_the_p4_line_is_missing(self):
+        err = self.stderr_for('SAW x\nWANTED y\n')
+        self.assertIn('no usable P-4 line', err)
+
+
 if __name__ == '__main__':
     unittest.main()
