@@ -308,3 +308,6 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2027-01-01 (session a92df099): run chat plugin tests for a merge with the guard loaded first (`python -c "import test_000_sandbox_home, unittest, sys; unittest.main(module=None, argv=['x']+sys.argv[1:])" <modules>`) instead of naming the guard as a test module: its import-order rule is red on master until 1798069218688 is merged.
 - 2027-01-01: a small parked question with no owner category can sit for days and grow (3 files became 15 in nine days). When a merge is refused by an old failure, search for its task and answer it the same minute.
 - 2027-01-01: text with apostrophes or brackets goes to another machine as a script file on stdin, never inside a quoted ssh command.
+- 2027-01-01 (session a92df099): before saying a chat plugin change is live, compare the service's process start time with the merge time. The folder was up to date while the process was 21 hours old, so three "live" changes were not.
+- 2027-01-01: a builder can ignore a chat's answer because its label says it is not the owner's approval. Say in the answer itself that the technical choice is part of the request and is to be built.
+- 2027-01-01: take a token baseline (steps, re-read tokens, pieces) before a saving is switched on; afterwards it cannot be separated any more.
