@@ -156,7 +156,7 @@ def compute(fragment, label=None, _expand=True):
             row = next((r for r in rows if r.get('branch') == branch), None)
             if row:
                 base = row.get('mainBranch')
-                info['branchVerdict'] = {'verdict': row.get('verdict'), 'source': row.get('source'), 'stale': row.get('stale'), 'willConflict': row.get('willConflict'), 'headSha': (row.get('headSha') or '')[:8], 'reasons': [str(x)[:300] for x in (row.get('reasons') or [])[:3]]}
+                info['branchVerdict'] = {'verdict': row.get('verdict'), 'source': row.get('source'), 'stale': row.get('stale'), 'willConflict': row.get('willConflict'), 'headSha': (row.get('headSha') or '')[:8], 'reasons': [str(x)[:300] for x in (row.get('reasons') or [])[:3]], 'mainBranch': base}
                 v = row.get('verdict')
                 if v in ('merge', 'hold', 'discard'):
                     phase = 'verdict-' + v
