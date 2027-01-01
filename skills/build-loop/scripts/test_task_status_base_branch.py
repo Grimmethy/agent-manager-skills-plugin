@@ -1,6 +1,7 @@
 """Regression tests: compute() must check a merged branch against the dashboard row's mainBranch."""
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -27,6 +28,8 @@ class ComputeBaseBranchTest(unittest.TestCase):
         self.remote_bases = []
         self.origin_main_ok = True
         self.row = None
+        self.merge_base_rc = {}   # ancestor result per base ref; a missing ref means not an ancestor (1); None means git printed nothing
+        self.remote_heads = ''    # stdout of `ls-remote --heads origin <branch>`
 
         def fake_record_file(rec):
             with open(self.record, 'w') as f:
@@ -59,6 +62,11 @@ class ComputeBaseBranchTest(unittest.TestCase):
             return R(0 if self.origin_main_ok else 1)
         if args == ('rev-parse', f'origin/{BRANCH}'):
             return R(0, SHA + '\n')
+        if args[:1] == ('merge-base',):
+            rc = self.merge_base_rc.get(args[-1], 1)
+            return None if rc is None else R(rc)
+        if args[:2] == ('ls-remote', '--heads'):
+            return R(0, self.remote_heads)
         return R(0, '')
 
     def fake_remote_contains(self, repo, sha, base, run=None):
@@ -104,6 +112,72 @@ class ComputeBaseBranchTest(unittest.TestCase):
         phase, info = task_status.compute('HUB0001')
         self.assertEqual(self.remote_bases, ['master'])
         self.assertEqual(phase, 'verdict-merge')
+
+    def test_unlisted_branch_ancestor_of_main_is_merged(self):
+        self.row = None
+        self.make_record()
+        self.merge_base_rc = {'origin/main': 0}
+        phase, _ = task_status.compute('HUB0001')
+        self.assertEqual(phase, 'merged')
+
+    def test_unlisted_branch_ancestor_of_master_only_is_merged(self):
+        self.row = None
+        self.make_record()
+        self.merge_base_rc = {'origin/master': 0}
+        phase, _ = task_status.compute('HUB0001')
+        self.assertEqual(phase, 'merged')
+
+    def test_unlisted_branch_not_ancestor_and_still_on_remote_is_applied(self):
+        self.row = None
+        self.make_record()
+        self.remote_heads = SHA + f'\trefs/heads/{BRANCH}\n'
+        phase, _ = task_status.compute('HUB0001')
+        self.assertEqual(phase, 'applied')
+
+    def test_unlisted_branch_with_no_ancestor_result_is_applied(self):
+        self.row = None
+        self.make_record()
+        self.merge_base_rc = {'origin/main': None, 'origin/master': None}
+        self.remote_heads = SHA + f'\trefs/heads/{BRANCH}\n'
+        phase, _ = task_status.compute('HUB0001')
+        self.assertEqual(phase, 'applied')
+
+
+def _git(cwd, *args):
+    env = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1')
+    return subprocess.run(
+        ['git', '-C', cwd, '-c', 'user.name=test', '-c', 'user.email=test@example.com', *args],
+        capture_output=True, text=True, check=True, env=env).stdout.strip()
+
+
+class RemoteContainsRealRepoTest(unittest.TestCase):
+    """Runs the real remote_contains() against a local bare repository used as origin (no network)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        origin = os.path.join(self.tmp.name, 'origin.git')
+        self.work = os.path.join(self.tmp.name, 'work')
+        _git(self.tmp.name, 'init', '-q', '--bare', origin)
+        _git(self.tmp.name, 'init', '-q', self.work)
+        _git(self.work, 'symbolic-ref', 'HEAD', 'refs/heads/main')
+        _git(self.work, 'remote', 'add', 'origin', origin)
+        _git(self.work, 'commit', '-q', '--allow-empty', '-m', 'base')
+        self.base_sha = _git(self.work, 'rev-parse', 'HEAD')
+        _git(self.work, 'commit', '-q', '--allow-empty', '-m', 'main moves on')
+        _git(self.work, 'push', '-q', 'origin', 'HEAD:refs/heads/main')
+        _git(self.work, 'checkout', '-q', '-b', 'feature', self.base_sha)
+        _git(self.work, 'commit', '-q', '--allow-empty', '-m', 'feature only')
+        self.feature_sha = _git(self.work, 'rev-parse', 'HEAD')
+
+    def test_ancestor_head_is_contained_in_remote_base(self):
+        self.assertIs(task_status.remote_contains(self.work, self.base_sha, 'main'), True)
+
+    def test_head_not_in_remote_base_is_not_contained(self):
+        self.assertIs(task_status.remote_contains(self.work, self.feature_sha, 'main'), False)
+
+    def test_missing_remote_base_is_not_contained(self):
+        self.assertIs(task_status.remote_contains(self.work, self.base_sha, 'trunk'), False)
 
 
 if __name__ == '__main__':
