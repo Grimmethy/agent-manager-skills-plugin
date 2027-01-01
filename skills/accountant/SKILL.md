@@ -35,3 +35,9 @@ Shopkeeper records the sale and its inventory; the Accountant says what it earne
 Operator keeps the machines running; the Accountant reports what they cost.
 Security owns sign-ins.
 CEO sets which goal the spend serves.
+
+## Learned
+- 2027-01-01 (session 5ee6fe20): a monthly statement for a consignment client is built from the marketplace's payout records, not from the inventory sale rows. Decide whose piece it is from the client's own item list, never from the database's owner field (it was wrong for several pieces). Cross-check the live counts: last month's count minus the pieces sold should equal this month's.
+- 2027-01-01: eBay Finances: filters must be open-ended (`[start..]`), a future end date answers HTTP 400. A promotion fee carries its order only in `references`. Postage with no order id is a box with several orders, and its buyer reads EBAY. Underpaid-postage charges arrive about ten days later.
+- 2027-01-01: run money code on two real months whose answer is known before recommending it. A held build passed all its tests on made-up records and overpaid in both real months.
+- 2027-01-01: when asked to raise a feature's priority, first find what its next part waits on. Every part here was premium already; one finished step on hold for the owner blocked all ten.
