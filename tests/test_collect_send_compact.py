@@ -76,26 +76,34 @@ class PageLogicTest(unittest.TestCase):
         {'index': '3', 'text': 'Bob\nfollowing words', 'top': 300},
         {'index': '1', 'text': 'Alice\n00:00:05\nFirst line', 'top': 400},
     ]
+    BODY = ('[00:00:05] Alice: First line\n'
+            '[00:00:20] Carol: Late line\n'
+            '    (continued) Bob following words\n')
 
-    def _run(self, rows):
+    def _run(self, rows, scrollable=True):
         with open(SNIPPET, encoding='utf-8') as fh:
             text = fh.read()
         text = (text.replace('{NAME}', FIXTURE_NAME)
                     .replace('{DATE}', FIXTURE_DATE)
                     .replace('{FILE}', FIXTURE_FILE))
+        container = ('__mk(1000, 200, "auto", null)' if scrollable
+                     else '__mk(100, 100, "visible", null)')
         js = (
             'const __fetches = [];\n'
             'const __rows = ' + json.dumps(rows) + ';\n'
-            'const __container = {scrollHeight: 1000, clientHeight: 200, '
-            'overflowY: "auto", parentElement: null, _top: 0,\n'
+            'const __mk = (h, c, ov, parent) => ({scrollHeight: h, clientHeight: c, '
+            'overflowY: ov, parentElement: parent, _top: 0,\n'
             '  get scrollTop() { return this._top; },\n'
             '  set scrollTop(v) { this._top = Math.max(0, '
-            'Math.min(v, this.scrollHeight - this.clientHeight)); }};\n'
+            'Math.min(v, this.scrollHeight - this.clientHeight)); }});\n'
+            'const __container = ' + container + ';\n'
+            'const __scrolling = __mk(100, 100, "visible", null);\n'
             'const __els = __rows.map((r) => ({innerText: r.text, '
             'offsetTop: r.top, parentElement: __container,\n'
             '  getAttribute: (n) => (n === "data-index" ? r.index : null)}));\n'
             'globalThis.getComputedStyle = (el) => ({overflowY: el.overflowY});\n'
             'globalThis.document = {title: ' + json.dumps('Fixture Replay') + ', '
+            'scrollingElement: __scrolling, '
             'querySelector: (sel) => (sel === ".transcript-list-item" && __els.length ? __els[0] : null), '
             'querySelectorAll: (sel) => (sel === ".transcript-list-item" ? __els : [])};\n'
             'globalThis.fetch = async (url, opts) => { '
@@ -111,11 +119,7 @@ class PageLogicTest(unittest.TestCase):
         out = self._run(self.ROWS)
         self.assertEqual(out['ret'], 'sent 3')
         self.assertEqual(len(out['fetches']), 1)
-        self.assertEqual(out['fetches'][0]['body'],
-                         self.HEADER +
-                         '[00:00:05] Alice: First line\n'
-                         '[00:00:20] Carol: Late line\n'
-                         '    (continued) Bob following words\n')
+        self.assertEqual(out['fetches'][0]['body'], self.HEADER + self.BODY)
 
     def test_posts_to_file_url(self):
         out = self._run(self.ROWS)
@@ -124,6 +128,13 @@ class PageLogicTest(unittest.TestCase):
     def test_duplicate_row_is_sent_once(self):
         out = self._run(self.ROWS)
         self.assertEqual(out['fetches'][0]['body'].count('First line'), 1)
+
+    def test_short_transcript_without_scrollable_ancestor_still_sends(self):
+        out = self._run(self.ROWS, scrollable=False)
+        self.assertTrue(out['ret'].startswith('sent '), out['ret'])
+        self.assertEqual(len(out['fetches']), 1)
+        self.assertEqual(out['fetches'][0]['url'], 'http://127.0.0.1:7791/fixture.md')
+        self.assertEqual(out['fetches'][0]['body'], self.HEADER + self.BODY)
 
     def test_no_transcript_row_returns_without_fetch(self):
         out = self._run([])
