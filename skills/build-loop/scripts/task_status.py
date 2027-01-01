@@ -90,6 +90,14 @@ def git(repo, *args):
         return None
 
 
+def git_checked(repo, *args):
+    """git() for compute(): a None (the 60 s timeout, or git not runnable) is a TaskStatusError, so main() prints `PHASE error` instead of a traceback."""
+    r = git(repo, *args)
+    if r is None:
+        raise TaskStatusError(f'git {args[0]} failed in {repo}: timed out or git not runnable')
+    return r
+
+
 def remote_contains(repo, sha, base, run=None):
     """True when `sha` is already in the base branch ON THE REMOTE. The dashboard's branch list and the local origin/<base> ref can lag (a merge that timed out, a leftover ref lock): the remote is the truth.
     Fetches first so the objects are here; if they are not, it says False (never a guess)."""
@@ -165,19 +173,19 @@ def compute(fragment, label=None, _expand=True):
             else:
                 # not on the list: merged, discarded, or the list is incomplete
                 if repo:
-                    git(repo, 'fetch', '-q', 'origin')
+                    git_checked(repo, 'fetch', '-q', 'origin')
                     for b in ('main', 'master'):
-                        r = git(repo, 'merge-base', '--is-ancestor', f'origin/{branch}', f'origin/{b}')
+                        r = git_checked(repo, 'merge-base', '--is-ancestor', f'origin/{branch}', f'origin/{b}')
                         if r is not None and r.returncode == 0:
                             phase = 'merged'; break
                     else:
-                        gone = git(repo, 'ls-remote', '--heads', 'origin', branch)
+                        gone = git_checked(repo, 'ls-remote', '--heads', 'origin', branch)
                         if gone is not None and not gone.stdout.strip():
                             # the branch is deleted: a dashboard merge leaves "Merge <title> (via dashboard)" on the base; a discard leaves nothing
                             title = (rec.get('title') or '')[:50]
                             hit = None
                             for b in ('main', 'master'):
-                                r = git(repo, 'log', f'origin/{b}', '--merges', '-F', f'--grep={title}', '-1', '--format=%h %s') if title else None
+                                r = git_checked(repo, 'log', f'origin/{b}', '--merges', '-F', f'--grep={title}', '-1', '--format=%h %s') if title else None
                                 if r is not None and r.stdout.strip():
                                     hit = r.stdout.strip(); break
                             phase = 'merged' if hit else 'branch-gone'
@@ -189,8 +197,8 @@ def compute(fragment, label=None, _expand=True):
             phase = 'merged'
     if info.get('branch') and phase in ('applied', 'verdict-merge', 'verdict-hold', 'verdict-needs-work', 'verdict-discard'):
         repo = proj.get('repoRoot')
-        base = (info.get('branchVerdict') or {}).get('mainBranch') or ('main' if repo and git(repo, 'rev-parse', '--verify', 'origin/main').returncode == 0 else 'master')
-        sha = (git(repo, 'rev-parse', f'origin/{info["branch"]}').stdout.strip() if repo else '')
+        base = (info.get('branchVerdict') or {}).get('mainBranch') or ('main' if repo and git_checked(repo, 'rev-parse', '--verify', 'origin/main').returncode == 0 else 'master')
+        sha = (git_checked(repo, 'rev-parse', f'origin/{info["branch"]}').stdout.strip() if repo else '')
         if repo and sha and remote_contains(repo, sha, base):
             phase = 'merged'
             info['mergedVia'] = f'the remote {base} already contains {sha[:8]} (the dashboard list or the local ref may lag)'

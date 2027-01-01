@@ -2,6 +2,8 @@
 
 Each case runs the script as a subprocess against a temp config (SKILLS_CONFIG) and a temp AM_REPO folder. Nothing live is read.
 """
+import contextlib
+import io
 import json
 import os
 import subprocess
@@ -55,6 +57,68 @@ class TaskStatusConfigTest(unittest.TestCase):
         r = self.run_status(with_config=True, projects_text='[]')
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn('PHASE not-found', r.stdout)
+
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import task_status  # noqa: E402
+from unittest import mock  # noqa: E402
+
+
+class R:
+    def __init__(self, returncode=0, stdout=''):
+        self.returncode = returncode
+        self.stdout = stdout
+
+
+class GitNoneTest(unittest.TestCase):
+    """git() returning None (timeout or git not runnable) must be a TaskStatusError, never an AttributeError or a traceback."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.record = os.path.join(tmp.name, 'HUB0002.json')
+        with open(self.record, 'w') as f:
+            json.dump({'id': 'HUB0002-task', 'title': 't', 'status': 'done',
+                       'history': [{'stage': 'applied', 'at': '2026-12-30T00:00:00', 'detail': 'agent/feature-y abc'}]}, f)
+        self.row = None
+        self.none_when = lambda args: False
+        proj = {'label': 'proj', 'repoRoot': '/fake/repo'}
+        self.saved = {k: getattr(task_status, k) for k in ('find_records', 'api', 'git')}
+        task_status.find_records = lambda fragment, label=None: [(proj, 'done', self.record)]
+        task_status.api = lambda path: {'branches': [self.row] if self.row else []}
+        task_status.git = self.fake_git
+        self.addCleanup(self.restore)
+
+    def restore(self):
+        for k, v in self.saved.items():
+            setattr(task_status, k, v)
+
+    def fake_git(self, repo, *args):
+        if self.none_when(args):
+            return None
+        return R(0, '')
+
+    def test_rev_parse_verify_none_raises_task_status_error(self):
+        self.row = {'branch': 'agent/feature-y', 'verdict': 'merge', 'headSha': 'abc'}
+        self.none_when = lambda a: a[:2] == ('rev-parse', '--verify')
+        with self.assertRaises(task_status.TaskStatusError):
+            task_status.compute('HUB0002')
+
+    def test_rev_parse_stdout_read_none_raises_task_status_error(self):
+        self.row = {'branch': 'agent/feature-y', 'verdict': 'merge', 'mainBranch': 'trunk', 'headSha': 'abc'}
+        self.none_when = lambda a: a[0] == 'rev-parse'
+        with self.assertRaises(task_status.TaskStatusError):
+            task_status.compute('HUB0002')
+
+    def test_main_prints_phase_error_and_no_traceback(self):
+        self.none_when = lambda a: True
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.object(sys, 'argv', ['task_status.py', 'HUB0002']), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = task_status.main()
+        self.assertEqual(code, 1)
+        self.assertIn('PHASE error', out.getvalue().splitlines())
+        self.assertNotIn('Traceback', out.getvalue() + err.getvalue())
 
 
 if __name__ == '__main__':
