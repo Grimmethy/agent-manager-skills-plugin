@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `skills/grill-topic/SKILL.md` -- A skill definition for a planning tool that asks layered questions and saves decisions to markdown files.
+- `skills/grill-topic/SKILL.md` -- A skill definition for conducting structured planning sessions with numbered questions and layered roles.
 <!-- wiki-index:end -->
