@@ -37,6 +37,29 @@ def p4_ok(text):
     return bool(parts) and all(re.search(r'caught by\s*[^,\s].*goes to\s*\S',c,re.I) for c in parts)
 for t in T:
     if not p4_ok(t['text']): print(f"WARNING: no usable P-4 line in '{t['title'][:60]}': its plan can be parked. Add one line: {P4_FORM}; ... or 'P-4: no new failure state: <reason>'",file=sys.stderr)
+# P-2 (warning only, same run as P-4): a finished patch that creates a new non-test .js/.ts/.py/.sh file must say why in a P-2 line.
+P2_FORM="P-2: <language>, because <reason>"
+def p2_missing(text):
+    lines=(text or '').split('\n')
+    if any(l.strip().startswith('P-2:') for l in lines): return []
+    out=[]; cur=None
+    for l in lines:
+        s=l.strip()
+        m=re.match(r'diff --git a/(\S+) b/(\S+)',s)
+        if m: cur=m.group(2); continue
+        if s.startswith('new file mode'):
+            if cur is None: raise ValueError('new file mode with no diff --git header')
+            base=os.path.basename(cur)
+            if not cur.endswith(('.js','.ts','.py','.sh')): continue
+            if re.search(r'(^|/)(tests?|__tests__)/',cur) or '.test.' in base or '.spec.' in base or base.startswith('test_'): continue
+            out.append(cur)
+    return out
+for t in T:
+    try: miss=p2_missing(t['text'])
+    except Exception as e:
+        print(f"WARNING: P-4 check could not read the diff in '{t['title'][:60]}' ({e}); the entry is still filed. Give the plan a line: {P4_FORM}",file=sys.stderr)
+        continue
+    for f in miss: print(f"WARNING: diff creates {f} but the plan has no P-2 line in '{t['title'][:60]}'; add a line starting \"{P2_FORM}\". The entry is still filed.",file=sys.stderr)
 for t,src in zip(T,json.load(open(args[0]))): t.update({k:src[k] for k in ("kind","where","dependsOn","blocks","severity") if src.get(k)})   # optional gate fields
 # The dedupe gate (missing-trigger sweep FF-1, owner grill 2026-12-08 Q10): one fingerprint ledger shared with the sweep. A known failure (same kind + where)
 # or a strong match (every key in one open record) is a SIGHTING on that task, not a new filing; repeat sightings raise its priority (FF-2).
