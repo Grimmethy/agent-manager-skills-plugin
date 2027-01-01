@@ -312,3 +312,5 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2027-01-01 (session a92df099): before saying a chat plugin change is live, compare the service's process start time with the merge time. The folder was up to date while the process was 21 hours old, so three "live" changes were not.
 - 2027-01-01: a builder can ignore a chat's answer because its label says it is not the owner's approval. Say in the answer itself that the technical choice is part of the request and is to be built.
 - 2027-01-01: take a token baseline (steps, re-read tokens, pieces) before a saving is switched on; afterwards it cannot be separated any more.
+- 2027-01-01 (session a92df099): a task that was cut into steps keeps looking "waiting" while one of its STEPS is parked. Look up every `<number>-1..n` record in the half-hourly check, not only the parent.
+- 2027-01-01: the token saver (fresh-per-piece) needs job texts that stand alone. First job with it on re-read 2.2M tokens in 25 steps; the average before was 4.6M in 22. One job is no proof: compare several, and the quality of the work, before the next chat gets it.
