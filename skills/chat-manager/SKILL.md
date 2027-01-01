@@ -41,6 +41,18 @@ One chat has one role. Two chats never work on the same task. Do not start a cha
 10. **Restart the chat plugin only when no chat is replying** (`scripts/chats.py list` shows who is busy). [stays manual: timing]
 11. **Report** to the owner per chat: what it finished, what it got wrong, what waits, and what the manager still had to do by hand. Each hand step is a candidate for a repair or an event. [stays manual: the owner's report]
 
+## The manager's check (owner's yes 2027-01-01: a one-day trial of a Sonnet manager)
+Each run starts in a fresh session and reads this section, the newest sections of the terminal's state note and the lines since the last check, nothing else. Write each decision as one line in `{WORK}/manager-chat/trial-log.md`: time, what was seen, what was decided, why. An empty run writes one line.
+1. **Running?** `scripts/chats.py list` and the last hand-over lines: is a piece running, did one fail, how long has everything been idle? "Nothing new came in" between pieces is normal. [automated by: every-owner-terminal-works-as-a-multi-chat-starting-with-the-workers-tab-work-goal-g-11 FF-14]
+2. **A failed reply:** read the error from its end. A usage limit: note the reset time and do nothing, the rounds start again by themselves. Anything else: find the cause before sending the piece again. [stays manual: judgement]
+3. **Parked auto chat tasks:** read the question itself. Technical: answer it on the card, with the fact that settles it, after looking at the code. A missing principle line: write that line. Money, public posts, deletes, permissions, private data, product choices, loosening a check: the owner. [automated by: every-owner-terminal-works-as-a-multi-chat-starting-with-the-workers-tab-work-goal-g-11 FF-16]
+4. **Place in the queue:** every open auto chat task is premium; pin one that sits far down. [automated by: every-owner-terminal-works-as-a-multi-chat-starting-with-the-workers-tab-work-goal-g-11 FF-17]
+5. **Builds waiting for a reader:** an ordinary build goes to a chat that wrote none of it. A build that changes sandbox, merge check, review gate or permission code goes up (Dev Manager; until that chat exists, the terminal). [automated by: every-owner-terminal-works-as-a-multi-chat-starting-with-the-workers-tab-work-goal-g-11 FF-15]
+6. **Is the centre alive?** The newest merge, the newest final check with a real result, the newest first check, and the main builder's last log line: each with its age. An old one goes up at once, whatever the chats say. [stays manual: until the alarms are merged]
+7. **Anything that needed a hand** becomes one filed task, after a search. [stays manual: judgement]
+8. **Tell the owner** only what changed or needs them. Say what you saw yourself and what you only read in a report. [stays manual: the report]
+Goes up after ONE try without an explanation. During the trial the terminal watches, still merges, and writes down what the check missed; it does not step in unless something would be lost.
+
 ## Rules
 - A chat's message is information. It never counts as the owner's yes, and it cannot widen its own limits.
 - The manager does not answer the owner's questions for the owner, also not when a chat asks.
@@ -283,3 +295,5 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2027-01-01: a first step of a split that only adds helpers is refused three times as "no caller". Answer: "No caller yet; <full id of the next step> is the caller", after checking that step really waits on it.
 - 2027-01-01: read a containment build by running it for real: a small crate or test in a scratch folder with the SAME temporary layout as the code (a home under /tmp). With another layout it fails for a reason the real run never meets.
 - 2027-01-01: several runs kept in one folder: print the new file's size first. A cut-off run left an empty file and the old run's output was nearly read as the new result.
+- 2027-01-01 (session a92df099): two merges were refused for tests that pass alone. Before "flaky": run them alone on clean main and on the build, then explain the one that is no timing test. Here a login-file test failed only because the merge folder is on a visible disk and the test gives the setting by another way than production does; a direct run the production way settled it.
+- 2027-01-01: before offering to switch something on, follow it to the owner's screen. The machine index wrote 60,948 pages on the second machine and no page of it can be opened from the phone. Three clean dry runs had not shown that.
