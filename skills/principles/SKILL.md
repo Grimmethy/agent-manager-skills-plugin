@@ -70,9 +70,10 @@ When something is stuck or broken, the question is what lets this whole kind of 
 ## P-7 Building the process is the point
 Automate the step, not just the result; hand runs are reference examples.
 The goal is a system that does the work, not finished work done by hand. When a session does a step by hand, that run is a reference example for the automation, not a replacement for it. In practice every manual step in a skill names the feature item that will automate it, and the step is trimmed once that item is merged and verified live. Done wrong, a session keeps hand-carrying the same kind of task every day and the queue looks healthy only because of it. Done right, each hand carry leaves behind a filed fix, so the next one of that kind goes through on its own. P-6 is the same idea for failures; this one is about the normal path.
-- Why: owner 2026-12-05: "Building the process is the point."
-- Plan question: which step of the process does this automate, and what still stays manual?
-- Review check: work done by hand that the task asked to automate.
+The returns are the reason. Work spent on the pipeline pays again on every later task; the same tokens spent building one task by hand pay once. So when the pipeline is slow or stuck on a piece of work, the default answer is never "build it directly, it is faster": find what stalls it, fix that, and let the lanes build the work. Speed on the one task is not a reason for a hand build. Only the owner's explicit word for that task is, and a session does not recommend it. Done wrong: on 2026-12-31 the whole simulation engine stood behind one out-of-date waiting line in its first task, and the session offered to write the engine by hand instead of clearing the line that had also stopped the rules, genetics and economy repos. Done right, the line is cleared, the reason such a line can strand a repo unseen is fixed, and the same tokens move several repos at once. A hand action on pipeline state or a hand build where a mechanism should act is "the ghost in the machine": name it, count it, and file the mechanism.
+- Why: owner 2026-12-05: "Building the process is the point." Owner 2026-12-31: "building the pipeline creates exponential results using the same tokens, whereas building the task yourself only completes that one task. It's the same concept as ghost in the machine. You seem to have forgotten that you are building a machine first and foremost."
+- Plan question: which step of the process does this automate, and what still stays manual? If any of it is built by hand, who said so, and which pipeline fault is fixed so the next one is not?
+- Review check: work done by hand that the task asked to automate.; a proposal to build by hand because the pipeline is slow or stuck, with no fix for the stall.
 - Source: memory feedback-building-the-process-is-the-point.
 
 ## P-8 Fix quality at the source, never throttle
@@ -230,3 +231,4 @@ The full loop is: find the bug, fix it, build an automated sweep that finds earl
 (none yet)
 - 2026-12-21 (session 94ddf622): owner approved adding the chain of custody to P-4 (five answers, all yes), plus a sweep for legacy instances.
 - 2026-12-22 (session 94ddf622): P-18 gained the progress-output rule for long tests (owner).
+- 2026-12-31 (Game Dev session): owner asked for the exponential-returns rule; P-7 already held the idea, so it was widened (why, plan question, review check) instead of adding a near-copy.
