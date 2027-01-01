@@ -117,3 +117,15 @@ Never a recursive search (`grep -r`, `rg`, `find` without a small `-maxdepth`, `
 ## New repos start public (owner decision 2026-12-21)
 
 Owner, 2026-12-21: "Every time we do a closed source repo I have to follow up and make it open source. Let's just start open." and, on making the first one public, "This should be a standard behavior moving forward." Every new repo is created PUBLIC with an MIT licence, written agnostic from the first commit (principle P-22), and the push privacy check (`agent-manager-skills-plugin/scripts/push_check.py --tree HEAD` and `--history`) passes before the first push or visibility change. Client-, customer- or business-private repos are the exception only when the owner says so for that repo. Make an existing private repo public only on the owner's yes for that repo.
+
+## Leftovers: move, never delete
+
+Scratch folders, worktrees, and scratch branches left by a task are moved to trash, never deleted. Use the trash command:
+
+```
+{trash-script} move <path> --reason <text> --source <task id|stray>
+```
+
+- `{trash-script}` is a placeholder filled in from node config. Sessions must not run `rm`, `rm -rf`, or `git worktree remove` on leftovers.
+- If `{trash-script}` has no value, report the missing path and leave the leftover in place.
+- The trash script records a manifest line with the task id as `source`.
