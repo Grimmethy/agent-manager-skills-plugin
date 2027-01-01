@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `skills/marketing/SKILL.md` -- The file defines a Marketing role with duties, rules, and neighbors for social media and campaigns.
+- `skills/marketing/SKILL.md` -- A marketing skill document listing duties, rules, and neighbors for a marketing role in a project.
 <!-- wiki-index:end -->

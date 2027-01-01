@@ -5,5 +5,5 @@ Back to the [[doc/index/agent-manager-skills-plugin|repo map]].
 
 ## files
 
-- `claude-md/CLAUDE.md` -- It contains standing instructions for Claude Code sessions to use the browser UI and grow a skillset.
+- `claude-md/CLAUDE.md` -- Standing instructions for Claude Code sessions to act as a phone-based human user driving a dashboard UI.
 <!-- wiki-index:end -->
