@@ -160,6 +160,7 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-31: a finished patch in a task is NOT applied by the system: a local model retypes it (exactPatchOf only skips the plan and the cut). Short ones get through; one of 38,000 characters failed three times. Until the apply step is live keep a patch well under 10,000 characters, or hold the task.
 - 2026-12-31: when two builds of one chain meet, read the second against the FIRST as merged: the rounds build asked the limit reader without the time of the error, so "resets 11:10am" always meant tomorrow. Its own tests used a full date and passed.
 
+- 2027-01-01 (session 33b44839): a chat with "fresh per piece" on starts each handed job without the earlier conversation, so every job text names all files, numbers and limits it needs, and never says "as before" or "your m-NNN script" without the path. Lessons the chat needs later go into its notes file.
 ## Automated
 (none yet)
 - 2026-12-28 (session d770a02d): since the chat plugin's 0de159e a reply keeps running when the page closes (proved: a 12-minute reply finished whole with the page shut after 40 s). The page may be closed or another chat opened while one works.
