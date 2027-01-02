@@ -18,10 +18,20 @@ import os
 import re
 import subprocess
 import sys
+import time
 import tomllib
 
 ZERO = re.compile(r'^0+$')
 DEFAULT_RULES = os.path.join('~', '.config', 'privacy-rules', 'rules.toml')
+
+# Long alphanumeric runs (including base64 data), 2000+ consecutive chars
+B64_RUN = re.compile(r'[A-Za-z0-9_+/]{2000,}')
+SCAN_BUDGET = 30  # seconds per file
+
+
+def blank_base64(text):
+    """Replace runs of 2000+ base64 characters with spaces to prevent slow regex matching."""
+    return B64_RUN.sub(' ' * 2000, text)
 
 
 class CheckError(Exception):
@@ -64,15 +74,25 @@ def show(category, text):
 
 
 def scan_text(text, rules, where):
-    """-> [(where, line number, category, match)] for every hit not covered by the allow list."""
+    """-> [(where, line number, category, match)] for every hit not covered by the allow list.
+    
+    Long lines (>10KB) have base64 runs blanked first to prevent slow regex matching.
+    Raises CheckError if the scan exceeds SCAN_BUDGET seconds.
+    """
     patterns, allow = rules
     hits = []
+    start = time.time()
     for number, line in enumerate(text.splitlines(), 1):
+        # Blank base64 runs to prevent slow regex matching and false hits
+        line = blank_base64(line)
         for category, rx in patterns:
             for m in rx.finditer(line):
                 if any(a.fullmatch(m.group(0)) for a in allow):
                     continue
                 hits.append((where, number, category, m.group(0)))
+        # Check time budget after each line
+        if time.time() - start > SCAN_BUDGET:
+            raise CheckError(f'{where} could not be scanned within {SCAN_BUDGET:g} s')
     return hits
 
 

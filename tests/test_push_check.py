@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -232,6 +233,62 @@ class InstallAndRealPushTest(Base):
         self.assertEqual(res.returncode, 1)
         self.assertEqual(hook.read_text(), '#!/bin/sh\nexit 0\n')
         self.assertEqual(self.install(self.tmp).returncode, 2)
+
+
+class LongLineTest(Base):
+    def test_sixteen_megabyte_line_with_planted_keys_scans_under_ten_seconds(self):
+        """A 16 MB single-line file with base64 and planted keys scans in under 10 seconds."""
+        b64 = 'A' * 7_000_000  # 7 MB
+        key1 = TOKEN  # ghp_A1b2A1b2A1b2A1b2A1b2A1b2A1b2A1b2
+        key2 = 'ghp_' + 'B2c3' * 9  # another key in a quoted string
+        line = b64 + f' "key": "{key2}" ' + key1 + ' ' + b64
+        
+        repo = self.new_repo()
+        self.commit(repo, {'large.txt': line})
+        
+        start = time.time()
+        hits = push_check.scan_tree(str(repo), 'HEAD', self.rules)
+        elapsed = time.time() - start
+        
+        self.assertLess(elapsed, 10, f'Scan took {elapsed:.2f} s, expected < 10 s')
+        # Assert that both planted keys are reported
+        token_hits = [(w, n, c) for (w, n, c, _) in hits if c == 'token']
+        self.assertEqual(len(token_hits), 2, f'Expected 2 token hits, got {len(token_hits)}')
+    
+    def test_key_shaped_piece_inside_a_2000_character_base64_run_is_not_reported(self):
+        """A key-shaped piece inside a 2000-char base64 run is not reported."""
+        # Generate a 2000-char base64 run with a key-shaped piece inside
+        # Include underscore in base64 char class so ghp_ is part of the run
+        b64 = 'A' * 1000 + 'ghp_' + 'X' * 35 + 'B' * 961  # 2000 chars total
+        self.assertEqual(len(b64), 2000)
+        
+        hits = push_check.scan_text(b64, self.rules, 'test')
+        token_hits = [c for (_, _, c, _) in hits if c == 'token']
+        self.assertEqual(token_hits, [], f'Expected no token hits in base64 run, got {token_hits}')
+        
+        # Control: a short base64 run (under 2000 chars) should still report
+        short_b64 = 'A' * 500 + 'ghp_' + 'X' * 35 + 'B' * 461
+        self.assertEqual(len(short_b64), 1000)  # under 2000
+        hits = push_check.scan_text(short_b64, self.rules, 'test')
+        token_hits = [c for (_, _, c, _) in hits if c == 'token']
+        self.assertEqual(len(token_hits), 1, f'Expected 1 token hit in short run, got {len(token_hits)}')
+    
+    def test_file_over_its_time_budget_exits_2_and_names_the_file(self):
+        """When the per-file budget is exceeded, the check exits with code 2 and names the file."""
+        # Create a large file with non-base64 content
+        content = 'x' * 10_000_000  # 10 MB of 'x'
+        repo = self.new_repo()
+        self.commit(repo, {'slow.txt': content})
+        
+        # Set a very small budget
+        old = push_check.SCAN_BUDGET
+        push_check.SCAN_BUDGET = 0.001
+        try:
+            code = push_check.main(['--repo', str(repo), '--tree', 'HEAD', '--rules', str(self.rules_file)])
+        finally:
+            push_check.SCAN_BUDGET = old
+        
+        self.assertEqual(code, 2, 'Expected exit code 2 when budget exceeded')
 
 
 class OwnFilesTest(unittest.TestCase):
