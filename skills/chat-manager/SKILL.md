@@ -161,6 +161,7 @@ Steps 5, 6 and 8 are what keeps a person or a terminal in the middle: the pipeli
 - 2026-12-31: when two builds of one chain meet, read the second against the FIRST as merged: the rounds build asked the limit reader without the time of the error, so "resets 11:10am" always meant tomorrow. Its own tests used a full date and passed.
 
 - 2027-01-01 (session 33b44839): a chat with "fresh per piece" on starts each handed job without the earlier conversation, so every job text names all files, numbers and limits it needs, and never says "as before" or "your m-NNN script" without the path. Lessons the chat needs later go into its notes file.
+- 2027-01-02 (session 33b44839): after a piece is cut off by a usage limit and resent, the worker note read minutes later may be the SECOND run writing it. Before saying "it had finished before the cut-off", compare the filing time (the id is its milliseconds) with the reset time.
 ## Automated
 (none yet)
 - 2026-12-28 (session d770a02d): since the chat plugin's 0de159e a reply keeps running when the page closes (proved: a 12-minute reply finished whole with the page shut after 40 s). The page may be closed or another chat opened while one works.
